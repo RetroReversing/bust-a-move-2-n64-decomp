@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSelectScreenObjects(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80038C30(s32 arg0) {
-    s32 temp_v0;
+/* Allocates an 0x84-byte select screen object under parent and fills in its sprites and text. */ s32 func_80038C30(s32 parent) {
+    s32 screen;
 
-    temp_v0 = allocGameMemory(0x84);
-    initSelectScreenObjects(temp_v0, arg0);
-    return temp_v0;
+    screen = allocGameMemory(0x84);
+    initSelectScreenObjects(screen, parent);
+    return screen;
 }
 

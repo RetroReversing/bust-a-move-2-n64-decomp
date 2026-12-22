@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80045108(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK initStreamedObjectFromBankAlt(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_800450B0(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a 0x4C-byte streamed object and initializes it with the given stream id and parameter. */ s32 func_800450B0(s32 streamId, M2C_UNK param) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x4C);
-    func_80045108(temp_v0, arg0, arg1);
-    return temp_v0;
+    obj = allocGameMemory(0x4C);
+    initStreamedObjectFromBankAlt(obj, streamId, param);
+    return obj;
 }
 

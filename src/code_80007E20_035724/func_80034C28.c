@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK clearBallLinks();                            /* extern */
 
-void func_80034C28(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+/* Clears the object's link pointer and ball links, and sets the field at 0x50 to -1 (no link). */ void func_80034C28(void *object) {
+    M2C_FIELD(object, s32 *, 0x1C) = 0;
     clearBallLinks();
-    M2C_FIELD(arg0, s16 *, 0x50) = -1;
+    M2C_FIELD(object, s16 *, 0x50) = -1;
 }
 

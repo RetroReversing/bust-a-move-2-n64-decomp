@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800055C0();                            /* extern */
+M2C_UNK initObjectHeader();                            /* extern */
 extern M2C_UNK D_800AE2D0;
 
-void func_800555E0(void *arg0) {
-    func_800055C0();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_800AE2D0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+/* Common object setup: runs the header init, installs the base vtable and clears the field at 0x28. */ void func_800555E0(void *obj) {
+    initObjectHeader();
+    M2C_FIELD(obj, M2C_UNK **, 0) = &D_800AE2D0;
+    M2C_FIELD(obj, s32 *, 0x28) = 0;
 }
 

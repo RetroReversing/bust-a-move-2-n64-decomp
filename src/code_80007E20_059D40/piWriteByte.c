@@ -20,11 +20,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK piWriteWord(s32, s32);                    /* extern */
 s32 piReadRomWord(s32);                             /* extern */
 
-void piWriteByte(s32 arg0, u8 arg1) {
-    s32 sh;
+/* Writes one byte to a PI bus address by read-modify-writing the aligned word. */ void piWriteByte(s32 addr, u8 value) {
+    s32 shift;
 
-    sh = (~arg0 & 3) * 8;
-    arg0 &= ~3;
-    piWriteWord(arg0, (piReadRomWord(arg0) & ~(0xFF << sh)) | (arg1 << sh));
+    shift = (~addr & 3) * 8;
+    addr &= ~3;
+    piWriteWord(addr, (piReadRomWord(addr) & ~(0xFF << shift)) | (value << shift));
 }
 

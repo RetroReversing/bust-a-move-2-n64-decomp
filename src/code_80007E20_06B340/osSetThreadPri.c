@@ -4,16 +4,16 @@
 /* identical to osSetThreadPri in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetThreadPri in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osSetThreadPri in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_80069CC4();
+s32 __osEnqueueAndYield();
 s32 __osEnqueueThread();
 s32 __osDisableInt();
 s32 __osRestoreInt();
 s32 __osDequeueThread();
-extern void *D_800B0428;
+extern void *__osRunQueue;
 extern void *__osRunningThread;
 static inline s32 *inline_fn(int arg0)
 {
-  return (s32 *) (((char *) D_800B0428) + arg0);
+  return (s32 *) (((char *) __osRunQueue) + arg0);
 }
 
 /* Sets a thread's priority (NULL means the running thread), requeues it if it is ready, and yields to a higher-priority thread. */ void osSetThreadPri(void *arg0, s32 arg1)
@@ -38,7 +38,7 @@ static inline s32 *inline_fn(int arg0)
     if ((*((s32 *) (((char *) __osRunningThread) + 4))) < (*inline_fn(4)))
     {
       *((s16 *) (((char *) __osRunningThread) + 0x10)) = 2;
-      func_80069CC4(&D_800B0428);
+      __osEnqueueAndYield(&__osRunQueue);
     }
   }
   __osRestoreInt(savedInt);

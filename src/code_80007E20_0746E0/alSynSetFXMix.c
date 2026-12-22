@@ -16,10 +16,10 @@ void *__allocParam();
 void alSynSetFXMix(void *synth, void *voice, s32 pan)
 {
   s32 (*handler)(void *, s32, void *);
-  s32 time;
+  s32 eventTime;
   s32 panValue;
-  void *param;
-  void *obj;
+  void *event;
+  void *target;
   void *voicePtr;
   void *synthPtr;
 
@@ -29,33 +29,32 @@ void alSynSetFXMix(void *synth, void *voice, s32 pan)
   panValue = pan;
   if (handler != NULL)
   {
-    param = __allocParam();
-    if (param != NULL)
+    event = __allocParam();
+    if (event != NULL)
     {
       handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-      time = *((s32 *) (((char *) synthPtr) + 0x1C));
-      obj = *((void **) (((char *) handler) + 0xD8));
+      eventTime = *((s32 *) (((char *) synthPtr) + 0x1C));
+      target = *((void **) (((char *) handler) + 0xD8));
       handler = (s32 (*)(void *, s32, void *)) 0xC;
-      *((s16 *) (((char *) param) + 8)) = 16;
+      *((s16 *) (((char *) event) + 8)) = 16;
       do
       {
 #ifdef PORT
-        *((s32 *) (((char *) param) + 0xC)) = panValue & 0xFF;
-        *((s32 *) (((char *) param) + 0)) = 0;
-        time += *((s32 *) (((char *) handler) + 0xD8));
+        *((s32 *) (((char *) event) + 0xC)) = panValue & 0xFF;
+        *((s32 *) (((char *) event) + 0)) = 0;
+        eventTime += *((s32 *) (((char *) handler) + 0xD8));
 #else
         handler = (s32 (*)(void *, s32, void *)) (panValue & 0xFF);
-        do { *((s32 (**)(void *, s32, void *)) (((char *) param) + 0xC)) = handler; *((s32 *) (((char *) param) + 0)) = 0; } while (0);
-        time += obj;
+        do { *((s32 (**)(void *, s32, void *)) (((char *) event) + 0xC)) = handler; *((s32 *) (((char *) event) + 0)) = 0; } while (0);
+        eventTime += target;
 #endif
-        *((s32 *) (((char *) param) + 4)) = time;
+        *((s32 *) (((char *) event) + 4)) = eventTime;
       }
       while (0);
       handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-      obj = *((void **) (((char *) handler) + 0xC));
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) obj) + 8));
-      handler(obj, 3, param);
+      target = *((void **) (((char *) handler) + 0xC));
+      handler = *((s32 (**)(void *, s32, void *)) (((char *) target) + 8));
+      handler(target, 3, event);
     }
   }
 }
-

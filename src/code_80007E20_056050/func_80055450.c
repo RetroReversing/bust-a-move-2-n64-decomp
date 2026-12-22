@@ -20,13 +20,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 allocGameMemory(M2C_UNK);                         /* extern */
-M2C_UNK func_80055488(s32);                         /* extern */
+M2C_UNK initSpriteObjectWithVtable(s32);                         /* extern */
 
-s32 func_80055450(void) {
-    s32 temp_v0;
+/* Allocates a 0x40-byte object and initialises it as a sprite object with a vtable. */ s32 func_80055450(void) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x40);
-    func_80055488(temp_v0);
-    return temp_v0;
+    obj = allocGameMemory(0x40);
+    initSpriteObjectWithVtable(obj);
+    return obj;
 }
 

@@ -81,8 +81,8 @@ typedef struct {
 } Obj29;
 
 extern s16 D_8007DB58[];
-extern s16 D_8007BAA4;
-extern s16 D_8007BA9A;
+extern s16 frameTimerPaused;
+extern s16 ballUpdatesPaused;
 extern s16 D_8007BA98;
 extern u16 D_8007BAA0;
 extern u8 D_800AF1AA;
@@ -130,7 +130,7 @@ void drawLargeTextString(void *, s32, s32);
         }
     }
     drawSpriteObject(field->xB8, ctx->x1C[ctx->x2C], ctx->x2C);
-    if (D_8007BAA4 == 0) {
+    if (frameTimerPaused == 0) {
         drawSpriteObject(field->xA8[field->w / 17], ctx->x1C[ctx->x2C], ctx->x2C);
         drawSpriteObject(field->xB0[field->w / 17], ctx->x1C[ctx->x2C], ctx->x2C);
         drawSpriteObject(field->x9C, ctx->x1C[ctx->x2C], ctx->x2C);
@@ -144,7 +144,7 @@ void drawLargeTextString(void *, s32, s32);
             field->xE4 = 0;
         }
     }
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         D_800AF1AA = 1;
         for (i = 0; i < field->w; i++) {
             for (j = 0; j < 13; j++) {

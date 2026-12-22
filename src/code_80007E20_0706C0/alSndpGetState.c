@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 alSndpGetState(void *arg0) {
-    return M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x3C) * 0x30) + M2C_FIELD(arg0, s32 *, 0x40)), s32 *, 0x28);
+/* Returns the state field (+0x28) of the entry picked by the index at +0x3C, from the table at +0x40. */ s32 alSndpGetState(void *sndp) {
+    return M2C_FIELD(((M2C_FIELD(sndp, s32 *, 0x3C) * 0x30) + M2C_FIELD(sndp, s32 *, 0x40)), s32 *, 0x28);
 }
 

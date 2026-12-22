@@ -22,7 +22,7 @@ M2C_UNK setSpriteAnimFrame(void *, M2C_UNK, M2C_UNK);    /* extern */
 void *createSpriteChild(s32);                           /* extern */
 M2C_UNK loadTransitionBackground();                            /* extern */
 s32 updateSpriteStreamLoad(void *, M2C_UNK *);               /* extern */
-void *func_80066880(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+void *createSpriteObjectWithData(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern void *transitionGame;
 extern M2C_UNK transitionLoadBuf;
 
@@ -31,7 +31,7 @@ extern M2C_UNK transitionLoadBuf;
     void *view;
 
     game = transitionGame;
-    M2C_FIELD(transition, M2C_UNK **, 0x2C) = func_80066880(&transitionLoadBuf, 0, 0, 1);
+    M2C_FIELD(transition, M2C_UNK **, 0x2C) = createSpriteObjectWithData(&transitionLoadBuf, 0, 0, 1);
     do {
 
     } while (updateSpriteStreamLoad(M2C_FIELD(transition, M2C_UNK **, 0x2C), &transitionLoadBuf) != 0);

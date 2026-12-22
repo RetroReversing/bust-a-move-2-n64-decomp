@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80018300();
-s32 func_80019550();
-s32 func_80031F60();
-s32 func_80043A00();
+s32 initObjectBase();
+s32 setSpriteAnimFromTable();
+s32 allocSprite();
+s32 allocSpriteObject();
 extern char D_8007CE48[];
 extern char D_8007CE60[];
 
-void func_800194B4(void *arg0, s32 arg1, s32 arg2) {
-    func_80018300(arg0, D_8007CE48, arg1, arg2);
-    M2C_FIELD(arg0, s32 **, 0) = D_8007CE60;
-    M2C_FIELD(arg0, s16 *, 0x60) = 2;
-    M2C_FIELD(arg0, s32 *, 0x78) = func_80043A00(2, arg1);
-    M2C_FIELD(arg0, s32 *, 0x74) = func_80031F60();
-    func_80019550(arg0, 0xA);
+/* Sets up an actor's base fields, sprite object and sprite, then picks its starting animation. */ void func_800194B4(void *actor, s32 objectType, s32 posX) {
+    initObjectBase(actor, D_8007CE48, objectType, posX);
+    M2C_FIELD(actor, s32 **, 0) = D_8007CE60;
+    M2C_FIELD(actor, s16 *, 0x60) = 2;
+    M2C_FIELD(actor, s32 *, 0x78) = allocSpriteObject(2, objectType);
+    M2C_FIELD(actor, s32 *, 0x74) = allocSprite();
+    setSpriteAnimFromTable(actor, 0xA);
 }
 

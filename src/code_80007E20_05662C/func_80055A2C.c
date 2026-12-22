@@ -17,8 +17,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK freeGameMemory(s32);                         /* extern */
 
-void func_80055A2C(void *arg0) {
-    freeGameMemory(M2C_FIELD(arg0, s32 *, 0x8C));
-    destroyObject(arg0);
+/* Frees the block at offset 0x8C of the object, then destroys the object. */ void func_80055A2C(void *obj) {
+    freeGameMemory(M2C_FIELD(obj, s32 *, 0x8C));
+    destroyObject(obj);
 }
 

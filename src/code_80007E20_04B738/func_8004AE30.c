@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK drawSpriteString(s32, s32, s32);               /* extern */
 M2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */
 
-void func_8004AE30(void *arg0, void *arg1) {
-    s32 temp_s0;
-    s32 temp_s1;
+/* Draws the two score sprites and the label string of a score screen, using the layout entry selected by its index. */ void func_8004AE30(void *screen, void *layout) {
+    s32 param;
+    s32 index;
 
-    temp_s1 = M2C_FIELD(arg1, s32 *, 0x2C);
-    temp_s0 = M2C_FIELD(((temp_s1 * 4) + arg1), s32 *, 0x1C);
-    drawSpriteObject(M2C_FIELD(arg0, s32 *, 0x2C), temp_s0, temp_s1);
-    drawSpriteObject(M2C_FIELD(arg0, s32 *, 0x30), temp_s0, temp_s1);
-    drawSpriteString(M2C_FIELD(arg0, s32 *, 0x34), temp_s0, temp_s1);
+    index = M2C_FIELD(layout, s32 *, 0x2C);
+    param = M2C_FIELD(((index * 4) + layout), s32 *, 0x1C);
+    drawSpriteObject(M2C_FIELD(screen, s32 *, 0x2C), param, index);
+    drawSpriteObject(M2C_FIELD(screen, s32 *, 0x30), param, index);
+    drawSpriteString(M2C_FIELD(screen, s32 *, 0x34), param, index);
 }
 

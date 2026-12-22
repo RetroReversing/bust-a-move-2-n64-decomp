@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK unlinkTwoNextNodes(void *);                      /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK clearBallLinksAndFree(void *);                      /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
 
-void destroyObject(void *arg0) {
-    s32 temp_a0_2;
-    void **temp_a0;
+/* Destroys an object: calls its component's destructor (vtable slot 4), frees its child list, then clears the ball links and frees the object. */ void destroyObject(void *obj) {
+    s32 childList;
+    void **component;
 
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x18);
-    if (temp_a0 != NULL) {
-        M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 4)(temp_a0);
+    component = M2C_FIELD(obj, void ***, 0x18);
+    if (component != NULL) {
+        M2C_FIELD(*component, M2C_UNK (**)(void **), 4)(component);
     }
-    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x1C);
-    if (temp_a0_2 != 0) {
-        func_8006750C(temp_a0_2);
+    childList = M2C_FIELD(obj, s32 *, 0x1C);
+    if (childList != 0) {
+        freeObjectChildList(childList);
     }
-    unlinkTwoNextNodes(arg0);
+    clearBallLinksAndFree(obj);
 }
 

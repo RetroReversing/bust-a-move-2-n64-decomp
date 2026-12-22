@@ -70,7 +70,7 @@ typedef struct {
 
 extern u32 fireButtonMasks[];
 extern Ang16 D_8007CC10;
-s32 func_80062700(s32, u32);
+s32 getStickAxis(s32, u32);
 s16 lookupSinTable(s16);
 s16 lookupCosTable(s16);
 void lookupAimTableEntry(Gm16 *, s32, s32 *, s32 *);
@@ -100,7 +100,7 @@ static inline void fire16(Pl16 *o) {
     } else if ((btn & 0xA00) == 0xA00) {
         o->x80->x70 -= (o->x80->x70 != -60);
     } else if (btn & 0x300) {
-        o->x80->x70 += func_80062700(0, btn);
+        o->x80->x70 += getStickAxis(0, btn);
         if (o->x80->x70 > 60) {
             o->x80->x70 = 60;
         }

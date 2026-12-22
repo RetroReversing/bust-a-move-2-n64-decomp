@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocGameMemory(M2C_UNK);                         /* extern */
-M2C_UNK func_80065FA8(s32, s32);                    /* extern */
+M2C_UNK initCdStreamOpenHandle(s32, s32);                    /* extern */
 
-s32 cdStreamOpen(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0xC-byte CD stream handle, initializes it for the given request, and returns it. */ s32 cdStreamOpen(s32 request) {
+    s32 stream;
 
-    temp_v0 = allocGameMemory(0xC);
-    func_80065FA8(temp_v0, arg0);
-    return temp_v0;
+    stream = allocGameMemory(0xC);
+    initCdStreamOpenHandle(stream, request);
+    return stream;
 }
 

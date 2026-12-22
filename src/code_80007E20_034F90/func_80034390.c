@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSpriteObjectRow(s32, s32, M2C_UNK, s16);      /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80034390(s32 arg0, M2C_UNK arg1, s16 arg2) {
-    s32 temp_v0;
+/* Allocates a sprite object and initialises it for the given menu row. */ s32 func_80034390(s32 animFrame, M2C_UNK unk48, s16 row) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x4C);
-    initSpriteObjectRow(temp_v0, arg0, arg1, arg2);
-    return temp_v0;
+    obj = allocGameMemory(0x4C);
+    initSpriteObjectRow(obj, animFrame, unk48, row);
+    return obj;
 }
 

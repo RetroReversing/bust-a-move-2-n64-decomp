@@ -17,9 +17,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK freeGameBlockObject(s32);                         /* extern */
 
-void func_800420E0(void *arg0) {
-    freeGameBlockObject(M2C_FIELD(arg0, s32 *, 0x44));
-    freeGameBlockObject(M2C_FIELD(arg0, s32 *, 0x40));
-    destroyObject(arg0);
+/**
+ * Rename arg0 to obj; describe what is freed
+ */
+void func_800420E0(void *obj) {
+    freeGameBlockObject(M2C_FIELD(obj, s32 *, 0x44));
+    freeGameBlockObject(M2C_FIELD(obj, s32 *, 0x40));
+    destroyObject(obj);
 }
 

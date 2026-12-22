@@ -1,9 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* identical to osViBlack in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800B2E90 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osViBlack in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osViBlack in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 __osDisableInt(s32 a0);
 void __osRestoreInt(s32 a0);
 extern u16 *__osViCurr;
@@ -12,10 +8,10 @@ extern u16 *__osViCurr;
  * active is non-zero, off otherwise. Interrupts are disabled around the update. */
 void osViBlack(s32 active)
 {
-    s32 saved_int;
+    s32 savedInt;
     u16 *ctrl;
 
-    saved_int = __osDisableInt(active);
+    savedInt = __osDisableInt(active);
     if (active & 0xFF) {
         ctrl = __osViCurr;
         *ctrl = *ctrl | 0x20;
@@ -23,6 +19,5 @@ void osViBlack(s32 active)
         ctrl = __osViCurr;
         *ctrl = *ctrl & 0xFFDF;
     }
-    __osRestoreInt(saved_int);
+    __osRestoreInt(savedInt);
 }
-

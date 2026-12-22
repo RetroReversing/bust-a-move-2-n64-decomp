@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 M2C_UNK buildRecordIndex(s32, s32);                    /* extern */
 
-s32 func_80067630(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0xC-byte record index for a data block and fills it in. */ s32 func_80067630(s32 data) {
+    s32 index;
 
-    temp_v0 = allocGameMemory(0xC);
-    buildRecordIndex(temp_v0, arg0);
-    return temp_v0;
+    index = allocGameMemory(0xC);
+    buildRecordIndex(index, data);
+    return index;
 }
 

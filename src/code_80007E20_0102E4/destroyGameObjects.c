@@ -6,20 +6,20 @@ void freeGameBlock(void *);
 void freeSpriteObject(void *);
 void releaseObject(void *);
 void destroyObjectWithBlocks(void *);
-void func_80066798(void *);
-void func_800344CC(void *);
-void func_8006750C(void *);
-void func_80005DF8(void *);
+void freeObjectBlock(void *);
+void destroyObjectNoChildren(void *);
+void freeObjectChildList(void *);
+void destroyObjectLinks(void *);
 extern s16 stickScaleEnableMask; extern void *D_800B1664, *D_800B1668;
-/* Tears down the game state: calls the release routine for each sub-object (sprites, sound, effects, balls) and finally func_80005DF8 on the state itself. */ void destroyGameObjects(O *p) {
+/* Tears down the game state: calls the release routine for each sub-object (sprites, sound, effects, balls) and finally destroyObjectLinks on the state itself. */ void destroyGameObjects(O *p) {
     s32 idx;
     stickScaleEnableMask = 0;
     ((V *)p->f[10])->vt->f4(p->f[10]);
     freeSpriteObject(p->f[80]);
     freeGameBlock(p->f[55]);
     freeGameBlock(p->f[56]);
-    func_800344CC(p->f[58]);
-    func_8006750C(p->f[57]);
+    destroyObjectNoChildren(p->f[58]);
+    freeObjectChildList(p->f[57]);
     for (idx = 0; idx < 4; idx++) freeGameBlock(p->s.a7C[idx]);
     for (idx = 0; idx < 4; idx++) freeGameBlock(p->s.a8C[idx]);
     freeGameBlock(p->f[39]);
@@ -59,7 +59,7 @@ extern s16 stickScaleEnableMask; extern void *D_800B1664, *D_800B1668;
     freeSpriteObject(p->f[84]);
     freeSpriteObject(D_800B1664);
     freeSpriteObject(D_800B1668);
-    func_80066798(p->f[16]);
-    func_80005DF8(p);
+    freeObjectBlock(p->f[16]);
+    destroyObjectLinks(p);
 }
 

@@ -4,8 +4,8 @@
 extern s16 sfxQueueCount;
 extern char sfxQueue[];
 
-void func_80064B5C(s8 arg0) {
-    *(sfxQueueCount + sfxQueue) = arg0;
+/* Appends one already-translated sound byte to the end of the SFX queue. */ void func_80064B5C(s8 queuedId) {
+    *(sfxQueueCount + sfxQueue) = queuedId;
     sfxQueueCount = (u16) sfxQueueCount + 1;
 }
 

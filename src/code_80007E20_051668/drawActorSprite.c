@@ -25,7 +25,7 @@ typedef struct {
 } Ctx;
 
 void drawSpriteObject(Spr *, s32, s32);
-void func_80051C74(s32, s32, s32);
+void drawActorSpriteObject(s32, s32, s32);
 
 /* Draws the actor's sprite when it is active, at a per-kind offset from its row, then runs the follow-up update. */
 void drawActorSprite(Obj *actor, Ctx *ctx) {
@@ -57,6 +57,6 @@ void drawActorSprite(Obj *actor, Ctx *ctx) {
             drawSpriteObject(actor->spr, frame, idx);
             break;
         }
-        func_80051C74(actor->x2C, frame, idx);
+        drawActorSpriteObject(actor->x2C, frame, idx);
     }
 }

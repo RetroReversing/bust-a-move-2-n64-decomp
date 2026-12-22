@@ -73,22 +73,22 @@ extern Rect4A scoreRect;
 extern u8 D_800808F4[];
 extern u8 D_8008090C[];
 
-void func_8003CF50(Obj4A *, s32);
+void initSelfLinkedObject(Obj4A *, s32);
 void *createIndexedTextObj(s32, s32, s32, void *, s32);
-void *func_8004D6F0(s32, s32, s32, s32);
-s32 func_80067490(void *);
+void *createDefaultSpriteObject(s32, s32, s32, s32);
+s32 allocSpriteStreamObject(void *);
 s32 resolveStreamTable(s32, void *);
-void func_80052CE4(s32);
-Ld4A *func_80066880(s32, s32, s32, s32);
+void releaseHandleStub(s32);
+Ld4A *createSpriteObjectWithData(s32, s32, s32, s32);
 s32 updateSpriteStreamLoad(void *, s32);
 s32 cdStreamOpen(s32);
 s32 cdStreamTick(s32, s32);
 void cdStreamApply(s32);
-void func_80065E00(s32);
+void freeGameBlockWithPayload(s32);
 void linkObjects(Obj4A *, void *);
 Spr4A *createSpriteChild(s32);
 void setSpriteAnimFrame(Spr4A *, s32, void *);
-Spr4A *allocSpriteFromDesc(Rect4A *);
+Spr4A *createDescSprite(Rect4A *);
 Spr4A *createSpriteFromDesc(void *);
 
 /* Sets up the score/result screen: the score and points labels, the rank sprites
@@ -99,19 +99,19 @@ void initScoreScreen(Obj4A *screen, s32 stage, Ent4A *cfg, s32 value, s16 mode) 
     s32 n;
     s32 h;
 
-    func_8003CF50(screen, stage);
+    initSelfLinkedObject(screen, stage);
     screen->vt = D_80080924;
     for (i = 0; i < 84; i++) {
         screen->x2C[i] = createIndexedTextObj(D_80080440[i].a, D_80080440[i].b, 1, D_80080440[i].d, D_80080440[i].c);
     }
-    screen->x194 = func_80067490(D_800F32D8);
+    screen->x194 = allocSpriteStreamObject(D_800F32D8);
     while (resolveStreamTable(screen->x194, D_800F32D8) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     for (k = 0; k < 6; k++) {
-        screen->x198[k] = func_80066880(D_80080830[k], 0, 8, 2);
+        screen->x198[k] = createSpriteObjectWithData(D_80080830[k], 0, 8, 2);
         while (updateSpriteStreamLoad(screen->x198[k], D_80080830[k]) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
         screen->x198[k]->x8 = 0x1000000;
     }
@@ -127,12 +127,12 @@ void initScoreScreen(Obj4A *screen, s32 stage, Ent4A *cfg, s32 value, s16 mode) 
         if (n < 27) {
             cdStreamTick(h, D_80080848[n]);
             while (cdStreamTick(h, D_80080848[n]) != 0) {
-                func_80052CE4(D_800EF348);
+                releaseHandleStub(D_800EF348);
             }
             cdStreamApply(h);
         }
     }
-    func_80065E00(h);
+    freeGameBlockWithPayload(h);
     for (k = 0; k < 10; k++) {
         linkObjects(screen, screen->x1B0[k] = D_800808B4[k](screen->x194));
     }
@@ -141,22 +141,22 @@ void initScoreScreen(Obj4A *screen, s32 stage, Ent4A *cfg, s32 value, s16 mode) 
     screen->x1D8->x28 = -0xA0;
     screen->x1D8->x2A = 0x68;
     screen->x1D8->x18->x28 = 1;
-    screen->x1DC = (s32)func_80066880((s32)D_800F3128, 0, 0, 0);
+    screen->x1DC = (s32)createSpriteObjectWithData((s32)D_800F3128, 0, 0, 0);
     while (updateSpriteStreamLoad((void *)screen->x1DC, (s32)D_800F3128) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     screen->x1E0 = createIndexedTextObj(-0x50, -0x40, 0, scoreLabelText, 0);
     screen->x1E4 = createIndexedTextObj(0x2C, -0x28, 0, ptsLabelText, 0);
-    screen->x1E8 = func_8004D6F0(0x1C, -0x28, 0, value);
+    screen->x1E8 = createDefaultSpriteObject(0x1C, -0x28, 0, value);
     if (mode == 1) {
         scoreRect.xC = 0x30;
         scoreRect.xE = 0x1E7;
-        screen->x1EC = allocSpriteFromDesc(&scoreRect);
+        screen->x1EC = createDescSprite(&scoreRect);
         screen->x1EC->x4 = 0;
     } else {
         scoreRect.xC = 0x70;
         scoreRect.xE = 0x1E0;
-        screen->x1EC = allocSpriteFromDesc(&scoreRect);
+        screen->x1EC = createDescSprite(&scoreRect);
         screen->x1EC->x4 = 0x800000;
     }
     screen->x1F0 = createSpriteFromDesc(D_800808F4);

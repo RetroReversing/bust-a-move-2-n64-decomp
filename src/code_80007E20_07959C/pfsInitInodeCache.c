@@ -5334,7 +5334,7 @@ s32 __osGetId(OSPfs *pfs);
 s32 __osCheckId(OSPfs *pfs);
 s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
-s32 __osPfsSelectBank(OSPfs *pfs);
+s32 pfsSelectBank(OSPfs *pfs);
 
 s32 __osPfsDeclearPage(OSPfs *pfs, __OSInode *inode, int file_size_in_pages, int *first_page, u8 bank, int *decleared, int *last_page);
 
@@ -5348,7 +5348,7 @@ void __osPackRequestData(u8 cmd);
 void __osPfsRequestData(u8 cmd);
 void __osPfsGetInitData(u8* pattern, OSContStatus* data);
 u8 __osContAddressCrc(u16 addr);
-u8 __osContDataCrc(u8 *data);
+u8 controllerDataCrc(u8 *data);
 s32 __osPfsGetStatus(OSMesgQueue *queue, int channel);
 
 extern u8 __osContLastCmd;

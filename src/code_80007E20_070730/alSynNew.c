@@ -4098,7 +4098,7 @@ typedef struct ALAuxBus_s {
 
 void    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);
 Acmd    *alAuxBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_800715DC(void *filter, s32 paramID, void *param);
+s32     alAuxBusParam(void *filter, s32 paramID, void *param);
 
 void    alResampleNew(ALResampler *r, ALHeap *hp);
 Acmd    *alResamplePull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
@@ -4178,10 +4178,10 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -4225,14 +4225,14 @@ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
 ALParam *__allocParam();
 void __freeParam(ALParam *param);
 void _collectPVoices(ALSynth *drvr);
-void _freePVoice(ALSynth *drvr, PVoice *pvoice);
+void freePVoice(ALSynth *drvr, PVoice *pvoice);
  
 
 
 
 
 s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros);
-s32 _timeToSamples(ALSynth *synth, s32 micros);
+s32 timeToSamples(ALSynth *synth, s32 micros);
 
 
 
@@ -4315,7 +4315,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         alEnvmixerNew(&pv->envmixer, hp);
         alEnvmixerParam(&pv->envmixer, AL_FILTER_SET_SOURCE, &pv->resampler);
 
-        func_800715DC(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
+        alAuxBusParam(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
 
         pv->channelKnob   = (ALFilter *)&pv->envmixer;
     }

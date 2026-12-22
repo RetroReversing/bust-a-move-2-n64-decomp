@@ -47,10 +47,10 @@ typedef struct {
     u8 t;
 } Img5F;
 
-extern s32 D_800F6AE4;
-extern s32 D_800F6AE8;
+extern s32 viewOffsetX;
+extern s32 viewOffsetY;
 extern s16 sTintActive;
-extern u8 D_800AF1AB;
+extern u8 tintDirty;
 
 /* Emits display-list commands that draw a sprite as texture-rect strips, each strip no taller than the TMEM budget allows. */ void drawImageRectStrips(Img5F *img, s32 tex) {
     s32 done;
@@ -66,8 +66,8 @@ extern u8 D_800AF1AB;
     WORDS(gfxCursor++, 0xBA000E02, 0);
     yOffset = 0;
     remRows = img->h;
-    x = img->x + D_800F6AE4;
-    y = img->y + D_800F6AE8;
+    x = img->x + viewOffsetX;
+    y = img->y + viewOffsetY;
     stripRows = 0xF00 / ((img->w * 2 + 16) & ~15);
     do {
         if (stripRows < remRows) {
@@ -95,7 +95,7 @@ extern u8 D_800AF1AB;
         WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);
         WORDS(gfxCursor++, 0xB900031D, 0x0F0A4000);
         WORDS(gfxCursor++, 0xE7000000, 0);
-        D_800AF1AB = 0;
+        tintDirty = 0;
     }
 }
 

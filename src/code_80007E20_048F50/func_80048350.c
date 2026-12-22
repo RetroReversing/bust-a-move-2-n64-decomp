@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initDefaultSpriteObject(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80048350(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a default sprite object and initializes it with the given id and parameter block. */ s32 func_80048350(s32 id, M2C_UNK params) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x60);
-    initDefaultSpriteObject(temp_v0, arg0, arg1);
-    return temp_v0;
+    obj = allocGameMemory(0x60);
+    initDefaultSpriteObject(obj, id, params);
+    return obj;
 }
 

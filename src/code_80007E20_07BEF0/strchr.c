@@ -6,20 +6,20 @@
 /* identical to strchr in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strchr in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Returns a pointer to the first occurrence of ch in the NUL-terminated str, or NULL. */
-u8 *strchr(u8 *str, s32 ch) {
-    u8 *p = str;
-    u8 v = *p;
-    u8 c = ch;
+/* Returns a pointer to the first occurrence of target in the NUL-terminated string s, or NULL. */ u8 *strchr(u8 *s, s32 target) {
+    u8 *cursor = s;
+    u8 cur = *cursor;
+    u8 want = target;
 
-    if (v != c) {
+    if (cur != want) {
         do {
-            if (v == 0) {
+            if (cur == 0) {
                 return NULL;
             }
-            p++;
-            v = *p;
-        } while (v != c);
+            cursor++;
+            cur = *cursor;
+        } while (cur != want);
     }
-    return p;
+    return cursor;
 }
 

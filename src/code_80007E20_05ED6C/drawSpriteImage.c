@@ -57,10 +57,10 @@ typedef struct {
     s32 x20;
 } Img5D;
 
-extern s32 D_800F6AE4;
-extern s32 D_800F6AE8;
+extern s32 viewOffsetX;
+extern s32 viewOffsetY;
 extern s16 sTintActive;
-extern u8 D_800AF1AB;
+extern u8 tintDirty;
 extern u8 D_800B52B0;
 extern s16 spriteOverlayEnabled;
 extern s32 spriteFrameBuffer;
@@ -74,7 +74,7 @@ void drawFramedPanel(s32, s32, s32, s32, Img5D *);
 void drawImageRectStrips(Img5D *, s32, s32);
 void func_8005F874(Img5D *, s32, s32);
 
-void drawSpriteImage(Img5D *img) {
+/* Draws one sprite image as N64 display-list commands: clips it to the screen, picks the texture and palette, then emits either a tiled texture rectangle or a strip of rectangles. */ void drawSpriteImage(Img5D *img) {
     s32 tlut;
     u16 pal;
     s32 tx;
@@ -112,12 +112,12 @@ void drawSpriteImage(Img5D *img) {
     if (img->w == 0 || img->h == 0) {
         return;
     }
-    x = img->x + D_800F6AE4;
-    y0 = y = img->y + D_800F6AE8;
+    x = img->x + viewOffsetX;
+    y0 = y = img->y + viewOffsetY;
     if (img->flags & 0x40000000) {
         D_800B52B0 = (img->flags >> 22) & 0xC0;
         if (D_800B52B0 != 0) {
-            D_800AF1AB = 1;
+            tintDirty = 1;
         }
     }
     if (x > 0x140 || y > 0xF0 || x + img->w < 0 || y + img->h < 0) {
@@ -272,7 +272,7 @@ void drawSpriteImage(Img5D *img) {
         } while (!done2);
     }
     if (sTintActive != 0) {
-        D_800AF1AB = 0;
+        tintDirty = 0;
         WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);
         WORDS(gfxCursor++, 0xB900031D, 0x0F0A4000);
         WORDS(gfxCursor++, 0xE7000000, 0);

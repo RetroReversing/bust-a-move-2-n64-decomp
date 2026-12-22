@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8005AC70();                            /* extern */
 M2C_UNK func_8005AC78();                            /* extern */
 M2C_UNK func_8005ACE0(s32);                         /* extern */
-M2C_UNK func_80065E00(s32);                         /* extern */
+M2C_UNK freeGameBlockWithPayload(s32);                         /* extern */
 extern u16 soundInitCount;
 extern M2C_UNK D_800E86B0;
 extern M2C_UNK D_800E86C0;
@@ -40,5 +40,5 @@ void soundExit(s32 arg0) {
         func_8005ACE0(M2C_FIELD(&D_800E86C0, s32 *, 0xC));
         func_8005AC78();
     }
-    func_80065E00(arg0);
+    freeGameBlockWithPayload(arg0);
 }

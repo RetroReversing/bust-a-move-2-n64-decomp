@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-void *_memset(void *, s32, s32);
+void *fillMemory(void *, s32, s32);
 s32 addDrawNode(s32, s32, void *);
 
 typedef struct {
@@ -25,7 +25,7 @@ typedef struct {
     u16 x;
     u16 x2;
 
-    _memset(&seg, 0, 0x24);
+    fillMemory(&seg, 0, 0x24);
     seg.f4 = -0x58;
     seg.f8 = 0x10;
     seg.fA = 0x10;

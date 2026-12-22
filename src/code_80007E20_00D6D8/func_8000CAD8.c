@@ -87,10 +87,10 @@ extern char D_800006E4[];
 extern char D_800006F4[];
 extern char D_80000714[];
 extern s16 D_8007BA98;
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern s16 D_8007BA9C;
 extern s16 D_8007BAA0;
-extern s16 D_8007BAA6;
+extern s16 pauseMenuOpen;
 extern s32 D_8007C92C;
 extern s16 D_8007C626[];
 extern s16 D_8007C62C[];
@@ -98,7 +98,7 @@ extern s32 D_800B1650;
 extern Spr *D_800B1654;
 extern Spr *D_800B1658;
 void drawSpriteObject(Spr *, s32, s32);
-void func_800662CC(Spr *, s32, s32);
+void addObjectDrawNode(Spr *, s32, s32);
 void wrapAnimCounters(Spr *, s32, s32);
 void setObjectText(Spr *, char *);
 void drawHudNumber(Spr *, s32, s32);
@@ -107,13 +107,13 @@ void drawNumber(Spr *, s32, s32);
 void drawTextString(Spr *, s32, s32);
 void drawPackedText(Spr *, s32, s32);
 void drawSignedNumber(Spr *, s32, s32);
-void func_80003D94(Spr *, R *);
+void drawSpriteRecords(Spr *, R *);
 void drawHudSegments(void);
-s32 func_80062CA4(s32);
+s32 getConnectedPadBits(s32);
 
 #define GFX(r) (r)->x1C[(r)->x2C], (r)->x2C
 
-void func_8000CAD8(O *o, R *r) {
+/* Draws the two-player match HUD for one frame: both players' sprite groups, P1/P2 labels, the game-over and wait messages, the score panels, and the pause overlay when paused. */ void func_8000CAD8(O *o, R *r) {
     s32 i;
 
     o->x38->vt->f1C(o->x38, r);
@@ -220,31 +220,31 @@ void func_8000CAD8(O *o, R *r) {
         }
     }
     if (o->xAE != 0) {
-        func_800662CC(o->x9C, GFX(r));
-        func_800662CC(o->xA0, GFX(r));
-        func_800662CC(o->xA4[o->xF0], GFX(r));
+        addObjectDrawNode(o->x9C, GFX(r));
+        addObjectDrawNode(o->xA0, GFX(r));
+        addObjectDrawNode(o->xA4[o->xF0], GFX(r));
     }
-    func_80003D94(o->xE8, r);
+    drawSpriteRecords(o->xE8, r);
     if (D_8007C62C[o->x6C] != 0) {
         wrapAnimCounters(o->x40, GFX(r));
     }
-    if (D_8007BA9A != 0) {
+    if (ballUpdatesPaused != 0) {
         drawPackedText(D_800B1658, GFX(r));
-        func_80003D94((Spr *)o->x18->x84C, r);
+        drawSpriteRecords((Spr *)o->x18->x84C, r);
         if (D_8007BA9C != 0) {
             drawHudSegments();
-            func_80003D94(o->x18->x850, r);
+            drawSpriteRecords(o->x18->x850, r);
         }
-        if (D_8007BAA6 != 0) {
-            func_80003D94(o->x138, r);
+        if (pauseMenuOpen != 0) {
+            drawSpriteRecords(o->x138, r);
             drawPackedText(o->x13C, GFX(r));
             drawPackedText(o->x140, GFX(r));
-            func_80003D94(o->x134, r);
+            drawSpriteRecords(o->x134, r);
         }
     }
-    func_80003D94(o->xFC, r);
-    func_80003D94(o->x100, r);
-    if (func_80062CA4(D_800B1650) == 0) {
+    drawSpriteRecords(o->xFC, r);
+    drawSpriteRecords(o->x100, r);
+    if (getConnectedPadBits(D_800B1650) == 0) {
         drawPackedText(D_800B1654, GFX(r));
     }
     o->x130->x2C = o->x18->x58;

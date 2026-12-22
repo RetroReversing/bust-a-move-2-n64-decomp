@@ -19,7 +19,7 @@
 /* identical to func_800115C0 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSiRawStartDma in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSiRawStartDma in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000E130 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to handlePadInput in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004DD10 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSiRawStartDma in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800766A0 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */

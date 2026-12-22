@@ -137,68 +137,69 @@ static inline s16 DecodePosition(void) {
 }
 
 
-void func_8005BAAC(u8 *in, u8 *out, u32 textsize) {
-    u8 text_buf[N + F - 1];
-    Stream st;
-    s32 msg;
-    s16 i, j, k;
-    u16 r;
-    s16 c;
-    u32 count;
-    u32 n;
-    s32 sz;
+// Decompresses an LZHUF stream from in into out; textsize output bytes.
+/* Decodes an LZHUF-compressed stream from input into output, writing textSize bytes; input is fed through the PI DMA buffers. */ void func_8005BAAC(u8 *input, u8 *output, u32 textSize) {
+    u8 textBuf[N + F - 1];
+    Stream stream;
+    s32 dmaMsg;
+    s16 idx, len, copyIdx;
+    u16 bufPos;
+    s16 code;
+    u32 written;
+    u32 chunkLen;
+    s32 dmaSize;
 
-    st.src = in;
-    lzhufSourcePtr = &st;
+    stream.src = input;
+    lzhufSourcePtr = &stream;
     lzhufSourcePtr->left = -1;
-    st.idx = 0;
-    st.pos = 0;
-    st.end = 0;
+    stream.idx = 0;
+    stream.pos = 0;
+    stream.end = 0;
     sStreamPendingDma = 0;
-    n = st.left;
-    if (n > 0x800) {
-        n = 0x800;
+    chunkLen = stream.left;
+    if (chunkLen > 0x800) {
+        chunkLen = 0x800;
     }
-    st.chunk = n;
-    if (n != 0) {
-        sz = (n + 7) & ~7;
-        func_800693A0(sStreamBufs[1 - st.idx], sz);
+    stream.chunk = chunkLen;
+    if (chunkLen != 0) {
+        dmaSize = (chunkLen + 7) & ~7;
+        func_800693A0(sStreamBufs[1 - stream.idx], dmaSize);
         {
-            u8 *src = st.src;
-            func_8007ADC0(sStreamPiHandle, 0, 0, src, sStreamBufs[1 - st.idx], sz, sStreamDmaQueue);
+            u8 *src = stream.src;
+            func_8007ADC0(sStreamPiHandle, 0, 0, src, sStreamBufs[1 - stream.idx], dmaSize, sStreamDmaQueue);
         }
         sStreamPendingDma++;
-        st.src += st.chunk;
-        st.left -= st.chunk;
+        stream.src += stream.chunk;
+        stream.left -= stream.chunk;
     }
     lzhufInitTree();
     D_800B4226 = 0;
     D_800B4228 = 0;
-    for (i = 0; i < N - F; i++) {
-        text_buf[i] = 0;
+    for (idx = 0; idx < N - F; idx++) {
+        textBuf[idx] = 0;
     }
-    r = N - F;
-    for (count = 0; count < textsize;) {
-        c = DecodeChar();
-        if (c < 256) {
-            *out++ = c;
-            text_buf[r++] = c;
-            r &= N - 1;
-            count++;
+    bufPos = N - F;
+    for (written = 0; written < textSize;) {
+        code = DecodeChar();
+        if (code < 256) {
+            *output++ = code;
+            textBuf[bufPos++] = code;
+            bufPos &= N - 1;
+            written++;
         } else {
-            i = (r - DecodePosition() - 1) & (N - 1);
-            j = c - 255 + THRESHOLD;
-            for (k = 0; k < j; k++) {
-                c = text_buf[(i + k) & (N - 1)];
-                *out++ = c;
-                text_buf[r++] = c;
-                r &= N - 1;
-                count++;
+            idx = (bufPos - DecodePosition() - 1) & (N - 1);
+            len = code - 255 + THRESHOLD;
+            for (copyIdx = 0; copyIdx < len; copyIdx++) {
+                code = textBuf[(idx + copyIdx) & (N - 1)];
+                *output++ = code;
+                textBuf[bufPos++] = code;
+                bufPos &= N - 1;
+                written++;
             }
         }
     }
     while (sStreamPendingDma > 0) {
-        func_8006A480(sStreamDmaQueue, &msg, 1);
+        func_8006A480(sStreamDmaQueue, &dmaMsg, 1);
         sStreamPendingDma--;
     }
 }

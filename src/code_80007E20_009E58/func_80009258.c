@@ -86,18 +86,18 @@ extern char D_80000648[];
 extern char D_8000064C[];
 extern char D_80000668[];
 extern s16 D_8007BA98;
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern s16 D_8007BA9C;
 extern s16 D_8007BAA0;
-extern s16 D_8007BAA6;
+extern s16 pauseMenuOpen;
 extern s16 D_8007C5B8[2][3];
-extern s32 D_8007C5B0;
+extern s32 blinkPhase;
 extern s16 D_8007C458[];
 extern s16 D_8007C928[];
 extern Spr *D_800B1640;
 extern Spr *D_800B1644;
 void drawSpriteObject(Spr *, s32, s32);
-void func_800662CC(Spr *, s32, s32);
+void addObjectDrawNode(Spr *, s32, s32);
 void wrapAnimCounters(Spr *, s32, s32);
 void setObjectText(Spr *, char *);
 void drawHudNumber(Spr *, s32, s32);
@@ -105,115 +105,115 @@ void drawLargeTextString(Spr *, s32, s32);
 void drawNumber(Spr *, s32, s32);
 void drawTextString(Spr *, s32, s32);
 void drawPackedText(Spr *, s32, s32);
-void func_80003D94(Spr *, R *);
+void drawSpriteRecords(Spr *, R *);
 void drawHudSegments(void);
-s32 func_80062CA4(s32);
+s32 getConnectedPadBits(s32);
 
 #define GFX(r) (r)->x1C[(r)->x2C], (r)->x2C
 
-void func_80009258(O *o, R *r) {
-    s32 i;
-    s32 j;
+/* Draws the play-screen overlay each frame: player text prompts (insert coin / push start / continue / quit), score and credit numbers, player panels and sprite records, flashing blink phase, and the two per-player text items. */ void func_80009258(O *overlay, R *r) {
+    s32 idx;
+    s32 slot;
 
-    o->x38->vt->f1C(o->x38, r);
-    o->x28->vt->f1C(o->x28, r);
-    o->x2C->vt->f1C(o->x2C, r);
-    drawSpriteObject(o->x74, GFX(r));
-    if (o->x28->x28 < 6 && o->x2C->x28 < 6) {
-        setObjectText(o->x44, D_80000648);
-        o->x54->x2C = o->x18->xA0;
-        setObjectText(o->x48, D_8000064C);
-        o->xEC->x2C = o->x18->xA4;
-    } else if (o->x28->x28 == 8 || o->x2C->x28 == 8) {
-        setObjectText(o->x44, D_80000668);
-        setObjectText(o->x48, D_80000668);
-        o->x54->x2C = o->x28->x24;
-        o->xEC->x2C = o->x28->x24;
+    overlay->x38->vt->f1C(overlay->x38, r);
+    overlay->x28->vt->f1C(overlay->x28, r);
+    overlay->x2C->vt->f1C(overlay->x2C, r);
+    drawSpriteObject(overlay->x74, GFX(r));
+    if (overlay->x28->x28 < 6 && overlay->x2C->x28 < 6) {
+        setObjectText(overlay->x44, D_80000648);
+        overlay->x54->x2C = overlay->x18->xA0;
+        setObjectText(overlay->x48, D_8000064C);
+        overlay->xEC->x2C = overlay->x18->xA4;
+    } else if (overlay->x28->x28 == 8 || overlay->x2C->x28 == 8) {
+        setObjectText(overlay->x44, D_80000668);
+        setObjectText(overlay->x48, D_80000668);
+        overlay->x54->x2C = overlay->x28->x24;
+        overlay->xEC->x2C = overlay->x28->x24;
     }
-    if (o->x28->x28 == 8 || o->x2C->x28 == 8) {
-        if (o->x28->x24 == 10) {
-            o->x60->x28 = 0;
-            o->x60->xA = 0x20;
+    if (overlay->x28->x28 == 8 || overlay->x2C->x28 == 8) {
+        if (overlay->x28->x24 == 10) {
+            overlay->x60->x28 = 0;
+            overlay->x60->xA = 0x20;
         } else {
-            o->x60->x28 = -16;
-            o->x60->xA = 0x20;
+            overlay->x60->x28 = -16;
+            overlay->x60->xA = 0x20;
         }
-        setObjectText(o->x44, D_80000668);
-        setObjectText(o->x48, D_80000668);
-        o->x54->x2C = o->x28->x24;
-        o->xEC->x2C = o->x28->x24;
-        o->x60->x2C = o->x28->x24;
-        drawHudNumber(o->x60, GFX(r));
-        drawLargeTextString(o->x64, GFX(r));
+        setObjectText(overlay->x44, D_80000668);
+        setObjectText(overlay->x48, D_80000668);
+        overlay->x54->x2C = overlay->x28->x24;
+        overlay->xEC->x2C = overlay->x28->x24;
+        overlay->x60->x2C = overlay->x28->x24;
+        drawHudNumber(overlay->x60, GFX(r));
+        drawLargeTextString(overlay->x64, GFX(r));
     }
     if (D_8007BA98 == 0) {
-        o->x54->x28 = -0x3C;
-        o->x54->xA = D_8007BAA0;
-        o->xEC->x28 = 0x84;
-        o->xEC->xA = D_8007BAA0;
-        o->x44->x28 = -0x8A;
-        o->x44->xA = D_8007BAA0;
-        o->x48->x28 = 0x36;
-        o->x48->xA = D_8007BAA0;
-        o->x78->x8 = -8;
-        o->x78->xA = D_8007BAA0 + 6;
-        drawNumber(o->x54, GFX(r));
-        drawNumber(o->xEC, GFX(r));
-        drawTextString(o->x44, GFX(r));
-        drawTextString(o->x48, GFX(r));
-        for (i = 0; i < 2; i++) {
-            for (j = 0; j < 3; j++) {
-                o->xB8[i][j]->x28 = D_8007C5B8[i][j];
-                o->xB8[i][j]->x2A = D_8007BAA0 - 1;
-                if (j < o->x18->x88) {
-                    func_80003D94(o->xB8[i][j], r);
+        overlay->x54->x28 = -0x3C;
+        overlay->x54->xA = D_8007BAA0;
+        overlay->xEC->x28 = 0x84;
+        overlay->xEC->xA = D_8007BAA0;
+        overlay->x44->x28 = -0x8A;
+        overlay->x44->xA = D_8007BAA0;
+        overlay->x48->x28 = 0x36;
+        overlay->x48->xA = D_8007BAA0;
+        overlay->x78->x8 = -8;
+        overlay->x78->xA = D_8007BAA0 + 6;
+        drawNumber(overlay->x54, GFX(r));
+        drawNumber(overlay->xEC, GFX(r));
+        drawTextString(overlay->x44, GFX(r));
+        drawTextString(overlay->x48, GFX(r));
+        for (idx = 0; idx < 2; idx++) {
+            for (slot = 0; slot < 3; slot++) {
+                overlay->xB8[idx][slot]->x28 = D_8007C5B8[idx][slot];
+                overlay->xB8[idx][slot]->x2A = D_8007BAA0 - 1;
+                if (slot < overlay->x18->x88) {
+                    drawSpriteRecords(overlay->xB8[idx][slot], r);
                 }
             }
         }
-        drawSpriteObject(o->x78, GFX(r));
+        drawSpriteObject(overlay->x78, GFX(r));
     }
-    drawNumber(o->xDC, GFX(r));
-    drawNumber(o->xE0, GFX(r));
-    if (o->xAC != 0) {
-        for (i = 0; i < 4; i++) {
-            drawSpriteObject(o->x7C[i], GFX(r));
+    drawNumber(overlay->xDC, GFX(r));
+    drawNumber(overlay->xE0, GFX(r));
+    if (overlay->xAC != 0) {
+        for (idx = 0; idx < 4; idx++) {
+            drawSpriteObject(overlay->x7C[idx], GFX(r));
         }
-        for (i = 0; i < 4; i++) {
-            drawSpriteObject(o->x8C[i], GFX(r));
+        for (idx = 0; idx < 4; idx++) {
+            drawSpriteObject(overlay->x8C[idx], GFX(r));
         }
     }
-    if (o->xAE != 0 && o->xAE < 0xEE) {
-        func_800662CC(o->x9C, GFX(r));
-        func_800662CC(o->xA0, GFX(r));
-        func_800662CC(o->xA4[o->xF0], GFX(r));
+    if (overlay->xAE != 0 && overlay->xAE < 0xEE) {
+        addObjectDrawNode(overlay->x9C, GFX(r));
+        addObjectDrawNode(overlay->xA0, GFX(r));
+        addObjectDrawNode(overlay->xA4[overlay->xF0], GFX(r));
     }
-    func_80003D94(o->xE8, r);
-    if (!(o->x4 & 0x3F)) {
-        D_8007C5B0 = (D_8007C5B0 + 1) & 1;
+    drawSpriteRecords(overlay->xE8, r);
+    if (!(overlay->x4 & 0x3F)) {
+        blinkPhase = (blinkPhase + 1) & 1;
     }
-    if (D_8007C458[o->x6C & 0xF] != 0) {
-        wrapAnimCounters(o->x40, GFX(r));
+    if (D_8007C458[overlay->x6C & 0xF] != 0) {
+        wrapAnimCounters(overlay->x40, GFX(r));
     }
-    if (D_8007BA9A != 0) {
+    if (ballUpdatesPaused != 0) {
         drawPackedText(D_800B1644, GFX(r));
-        func_80003D94(o->x18->x84C, r);
+        drawSpriteRecords(overlay->x18->x84C, r);
         if (D_8007BA9C != 0) {
             drawHudSegments();
-            func_80003D94(o->x18->x850, r);
+            drawSpriteRecords(overlay->x18->x850, r);
         }
-        if (D_8007BAA6 != 0) {
-            func_80003D94(o->x134, r);
-            drawPackedText(o->x138, GFX(r));
-            drawPackedText(o->x13C, GFX(r));
-            func_80003D94(o->x130, r);
+        if (pauseMenuOpen != 0) {
+            drawSpriteRecords(overlay->x134, r);
+            drawPackedText(overlay->x138, GFX(r));
+            drawPackedText(overlay->x13C, GFX(r));
+            drawSpriteRecords(overlay->x130, r);
         }
     }
-    func_80003D94(o->x120, r);
-    func_80003D94(o->x124, r);
-    drawPackedText(o->x128, GFX(r));
-    for (i = 0; i < 2; i++) {
-        if (func_80062CA4(i + 1) == 0) {
-            D_800B1640->x28 = D_8007C928[i];
+    drawSpriteRecords(overlay->x120, r);
+    drawSpriteRecords(overlay->x124, r);
+    drawPackedText(overlay->x128, GFX(r));
+    for (idx = 0; idx < 2; idx++) {
+        if (getConnectedPadBits(idx + 1) == 0) {
+            D_800B1640->x28 = D_8007C928[idx];
             D_800B1640->xA = 0;
             drawPackedText(D_800B1640, GFX(r));
         }

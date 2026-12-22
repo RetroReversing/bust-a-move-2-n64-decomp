@@ -7,24 +7,24 @@
 /* identical to osYieldThread in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to func_80095C90 in V-RALLY (matched), with its names changed by decompdecomp */
 
-s32 func_80069CC4();
+s32 __osEnqueueAndYield();
 s32 __osDisableInt();
 s32 __osRestoreInt();
-extern char D_800B0428[];
+extern char __osRunQueue[];
 extern void *__osRunningThread;
 static inline char *inline_fn()
 {
   return ((char *) __osRunningThread) + 0x10;
 }
 
-void osYieldThread(void)
+/* Gives up the CPU: marks the running thread runnable, queues it on __osRunQueue and yields, with interrupts masked around the update. */ void osYieldThread(void)
 {
-  int new_var;
-  s32 temp_s0;
-  temp_s0 = __osDisableInt();
-  new_var = 2;
-  *((s16 *) inline_fn()) = new_var;
-  func_80069CC4(&D_800B0428, 2);
-  __osRestoreInt(temp_s0);
+  int runnableState;
+  s32 savedIntMask;
+  savedIntMask = __osDisableInt();
+  runnableState = 2;
+  *((s16 *) inline_fn()) = runnableState;
+  __osEnqueueAndYield(&__osRunQueue, 2);
+  __osRestoreInt(savedIntMask);
 }
 

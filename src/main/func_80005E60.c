@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initTitleScreen(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80005E60(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x94-byte title screen object, initializes it with the given parameter, and returns it. */ s32 func_80005E60(s32 param) {
+    s32 screen;
 
-    temp_v0 = allocGameMemory(0x94);
-    initTitleScreen(temp_v0, arg0);
-    return temp_v0;
+    screen = allocGameMemory(0x94);
+    initTitleScreen(screen, param);
+    return screen;
 }
 

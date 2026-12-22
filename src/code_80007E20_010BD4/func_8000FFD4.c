@@ -83,19 +83,19 @@ typedef struct Obj {
 } Obj;
 
 extern u8 D_800007F8[];
-extern u8 D_80000800[];
-extern u8 D_80000808[];
+extern u8 textBestContinueGameOver[];
+extern u8 textContinueGameOverCancel[];
 extern s16 D_8007BA98;
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern s16 D_8007BA9C;
 extern u16 D_8007BAA0;
-extern s16 D_8007BAA6;
+extern s16 pauseMenuOpen;
 extern s32 D_8007C9F4;
 extern s32 D_800B1660;
 extern W *D_800B1664;
 extern W *D_800B1668;
 
-void func_80003D94(s32, Arg *);
+void drawSpriteRecords(s32, Arg *);
 void drawPackedText(W *, s32, s32);
 void setObjectText(W *, u8 *);
 void drawTextString(W *, s32, s32);
@@ -103,15 +103,15 @@ void drawElapsedTime(W *, s32, s32);
 void drawLargeTextString(W *, s32, s32);
 void drawHudNumber(W *, s32, s32);
 void drawHudSegments(void);
-s32 func_80062CA4(s32);
+s32 getConnectedPadBits(s32);
 void drawSpriteObject(W *, s32, s32);
-void func_800662CC(W *, s32, s32);
+void addObjectDrawNode(W *, s32, s32);
 void wrapAnimCounters(W *, s32, s32);
 
 #define DRAW(f, w) f(w, a->x1C[a->x2C], a->x2C)
 #define BLINK(n) (o->x120 != (n) || (o->x4 & 0x3F) > 0x20)
 
-void func_8000FFD4(Obj *o, Arg *a) {
+/* Draws the game-over and pause-era HUD each frame: the time and best labels, the score and results text, the continue/cancel prompt, and the pause overlay. */ void func_8000FFD4(Obj *o, Arg *a) {
     s32 i;
 
     o->x38->vt->f[7](o->x38);
@@ -121,7 +121,7 @@ void func_8000FFD4(Obj *o, Arg *a) {
         o->x54->x2C = o->xF4;
         o->x4C->x2C = o->x18->x470[0].a / 3600;
         o->x50->x2C = o->x18->x470[0].a / 60;
-        setObjectText(o->x48, D_80000800);
+        setObjectText(o->x48, textBestContinueGameOver);
         o->xEC->x2C = o->x18->x470[o->x28->x1AE].a;
     }
     if (o->x28->xEE == 5) {
@@ -179,15 +179,15 @@ void func_8000FFD4(Obj *o, Arg *a) {
             o->x60->x28 = -0x10;
             o->x60->xA = 0x20;
         }
-        setObjectText(o->x44, D_80000808);
-        setObjectText(o->x48, D_80000808);
+        setObjectText(o->x44, textContinueGameOverCancel);
+        setObjectText(o->x48, textContinueGameOverCancel);
         o->x54->x2C = o->x28->x24;
         o->xEC->x2C = o->x28->x24;
         o->x60->x2C = o->x28->x24;
         DRAW(drawHudNumber, o->x60);
         DRAW(drawLargeTextString, o->x64);
     }
-    if (D_8007BA9A == 0 && (o->x4 & 0x20)) {
+    if (ballUpdatesPaused == 0 && (o->x4 & 0x20)) {
         DRAW(drawTextString, o->x154);
     }
     if (D_8007BA98 == 0) {
@@ -217,29 +217,29 @@ void func_8000FFD4(Obj *o, Arg *a) {
         }
     }
     if (o->xAE != 0) {
-        DRAW(func_800662CC, o->x9C);
-        DRAW(func_800662CC, o->xA0);
-        DRAW(func_800662CC, o->xA4[o->xF0]);
+        DRAW(addObjectDrawNode, o->x9C);
+        DRAW(addObjectDrawNode, o->xA0);
+        DRAW(addObjectDrawNode, o->xA4[o->xF0]);
     }
-    func_80003D94(o->xE8, a);
+    drawSpriteRecords(o->xE8, a);
     if (!(o->x4 & 0x3F)) {
         D_8007C9F4 = (D_8007C9F4 + 1) & 1;
     }
     DRAW(wrapAnimCounters, o->x40);
-    if (D_8007BA9A != 0) {
+    if (ballUpdatesPaused != 0) {
         DRAW(drawPackedText, D_800B1668);
-        func_80003D94(o->x18->x84C, a);
+        drawSpriteRecords(o->x18->x84C, a);
         if (D_8007BA9C != 0) {
             drawHudSegments();
-            func_80003D94(o->x18->x850, a);
+            drawSpriteRecords(o->x18->x850, a);
         }
-        if (D_8007BAA6 != 0) {
-            func_80003D94(o->x128, a);
+        if (pauseMenuOpen != 0) {
+            drawSpriteRecords(o->x128, a);
             DRAW(drawPackedText, o->x12C);
             DRAW(drawPackedText, o->x130);
             DRAW(drawPackedText, o->x138);
             DRAW(drawPackedText, o->x13C);
-            func_80003D94(o->x124, a);
+            drawSpriteRecords(o->x124, a);
         }
     }
     if (o->x28->xEE == 5) {
@@ -255,7 +255,7 @@ void func_8000FFD4(Obj *o, Arg *a) {
             DRAW(drawTextString, o->x104);
         }
     }
-    if (func_80062CA4(D_800B1660) == 0) {
+    if (getConnectedPadBits(D_800B1660) == 0) {
         DRAW(drawPackedText, D_800B1664);
     }
 }

@@ -62,7 +62,7 @@ typedef struct {
     u8 w;
 } Obj22AEC;
 
-void func_80027E60(Obj22AEC *obj, Ball22AEC *ball);
+void clearBallGridCell(Obj22AEC *obj, Ball22AEC *ball);
 
 /* Same grid sweep as sweepBallGrid, but restarts the row countdown at 13 instead of 17. */ void sweepBallGridAlt(Obj22AEC *obj, Ball22AEC *popList) {
     s32 col;
@@ -78,7 +78,7 @@ void func_80027E60(Obj22AEC *obj, Ball22AEC *ball);
                         for (col = 0; col < 8; col++) {
                             ball = (obj->grid + col)[row * obj->w].ball;
                             if (ball != NULL) {
-                                func_80027E60(obj, ball);
+                                clearBallGridCell(obj, ball);
                                 ball->vt->f4(ball);
                             }
                         }

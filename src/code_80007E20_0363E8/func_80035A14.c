@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80035A14(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+/* Clears the 32-bit word at offset 4 of the object. */ void func_80035A14(void *obj) {
+    M2C_FIELD(obj, s32 *, 4) = 0;
 }
 

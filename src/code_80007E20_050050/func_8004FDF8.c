@@ -39,7 +39,7 @@ typedef struct {
     u8 pF0[0xF8 - 0xF0];
     s16 xF8;
 } O;
-void func_80003D94(Spr *, R *);
+void drawSpriteRecords(Spr *, R *);
 void setSpriteAnimFrame(Spr *, s32, void *);
 void drawPackedText(Spr *, s32, s32);
 void drawSignedNumber(Spr *, s32, s32);
@@ -48,7 +48,7 @@ void wrapAnimCounters(Spr *, s32, s32);
 
 #define RGB(s, x, y, z) ((s)->r = (x), (s)->g = (y), (s)->b = (z))
 
-void func_8004FDF8(O *o, R *r) {
+/* Draws the settings menu for one frame: highlights the current row, colours each option's choices, and draws the value numbers and the second-page entries. */ void func_8004FDF8(O *o, R *r) {
     s32 gfx = r->x1C[r->x2C];
     s32 cur = r->x2C;
     s32 i;
@@ -56,7 +56,7 @@ void func_8004FDF8(O *o, R *r) {
     u8 r1, g1, b1;
     u8 r2, g2, b2;
 
-    func_80003D94(o->x34, r);
+    drawSpriteRecords(o->x34, r);
     switch (o->x28) {
         case 1:
             o->x38->x28 = -0x98;
@@ -189,11 +189,11 @@ void func_8004FDF8(O *o, R *r) {
             o->x3C->x28 = 0;
             o->x3C->x2A = -0x28;
             setSpriteAnimFrame(o->x3C, o->xEE + 5, 0);
-            func_80003D94(o->x3C, r);
+            drawSpriteRecords(o->x3C, r);
             o->x3C->x28 = -0x88;
             o->x3C->x2A = -0x28;
             setSpriteAnimFrame(o->x3C, o->xEC + 5, 0);
-            func_80003D94(o->x3C, r);
+            drawSpriteRecords(o->x3C, r);
             o->x38->x28 = -0x98;
             o->x38->x2A = -0x80;
             break;
@@ -202,7 +202,7 @@ void func_8004FDF8(O *o, R *r) {
         o->xCC->x2C = o->xF8;
         drawNumber(o->xCC, gfx, cur);
     }
-    func_80003D94(o->x38, r);
+    drawSpriteRecords(o->x38, r);
     wrapAnimCounters(o->x2C, gfx, cur);
 }
 

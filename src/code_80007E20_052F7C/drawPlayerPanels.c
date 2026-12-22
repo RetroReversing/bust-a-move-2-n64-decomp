@@ -30,7 +30,7 @@ void drawTextString(Sprite *, void *, s32);
 void setObjectText(Sprite *, char *);
 void drawLargeTextString(Sprite *, void *, s32);
 void drawSpriteObject(Sprite *, void *, s32);
-void func_8005FFF4(void *, void *, s32);
+void noopRowFill(void *, void *, s32);
 void wrapAnimCounters(Sprite *, void *, s32);
 
 /* Draws both players' panels. A player still entering gets its name and label sprites; a
@@ -75,7 +75,7 @@ void drawPlayerPanels(PanelScreen *screen, DrawCtx *ctx) {
             drawTextString(screen->cursorSprite, gfx, frameIndex);
         }
     }
-    func_8005FFF4(screen->x40, gfx, 0);
+    noopRowFill(screen->x40, gfx, 0);
     for (i = 0; i < 2; i++) {
         drawSpriteObject(screen->x2C[i], gfx, frameIndex);
         drawSpriteObject(screen->x34[i], gfx, frameIndex);

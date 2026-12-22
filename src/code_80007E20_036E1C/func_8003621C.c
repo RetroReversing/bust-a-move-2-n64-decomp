@@ -5,14 +5,14 @@ extern s32 D_8007E7F0[];
 extern s16 D_8007E834[];
 extern s32 *D_8007E818[];
 
-void func_8003621C(void *arg0, s32 arg1) {
-    s32 index;
+/* Sets a sprite's animation from its type: type 10 uses the base animation table, others look up their animation index first. */ void func_8003621C(void *sprite, s32 animType) {
+    s32 animIndex;
 
-    if (arg1 == 10) {
-        setSpriteAnimFrame(arg0, 0, D_8007E7F0);
+    if (animType == 10) {
+        setSpriteAnimFrame(sprite, 0, D_8007E7F0);
     } else {
-        index = D_8007E834[arg1];
-        setSpriteAnimFrame(arg0, index, D_8007E818[index]);
+        animIndex = D_8007E834[animType];
+        setSpriteAnimFrame(sprite, animIndex, D_8007E818[animIndex]);
     }
 }
 

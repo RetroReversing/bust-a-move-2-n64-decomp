@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeBall();                            /* extern */
 
-void func_80019C50(void) {
+/* Frees the ball; duplicate of freeBallWrapper, reached through a function table. */ void func_80019C50(void) {
     freeBall();
 }
 

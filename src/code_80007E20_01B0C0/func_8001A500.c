@@ -1,10 +1,10 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-void *func_800192C4();
-void func_8001A554(void *, s32, s32);
-
-void *func_8001A500(s32 arg0, s32 arg1) {
-    void *p = func_800192C4();
-    func_8001A554(p, arg0, arg1);
-    return p;
+void *allocSpriteSlot();
+void initObjectWithSpritesAlt8(void *, s32, s32);
+/* Allocates a sprite slot and initialises it as a kind-8 sprite object, using the alternate init. Returns the new object. */
+void *func_8001A500(s32 param, s32 extraParam) {
+    void *obj = allocSpriteSlot();
+    initObjectWithSpritesAlt8(obj, param, extraParam);
+    return obj;
 }

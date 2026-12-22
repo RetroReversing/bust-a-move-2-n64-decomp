@@ -2,16 +2,16 @@
 #line 1 "func.c"
 typedef struct { s32 x0, x4; } Sub;
 typedef struct { void *vt; u8 p4[0x28]; s32 x2C, x30, x34; Sub *x38[2]; s32 x40; } Obj;
-void func_8003CF50(Obj *, s32);
-s32 func_80067490(u8 *);
+void initSelfLinkedObject(Obj *, s32);
+s32 allocSpriteStreamObject(u8 *);
 s32 resolveStreamTable(s32, u8 *);
 s32 createSpriteChild(s32);
 Sub *createSpriteFromDesc(u8 *);
 s32 cdStreamOpen(u8 *);
 s32 cdStreamTick(s32, u8 *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 void cdStreamApply(s32);
-void func_80065E00(s32);
+void freeGameBlockWithPayload(s32);
 extern u8 D_8007FF40[][0x16], D_8007FF6C[];
 extern s32 D_800EF348;
 
@@ -20,11 +20,11 @@ extern s32 D_800EF348;
 void initStreamedObject(Obj *obj, s32 arg1, u8 *animData, u8 *texData) {
     s32 streamHandle, i;
 
-    func_8003CF50(obj, arg1);
+    initSelfLinkedObject(obj, arg1);
     obj->vt = D_8007FF6C;
-    obj->x2C = func_80067490(animData);
+    obj->x2C = allocSpriteStreamObject(animData);
     while (resolveStreamTable(obj->x2C, animData) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     obj->x30 = createSpriteChild(obj->x2C);
     obj->x34 = createSpriteChild(obj->x2C);
@@ -35,8 +35,8 @@ void initStreamedObject(Obj *obj, s32 arg1, u8 *animData, u8 *texData) {
     obj->x40 = 0xFFFF;
     streamHandle = cdStreamOpen(texData);
     while (cdStreamTick(streamHandle, texData) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(streamHandle);
-    func_80065E00(streamHandle);
+    freeGameBlockWithPayload(streamHandle);
 }

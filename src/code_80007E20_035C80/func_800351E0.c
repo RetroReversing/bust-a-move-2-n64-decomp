@@ -16,17 +16,17 @@ typedef s32 M2C_UNK32;
 
 extern s32 fireButtonMasks[];
 
-void func_800351E0(void *arg0, s32 arg1) {
-    s16 temp_a2;
-    s32 temp_v1;
+/* Stores the latest pad state for a player whose port matches; on a fresh fire press it resets the counter at +0x28. */ void func_800351E0(void *player, s32 padState) {
+    s16 port;
+    s32 fireMask;
 
-    temp_a2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s16 *, 0x82);
-    if (temp_a2 == (arg1 >> 0x10)) {
-        temp_v1 = fireButtonMasks[temp_a2] | 0x1000;
-        if (!(M2C_FIELD(arg0, s32 *, 0x58) & temp_v1) && (arg1 & temp_v1)) {
-            M2C_FIELD(arg0, s16 *, 0x28) = 0;
+    port = M2C_FIELD(M2C_FIELD(player, void **, 0x18), s16 *, 0x82);
+    if (port == (padState >> 0x10)) {
+        fireMask = fireButtonMasks[port] | 0x1000;
+        if (!(M2C_FIELD(player, s32 *, 0x58) & fireMask) && (padState & fireMask)) {
+            M2C_FIELD(player, s16 *, 0x28) = 0;
         }
-        M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+        M2C_FIELD(player, s32 *, 0x58) = padState;
     }
 }
 

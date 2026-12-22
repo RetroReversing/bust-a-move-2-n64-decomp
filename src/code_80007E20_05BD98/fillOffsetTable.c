@@ -1,17 +1,16 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 fillOffsetTable(s32 *arg0) {
-    char *var_a0;
-    s32 var_v1;
+/* Fills the 15-entry offset table with -2 through 12 and returns the entry count (15). */
+s32 fillOffsetTable(s32 *table) {
+    s32 *cursor;
+    s32 i;
 
-    var_a0 = arg0;
-    var_v1 = 0;
+    cursor = table;
+    i = 0;
     do {
-        *(s32 *)var_a0 = var_v1 - 2;
-        var_v1 += 1;
-        var_a0 += 4;
-    } while (var_v1 < 0xF);
+        *cursor = i - 2;
+        i += 1;
+        cursor += 1;
+    } while (i < 0xF);
     return 0xF;
 }
-

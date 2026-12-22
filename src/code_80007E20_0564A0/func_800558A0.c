@@ -22,11 +22,11 @@ extern f32 m2c_fbits;
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 M2C_UNK initItemPoolObj(s32);                         /* extern */
 
-s32 func_800558A0(void) {
-    s32 temp_v0;
+/* Allocates a 0x98-byte item pool object and initialises it. */ s32 func_800558A0(void) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x98);
-    initItemPoolObj(temp_v0);
-    return temp_v0;
+    obj = allocGameMemory(0x98);
+    initItemPoolObj(obj);
+    return obj;
 }
 

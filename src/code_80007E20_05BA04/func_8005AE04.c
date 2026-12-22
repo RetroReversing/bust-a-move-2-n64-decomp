@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005C984(s32);                             /* extern */
+s32 readStreamTableEntry(s32);                             /* extern */
 
-s32 func_8005AE04(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = func_8005C984(arg1);
+/* Stores a stream table index in the object and the entry it reads from the table at offset 4. */ s32 func_8005AE04(void *obj, s32 index) {
+    M2C_FIELD(obj, s32 *, 0) = index;
+    M2C_FIELD(obj, s32 *, 4) = readStreamTableEntry(index);
     return 1;
 }
 

@@ -13,7 +13,7 @@ typedef struct {
 
 extern Gfx *gfxCursor;
 extern s16 sTintActive;
-extern s8 D_800AF1AB;
+extern s8 tintDirty;
 
 s32 spriteSheetAddr(s32 arg0, s32 arg1);
 void setSpriteTint(s32, s32, s32);
@@ -78,7 +78,7 @@ void setSpriteTint(s32, s32, s32);
         WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);
         WORDS(gfxCursor++, 0xB900031D, 0x0F0A4000);
         WORDS(gfxCursor++, 0xE7000000, 0);
-        D_800AF1AB = 0;
+        tintDirty = 0;
     }
 }
 

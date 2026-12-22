@@ -2,11 +2,12 @@
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 initStreamedObject();
-extern char D_8007FE28[];
-extern char D_800F3380[];
+extern char sAltFixedStreamVtable[];
+extern char sAltFixedStreamData[];
 
-void func_80044E38(s32 **arg0, s32 arg1) {
-    initStreamedObject(arg0, arg1, D_800F3380, D_800F3380 - 0x918);
-    *arg0 = D_8007FE28;
+/* Initializes a streamed object from the alternate fixed stream data, then replaces its vtable with the alternate one. */
+void func_80044E38(void **obj, s32 slot) {
+    initStreamedObject(obj, slot, sAltFixedStreamData, sAltFixedStreamData - 0x918);
+    *obj = sAltFixedStreamVtable;
 }
 

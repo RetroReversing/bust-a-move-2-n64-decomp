@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_800B02C0;
 
-void func_80066C28(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_800B02C0;
-    M2C_FIELD(arg0, s8 *, 7) = 5;
-    M2C_FIELD(arg0, s8 *, 0xB) = 0x28;
-    M2C_FIELD(arg0, s16 *, 0x1C) = 0;
+/* Sets one item pool slot to its defaults: a pointer to the shared item table at +0, type 5 at +7, size 0x28 at +0xB, and zero at +0x1C. */ void func_80066C28(void *item) {
+    M2C_FIELD(item, M2C_UNK **, 0) = &D_800B02C0;
+    M2C_FIELD(item, s8 *, 7) = 5;
+    M2C_FIELD(item, s8 *, 0xB) = 0x28;
+    M2C_FIELD(item, s16 *, 0x1C) = 0;
 }
 

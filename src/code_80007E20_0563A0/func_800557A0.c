@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800557E8(s32, s32);                    /* extern */
+M2C_UNK initObjectWithChildren(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_800557A0(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x34-byte object, initializes it with its two child objects, and returns it. */ s32 func_800557A0(s32 owner) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x34);
-    func_800557E8(temp_v0, arg0);
-    return temp_v0;
+    obj = allocGameMemory(0x34);
+    initObjectWithChildren(obj, owner);
+    return obj;
 }
 

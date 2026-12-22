@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000ECE8(s32, s32);                    /* extern */
+M2C_UNK initBonusResultScreen(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8000ECA0(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x158-byte bonus result screen object, initializes it with the given parameter, and returns it. */ s32 func_8000ECA0(s32 param) {
+    s32 screen;
 
-    temp_v0 = allocGameMemory(0x158);
-    func_8000ECE8(temp_v0, arg0);
-    return temp_v0;
+    screen = allocGameMemory(0x158);
+    initBonusResultScreen(screen, param);
+    return screen;
 }
 

@@ -1,17 +1,18 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-#define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
-s32 compareNameStrings(u8 *arg0, u8 *arg1) {
-    while (*arg0 != 0 && *arg1 != 0) {
-        if (*arg0 != *arg1) {
+/* Walks two zero-terminated name strings and returns 1 when a character differs. The final
+   check compares the pointers with NULL, not the terminators, so it returns 1 even when the
+   strings match. */
+s32 compareNameStrings(u8 *a, u8 *b) {
+    while (*a != 0 && *b != 0) {
+        if (*a != *b) {
             return 1;
         }
-        arg0++;
-        arg1++;
+        a++;
+        b++;
     }
-    if (arg0 == NULL && arg1 == NULL) {
+    if (a == NULL && b == NULL) {
         return 0;
     }
     return 1;
 }
-

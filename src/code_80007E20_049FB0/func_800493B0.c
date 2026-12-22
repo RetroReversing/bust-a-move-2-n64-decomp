@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80049428(s32, s32, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK initObjectFields(s32, s32, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_800493B0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s16 arg3) {
-    s32 temp_v0;
+/* Allocates a 0x3C-byte object, initializes its fields from the arguments, and returns it. */ s32 func_800493B0(s32 ownerId, M2C_UNK arg1, M2C_UNK arg2, s16 flags) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x3C);
-    func_80049428(temp_v0, arg0, arg1, arg2, (s32) arg3);
-    return temp_v0;
+    obj = allocGameMemory(0x3C);
+    initObjectFields(obj, ownerId, arg1, arg2, (s32) flags);
+    return obj;
 }
 

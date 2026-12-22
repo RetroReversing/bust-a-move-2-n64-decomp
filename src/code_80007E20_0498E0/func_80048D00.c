@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80048D58(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK initAiSearchObject(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80048D00(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a 0x30-byte search-type AI object and initializes it for the given owner and spawn position. */ s32 func_80048D00(s32 ownerId, M2C_UNK spawnPos) {
+    s32 search;
 
-    temp_v0 = allocGameMemory(0x30);
-    func_80048D58(temp_v0, arg0, arg1);
-    return temp_v0;
+    search = allocGameMemory(0x30);
+    initAiSearchObject(search, ownerId, spawnPos);
+    return search;
 }
 

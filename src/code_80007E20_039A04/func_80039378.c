@@ -11,9 +11,9 @@ typedef struct {
 extern Vec2s iconPositions[];
 extern Vec2s textOffsets[];
 extern u8 *D_8007F068[];
-extern u8 D_80000DCC[];
+extern u8 textAll[];
 
-void func_80003D94(Spr *, Gfx *);
+void drawSpriteRecords(Spr *, Gfx *);
 void setSpriteAnimFrame(Spr *, s32, void *);
 void setObjectText(Spr *, u8 *);
 void drawNumber(Spr *, s32, s32);
@@ -25,133 +25,132 @@ void wrapAnimCounters(Spr *, s32, s32);
 #define MOVE(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))
 #define MOVET(p, dx, dy) ((p)->tx += (dx), (p)->y += (dy))
 #define ROWV(c) (((c) & ~0xF) << 1)
-void func_80039378(Obj *arg0, Gfx *arg1) {
-    s32 gfx = arg1->unk1C[arg1->cur];
-    s32 cur = arg1->cur;
+/* Draws the results table: for each of the five rows, the player or CPU icon, name, stage, and score, plus the highlighted row for each side and the win markers. */ void func_80039378(Obj *table, Gfx *gfxList) {
+    s32 gfx = gfxList->unk1C[gfxList->cur];
+    s32 cur = gfxList->cur;
     s32 i;
     s32 stage;
 
-    wrapAnimCounters(arg0->unk2C, gfx, cur);
-    drawSpriteObject(arg0->unk30, gfx, cur);
-    drawTextString(arg0->unk34, gfx, cur);
-    arg0->unk38->num = arg0->unk68 < 0 ? 0 : arg0->unk68;
-    drawNumber(arg0->unk38, gfx, cur);
-    arg0->unk3C->tx = -0x88;
-    arg0->unk3C->y = -0x58;
-    arg0->unk40->tx = -0x78;
-    arg0->unk40->y = -0x48;
+    wrapAnimCounters(table->unk2C, gfx, cur);
+    drawSpriteObject(table->unk30, gfx, cur);
+    drawTextString(table->unk34, gfx, cur);
+    table->unk38->num = table->unk68 < 0 ? 0 : table->unk68;
+    drawNumber(table->unk38, gfx, cur);
+    table->unk3C->tx = -0x88;
+    table->unk3C->y = -0x58;
+    table->unk40->tx = -0x78;
+    table->unk40->y = -0x48;
     for (i = 0; i < 5; i++) {
-        if (i == arg0->unk64) {
-            arg0->unk3C->u = iconPositions[0].x; arg0->unk3C->v = iconPositions[0].y;
-            arg0->unk40->u = textOffsets[0].x; arg0->unk40->v = textOffsets[0].y;
-        } else if (i == arg0->unk66) {
-            arg0->unk3C->u = iconPositions[1].x; arg0->unk3C->v = iconPositions[1].y;
-            arg0->unk40->u = textOffsets[2].x; arg0->unk40->v = textOffsets[2].y;
+        if (i == table->unk64) {
+            table->unk3C->u = iconPositions[0].x; table->unk3C->v = iconPositions[0].y;
+            table->unk40->u = textOffsets[0].x; table->unk40->v = textOffsets[0].y;
+        } else if (i == table->unk66) {
+            table->unk3C->u = iconPositions[1].x; table->unk3C->v = iconPositions[1].y;
+            table->unk40->u = textOffsets[2].x; table->unk40->v = textOffsets[2].y;
         } else {
-            arg0->unk3C->u = iconPositions[2].x; arg0->unk3C->v = iconPositions[2].y;
-            arg0->unk40->u = textOffsets[3].x; arg0->unk40->v = textOffsets[3].y;
+            table->unk3C->u = iconPositions[2].x; table->unk3C->v = iconPositions[2].y;
+            table->unk40->u = textOffsets[3].x; table->unk40->v = textOffsets[3].y;
         }
-        arg0->unk3C->num = i + 1;
-        drawCounterDigits(arg0->unk3C, gfx, cur);
-        setObjectText(arg0->unk40, D_8007F068[i]);
-        drawTextString(arg0->unk40, gfx, cur);
-        MOVET(arg0->unk3C, 0, 0x28);
-        MOVET(arg0->unk40, 0, 0x28);
+        table->unk3C->num = i + 1;
+        drawCounterDigits(table->unk3C, gfx, cur);
+        setObjectText(table->unk40, D_8007F068[i]);
+        drawTextString(table->unk40, gfx, cur);
+        MOVET(table->unk3C, 0, 0x28);
+        MOVET(table->unk40, 0, 0x28);
     }
-    arg0->unk3C->tx = -0x50;
-    arg0->unk3C->y = -0x58;
-    arg0->unk50->tx = -0x60;
-    arg0->unk50->y = -0x58;
-    arg0->unk44->tx = -0x40;
-    arg0->unk44->y = -0x48;
+    table->unk3C->tx = -0x50;
+    table->unk3C->y = -0x58;
+    table->unk50->tx = -0x60;
+    table->unk50->y = -0x58;
+    table->unk44->tx = -0x40;
+    table->unk44->y = -0x48;
     for (i = 0; i < 5; i++) {
-        if (i == arg0->unk64) {
-            arg0->unk3C->u = iconPositions[0].x; arg0->unk3C->v = iconPositions[0].y;
-            arg0->unk50->u = iconPositions[0].x; arg0->unk50->v = iconPositions[0].y;
-            arg0->unk44->u = textOffsets[0].x; arg0->unk44->v = textOffsets[0].y;
-        } else if (i == arg0->unk66) {
-            arg0->unk3C->u = iconPositions[1].x; arg0->unk3C->v = iconPositions[1].y;
-            arg0->unk50->u = iconPositions[1].x; arg0->unk50->v = iconPositions[1].y;
-            arg0->unk44->u = textOffsets[2].x; arg0->unk44->v = textOffsets[2].y;
+        if (i == table->unk64) {
+            table->unk3C->u = iconPositions[0].x; table->unk3C->v = iconPositions[0].y;
+            table->unk50->u = iconPositions[0].x; table->unk50->v = iconPositions[0].y;
+            table->unk44->u = textOffsets[0].x; table->unk44->v = textOffsets[0].y;
+        } else if (i == table->unk66) {
+            table->unk3C->u = iconPositions[1].x; table->unk3C->v = iconPositions[1].y;
+            table->unk50->u = iconPositions[1].x; table->unk50->v = iconPositions[1].y;
+            table->unk44->u = textOffsets[2].x; table->unk44->v = textOffsets[2].y;
         } else {
-            arg0->unk3C->u = iconPositions[2].x; arg0->unk3C->v = iconPositions[2].y;
-            arg0->unk50->u = iconPositions[2].x; arg0->unk50->v = iconPositions[2].y;
-            arg0->unk44->u = textOffsets[3].x; arg0->unk44->v = textOffsets[3].y;
+            table->unk3C->u = iconPositions[2].x; table->unk3C->v = iconPositions[2].y;
+            table->unk50->u = iconPositions[2].x; table->unk50->v = iconPositions[2].y;
+            table->unk44->u = textOffsets[3].x; table->unk44->v = textOffsets[3].y;
         }
-        stage = arg0->save->stage[i];
+        stage = table->save->stage[i];
         if (stage >= 0x1F) {
-            setObjectText(arg0->unk50, D_80000DCC);
-            drawLargeTextString(arg0->unk50, gfx, cur);
+            setObjectText(table->unk50, textAll);
+            drawLargeTextString(table->unk50, gfx, cur);
         } else {
-            arg0->unk3C->num = stage;
-            drawCounterDigits(arg0->unk3C, gfx, cur);
-            drawTextString(arg0->unk44, gfx, cur);
+            table->unk3C->num = stage;
+            drawCounterDigits(table->unk3C, gfx, cur);
+            drawTextString(table->unk44, gfx, cur);
         }
-        MOVET(arg0->unk3C, 0, 0x28);
-        MOVET(arg0->unk50, 0, 0x28);
-        MOVET(arg0->unk44, 0, 0x28);
+        MOVET(table->unk3C, 0, 0x28);
+        MOVET(table->unk50, 0, 0x28);
+        MOVET(table->unk44, 0, 0x28);
     }
-    arg0->unk48->tx = 0x30;
-    arg0->unk48->y = -0x48;
-    arg0->unk4C->x = 0x38;
-    arg0->unk4C->y = -0x48;
+    table->unk48->tx = 0x30;
+    table->unk48->y = -0x48;
+    table->unk4C->x = 0x38;
+    table->unk4C->y = -0x48;
     for (i = 0; i < 5; i++) {
-        if (i == arg0->unk64) {
-            arg0->unk48->u = textOffsets[0].x; arg0->unk48->v = textOffsets[0].y;
-            arg0->unk4C->u = 0;
-            arg0->unk4C->v = 0x1E0;
-        } else if (i == arg0->unk66) {
-            arg0->unk48->u = textOffsets[2].x; arg0->unk48->v = textOffsets[2].y;
-            arg0->unk4C->u = 0xB0;
-            arg0->unk4C->v = 0x1E0;
+        if (i == table->unk64) {
+            table->unk48->u = textOffsets[0].x; table->unk48->v = textOffsets[0].y;
+            table->unk4C->u = 0;
+            table->unk4C->v = 0x1E0;
+        } else if (i == table->unk66) {
+            table->unk48->u = textOffsets[2].x; table->unk48->v = textOffsets[2].y;
+            table->unk4C->u = 0xB0;
+            table->unk4C->v = 0x1E0;
         } else {
-            arg0->unk48->u = textOffsets[3].x; arg0->unk48->v = textOffsets[3].y;
-            arg0->unk4C->u = 0xD0;
-            arg0->unk4C->v = 0x1E4;
+            table->unk48->u = textOffsets[3].x; table->unk48->v = textOffsets[3].y;
+            table->unk4C->u = 0xD0;
+            table->unk4C->v = 0x1E4;
         }
-        arg0->unk48->num = arg0->save->score[i];
-        drawNumber(arg0->unk48, gfx, cur);
-        drawSpriteObject(arg0->unk4C, gfx, cur);
-        MOVET(arg0->unk48, 0, 0x28);
-        MOVE(arg0->unk4C, 0, 0x28);
+        table->unk48->num = table->save->score[i];
+        drawNumber(table->unk48, gfx, cur);
+        drawSpriteObject(table->unk4C, gfx, cur);
+        MOVET(table->unk48, 0, 0x28);
+        MOVE(table->unk4C, 0, 0x28);
     }
-    arg0->unk50->tx = 0x50;
-    arg0->unk50->y = -0x58;
+    table->unk50->tx = 0x50;
+    table->unk50->y = -0x58;
     for (i = 0; i < 5; i++) {
-        if (i == arg0->unk64) {
-            arg0->unk50->u = iconPositions[0].x; arg0->unk50->v = iconPositions[0].y;
-            if (arg0->unk6A < 3) {
-                arg0->unk58->x = (arg0->unk6A << 4) + 0x50;
-                arg0->unk58->y = i * 40 - 0x58;
-                arg0->unk58->u = 0xC0;
-                arg0->unk58->v = 0x1E0;
-                arg0->unk58->unk12 = (arg0->unk6E & 0xF) << 4;
-                arg0->unk58->unk13 = ROWV(arg0->unk6E);
-                arg0->unk54->x = (arg0->unk6A << 4) + 0x50;
-                arg0->unk54->y = i * 40 - 0x3C;
-                drawSpriteObject(arg0->unk54, gfx, cur);
-                drawSpriteObject(arg0->unk58, gfx, cur);
+        if (i == table->unk64) {
+            table->unk50->u = iconPositions[0].x; table->unk50->v = iconPositions[0].y;
+            if (table->unk6A < 3) {
+                table->unk58->x = (table->unk6A << 4) + 0x50;
+                table->unk58->y = i * 40 - 0x58;
+                table->unk58->u = 0xC0;
+                table->unk58->v = 0x1E0;
+                table->unk58->unk12 = (table->unk6E & 0xF) << 4;
+                table->unk58->unk13 = ROWV(table->unk6E);
+                table->unk54->x = (table->unk6A << 4) + 0x50;
+                table->unk54->y = i * 40 - 0x3C;
+                drawSpriteObject(table->unk54, gfx, cur);
+                drawSpriteObject(table->unk58, gfx, cur);
             }
-        } else if (i == arg0->unk66) {
-            arg0->unk50->u = iconPositions[1].x; arg0->unk50->v = iconPositions[1].y;
-            if (arg0->unk6C < 3) {
-                arg0->unk58->x = (arg0->unk6C << 4) + 0x50;
-                arg0->unk58->y = i * 40 - 0x58;
-                arg0->unk58->u = 0xD0;
-                arg0->unk58->v = 0x1E0;
-                arg0->unk58->unk12 = (arg0->unk70 & 0xF) << 4;
-                arg0->unk58->unk13 = ROWV(arg0->unk70);
-                arg0->unk54->x = (arg0->unk6C << 4) + 0x50;
-                arg0->unk54->y = i * 40 - 0x3C;
-                drawSpriteObject(arg0->unk54, gfx, cur);
-                drawSpriteObject(arg0->unk58, gfx, cur);
+        } else if (i == table->unk66) {
+            table->unk50->u = iconPositions[1].x; table->unk50->v = iconPositions[1].y;
+            if (table->unk6C < 3) {
+                table->unk58->x = (table->unk6C << 4) + 0x50;
+                table->unk58->y = i * 40 - 0x58;
+                table->unk58->u = 0xD0;
+                table->unk58->v = 0x1E0;
+                table->unk58->unk12 = (table->unk70 & 0xF) << 4;
+                table->unk58->unk13 = ROWV(table->unk70);
+                table->unk54->x = (table->unk6C << 4) + 0x50;
+                table->unk54->y = i * 40 - 0x3C;
+                drawSpriteObject(table->unk54, gfx, cur);
+                drawSpriteObject(table->unk58, gfx, cur);
             }
         } else {
-            arg0->unk50->u = iconPositions[2].x; arg0->unk50->v = iconPositions[2].y;
+            table->unk50->u = iconPositions[2].x; table->unk50->v = iconPositions[2].y;
         }
-        setObjectText(arg0->unk50, arg0->save->name[i]);
-        drawLargeTextString(arg0->unk50, gfx, cur);
-        MOVET(arg0->unk50, 0, 0x28);
+        setObjectText(table->unk50, table->save->name[i]);
+        drawLargeTextString(table->unk50, gfx, cur);
+        MOVET(table->unk50, 0, 0x28);
     }
 }
-

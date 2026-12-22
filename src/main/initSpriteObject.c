@@ -2,25 +2,25 @@
 #line 1 "func.c"
 typedef struct { s32 x0, x4; } Spr;
 typedef struct { u8 p0[0x18]; Spr *x18; s32 x1C, x20, x24; s16 x28, x2A, x2C, x2E, x30, x32, x34; u8 p36[6]; s16 x3C; } Obj;
-void func_80065BB0(Obj *);
-s32 func_80067490(u8 *);
+void clearObjectLinks(Obj *);
+s32 allocSpriteStreamObject(u8 *);
 s32 resolveStreamTable(s32, u8 *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 Spr *createSpriteFromDesc(u8 *);
-Spr *allocSpriteFromDesc(u8 *);
+Spr *createDescSprite(u8 *);
 extern u8 defaultSpriteDesc[];
 extern s32 D_800EF348;
 /* Resets a sprite object at (posX, posY). When dataBuf is given it waits for the data to load before creating the sprite from spriteDesc, or from the default descriptor when spriteDesc is NULL; sets unit scale and zeroes the motion fields. */ void initSpriteObject(Obj *obj, s16 posX, s16 posY, u8 *spriteDesc, u8 *dataBuf) {
-    func_80065BB0(obj);
+    clearObjectLinks(obj);
     if (dataBuf != NULL) {
-        obj->x1C = func_80067490(dataBuf);
+        obj->x1C = allocSpriteStreamObject(dataBuf);
         while (resolveStreamTable(obj->x1C, dataBuf) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
         if (spriteDesc != NULL) {
             obj->x18 = createSpriteFromDesc(spriteDesc);
         } else {
-            obj->x18 = allocSpriteFromDesc(defaultSpriteDesc);
+            obj->x18 = createDescSprite(defaultSpriteDesc);
         }
         obj->x18->x4 = 0;
     } else {

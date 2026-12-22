@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initStreamedObjectPair(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80034F00(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x60-byte object and initializes it as a streamed object pair under parent. */ s32 func_80034F00(s32 parent) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x60);
-    initStreamedObjectPair(temp_v0, arg0);
-    return temp_v0;
+    obj = allocGameMemory(0x60);
+    initStreamedObjectPair(obj, parent);
+    return obj;
 }
 

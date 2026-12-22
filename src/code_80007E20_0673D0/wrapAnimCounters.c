@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80060054(void *, s32, M2C_UNK, u16);   /* extern */
+M2C_UNK queueAnimDrawNode(void *, s32, M2C_UNK, u16);   /* extern */
 
-/* Wraps two animation counters (+0x14 modulo +0x10, +0x16 modulo +0x12), then runs func_80060054 on the object's sub-block at +8. */ void wrapAnimCounters(void *obj, M2C_UNK drawArg) {
+/* Wraps two animation counters (+0x14 modulo +0x10, +0x16 modulo +0x12), then runs queueAnimDrawNode on the object's sub-block at +8. */ void wrapAnimCounters(void *obj, M2C_UNK drawArg) {
     M2C_FIELD(obj, s16 *, 0x14) = (s16) ((s16) M2C_FIELD(obj, s16 *, 0x14) % (s16) M2C_FIELD(obj, s16 *, 0x10));
     M2C_FIELD(obj, s16 *, 0x16) = (s16) ((s16) M2C_FIELD(obj, s16 *, 0x16) % (s16) M2C_FIELD(obj, s16 *, 0x12));
-    func_80060054(obj + 8, M2C_FIELD(obj, s32 *, 0x40), drawArg, M2C_FIELD(obj, u16 *, 0x3C));
+    queueAnimDrawNode(obj + 8, M2C_FIELD(obj, s32 *, 0x40), drawArg, M2C_FIELD(obj, u16 *, 0x3C));
 }
 

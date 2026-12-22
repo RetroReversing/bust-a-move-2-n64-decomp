@@ -22,12 +22,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void writeRamByte(s32 arg0, s32 arg1) {
-    s32 temp_a0;
-    s32 temp_a2;
+/* Writes one byte to RAM at address by patching the aligned big-endian word that contains it. */ void writeRamByte(s32 address, s32 value) {
+    s32 wordAddr;
+    s32 shift;
 
-    temp_a2 = (~arg0 & 3) * 8;
-    temp_a0 = arg0 & ~3;
-    *(s32 *)temp_a0 = (s32) ((*(s32 *)temp_a0 & ~(0xFF << temp_a2)) | ((arg1 & 0xFF) << temp_a2));
+    shift = (~address & 3) * 8;
+    wordAddr = address & ~3;
+    *(s32 *)wordAddr = (s32) ((*(s32 *)wordAddr & ~(0xFF << shift)) | ((value & 0xFF) << shift));
 }
 

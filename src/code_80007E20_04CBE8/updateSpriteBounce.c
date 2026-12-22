@@ -7,7 +7,7 @@ static inline s16 neg(s16 v) { return ~v + 1; }
 
 typedef struct { s32 unk0, unk4; char pad8[0x10]; Spr *unk18; void *unk1C; char pad20[8]; Pos pos; char pad2C[8]; s16 unk34; char pad36[0xA]; s16 unk40, unk42; } Obj;
 void advanceSpriteAnim(Obj *);
-Obj *func_8004BDE0(void *, s16);
+Obj *allocSpriteActorMoving(void *, s16);
 void setSpriteAnimFrame(Obj *, s32, void *);
 void linkObjects(s32, Obj *);
 s32 nextRandom(void);
@@ -40,7 +40,7 @@ void updateSpriteBounce(Obj *obj, s32 list) {
             if ((nextRandom() & 3) == 0 && p.x >= -0xFF && p.x < 0) {
                 obj->unk42 = 1;
                 setSpriteAnimFrame(obj, 0x10, 0);
-                child = func_8004BDE0(obj->unk1C, obj->unk40);
+                child = allocSpriteActorMoving(obj->unk1C, obj->unk40);
                 set(&child->pos, p.x, p.y);
                 linkObjects(list, child);
             } else {

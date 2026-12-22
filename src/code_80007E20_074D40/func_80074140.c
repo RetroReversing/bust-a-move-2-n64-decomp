@@ -51,7 +51,7 @@
 /* identical to func_800376F0 in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80052600 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80074140(void) {
+/* Reads the RSP status register and returns 1 if the RSP is busy (any of the 0x1C busy bits set), else 0. */ s32 func_80074140(void) {
     return (*(volatile s32 *)0xA4040010 & 0x1C) != 0;
 }
 

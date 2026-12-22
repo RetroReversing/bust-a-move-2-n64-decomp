@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,9 +15,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK clearBallLinks();                            /* extern */
 
-void func_80043B10(void *arg0) {
+/* Clears the ball links and the two state fields (0x34, 0x54) of a ball effect object. */
+void func_80043B10(void *fx) {
     clearBallLinks();
-    M2C_FIELD(arg0, s16 *, 0x34) = 0;
-    M2C_FIELD(arg0, s16 *, 0x54) = 0;
+    M2C_FIELD(fx, s16 *, 0x34) = 0;
+    M2C_FIELD(fx, s16 *, 0x54) = 0;
 }
-

@@ -20,11 +20,11 @@ s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern s32 leoEventFlags;
 
-void __osResetGlobalIntMask(s32 arg0) {
-    s32 temp_v0;
+/* Clears the given bits from the global interrupt mask (leoEventFlags) with interrupts disabled, keeping bits 0x401. */ void __osResetGlobalIntMask(s32 clearMask) {
+    s32 savedInt;
 
-    temp_v0 = __osDisableInt();
-    leoEventFlags &= ~arg0 | 0x401;
-    __osRestoreInt(temp_v0);
+    savedInt = __osDisableInt();
+    leoEventFlags &= ~clearMask | 0x401;
+    __osRestoreInt(savedInt);
 }
 

@@ -17,27 +17,27 @@ typedef s32 M2C_UNK32;
 M2C_UNK setSpriteAnimFrame(void *, s32, s32);                /* extern */
 extern s32 dropAnimFrames;
 
-void func_80041B38(void *arg0) {
-    s32 var_v1;
-    void *var_s0;
+/* Resets a drop sprite: two 2.0 fixed-point values, animation frame 0 from dropAnimFrames, and clears the flags of its three child sprites. */ void func_80041B38(void *sprite) {
+    s32 i;
+    void *cursor;
 
-    var_s0 = arg0;
-    M2C_FIELD(var_s0, s32 *, 0x58) = 0x20000;
-    M2C_FIELD(var_s0, s32 *, 0x5C) = 0x20000;
-    M2C_FIELD(var_s0, s32 *, 0x54) = 0;
-    M2C_FIELD(var_s0, s32 *, 0x50) = 0;
-    setSpriteAnimFrame(arg0, 0, dropAnimFrames);
-    var_v1 = 0;
-    M2C_FIELD(var_s0, s32 *, 4) = 0;
-    M2C_FIELD(var_s0, s16 *, 0x62) = 1;
-    M2C_FIELD(var_s0, s16 *, 0x60) = 0;
+    cursor = sprite;
+    M2C_FIELD(cursor, s32 *, 0x58) = 0x20000;
+    M2C_FIELD(cursor, s32 *, 0x5C) = 0x20000;
+    M2C_FIELD(cursor, s32 *, 0x54) = 0;
+    M2C_FIELD(cursor, s32 *, 0x50) = 0;
+    setSpriteAnimFrame(sprite, 0, dropAnimFrames);
+    i = 0;
+    M2C_FIELD(cursor, s32 *, 4) = 0;
+    M2C_FIELD(cursor, s16 *, 0x62) = 1;
+    M2C_FIELD(cursor, s16 *, 0x60) = 0;
     __repair_rows: {
-        M2C_FIELD(M2C_FIELD(var_s0, void **, 0x44), s8 *, 0x18) = 0;
-        var_v1 += 1;
-        M2C_FIELD(M2C_FIELD(var_s0, void **, 0x44), s8 *, 0x19) = 0;
-        M2C_FIELD(M2C_FIELD(var_s0, void **, 0x44), s8 *, 0x1A) = 0;
-        var_s0 += 4;
+        M2C_FIELD(M2C_FIELD(cursor, void **, 0x44), s8 *, 0x18) = 0;
+        i += 1;
+        M2C_FIELD(M2C_FIELD(cursor, void **, 0x44), s8 *, 0x19) = 0;
+        M2C_FIELD(M2C_FIELD(cursor, void **, 0x44), s8 *, 0x1A) = 0;
+        cursor += 4;
     }
-if (var_v1 < 3) goto __repair_rows;
+if (i < 3) goto __repair_rows;
 }
 

@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,10 +18,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osWritebackDCache(M2C_UNK *, s32);          /* extern */
-extern s32 backdropDl;
+extern s32 backdropDlCursor;
 extern M2C_UNK backdropDlBuf;
 
+/* Writes back the data cache for the backdrop display list, from its buffer up to the current cursor. */
 void func_800617D0(void) {
-    osWritebackDCache(&backdropDlBuf, backdropDl - (s32) &backdropDlBuf);
+    osWritebackDCache(&backdropDlBuf, backdropDlCursor - (s32) &backdropDlBuf);
 }
-

@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK destroyObject(s32);                         /* extern */
-M2C_UNK func_80015CB8(void *);                      /* extern */
-M2C_UNK func_800177F0(s32);                         /* extern */
+M2C_UNK destroyObjectParts(void *);                      /* extern */
+M2C_UNK freeObjectBlocksAndDestroy(s32);                         /* extern */
 
 /* Destroys a sub-object: its main child at +0x90 (vtable destroy method), the resource at +0x74,
  * the optional children at +0x84 and +0x88, the resource at +0x80, then the object itself. */
@@ -36,6 +36,6 @@ void func_80016F34(void *obj) {
     if (childB != NULL) {
         M2C_FIELD(*childB, M2C_UNK (**)(void **), 4)(childB);
     }
-    func_800177F0(M2C_FIELD(obj, s32 *, 0x80));
-    func_80015CB8(obj);
+    freeObjectBlocksAndDestroy(M2C_FIELD(obj, s32 *, 0x80));
+    destroyObjectParts(obj);
 }

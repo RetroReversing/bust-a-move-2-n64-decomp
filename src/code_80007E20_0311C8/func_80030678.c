@@ -16,25 +16,25 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateReelSet(void *);                      /* extern */
 M2C_UNK runObjectStartupAlt(void *);                      /* extern */
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 
-void func_80030678(void *arg0) {
-    s16 temp_v1;
+/* Runs one frame of a reel set: when ballUpdatesPaused is clear, dispatches on the set's state (0 updates the reels, 1 runs startup, 3 resets to startup), then advances the frame counter. */ void func_80030678(void *reelSet) {
+    s16 state;
 
-    if (D_8007BA9A == 0) {
-        temp_v1 = M2C_FIELD(arg0, s16 *, 0x98);
-        switch (temp_v1) {                          /* irregular */
+    if (ballUpdatesPaused == 0) {
+        state = M2C_FIELD(reelSet, s16 *, 0x98);
+        switch (state) {                          /* irregular */
         case 3:
-            M2C_FIELD(arg0, s16 *, 0x98) = 1;
+            M2C_FIELD(reelSet, s16 *, 0x98) = 1;
             break;
         case 0:
-            updateReelSet(arg0);
+            updateReelSet(reelSet);
             break;
         case 1:
-            runObjectStartupAlt(arg0);
+            runObjectStartupAlt(reelSet);
             break;
         }
-        M2C_FIELD(arg0, u16 *, 0x9A) = (u16) (M2C_FIELD(arg0, u16 *, 0x9A) + 1);
+        M2C_FIELD(reelSet, u16 *, 0x9A) = (u16) (M2C_FIELD(reelSet, u16 *, 0x9A) + 1);
     }
 }
 

@@ -14,7 +14,7 @@ extern M2C_UNK contMsgBuffer;
 extern u16 connectedPadMask;
 extern u16 controllerButtons[];
 extern u16 padResetFlag;
-extern u16 stickScaledValues[];
+extern u16 sStickScaledValues[];
 extern OSContPad contPadData[];
 
 /* Reads both controller ports once per frame: connection flags, button state, and analogue stick directions (with a dead zone) into the globals above. */ void readControllerPads(void) {
@@ -37,7 +37,7 @@ extern OSContPad contPadData[];
         controllerButtons[1] = contPadData[1].button;
     }
     for (player = 0; player < 2; player++) {
-        stickScaledValues[player] = 0x7FFF;
+        sStickScaledValues[player] = 0x7FFF;
         if (contPadData[player].errno != 0) {
             continue;
         }
@@ -54,7 +54,7 @@ extern OSContPad contPadData[];
                 if (signedX < -0x3F) {
                     clampedX = -0x3F;
                 }
-                stickScaledValues[player] = *(u16 *)((u8 *)stickScaleTable + ((clampedX >> 3) * 2));
+                sStickScaledValues[player] = *(u16 *)((u8 *)stickScaleTable + ((clampedX >> 3) * 2));
             }
             if ((s8) rawStickX < -8) {
                 controllerButtons[player] |= 0x200;

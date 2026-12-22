@@ -1,26 +1,14 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef void (*DestroyFn)(void **);
+void destroyLinkedChildren(void *);
 
-M2C_UNK func_80055618(void *);                      /* extern */
+/* Destroys the object's subobject through its destroy slot, then destroys the linked children and frees the object. */
+void func_80055858(void *obj) {
+    void **sub;
 
-void func_80055858(void *arg0) {
-    void **temp_a0;
-
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x2C);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 4)(temp_a0);
-    func_80055618(arg0);
+    sub = *(void ***)((u8 *)obj + 0x2C);
+    ((DestroyFn *)*sub)[1](sub);
+    destroyLinkedChildren(obj);
 }
 

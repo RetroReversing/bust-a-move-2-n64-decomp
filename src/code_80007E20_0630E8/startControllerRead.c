@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osContStartReadData(M2C_UNK *);                   /* extern */
 extern M2C_UNK contMsgQueue;
 
-void startControllerRead(void) {
+/* Starts an asynchronous controller read, with completion posted to contMsgQueue */ void startControllerRead(void) {
     osContStartReadData(&contMsgQueue);
 }
 

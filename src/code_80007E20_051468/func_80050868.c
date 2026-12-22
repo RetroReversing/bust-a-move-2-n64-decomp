@@ -17,10 +17,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSpriteActor();                            /* extern */
 extern M2C_UNK D_800812C4;
 
-void func_80050868(void *arg0) {
+/* Initializes the sprite actor base, sets its vtable, and sets its fields at +0x40 (-1) and +0x42 (0). */ /* Initializes the sprite actor base, sets its vtable, and clears its index fields at +0x40 and +0x42. */ void func_80050868(void *actor) {
     initSpriteActor();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_800812C4;
-    M2C_FIELD(arg0, s16 *, 0x40) = -1;
-    M2C_FIELD(arg0, s16 *, 0x42) = 0;
+    M2C_FIELD(actor, M2C_UNK **, 0) = &D_800812C4;
+    M2C_FIELD(actor, s16 *, 0x40) = -1;
+    M2C_FIELD(actor, s16 *, 0x42) = 0;
 }
 

@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 void setSpriteAnimFrame(void *, s16, s32);
-extern s16 D_8007D0D0[];
+extern s16 spriteAnimFrameTableD[];
 
-void func_80019DA0(void *arg0, s32 arg1) {
-    setSpriteAnimFrame(arg0, D_8007D0D0[arg1], 0);
+/* Sets a sprite's animation frame to the frame at frameIndex in spriteAnimFrameTableD. */ void func_80019DA0(void *sprite, s32 frameIndex) {
+    setSpriteAnimFrame(sprite, spriteAnimFrameTableD[frameIndex], 0);
 }
 

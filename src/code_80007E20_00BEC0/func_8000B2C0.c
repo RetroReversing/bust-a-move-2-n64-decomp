@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000B308(s32, s32);                    /* extern */
+M2C_UNK initStatusScreen(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8000B2C0(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a status screen object, initializes it from par, and returns it. */ s32 func_8000B2C0(s32 par) {
+    s32 screen;
 
-    temp_v0 = allocGameMemory(0x148);
-    func_8000B308(temp_v0, arg0);
-    return temp_v0;
+    screen = allocGameMemory(0x148);
+    initStatusScreen(screen, par);
+    return screen;
 }
 

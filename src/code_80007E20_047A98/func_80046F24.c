@@ -15,23 +15,24 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK destroyObject(void *);                      /* extern */
-M2C_UNK func_80046484(void *);                      /* extern */
+M2C_UNK freeGameObjectBuffers(void *);                      /* extern */
 
-void func_80046F24(void *arg0) {
-    s32 var_s1;
-    void *temp_a0;
-    void *var_s0;
+/* Destroys the 16 row objects held at obj+0x44 (clearing each row's 0x1C field first), then frees the object's buffers. */
+void func_80046F24(void *obj) {
+    s32 rowIdx;
+    void *rowObj;
+    void *slot;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    rowIdx = 0;
+    slot = obj;
     __repair_rows: {
-        var_s1 += 1;
-        M2C_FIELD(M2C_FIELD(var_s0, void **, 0x44), s32 *, 0x1C) = 0;
-        temp_a0 = M2C_FIELD(var_s0, void **, 0x44);
-        var_s0 += 4;
-        destroyObject(temp_a0);
+        rowIdx += 1;
+        M2C_FIELD(M2C_FIELD(slot, void **, 0x44), s32 *, 0x1C) = 0;
+        rowObj = M2C_FIELD(slot, void **, 0x44);
+        slot += 4;
+        destroyObject(rowObj);
     }
-if (var_s1 < 0x10) goto __repair_rows;
-    func_80046484(arg0);
+if (rowIdx < 0x10) goto __repair_rows;
+    freeGameObjectBuffers(obj);
 }
 

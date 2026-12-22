@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_80031BC0(void *arg0) {
-    s32 temp_v1;
+/* Reads a byte from base+offset+4, where offset is the word at base + 8 + 4*index (index is the s16 at +0xC) */ u8 func_80031BC0(void *table) {
+    s32 base;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4);
-    return M2C_FIELD((temp_v1 + M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0xC) * 4) + temp_v1), s32 *, 8)), u8 *, 4);
+    base = M2C_FIELD(table, s32 *, 4);
+    return M2C_FIELD((base + M2C_FIELD(((M2C_FIELD(table, s16 *, 0xC) * 4) + base), s32 *, 8)), u8 *, 4);
 }
 

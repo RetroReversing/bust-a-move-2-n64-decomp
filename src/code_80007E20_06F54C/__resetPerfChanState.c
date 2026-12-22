@@ -17,17 +17,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void __resetPerfChanState(void *arg0, s32 arg1) {
-    s32 temp_a1;
+/* Resets one channel of the performance-channel array to its default values: volume, pan, and a 0xC8 rate. */ void __resetPerfChanState(void *state, s32 channel) {
+    s32 channelOffset;
 
-    temp_a1 = arg1 * 0x10;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 6) = 0;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 0xA) = 0;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 7) = 0x40;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 9) = 0x7F;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 8) = 5;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 0xB) = 0;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s16 *, 4) = 0xC8;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), f32 *, 0xC) = 1.0f;
+    channelOffset = channel * 0x10;
+    M2C_FIELD((channelOffset + M2C_FIELD(state, s32 *, 0x60)), s8 *, 6) = 0;
+    M2C_FIELD((channelOffset + M2C_FIELD(state, s32 *, 0x60)), s8 *, 0xA) = 0;
+    M2C_FIELD((channelOffset + M2C_FIELD(state, s32 *, 0x60)), s8 *, 7) = 0x40;
+    M2C_FIELD((channelOffset + M2C_FIELD(state, s32 *, 0x60)), s8 *, 9) = 0x7F;
+    M2C_FIELD((channelOffset + M2C_FIELD(state, s32 *, 0x60)), s8 *, 8) = 5;
+    M2C_FIELD((channelOffset + M2C_FIELD(state, s32 *, 0x60)), s8 *, 0xB) = 0;
+    M2C_FIELD((channelOffset + M2C_FIELD(state, s32 *, 0x60)), s16 *, 4) = 0xC8;
+    M2C_FIELD((channelOffset + M2C_FIELD(state, s32 *, 0x60)), f32 *, 0xC) = 1.0f;
 }
 

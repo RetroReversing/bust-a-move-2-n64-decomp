@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_59fe25cb17ff6e21fe13.h"
 #line 1 "func.c"
-extern s16 D_8007BAA4;
+extern s16 frameTimerPaused;
 /* Alt of updateDangerIndicator: also marks the peer board's indicator when it is in danger. */
 void updateDangerIndicatorAlt(DangerBoard *board, DangerBoard *peer) {
     s32 i;
@@ -31,7 +31,7 @@ void updateDangerIndicatorAlt(DangerBoard *board, DangerBoard *peer) {
         }
     }
     board->indicator->flags48 &= 0xFFFE;
-    if (D_8007BAA4 == 0 && (board->stackActive != 0 || (peer->peerIndicator->flags48 & 1))) {
+    if (frameTimerPaused == 0 && (board->stackActive != 0 || (peer->peerIndicator->flags48 & 1))) {
         if (board->idleCount == 0 && !(board->indicator->flags48 & 0x54)) {
             board->indicator->flags48 |= 0x40;
             board->indicator->flags48 &= 0xFEFF;

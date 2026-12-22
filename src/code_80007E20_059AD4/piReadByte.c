@@ -8,7 +8,7 @@ inline static u32 inline_fn(s32 arg0, int arg1, int arg2)
   return piReadRomWord(arg0 & arg1) >> arg2;
 }
 
-s32 piReadByte(s32 arg0)
+/* Reads one byte from cartridge ROM at the given address through the PI, by reading the containing word and shifting out the byte. */ s32 piReadByte(s32 arg0)
 {
 int __repair_literal;
 

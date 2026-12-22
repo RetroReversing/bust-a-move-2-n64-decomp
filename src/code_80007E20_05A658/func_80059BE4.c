@@ -19,16 +19,17 @@ s32 osDisableInt();                                /* extern */
 M2C_UNK osRestoreInt(s32);                         /* extern */
 s32 dd64Command(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
 
-s32 func_80059BE4(s32 arg0) {
-    s32 temp_s1;
-    s32 var_s0;
+/* Runs 64DD command 0x404 with one parameter while interrupts are disabled, and returns the result sign-extended from 16 bits. */
+s32 func_80059BE4(s32 param) {
+    s32 result;
+    s32 savedInt;
 
-    temp_s1 = osDisableInt();
-    var_s0 = dd64Command(0x404, arg0, 0, 0);
-    if (var_s0 & 0x8000) {
-        var_s0 |= 0xFFFF0000;
+    savedInt = osDisableInt();
+    result = dd64Command(0x404, param, 0, 0);
+    if (result & 0x8000) {
+        result |= 0xFFFF0000;
     }
-    osRestoreInt(temp_s1);
-    return var_s0;
+    osRestoreInt(savedInt);
+    return result;
 }
 

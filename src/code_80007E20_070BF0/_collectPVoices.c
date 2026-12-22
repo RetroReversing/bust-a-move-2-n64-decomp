@@ -31,18 +31,18 @@ typedef s32 M2C_UNK32;
 s32 alLink();
 s32 alUnlink();
 
-void _collectPVoices(void *arg0) {
-    s32 var_s0;
-    void *var_s1;
+/* Moves every voice from the player's list at offset 0x14 onto its list at offset 0x4. */ void _collectPVoices(void *player) {
+    s32 voice;
+    void *node;
 
-    var_s1 = arg0;
-    var_s0 = *(s32 *)((char *)var_s1 + 0x14);
-    if (var_s0 != 0) {
+    node = player;
+    voice = *(s32 *)((char *)node + 0x14);
+    if (voice != 0) {
         do {
-            alUnlink(var_s0);
-            alLink(var_s0, var_s1 + 4);
-            var_s0 = *(s32 *)((char *)var_s1 + 0x14);
-        } while (var_s0 != 0);
+            alUnlink(voice);
+            alLink(voice, node + 4);
+            voice = *(s32 *)((char *)node + 0x14);
+        } while (voice != 0);
     }
 }
 

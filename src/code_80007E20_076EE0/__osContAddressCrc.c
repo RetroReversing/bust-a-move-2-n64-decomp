@@ -5,19 +5,19 @@
 /* identical to __osContAddressCrc in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContAddressCrc in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContAddressCrc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-u8 __osContAddressCrc(u16 addr)
+/* Computes the 5-bit CRC of a controller pak 10-bit address (16 bits shifted through a polynomial). */ u8 __osContAddressCrc(u16 address)
 {
-    u8 temp = 0;
-    u8 temp2;
+    u8 crc = 0;
+    u8 feedback;
     int i;
 
     for (i = 0; i < 16; i++) {
-        temp2 = (temp & 0x10) ? 0x15 : 0;
-        temp <<= 1;
-        temp |= (u8)((addr & 0x400) ? 1 : 0);
-        addr <<= 1;
-        temp ^= temp2;
+        feedback = (crc & 0x10) ? 0x15 : 0;
+        crc <<= 1;
+        crc |= (u8)((address & 0x400) ? 1 : 0);
+        address <<= 1;
+        crc ^= feedback;
     }
-    return temp & 0x1f;
+    return crc & 0x1f;
 }
 

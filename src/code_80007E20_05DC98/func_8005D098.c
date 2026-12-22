@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK addDrawNode(M2C_UNK, M2C_UNK, s32);       /* extern */
 
-void func_8005D098(s32 arg0, s32 arg1, u32 arg2) {
-    s32 temp_v0;
+/* Packs an 8-bit RGB color into a 5551 pixel (opaque), duplicates it into both halves, and adds a kind-0 draw node. */ void func_8005D098(s32 r, s32 g, u32 b) {
+    s32 pixel;
 
-    temp_v0 = ((arg0 << 8) & 0xF800) | ((arg1 * 8) & 0x7C0) | ((arg2 >> 2) & 0x3E) | 1;
-    addDrawNode(0, 0x7FFF, temp_v0 | (temp_v0 << 0x10));
+    pixel = ((r << 8) & 0xF800) | ((g * 8) & 0x7C0) | ((b >> 2) & 0x3E) | 1;
+    addDrawNode(0, 0x7FFF, pixel | (pixel << 0x10));
 }
 

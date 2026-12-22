@@ -18,25 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005AE8C(s32, void *);                 /* extern */
-M2C_UNK func_8005AEBC(M2C_UNK *);                   /* extern */
+M2C_UNK setCdStreamTable(s32, void *);                 /* extern */
+M2C_UNK parseCdStreamTable(M2C_UNK *);                   /* extern */
 M2C_UNK copyTileRectData(s32, s32);                    /* extern */
 M2C_UNK func_8005CDC4(M2C_UNK);                     /* extern */
 
-void func_80066084(void *arg0, s32 arg1) {
-    M2C_UNK sp10[5];
-    s32 temp_v0;
-    void *temp_a1;
+/* Points the CD stream at one table entry, then copies that entry's buffers and resets the stream. */ void func_80066084(void *loader, s32 entryIndex) {
+    M2C_UNK cursors[5];
+    s32 tableBase;
+    void *entry;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4);
-    temp_a1 = ((s32) (arg1 << 0x10) >> 0xE) + temp_v0;
-    func_8005AE8C(temp_v0 + M2C_FIELD(temp_a1, s32 *, 8), temp_a1);
-    func_8005AEBC(sp10);
-    if (sp10[2] != 0) {
-        copyTileRectData(sp10[1], sp10[2]);
+    tableBase = M2C_FIELD(loader, s32 *, 4);
+    entry = ((s32) (entryIndex << 0x10) >> 0xE) + tableBase;
+    setCdStreamTable(tableBase + M2C_FIELD(entry, s32 *, 8), entry);
+    parseCdStreamTable(cursors);
+    if (cursors[2] != 0) {
+        copyTileRectData(cursors[1], cursors[2]);
     }
-    if (sp10[4] != 0) {
-        copyTileRectData(sp10[3], sp10[4]);
+    if (cursors[4] != 0) {
+        copyTileRectData(cursors[3], cursors[4]);
     }
     func_8005CDC4(0);
 }

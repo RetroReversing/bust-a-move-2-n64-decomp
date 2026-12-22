@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,10 +13,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK destroyObject();                            /* extern */
+void destroyObject(void *obj);
 
-void func_8004EC18(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    destroyObject();
+/* Drops an object's child-list pointer at 0x1C, then destroys the object. */
+void func_8004EC18(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x1C) = 0;
+    destroyObject(obj);
 }
-

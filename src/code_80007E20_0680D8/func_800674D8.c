@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,11 +13,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065E40();                            /* extern */
-extern M2C_UNK D_800B02E0;
+M2C_UNK resetCdStreamObject(void *obj, s32 owner);        /* extern */
+extern M2C_UNK sSpriteStreamVtable;
 
-void func_800674D8(M2C_UNK **arg0) {
-    func_80065E40();
-    *arg0 = &D_800B02E0;
+/* Resets a sprite stream object for its owner, then points its first word at the stream vtable. */
+void func_800674D8(M2C_UNK **obj, s32 owner) {
+    resetCdStreamObject(obj, owner);
+    *obj = &sSpriteStreamVtable;
 }
-

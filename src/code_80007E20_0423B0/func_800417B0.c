@@ -17,19 +17,19 @@ typedef s32 M2C_UNK32;
 M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
 
-void func_800417B0(void *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+/* Frees the three game blocks stored at offsets 0x44-0x4C of an object, then destroys the object. */ void func_800417B0(void *obj) {
+    s32 block;
+    s32 blockIndex;
+    void *blockPtr;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    blockIndex = 0;
+    blockPtr = obj;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x44);
-        var_s0 += 4;
-        var_s1 += 1;
-        freeGameBlock(temp_a0);
-    } while (var_s1 < 3);
-    destroyObject(arg0);
+        block = M2C_FIELD(blockPtr, s32 *, 0x44);
+        blockPtr += 4;
+        blockIndex += 1;
+        freeGameBlock(block);
+    } while (blockIndex < 3);
+    destroyObject(obj);
 }
 

@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80033EC8(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK initDiagonalSprite(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80033E70(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a sprite object and initializes it as a diagonal sprite at (x, y). */ s32 func_80033E70(s32 x, M2C_UNK y) {
+    s32 sprite;
 
-    temp_v0 = allocGameMemory(0x5C);
-    func_80033EC8(temp_v0, arg0, arg1);
-    return temp_v0;
+    sprite = allocGameMemory(0x5C);
+    initDiagonalSprite(sprite, x, y);
+    return sprite;
 }
 

@@ -16,8 +16,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK destroyObject();                            /* extern */
 
-void func_8003C324(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    destroyObject();
+/* Clears the object's child-list pointer (0x1C) so destroyObject does not free the children, then destroys the object. */
+void func_8003C324(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x1C) = 0;
+    destroyObject(obj);
 }
 

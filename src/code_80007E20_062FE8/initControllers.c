@@ -12,7 +12,7 @@ extern OSMesgQueue contMsgQueue;
 extern OSMesg contMsgBuffer;
 extern u16 D_800AF1C0;
 extern u16 connectedPadCount;
-extern u16 D_8007F4C4;
+extern u16 lastPadCount;
 
 void osCreateMesgQueue(OSMesgQueue *mq, OSMesg *msg, s32 count);
 void osSetEventMesg(s32 e, OSMesgQueue *mq, OSMesg m);
@@ -43,6 +43,6 @@ void initControllers(void) {
             n++;
         }
     }
-    D_8007F4C4 = n;
+    lastPadCount = n;
     connectedPadCount = n;
 }

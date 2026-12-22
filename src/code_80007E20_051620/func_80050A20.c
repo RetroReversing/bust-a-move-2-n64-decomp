@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80050A68(s32, s32);                    /* extern */
+M2C_UNK initLabelObject(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80050A20(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x44-byte label object, initializes it for the given owner, and returns it. */ s32 func_80050A20(s32 ownerId) {
+    s32 label;
 
-    temp_v0 = allocGameMemory(0x44);
-    func_80050A68(temp_v0, arg0);
-    return temp_v0;
+    label = allocGameMemory(0x44);
+    initLabelObject(label, ownerId);
+    return label;
 }
 

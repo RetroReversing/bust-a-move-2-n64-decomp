@@ -17,11 +17,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK initStarfieldObj(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80054B80(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_v0;
+/* Allocates a 0x6CC-byte starfield object and initialises it with the given mode and the two child sprite kinds. */
+s32 func_80054B80(s32 mode, M2C_UNK childKindA, M2C_UNK childKindB) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x6CC);
-    initStarfieldObj(temp_v0, arg0, arg1, arg2);
-    return temp_v0;
+    obj = allocGameMemory(0x6CC);
+    initStarfieldObj(obj, mode, childKindA, childKindB);
+    return obj;
 }
 

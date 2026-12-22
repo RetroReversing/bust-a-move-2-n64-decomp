@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80024698(void *arg0, s32 arg1, void *arg2) {
-    return M2C_FIELD(*(s32 *)((M2C_FIELD(arg2, s16 *, 2) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg2, s16 *, 0) * 8) + M2C_FIELD(arg0, s32 *, 0xC0))), s16 *, 0x60);
+/* Same as getCellColor: returns the colour halfword (offset 0x60) of the board cell at coord. */ s16 func_80024698(void *board, s32 unused, void *coord) {
+    return M2C_FIELD(*(s32 *)((M2C_FIELD(coord, s16 *, 2) * M2C_FIELD(board, u8 *, 0xF4) * 8) + ((M2C_FIELD(coord, s16 *, 0) * 8) + M2C_FIELD(board, s32 *, 0xC0))), s16 *, 0x60);
 }
 

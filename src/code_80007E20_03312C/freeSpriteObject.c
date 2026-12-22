@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK freeGameMemory(s32);                         /* extern */
 M2C_UNK freeGameBlock(void *);                      /* extern */
 
-void freeSpriteObject(void *arg0) {
-    s32 temp_a0;
+/* Frees the sprite's payload at +0x2C if present, then frees the sprite block itself. */ void freeSpriteObject(void *sprite) {
+    s32 payload;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x2C);
-    if (temp_a0 != 0) {
-        freeGameMemory(temp_a0);
+    payload = M2C_FIELD(sprite, s32 *, 0x2C);
+    if (payload != 0) {
+        freeGameMemory(payload);
     }
-    freeGameBlock(arg0);
+    freeGameBlock(sprite);
 }
 

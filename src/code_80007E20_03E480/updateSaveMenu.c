@@ -17,7 +17,7 @@ typedef struct {
 extern s16 saveMenuOpened;
 extern s16 D_8007F498;
 extern u16 connectedPadCount;
-extern s16 D_800AF1C6;
+extern s16 pakRepairStatus;
 extern void *D_800EE134;
 extern u8 D_800F1A60[];
 extern ButtonPreset buttonPresets[];
@@ -30,13 +30,13 @@ s32 writeSaveSlot(SaveMenuState *, s32);
 void *cdStreamOpen(void *);
 s32 cdStreamTick(void *, void *);
 void cdStreamApply(void *);
-void func_80065E00(void *);
-void func_80068404(s32, s32, s32);
+void freeGameBlockWithPayload(void *);
+void applyMusicVolume(s32, s32, s32);
 void setMenuScale(s32, s16, s16, s32);
 void func_800659F0(void);
 void func_800659F8(void);
 void func_8005AD00(Color *);
-void func_80062CF4(void);
+void clearPakFormatPending(void);
 
 // Updates the save/controls menu: writes save slots when asked, applies the
 // per-port button presets, draws the menu sprites and the colour bar, then closes.
@@ -60,10 +60,10 @@ void updateSaveMenu(SaveMenuState *menu, s32 arg1) {
     }
     do {
         for (i = 0; i < 2; i++) {
-            if (D_800AF1C6 == 1) {
+            if (pakRepairStatus == 1) {
                 runStringScreen(D_800EE134, 0x12, -1);
             }
-            if (D_800AF1C6 == -1) {
+            if (pakRepairStatus == -1) {
                 runStringScreen(D_800EE134, 0x13, -1);
             }
             result = loadSaveSlot(menu, i);
@@ -106,10 +106,10 @@ void updateSaveMenu(SaveMenuState *menu, s32 arg1) {
         while (cdStreamTick(p, D_800F1A60) != 0) {
         }
         cdStreamApply(p);
-        func_80065E00(p);
+        freeGameBlockWithPayload(p);
     }
     cursorScale = menu->x83E * 100 / 6 + 0x1B;
-    func_80068404(menu->barSprite, cursorScale, cursorScale);
+    applyMusicVolume(menu->barSprite, cursorScale, cursorScale);
     iconScale = menu->x840 * 18 + 20;
     setMenuScale(menu->iconSprite, iconScale, iconScale, -1);
     if (menu->x842 == 0) {
@@ -128,7 +128,7 @@ void updateSaveMenu(SaveMenuState *menu, s32 arg1) {
     nameConfirmMasks[1] = buttonPresets[menu->ctrlPreset[1]].confirm;
     nameBackMasks[1] = buttonPresets[menu->ctrlPreset[1]].back;
 end:
-    func_80062CF4();
+    clearPakFormatPending();
     saveMenuOpened = 1;
 }
 

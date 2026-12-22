@@ -5,7 +5,7 @@ typedef signed int s32;
 typedef struct { u8 p[0x1C]; s32 gfx[4]; s32 layer; } DrawCtx;
 typedef struct { u8 p[0x2C]; s32 sprites[0x80]; s32 objects[8]; } Scene;
 void drawSpriteObject(s32, s32, s32);
-void func_80003D94(s32, DrawCtx *);
+void drawSpriteRecords(s32, DrawCtx *);
 
 /* Draws the scene's 128 sprite slots for the current layer, then its 8 extra objects. */
 void drawSceneObjects(Scene *scene, DrawCtx *ctx) {
@@ -17,7 +17,7 @@ void drawSceneObjects(Scene *scene, DrawCtx *ctx) {
         drawSpriteObject(scene->sprites[i], gfx, layer);
     }
     for (i = 0; i < 8; i++) {
-        func_80003D94(scene->objects[i], ctx);
+        drawSpriteRecords(scene->objects[i], ctx);
     }
 }
 

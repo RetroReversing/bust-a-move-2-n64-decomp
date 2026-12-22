@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,11 +13,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void aiResetSearch(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x1C) = -0x3C;
-    M2C_FIELD(arg0, s16 *, 0x1E) = 0;
-    M2C_FIELD(arg0, s16 *, 0x22) = 0x7FFF;
-    M2C_FIELD(arg0, s16 *, 0x20) = 0x7FFF;
-    M2C_FIELD(arg0, s16 *, 0x26) = 0;
+/* Resets a CPU player's column search: starts the scan at column -60 with no best
+ * score yet (best height and slot set to 0x7FFF), and returns the search state to 0.
+ * Fields: 0x1C search column, 0x1E best score, 0x20 best height, 0x22 best slot,
+ * 0x26 search state. */
+void aiResetSearch(void *ai) {
+    M2C_FIELD(ai, s16 *, 0x1C) = -0x3C;
+    M2C_FIELD(ai, s16 *, 0x1E) = 0;
+    M2C_FIELD(ai, s16 *, 0x22) = 0x7FFF;
+    M2C_FIELD(ai, s16 *, 0x20) = 0x7FFF;
+    M2C_FIELD(ai, s16 *, 0x26) = 0;
 }
-

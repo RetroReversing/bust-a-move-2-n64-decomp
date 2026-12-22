@@ -54,7 +54,7 @@ typedef struct {
 } Size;
 
 s32 cdStreamTick(Loader *ld, void *req);
-void func_80065E00(Loader *ld);
+void freeGameBlockWithPayload(Loader *ld);
 void *allocGameMemory(s32 size);
 
 #define SET_TILE(tile)                                  \
@@ -130,7 +130,7 @@ void *allocGameMemory(s32 size);
             }
         }
     }
-    func_80065E00(g->ld);
+    freeGameBlockWithPayload(g->ld);
     g->ld = NULL;
     }
     return ret;

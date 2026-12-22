@@ -62,7 +62,7 @@ typedef struct {
     u8 w;
 } Obj22AEC;
 
-void handleSweptBall(Obj22AEC *obj, Ball22AEC *ball);
+void clearSweptBallCell(Obj22AEC *obj, Ball22AEC *ball);
 
 /* Sweeps the ball grid one occupied cell per call, handing each ball to popList; when finished it sets the done flag (0x100). */ void sweepBallGrid(Obj22AEC *obj, Ball22AEC *popList) {
     s32 col;
@@ -78,7 +78,7 @@ void handleSweptBall(Obj22AEC *obj, Ball22AEC *ball);
                         for (col = 0; col < 8; col++) {
                             ball = (obj->grid + col)[row * obj->w].ball;
                             if (ball != NULL) {
-                                handleSweptBall(obj, ball);
+                                clearSweptBallCell(obj, ball);
                                 ball->vt->f4(ball);
                             }
                         }

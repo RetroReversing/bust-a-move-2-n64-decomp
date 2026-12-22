@@ -51,238 +51,238 @@ extern s32 D_800F619C[];
 extern s32 D_800F61A0[];
 extern s16 D_800F14AC;
 extern s16 D_800F6F8A;
-extern s16 D_800AF1C6;
-extern s16 D_800AF1C8;
+extern s16 pakRepairStatus;
+extern s16 saveWriteDone;
 extern s16 pakFormatPending;
 extern s16 pakReady;
 extern s32 D_800EE134;
-Sel *func_8003FEE0(Game *);
+Sel *allocGameSelectMenu(Game *);
 void linkObjects(s32, void *);
 void unlinkObjects(s32, void *);
 void runSelectScreen(Sel *);
 void destroyScreenObjects(Sel *);
-s32 func_80015490(Game *);
+s32 createHudPanel(Game *);
 void runSceneUntilDone(s32);
-void func_8001570C(s32);
-Scene *func_80005E60(Game *);
-void func_80006448(Scene *);
+void freeObjectBlocksAndLinks(s32);
+Scene *createTitleScreen(Game *);
+void runStageSession(Scene *);
 void releaseActorResources(Scene *);
-Scene *func_8000B2C0(Game *);
-void func_8000BF54(Scene *);
+Scene *allocStatusScreen(Game *);
+void runTwoPlayerSession(Scene *);
 void freeSceneResources(Scene *);
-Scene *func_80007E20(Game *);
-void func_80008A70(Scene *);
+Scene *createScoreScreen(Game *);
+void runSelectAndPlayRounds(Scene *);
 void freeScreenState(Scene *);
-Scene *func_8000ECA0(Game *);
+Scene *createBonusResultScreen(Game *);
 void runGameSession(Scene *);
 void destroyGameObjects(Scene *);
-Scene *func_80011D90(Game *);
-void func_80012988(Scene *);
+Scene *allocResultObject(Game *);
+void runPlayRounds(Scene *);
 void freeScreenStateAlt(Scene *);
-Scene *func_80055230(Game *);
-void func_800553E4(void *);
-void func_800552EC(void *);
-Scene *func_80038C30(Game *);
+Scene *createSpritePairObject(Game *);
+void runSpritePairObject(void *);
+void destroySpritePairObject(void *);
+Scene *createSelectScreen(Game *);
 void runHighScoreEntry(void *);
 void freeObjectBlocks(void *);
-Scene *func_80039DF0(Game *);
+Scene *allocResultScreenObjects(Game *);
 void insertHighScores(void *);
 void destroyHighScoreScene(void *);
 s32 writeSaveSlot(Game *, s32);
 s32 runStringScreen(s32, s16, s32);
-void func_80062CF4(void);
+void clearPakFormatPending(void);
 
-void func_800056AC(Top *top, s16 mode) {
-    Game *g = top->x18;
-    s16 ret = 0;
+/* Runs the main game flow state machine (select menu, title, status, score, bonus and result screens, save prompts) until a quit or exit state is reached. */ void func_800056AC(Top *top, s16 startState) {
+    Game *game = top->x18;
+    s16 keepLooping = 0;
     s16 quit = 0;
     s16 state;
-    s32 h;
-    Scene *sc;
-    Scene *t;
-    Sel *sel;
-    s16 k;
-    s32 i;
-    s32 n;
-    s16 r;
+    s32 hud;
+    Scene *screen;
+    Scene *obj;
+    Sel *select;
+    s16 player;
+    s32 slotIdx;
+    s32 unavailableSlots;
+    s16 saveResult;
 
-    if (mode < 3) {
-        sel = func_8003FEE0(g);
-        if (g->x82 == 1) {
-            linkObjects(g->x8, sel);
-            runSelectScreen(sel);
-            unlinkObjects(g->x8, sel);
+    if (startState < 3) {
+        select = allocGameSelectMenu(game);
+        if (game->x82 == 1) {
+            linkObjects(game->x8, select);
+            runSelectScreen(select);
+            unlinkObjects(game->x8, select);
         } else {
-            linkObjects(g->xC, sel);
-            runSelectScreen(sel);
-            unlinkObjects(g->xC, sel);
+            linkObjects(game->xC, select);
+            runSelectScreen(select);
+            unlinkObjects(game->xC, select);
         }
-        g->u.s.x9C = state = sel->xB8;
-        g->u.s.x9E = sel->xBA;
-        destroyScreenObjects(sel);
+        game->u.s.x9C = state = select->xB8;
+        game->u.s.x9E = select->xBA;
+        destroyScreenObjects(select);
     } else {
-        state = mode;
-        g->u.s.x9C = mode;
-        g->u.s.x9E = 1;
+        state = startState;
+        game->u.s.x9C = startState;
+        game->u.s.x9E = 1;
     }
-    h = func_80015490(g);
+    hud = createHudPanel(game);
     do {
         switch (state) {
             case 0:
-                sc = func_80005E60(g);
-                func_80006448(sc);
-                k = g->x82;
+                screen = createTitleScreen(game);
+                runStageSession(screen);
+                player = game->x82;
                 if (D_800F6F7C != 0) {
-                    t = func_80055230(g);
-                    func_800553E4(t);
-                    func_800552EC(t);
-                    ret = 1;
+                    obj = createSpritePairObject(game);
+                    runSpritePairObject(obj);
+                    destroySpritePairObject(obj);
+                    keepLooping = 1;
                     D_800EE260 = state;
-                    D_800F619C[k] = *(s32 *)((s32)g + (k << 2) + 0x9C);
+                    D_800F619C[player] = *(s32 *)((s32)game + (player << 2) + 0x9C);
                     state = 2;
-                    D_800F14AC = sc->x28->x1AE;
-                    D_800F6F8A = sc->x28->x1BC + 1;
-                    D_800EE25E = g->u.s.x9E;
-                    g->u.s.x9C = state;
-                    g->u.s.x9E = ret;
+                    D_800F14AC = screen->x28->x1AE;
+                    D_800F6F8A = screen->x28->x1BC + 1;
+                    D_800EE25E = game->u.s.x9E;
+                    game->u.s.x9C = state;
+                    game->u.s.x9E = keepLooping;
                 } else {
-                    g->u.s.xA0[k & 1] = D_800F61A0[k & 1];
-                    if (sc->x28->x2A & 0x4000) {
+                    game->u.s.xA0[player & 1] = D_800F61A0[player & 1];
+                    if (screen->x28->x2A & 0x4000) {
                         quit = 1;
                     } else {
-                        t = func_80038C30(g);
-                        linkObjects(g->x8, t);
-                        linkObjects(g->xC, t);
-                        runHighScoreEntry(t);
-                        freeObjectBlocks(t);
+                        obj = createSelectScreen(game);
+                        linkObjects(game->x8, obj);
+                        linkObjects(game->xC, obj);
+                        runHighScoreEntry(obj);
+                        freeObjectBlocks(obj);
                     }
-                    ret = 0;
+                    keepLooping = 0;
                 }
-                releaseActorResources(sc);
+                releaseActorResources(screen);
                 break;
             case 1:
-                sc = func_8000B2C0(g);
-                func_8000BF54(sc);
-                k = g->x82;
+                screen = allocStatusScreen(game);
+                runTwoPlayerSession(screen);
+                player = game->x82;
                 if (D_800F6F7C != 0) {
-                    t = func_80055230(g);
-                    func_800553E4(t);
-                    func_800552EC(t);
-                    ret = 1;
+                    obj = createSpritePairObject(game);
+                    runSpritePairObject(obj);
+                    destroySpritePairObject(obj);
+                    keepLooping = 1;
                     D_800EE260 = state;
-                    D_800F619C[k] = *(s32 *)((s32)g + (k << 2) + 0x9C);
+                    D_800F619C[player] = *(s32 *)((s32)game + (player << 2) + 0x9C);
                     state = 2;
-                    D_800F14AC = sc->x6C - 1;
-                    D_800EE25E = g->u.s.x9E;
-                    g->u.s.x9C = state;
+                    D_800F14AC = screen->x6C - 1;
+                    D_800EE25E = game->u.s.x9E;
+                    game->u.s.x9C = state;
                 } else {
-                    g->u.s.xA0[k & 1] = D_800F61A0[k & 1];
-                    if (sc->x28->x2A & 0x4000) {
+                    game->u.s.xA0[player & 1] = D_800F61A0[player & 1];
+                    if (screen->x28->x2A & 0x4000) {
                         quit = 1;
                     } else {
-                        t = func_80039DF0(g);
-                        linkObjects(g->x8, t);
-                        linkObjects(g->xC, t);
-                        insertHighScores(t);
-                        destroyHighScoreScene(t);
+                        obj = allocResultScreenObjects(game);
+                        linkObjects(game->x8, obj);
+                        linkObjects(game->xC, obj);
+                        insertHighScores(obj);
+                        destroyHighScoreScene(obj);
                     }
-                    ret = 0;
+                    keepLooping = 0;
                 }
-                freeSceneResources(sc);
-                if (g->u.s.x9E > 0) {
-                    g->x85A = (g->x85A < g->xA8) ? g->xA8 : g->x85A;
-                    g->x85A = (g->x85A < g->xAA) ? g->xAA : g->x85A;
+                freeSceneResources(screen);
+                if (game->u.s.x9E > 0) {
+                    game->x85A = (game->x85A < game->xA8) ? game->xA8 : game->x85A;
+                    game->x85A = (game->x85A < game->xAA) ? game->xAA : game->x85A;
                 }
                 break;
             case 2:
-                t = func_80007E20(g);
-                func_80008A70(t);
+                obj = createScoreScreen(game);
+                runSelectAndPlayRounds(obj);
                 if (D_800F6F7C != 0) {
                     state = D_800EE260;
-                    g->x82 = D_800EE2C0;
-                    g->u.s.x9E = D_800EE25E;
-                    g->u.s.x9C = state;
-                    ret = 1;
+                    game->x82 = D_800EE2C0;
+                    game->u.s.x9E = D_800EE25E;
+                    game->u.s.x9C = state;
+                    keepLooping = 1;
                     D_800F6F7C = 0;
-                    if (t->x28->x2A & 0x4000) {
+                    if (obj->x28->x2A & 0x4000) {
                         quit = 1;
-                        ret = 0;
+                        keepLooping = 0;
                     }
                 } else {
-                    if (t->x28->x2A & 0x4000) {
+                    if (obj->x28->x2A & 0x4000) {
                         quit = 1;
                     }
-                    ret = 0;
+                    keepLooping = 0;
                 }
-                freeScreenState(t);
+                freeScreenState(obj);
                 break;
             case 3:
-                g->u.s.x9E = 1;
-                sc = func_8000ECA0(g);
-                runGameSession(sc);
+                game->u.s.x9E = 1;
+                screen = createBonusResultScreen(game);
+                runGameSession(screen);
                 if (D_800F6F7C != 0) {
                     if (D_800F6F7C == 1) {
-                        ret = 1;
+                        keepLooping = 1;
                         state = 4;
-                        g->u.s.x9C = state;
+                        game->u.s.x9C = state;
                         D_800F6F7C = 0;
-                        D_800AF1C8 = 0;
+                        saveWriteDone = 0;
                         do {
-                        n = 0;
-                        for (i = n; i < 2; i++) {
-                            if (D_800AF1C6 == 1) {
+                        unavailableSlots = 0;
+                        for (slotIdx = unavailableSlots; slotIdx < 2; slotIdx++) {
+                            if (pakRepairStatus == 1) {
                                 runStringScreen(D_800EE134, 0x12, -1);
                             }
-                            if (D_800AF1C6 == -1) {
+                            if (pakRepairStatus == -1) {
                                 runStringScreen(D_800EE134, 0x13, -1);
                             }
-                            r = writeSaveSlot(g, i);
-                            if (r != -2) {
-                                if (r > -1) {
-                                    i = 2;
-                                } else if (runStringScreen(D_800EE134, -r, -1) > 0) {
-                                    i = -1;
+                            saveResult = writeSaveSlot(game, slotIdx);
+                            if (saveResult != -2) {
+                                if (saveResult > -1) {
+                                    slotIdx = 2;
+                                } else if (runStringScreen(D_800EE134, -saveResult, -1) > 0) {
+                                    slotIdx = -1;
                                 } else {
-                                    i = 2;
+                                    slotIdx = 2;
                                 }
                             } else {
-                                n++;
+                                unavailableSlots++;
                             }
                         }
-                        } while (n == 2 && pakReady != 0 && runStringScreen(D_800EE134, 0x11, -1) == 0);
-                        if (D_800AF1C8 != 0 && pakFormatPending != 0 && pakReady != 0) {
+                        } while (unavailableSlots == 2 && pakReady != 0 && runStringScreen(D_800EE134, 0x11, -1) == 0);
+                        if (saveWriteDone != 0 && pakFormatPending != 0 && pakReady != 0) {
                             runStringScreen(D_800EE134, 0x10, -1);
                         }
-                        func_80062CF4();
+                        clearPakFormatPending();
                     } else {
-                        ret = 1;
+                        keepLooping = 1;
                         state = 3;
-                        g->u.s.x9C = state;
+                        game->u.s.x9C = state;
                         D_800F6F7C = 0;
                     }
                 } else {
-                    if (sc->x28->x2A & 0x4000) {
+                    if (screen->x28->x2A & 0x4000) {
                         quit = 1;
                     }
-                    ret = 0;
+                    keepLooping = 0;
                 }
-                destroyGameObjects(sc);
+                destroyGameObjects(screen);
                 break;
             case 4:
-                g->u.s.x9E = 1;
-                t = func_80011D90(g);
-                func_80012988(t);
-                if (t->x28->x2A & 0x4000) {
+                game->u.s.x9E = 1;
+                obj = allocResultObject(game);
+                runPlayRounds(obj);
+                if (obj->x28->x2A & 0x4000) {
                     quit = 1;
                 }
-                freeScreenStateAlt(t);
-                ret = 0;
+                freeScreenStateAlt(obj);
+                keepLooping = 0;
                 break;
         }
-    } while (ret);
+    } while (keepLooping);
     if (!quit) {
-        runSceneUntilDone(h);
+        runSceneUntilDone(hud);
     }
-    func_8001570C(h);
+    freeObjectBlocksAndLinks(hud);
 }
 

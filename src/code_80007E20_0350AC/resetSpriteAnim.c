@@ -9,9 +9,9 @@
 /* identical to func_80052E44 in Fighting Force (matched), with its names changed by decompdecomp */
 /* identical to func_80083E64 in W.G. 3DHOCKEY98 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80034518();
+s32 setSpriteAnimFrameWithData();
 
-void resetSpriteAnim(s32 arg0) {
-    func_80034518(arg0, 0);
+/* Restarts a sprite's animation at frame 0. */ void resetSpriteAnim(s32 sprite) {
+    setSpriteAnimFrameWithData(sprite, 0);
 }
 

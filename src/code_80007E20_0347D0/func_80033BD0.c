@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initCharLabelObject(s32, s32, s16);               /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80033BD0(s32 arg0, s16 arg1) {
-    s32 temp_v0;
+/* Allocates a 0x50-byte object and sets it up as a one-character text label. */ s32 func_80033BD0(s32 ch, s16 styleIndex) {
+    s32 label;
 
-    temp_v0 = allocGameMemory(0x50);
-    initCharLabelObject(temp_v0, arg0, arg1);
-    return temp_v0;
+    label = allocGameMemory(0x50);
+    initCharLabelObject(label, ch, styleIndex);
+    return label;
 }
 

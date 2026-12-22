@@ -45,7 +45,7 @@
 /* identical to func_80037720 in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80052630 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80074160(s32 arg0) {
-    *(volatile s32 *)0xA4040010 = arg0;
+/* Writes a command word to the RSP status register at 0xA4040010 (run, halt, or clear flags). */ void func_80074160(s32 status) {
+    *(volatile s32 *)0xA4040010 = status;
 }
 

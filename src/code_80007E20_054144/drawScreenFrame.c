@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016594(s32, void *);                 /* extern */
+M2C_UNK drawSceneLayers(s32, void *);                 /* extern */
 M2C_UNK drawGameScreen(s32);                         /* extern */
 M2C_UNK drawTextString(void *, s32, s32);            /* extern */
 M2C_UNK wrapAnimCounters(s32, s32, s32);               /* extern */
@@ -30,7 +30,7 @@ M2C_UNK wrapAnimCounters(s32, s32, s32);               /* extern */
     frame = M2C_FIELD(anim, s32 *, 0x2C);
     frameData = M2C_FIELD(((frame * 4) + anim), s32 *, 0x1C);
     drawGameScreen(M2C_FIELD(screen, s32 *, 0x2C));
-    func_80016594(M2C_FIELD(screen, s32 *, 0x34), anim);
+    drawSceneLayers(M2C_FIELD(screen, s32 *, 0x34), anim);
     wrapAnimCounters(M2C_FIELD(screen, s32 *, 0x3C), frameData, frame);
     if (M2C_FIELD(screen, s32 *, 4) & 0x20) {
         drawTextString(M2C_FIELD(screen, M2C_UNK **, 0x40), frameData, frame);

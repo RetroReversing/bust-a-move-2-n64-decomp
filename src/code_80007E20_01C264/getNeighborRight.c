@@ -2,12 +2,12 @@
 #line 1 "func.c"
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 typedef struct { s32 a; s32 b; } Cell;
-s32 getNeighborRight(void *arg0, s16 *arg1) {
-    s32 w = F(u8, arg0, 0xF4);
-    s32 x = arg1[0];
-    if (x == w - 1) {
+/* Returns the entry right of pos (col, row) in the grid, or 0 at the right edge. */ s32 getNeighborRight(void *grid, s16 *pos) {
+    s32 gridWidth = F(u8, grid, 0xF4);
+    s32 col = pos[0];
+    if (col == gridWidth - 1) {
         return 0;
     }
-    return (F(Cell *, arg0, 0xC0) + x)[arg1[1] * w + 1].a;
+    return (F(Cell *, grid, 0xC0) + col)[pos[1] * gridWidth + 1].a;
 }
 

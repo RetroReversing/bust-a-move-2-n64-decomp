@@ -16,17 +16,17 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK advanceSpriteAnim(s32);                         /* extern */
 M2C_UNK updateSaveMenu(s32, M2C_UNK);                /* extern */
-extern s16 D_8007F4C4;
+extern s16 lastPadCount;
 extern u16 connectedPadCount;
 
-void func_8003C6E8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
-    if (M2C_FIELD(arg0, s16 *, 0x4C) != 0) {
-        advanceSpriteAnim(M2C_FIELD(arg0, s32 *, 0x34));
+/* Per-frame update for the save menu: advances its sprite animation while active, and refreshes the menu when a controller is first detected. */ void func_8003C6E8(void *menu) {
+    M2C_FIELD(menu, s32 *, 4) = (s32) (M2C_FIELD(menu, s32 *, 4) + 1);
+    if (M2C_FIELD(menu, s16 *, 0x4C) != 0) {
+        advanceSpriteAnim(M2C_FIELD(menu, s32 *, 0x34));
     }
-    if ((D_8007F4C4 == 0) && (connectedPadCount != 0)) {
-        updateSaveMenu(M2C_FIELD(arg0, s32 *, 0x18), 1);
+    if ((lastPadCount == 0) && (connectedPadCount != 0)) {
+        updateSaveMenu(M2C_FIELD(menu, s32 *, 0x18), 1);
     }
-    D_8007F4C4 = (s16) connectedPadCount;
+    lastPadCount = (s16) connectedPadCount;
 }
 

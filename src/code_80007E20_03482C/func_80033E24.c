@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK drawTextString(s32, s32, s32);               /* extern */
 
-void func_80033E24(void *arg0, void *arg1) {
-    s32 temp_a2;
+/* Draws obj's text label, using the table entry for the current index, unless obj's flag at +0x4A is set. */ void func_80033E24(void *obj, void *table) {
+    s32 index;
 
-    if (M2C_FIELD(arg0, s16 *, 0x4A) == 0) {
-        temp_a2 = M2C_FIELD(arg1, s32 *, 0x2C);
-        drawTextString(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(((temp_a2 * 4) + arg1), s32 *, 0x1C), temp_a2);
+    if (M2C_FIELD(obj, s16 *, 0x4A) == 0) {
+        index = M2C_FIELD(table, s32 *, 0x2C);
+        drawTextString(M2C_FIELD(obj, s32 *, 0x44), M2C_FIELD(((index * 4) + table), s32 *, 0x1C), index);
     }
 }
 

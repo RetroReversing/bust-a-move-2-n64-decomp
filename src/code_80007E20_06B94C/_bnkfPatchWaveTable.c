@@ -1,8 +1,21 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* identical to _bnkfPatchWaveTable in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _bnkfPatchWaveTable in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _bnkfPatchWaveTable in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-typedef struct { u32 base; s32 len; u8 type,flags; u16 pad; u32 loop,book; } PR_WaveTable;
-void _bnkfPatchWaveTable(PR_WaveTable *p,u32 bank,u32 wave) { if(!p->flags) { p->flags=1; p->base+=wave; if(p->type==0) { p->book+=bank; if(p->loop) p->loop+=bank; } else if(p->type==1) { if(p->loop) p->loop+=bank; } } }
+typedef struct { u32 baseAddr; s32 length; u8 type, patched; u16 pad; u32 loopAddr, bookAddr; } WaveTable;
 
+/* Relocates one wave table entry by the bank and wave offsets. Runs once per entry; the patched flag marks it done. */
+void _bnkfPatchWaveTable(WaveTable *table, u32 bank, u32 wave) {
+    if (!table->patched) {
+        table->patched = 1;
+        table->baseAddr += wave;
+        if (table->type == 0) {
+            table->bookAddr += bank;
+            if (table->loopAddr) {
+                table->loopAddr += bank;
+            }
+        } else if (table->type == 1) {
+            if (table->loopAddr) {
+                table->loopAddr += bank;
+            }
+        }
+    }
+}

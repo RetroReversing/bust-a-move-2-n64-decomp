@@ -9,32 +9,32 @@ typedef struct Node {
 
 extern Node *drawList;
 
-void func_8005CDCC(Node *arg0) {
+/* Inserts a node into drawList, keeping the list sorted by priority, highest first. */
+void func_8005CDCC(Node *node) {
     Node *cur = drawList;
     Node *prev = NULL;
 
     if (cur == NULL) {
-        drawList = arg0;
+        drawList = node;
         return;
     }
-    if (arg0->pri >= cur->pri) {
-        arg0->next = cur;
-        drawList = arg0;
+    if (node->pri >= cur->pri) {
+        node->next = cur;
+        drawList = node;
         return;
     }
     do {
-        if (arg0->pri >= cur->pri) {
+        if (node->pri >= cur->pri) {
             if (prev != NULL) {
-                prev->next = arg0;
+                prev->next = node;
             }
-            arg0->next = cur;
+            node->next = cur;
             return;
         }
         prev = cur;
         cur = cur->next;
     } while (cur != NULL);
     if (prev != NULL) {
-        prev->next = arg0;
+        prev->next = node;
     }
 }
-

@@ -17,9 +17,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK freeGameMemory(s32);                         /* extern */
 M2C_UNK freeGameBlock(void *);                      /* extern */
 
-void func_80066D7C(void *arg0) {
-    freeGameMemory(M2C_FIELD(arg0, s32 *, 0x10));
-    freeGameMemory(M2C_FIELD(arg0, s32 *, 0xC));
-    freeGameBlock(arg0);
+/**
+ * Rename arg0 to obj; document the frees
+ */
+void func_80066D7C(void *obj) {
+    freeGameMemory(M2C_FIELD(obj, s32 *, 0x10));
+    freeGameMemory(M2C_FIELD(obj, s32 *, 0xC));
+    freeGameBlock(obj);
 }
 

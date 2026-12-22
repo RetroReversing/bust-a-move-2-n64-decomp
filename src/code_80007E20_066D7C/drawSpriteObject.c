@@ -19,6 +19,6 @@ extern f32 m2c_fbits;
 #endif
 
 void queueSprite(s32, s32, s32); /* matched callee */
-void drawSpriteObject(void *arg0, s32 arg1) {
-    queueSprite((s32) (arg0 + 4), arg1, (s32) M2C_FIELD(arg0, u16 *, 0x28));
+/* Queues one sprite from obj's sprite block (+4) at the priority stored at +0x28 */ void drawSpriteObject(void *obj, s32 arg1) {
+    queueSprite((s32) (obj + 4), arg1, (s32) M2C_FIELD(obj, u16 *, 0x28));
 }

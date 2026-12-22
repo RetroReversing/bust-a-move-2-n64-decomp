@@ -16,18 +16,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void _memset(s8 *arg0, s8 arg1, s32 arg2) {
-    s32 var_a2;
-    s8 *var_a0;
+/* Sets count bytes starting at dest to value. */ void _memset(s8 *dest, s8 value, s32 count) {
+    s32 remaining;
+    s8 *cursor;
 
-    var_a0 = arg0;
-    var_a2 = arg2;
-    if (var_a2 != 0) {
+    cursor = dest;
+    remaining = count;
+    if (remaining != 0) {
         do {
-            *var_a0 = arg1;
-            var_a2 -= 1;
-            var_a0 += 1;
-        } while (var_a2 != 0);
+            *cursor = value;
+            remaining -= 1;
+            cursor += 1;
+        } while (remaining != 0);
     }
 }
 

@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initTreasureEffect(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_800473C0(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a treasure effect object and initializes it with the given id and state. */ s32 func_800473C0(s32 id, M2C_UNK state) {
+    s32 effect;
 
-    temp_v0 = allocGameMemory(0xCC);
-    initTreasureEffect(temp_v0, arg0, arg1);
-    return temp_v0;
+    effect = allocGameMemory(0xCC);
+    initTreasureEffect(effect, id, state);
+    return effect;
 }
 

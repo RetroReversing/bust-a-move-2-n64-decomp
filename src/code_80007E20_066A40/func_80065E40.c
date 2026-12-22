@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#include "decompdecomp_sync_ac1293315f4c6f18b4d4.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,10 +16,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK cdStreamTick();                            /* extern */
 
-void func_80065E40(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0;
-    if (arg1 != 0) {
+/* Clears the stream's buffer pointer and busy flag. If advance is set, also runs one cdStreamTick step. */
+void func_80065E40(CdStream *stream, s32 advance) {
+    stream->buffer = 0;
+    stream->busy = 0;
+    if (advance != 0) {
         cdStreamTick();
     }
 }

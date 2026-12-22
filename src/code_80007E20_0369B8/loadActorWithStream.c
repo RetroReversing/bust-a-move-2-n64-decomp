@@ -7,12 +7,12 @@ typedef struct {
 } Actor;
 s32 initSpriteObject();
 s32 setActorAnimIndex();
-s32 func_80052CE4();
-s32 func_80065E00();
+s32 releaseHandleStub();
+s32 freeGameBlockWithPayload();
 s32 cdStreamTick();
 s32 cdStreamOpen();
 s32 cdStreamApply();
-s32 func_80067770();
+s32 allocMenuScaleObject();
 s32 cdStreamUpdate();
 extern s16 actorStartX[];
 extern s32 actorAnimTable[];
@@ -34,16 +34,16 @@ void loadActorWithStream(Actor *actor, s32 animIndex, s32 applyFlags) {
     actor->unk28 = actorStartX[animIndex];
     actor->unk2A = -15;
     setActorAnimIndex(actor, 1);
-    actor->unk40 = func_80067770(actorLoadData + 0x468, actorLoadData + 0x4E0);
+    actor->unk40 = allocMenuScaleObject(actorLoadData + 0x468, actorLoadData + 0x4E0);
     while (cdStreamUpdate(actor->unk40, actorLoadData + 0x468, actorLoadData + 0x4E0) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     actor->unk44 = animIndex;
     streamHandle = cdStreamOpen(actorLoadData - 0x9A8);
     while (cdStreamTick(streamHandle, streamFileInfo) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(streamHandle);
-    func_80065E00(streamHandle);
+    freeGameBlockWithPayload(streamHandle);
 }
 

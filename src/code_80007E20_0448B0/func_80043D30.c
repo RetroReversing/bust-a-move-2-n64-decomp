@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800192C4();                                /* extern */
-M2C_UNK func_80043D84(s32, s32, M2C_UNK);           /* extern */
+s32 allocSpriteSlot();                                /* extern */
+M2C_UNK initBallObject(s32, s32, M2C_UNK);           /* extern */
 
-s32 func_80043D30(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a sprite slot for a ball and initializes the ball at the given position. */ s32 func_80043D30(s32 x, M2C_UNK y) {
+    s32 ball;
 
-    temp_v0 = func_800192C4();
-    func_80043D84(temp_v0, arg0, arg1);
-    return temp_v0;
+    ball = allocSpriteSlot();
+    initBallObject(ball, x, y);
+    return ball;
 }
 

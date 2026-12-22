@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK osPiStartDma(M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, M2C_UNK *); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK sStreamDmaQueue;
-extern M2C_UNK D_800EF364;
+extern M2C_UNK sStreamDmaMsg;
 extern M2C_UNK sStreamPiHandle;
 
-void func_80063460(s32 arg0, s32 arg1, s32 arg2) {
-    osPiStartDma(&sStreamPiHandle, 0, 0, arg0, arg1, arg2, &sStreamDmaQueue);
-    osRecvMesg(&sStreamDmaQueue, &D_800EF364, 1);
+/* Starts a cartridge DMA on the stream PI handle into RAM, then blocks until the transfer's message arrives on the stream queue. */ void func_80063460(s32 romAddr, s32 ramAddr, s32 size) {
+    osPiStartDma(&sStreamPiHandle, 0, 0, romAddr, ramAddr, size, &sStreamDmaQueue);
+    osRecvMesg(&sStreamDmaQueue, &sStreamDmaMsg, 1);
 }
 

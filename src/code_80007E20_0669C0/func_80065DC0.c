@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK freeGameMemory(s32);                         /* extern */
-extern s32 D_800B01F0;
-extern s32 D_800B01F4;
+extern s32 linkPoolPtr;
+extern s32 linkPoolSize;
 
-void func_80065DC0(void) {
-    if (D_800B01F0 != 0) {
-        freeGameMemory(D_800B01F0);
-        D_800B01F0 = 0;
-        D_800B01F4 = 0;
+/* Frees the link pool buffer, if one is allocated, and clears its pointer and size. */ void func_80065DC0(void) {
+    if (linkPoolPtr != 0) {
+        freeGameMemory(linkPoolPtr);
+        linkPoolPtr = 0;
+        linkPoolSize = 0;
     }
 }
 

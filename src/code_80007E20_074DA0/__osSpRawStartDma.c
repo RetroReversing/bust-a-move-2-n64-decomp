@@ -6,7 +6,7 @@
 /* identical to func_80095990 in V-RALLY (matched), with its names changed by decompdecomp */
 s32 osVirtualToPhysical();
 s32 osAssert();
-s32 func_80074140();
+s32 __osSpGetStatus();
 extern char D_80003870[];
 extern char D_80003874[];
 
@@ -22,7 +22,7 @@ s32 __osSpRawStartDma(s32 direction, s32 memAddr, s32 dramAddr, s32 length) {
     if (length & 7) {
         osAssert(D_80003870, D_80003874, 0x3C);
     }
-    if (func_80074140() != 0) {
+    if (__osSpGetStatus() != 0) {
         return -1;
     }
     *(vs32 *)0xA4040000 = memAddr;

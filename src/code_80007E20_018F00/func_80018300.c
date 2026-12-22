@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80018300(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s16 *, 0x42) = -5;
-    M2C_FIELD(arg0, s16 *, 0x34) = 0;
-    M2C_FIELD(arg0, s16 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s16 *, 0x6E) = 0;
-    M2C_FIELD(arg0, s16 *, 0x66) = 0;
-    M2C_FIELD(arg0, s16 *, 0x64) = 0;
-    M2C_FIELD(arg0, s16 *, 0x62) = 0;
-    M2C_FIELD(arg0, s16 *, 0x60) = 0;
-    M2C_FIELD(arg0, s16 *, 0x5A) = 0;
-    M2C_FIELD(arg0, s16 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s16 *, 0x46) = 0;
-    M2C_FIELD(arg0, s16 *, 0x44) = 0;
-    M2C_FIELD(arg0, s16 *, 0x6C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 4) = 0;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s16 *, 0x28) = 1;
-    M2C_FIELD(arg0, s32 *, 0x7C) = arg3;
+/* Zeroes an object's base fields, stores param and extraParam, and sets defaults on the sub-object at 0x18. */ void func_80018300(void *obj, s32 arg1, s32 param, s32 extraParam) {
+    M2C_FIELD(obj, s16 *, 0x42) = -5;
+    M2C_FIELD(obj, s16 *, 0x34) = 0;
+    M2C_FIELD(obj, s16 *, 0x40) = 0;
+    M2C_FIELD(obj, s32 *, 0x68) = 0;
+    M2C_FIELD(obj, s32 *, 0x70) = 0;
+    M2C_FIELD(obj, s16 *, 0x6E) = 0;
+    M2C_FIELD(obj, s16 *, 0x66) = 0;
+    M2C_FIELD(obj, s16 *, 0x64) = 0;
+    M2C_FIELD(obj, s16 *, 0x62) = 0;
+    M2C_FIELD(obj, s16 *, 0x60) = 0;
+    M2C_FIELD(obj, s16 *, 0x5A) = 0;
+    M2C_FIELD(obj, s16 *, 0x58) = 0;
+    M2C_FIELD(obj, s32 *, 0x4C) = 0;
+    M2C_FIELD(obj, s32 *, 0x48) = 0;
+    M2C_FIELD(obj, s16 *, 0x46) = 0;
+    M2C_FIELD(obj, s16 *, 0x44) = 0;
+    M2C_FIELD(obj, s16 *, 0x6C) = 1;
+    M2C_FIELD(obj, s32 *, 0x1C) = param;
+    M2C_FIELD(obj, s32 *, 0x74) = 0;
+    M2C_FIELD(obj, s32 *, 0x78) = 0;
+    M2C_FIELD(M2C_FIELD(obj, void **, 0x18), s32 *, 4) = 0;
+    M2C_FIELD(M2C_FIELD(obj, void **, 0x18), s16 *, 0x28) = 1;
+    M2C_FIELD(obj, s32 *, 0x7C) = extraParam;
 }
 

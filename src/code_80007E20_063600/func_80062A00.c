@@ -1,16 +1,17 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
 s32 osPfsRepairId();
-extern s16 D_800AF1C6;
+extern s16 pakRepairStatus;
 extern char pakHandles[];
 
-void func_80062A00(s32 arg0) {
+/* Repairs the controller pak in slot 'slot' and sets pakRepairStatus to 1 on success or -1 on failure. */
+void func_80062A00(s32 slot) {
     s32 r;
-    r = osPfsRepairId((arg0 * 0x68) + pakHandles);
+    r = osPfsRepairId((slot * 0x68) + pakHandles);
     if (r == 0) {
-        D_800AF1C6 = 1;
+        pakRepairStatus = 1;
     } else {
-        D_800AF1C6 = -1;
+        pakRepairStatus = -1;
     }
 }
 

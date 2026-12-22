@@ -17,11 +17,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSpriteActor(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 createSpriteChild(s32 arg0) {
-    s32 temp_v0;
+/**
+ * Name parent argument and child local; add comment.
+ */
+s32 createSpriteChild(s32 parent) {
+    s32 child;
 
-    temp_v0 = allocGameMemory(0x40);
-    initSpriteActor(temp_v0, arg0);
-    return temp_v0;
+    child = allocGameMemory(0x40);
+    initSpriteActor(child, parent);
+    return child;
 }
 

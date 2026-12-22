@@ -1143,9 +1143,10 @@
       "name": "code_80007E20_018538/func_80017E00",
       "target_path": "build/asm/nonmatchings/code_80007E20_018538/func_80017E00.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80007E20_018538/func_80017E00.c"
+      },
+      "base_path": "build/src/code_80007E20_018538/func_80017E00.o"
     },
     {
       "name": "code_80007E20_018A48/setupMenuPanel",
@@ -6696,9 +6697,10 @@
       "name": "code_80007E20_045778/func_80044DF0",
       "target_path": "build/asm/nonmatchings/code_80007E20_045778/func_80044DF0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80007E20_045778/func_80044DF0.c"
+      },
+      "base_path": "build/src/code_80007E20_045778/func_80044DF0.o"
     },
     {
       "name": "code_80007E20_045A38/func_80044E38",
@@ -7622,9 +7624,10 @@
       "name": "code_80007E20_04AD18/func_8004A430",
       "target_path": "build/asm/nonmatchings/code_80007E20_04AD18/func_8004A430.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80007E20_04AD18/func_8004A430.c"
+      },
+      "base_path": "build/src/code_80007E20_04AD18/func_8004A430.o"
     },
     {
       "name": "code_80007E20_04B078/initKingActor",
@@ -8066,9 +8069,10 @@
       "name": "code_80007E20_04D688/func_8004CCE0",
       "target_path": "build/asm/nonmatchings/code_80007E20_04D688/func_8004CCE0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80007E20_04D688/func_8004CCE0.c"
+      },
+      "base_path": "build/src/code_80007E20_04D688/func_8004CCE0.o"
     },
     {
       "name": "code_80007E20_04D928/func_8004CD28",
@@ -9021,9 +9025,10 @@
       "name": "code_80007E20_053E4C/func_80053300",
       "target_path": "build/asm/nonmatchings/code_80007E20_053E4C/func_80053300.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80007E20_053E4C/func_80053300.c"
+      },
+      "base_path": "build/src/code_80007E20_053E4C/func_80053300.o"
     },
     {
       "name": "code_80007E20_053F48/initDemoScreen",

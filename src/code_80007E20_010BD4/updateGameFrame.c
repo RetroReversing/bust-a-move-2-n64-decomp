@@ -111,17 +111,17 @@ typedef struct {
     s16 x120;
 } ObjA;
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern s16 D_8007C958[];
 s32 nextRandom(void);
-void func_80034518(ChrA *, s32);
-void func_800344EC(ChrA *, void *);
+void setSpriteAnimFrameWithData(ChrA *, s32);
+void tickSpriteAnim(ChrA *, void *);
 void insertHighScore(ObjA *, s32);
 void initGameState(BrdA *);
 void func_80015ED0(ActA *, void *);
 void playAudioCue(s32, s32, s32);
-void *func_80055510(GmA *);
-void func_8005558C(void *);
+void *createVtableObject(GmA *);
+void runChildObjectMethods(void *);
 void func_80065B80(void *);
 
 /* Per-frame update for the play session: runs the board, handles the round-end states (restart or next round), and ticks the sprites and timers. */ void updateGameFrame(ObjA *scene, void *ctx) {
@@ -130,15 +130,15 @@ void func_80065B80(void *);
     s32 n;
     void *msg;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         scene->x4++;
         if (scene->xE8->x34 == 0) {
-            func_80034518(scene->xE8, nextRandom() % 6);
+            setSpriteAnimFrameWithData(scene->xE8, nextRandom() % 6);
         }
-        func_800344EC(scene->xE8, ctx);
+        tickSpriteAnim(scene->xE8, ctx);
     }
     scene->x28->vt->f14(scene->x28, ctx);
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         if (!(scene->x28->x20->x48 & 0x20) && scene->x28->xEE == 0) {
             scene->xF4 += (scene->xF4 <= 0x57E3E);
         }
@@ -155,7 +155,7 @@ void func_80065B80(void *);
             scene->x28->xEE = 2;
             scene->xD4++;
             scene->xDC->x2C = ++scene->xD8;
-            func_80034518(scene->xE8, 6);
+            setSpriteAnimFrameWithData(scene->xE8, 6);
             scene->x28->x20->x90->vt->f24(scene->x28->x20->x90, 8);
         }
         if (scene->x28->xEE == 7) {
@@ -203,7 +203,7 @@ void func_80065B80(void *);
             scene->x20 = 0xFFFF;
             scene->x28->x20->x78 = nextRandom();
             scene->x28->x94 = nextRandom();
-            func_80034518(scene->xE8, 0);
+            setSpriteAnimFrameWithData(scene->xE8, 0);
             if (scene->x18->x9E == 0) {
                 scene->x30->x74->x54 = 1;
             }
@@ -220,8 +220,8 @@ void func_80065B80(void *);
         scene->x38->vt->f14(scene->x38, ctx);
     } else if (scene->x18->xAC != -1) {
         if (--scene->xF2 == 0) {
-            msg = func_80055510(scene->x18);
-            func_8005558C(msg);
+            msg = createVtableObject(scene->x18);
+            runChildObjectMethods(msg);
             func_80065B80(msg);
         }
     }

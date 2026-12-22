@@ -22,7 +22,7 @@ extern f32 m2c_fbits;
 M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK freeSpriteObject(s32);                         /* extern */
 
-void func_80033CF4(void *arg0) {
-    freeSpriteObject(M2C_FIELD(arg0, s32 *, 0x44));
-    destroyObject(arg0);
+/* Frees the sprite attached at offset 0x44 of the object, then destroys the object. */ void func_80033CF4(void *object) {
+    freeSpriteObject(M2C_FIELD(object, s32 *, 0x44));
+    destroyObject(object);
 }

@@ -71,15 +71,17 @@ s32 func_8005ACE8(void);
 s32 nextRandom(void);
 Sp *createSpriteFromDesc(Spr *);
 
-void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
+/* Sets up the stage clear screen object: sprites for the panels and round labels,
+   the indexed icon, the text and number labels, and a random seed for its animation. */
+void func_8001C18C(Obj *obj, s32 streamArg, s16 roundNumber) {
     Spr spr;
-    Names names = D_80000968;
-    s32 i;
+    Names labelNames = D_80000968;
+    s32 idx;
 
-    initCdStreamObject(o, arg1);
-    o->vt = D_8007D7FC;
-    o->xF0 = 0;
-    o->x1DC = arg2;
+    initCdStreamObject(obj, streamArg);
+    obj->vt = D_8007D7FC;
+    obj->xF0 = 0;
+    obj->x1DC = roundNumber;
     spr.x = 0xFF60;
     spr.y = 0xFF88;
     spr.w = 0x100;
@@ -95,8 +97,8 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 6;
-    o->x98 = createSpriteFromDesc(&spr);
-    o->x98->x4 = 0x45000040;
+    obj->x98 = createSpriteFromDesc(&spr);
+    obj->x98->x4 = 0x45000040;
 
     spr.x = 0x60;
     spr.y = 0xFF88;
@@ -113,8 +115,8 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 6;
-    o->xA0 = createSpriteFromDesc(&spr);
-    o->xA0->x4 = 0x45000040;
+    obj->xA0 = createSpriteFromDesc(&spr);
+    obj->xA0->x4 = 0x45000040;
 
     spr.x = 0xFF60;
     spr.y = 0xFF88;
@@ -131,8 +133,8 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 6;
-    o->x9C = createSpriteFromDesc(&spr);
-    o->x9C->x4 = 0x45000040;
+    obj->x9C = createSpriteFromDesc(&spr);
+    obj->x9C->x4 = 0x45000040;
 
     spr.x = 0x60;
     spr.y = 0xFF88;
@@ -149,8 +151,8 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 6;
-    o->xA4 = createSpriteFromDesc(&spr);
-    o->xA4->x4 = 0x45000040;
+    obj->xA4 = createSpriteFromDesc(&spr);
+    obj->xA4->x4 = 0x45000040;
 
     spr.x = 0xFF60;
     spr.y = 0xFF90;
@@ -167,8 +169,8 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 5;
-    o->xA8 = createSpriteFromDesc(&spr);
-    o->xA8->x4 = 0x04000040;
+    obj->xA8 = createSpriteFromDesc(&spr);
+    obj->xA8->x4 = 0x04000040;
 
     spr.x = 0xFF60;
     spr.y = 0xFF90;
@@ -182,8 +184,8 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 5;
-    o->xAC = createSpriteFromDesc(&spr);
-    o->xAC->x4 = 0x04000040;
+    obj->xAC = createSpriteFromDesc(&spr);
+    obj->xAC->x4 = 0x04000040;
 
     spr.x = 0;
     spr.y = 0xFF90;
@@ -200,8 +202,8 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 5;
-    o->xB0 = createSpriteFromDesc(&spr);
-    o->xB0->x4 = 0x04000040;
+    obj->xB0 = createSpriteFromDesc(&spr);
+    obj->xB0->x4 = 0x04000040;
 
     spr.x = 0;
     spr.y = 0xFF90;
@@ -215,8 +217,8 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 5;
-    o->xB4 = createSpriteFromDesc(&spr);
-    o->xB4->x4 = 0x04000040;
+    obj->xB4 = createSpriteFromDesc(&spr);
+    obj->xB4->x4 = 0x04000040;
 
     spr.x = 0xFFC0;
     spr.y = 0x47;
@@ -233,7 +235,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 4;
-    o->xB8 = createSpriteFromDesc(&spr);
+    obj->xB8 = createSpriteFromDesc(&spr);
 
     spr.x = 0xFFF8;
     spr.y = 0x47;
@@ -250,7 +252,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 4;
-    o->xBC = createSpriteFromDesc(&spr);
+    obj->xBC = createSpriteFromDesc(&spr);
 
     spr.x = 0;
     spr.y = 0;
@@ -267,7 +269,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 1;
-    o->xCC = createSpriteFromDesc(&spr);
+    obj->xCC = createSpriteFromDesc(&spr);
 
     spr.x = 0;
     spr.y = 0;
@@ -284,7 +286,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 1;
-    o->xD0 = createSpriteFromDesc(&spr);
+    obj->xD0 = createSpriteFromDesc(&spr);
 
     spr.x = 0;
     spr.y = 0;
@@ -301,7 +303,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 1;
-    o->xD4 = createSpriteFromDesc(&spr);
+    obj->xD4 = createSpriteFromDesc(&spr);
 
     spr.x = 0;
     spr.y = 0;
@@ -318,7 +320,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 1;
-    o->xD8 = createSpriteFromDesc(&spr);
+    obj->xD8 = createSpriteFromDesc(&spr);
 
     spr.x = 0;
     spr.y = 0;
@@ -335,7 +337,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 1;
-    o->xDC = createSpriteFromDesc(&spr);
+    obj->xDC = createSpriteFromDesc(&spr);
 
     spr.x = 0;
     spr.y = 0;
@@ -352,7 +354,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 1;
-    o->xE0 = createSpriteFromDesc(&spr);
+    obj->xE0 = createSpriteFromDesc(&spr);
 
     spr.x = 0xFFC0;
     spr.y = 0xFFA8;
@@ -369,7 +371,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 4;
-    o->x1E0[0] = createSpriteFromDesc(&spr);
+    obj->x1E0[0] = createSpriteFromDesc(&spr);
 
     spr.x = 0xFF70;
     spr.y = 0xFFA8;
@@ -386,7 +388,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 4;
-    o->x1E0[1] = createSpriteFromDesc(&spr);
+    obj->x1E0[1] = createSpriteFromDesc(&spr);
 
     spr.x = 0x88;
     spr.y = 0xFFA8;
@@ -403,7 +405,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 4;
-    o->x1E0[2] = createSpriteFromDesc(&spr);
+    obj->x1E0[2] = createSpriteFromDesc(&spr);
 
     spr.x = 0;
     spr.y = 0xFFA8;
@@ -420,7 +422,7 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 4;
-    o->x1E0[3] = createSpriteFromDesc(&spr);
+    obj->x1E0[3] = createSpriteFromDesc(&spr);
 
     spr.x = 0;
     spr.y = 0xFFA8;
@@ -437,9 +439,9 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 4;
-    o->x1E0[4] = createSpriteFromDesc(&spr);
+    obj->x1E0[4] = createSpriteFromDesc(&spr);
 
-    for (i = 5; i < 23; i++) {
+    for (idx = 5; idx < 23; idx++) {
         spr.x = 0;
         spr.y = 0xFFA8;
         spr.w = 0x10;
@@ -455,24 +457,24 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
         spr.e = 0;
         spr.f = 0;
         spr.g = 4;
-        o->x1E0[i] = createSpriteFromDesc(&spr);
+        obj->x1E0[idx] = createSpriteFromDesc(&spr);
     }
-    o->x23C = createIndexedIconObj(-0x78, -0x38, 0, D_8000099C, 4);
-    o->x1AE = 0;
-    o->xC0 = 0;
-    o->x1B0 = -0x40;
-    o->x1B2 = 0x47;
-    for (i = 0; i < 13; i++) {
-        o->xF8[i] = createTextObj(4, 0x78, 0, names.n[i], 0);
-        o->x12C[i].a = 0;
-        o->x12C[i].b = 0;
-        o->x160[i] = D_8007D71C[i];
-        o->x17A[i].a = D_8007D700[i] * 1024;
-        o->x17A[i].b = 0x800;
+    obj->x23C = createIndexedIconObj(-0x78, -0x38, 0, D_8000099C, 4);
+    obj->x1AE = 0;
+    obj->xC0 = 0;
+    obj->x1B0 = -0x40;
+    obj->x1B2 = 0x47;
+    for (idx = 0; idx < 13; idx++) {
+        obj->xF8[idx] = createTextObj(4, 0x78, 0, labelNames.n[idx], 0);
+        obj->x12C[idx].a = 0;
+        obj->x12C[idx].b = 0;
+        obj->x160[idx] = D_8007D71C[idx];
+        obj->x17A[idx].a = D_8007D700[idx] * 1024;
+        obj->x17A[idx].b = 0x800;
     }
-    o->x1D4 = createTextObj(-0x1C, 6, 0, D_800009AC, 0);
-    o->x1C0 = createTextObj(-0x34, -0xA, 0, D_800009B8, 0);
-    o->x1C4 = createTextObj(4, 0x26, 0, D_800009C8, 0);
+    obj->x1D4 = createTextObj(-0x1C, 6, 0, D_800009AC, 0);
+    obj->x1C0 = createTextObj(-0x34, -0xA, 0, D_800009B8, 0);
+    obj->x1C4 = createTextObj(4, 0x26, 0, D_800009C8, 0);
     spr.x = 0x1C;
     spr.y = 6;
     spr.w = 0x10;
@@ -488,12 +490,11 @@ void func_8001C18C(Obj *o, s32 arg1, s16 arg2) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 0;
-    o->x1C8 = createSpriteFromDesc(&spr);
-    o->x1CC = createNumberObj(0x14, 6, 0, 0, 0);
-    o->x1D0 = createNumberObj(-0xC, 0x26, 0, 0, 0);
-    o->x1B4 = createTextObj(-0x1C, -0x6E, 0, D_800009D0, 0);
-    o->x1B8 = createNumberObj(0x19, -0x6E, 0, 2, 0);
-    o->x1BC = 0;
-    o->x94 = nextRandom();
+    obj->x1C8 = createSpriteFromDesc(&spr);
+    obj->x1CC = createNumberObj(0x14, 6, 0, 0, 0);
+    obj->x1D0 = createNumberObj(-0xC, 0x26, 0, 0, 0);
+    obj->x1B4 = createTextObj(-0x1C, -0x6E, 0, D_800009D0, 0);
+    obj->x1B8 = createNumberObj(0x19, -0x6E, 0, 2, 0);
+    obj->x1BC = 0;
+    obj->x94 = nextRandom();
 }
-

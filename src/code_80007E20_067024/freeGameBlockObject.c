@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK freeGameBlock(void *);                      /* extern */
-M2C_UNK func_80065E00(s32);                         /* extern */
+M2C_UNK freeGameBlockWithPayload(s32);                         /* extern */
 
-void freeGameBlockObject(void *arg0) {
-    func_80065E00(M2C_FIELD(arg0, s32 *, 4));
-    freeGameBlock(arg0);
+/* Frees the payload block at offset 4 of the object, then frees the object's own block. */ void freeGameBlockObject(void *obj) {
+    freeGameBlockWithPayload(M2C_FIELD(obj, s32 *, 4));
+    freeGameBlock(obj);
 }
 

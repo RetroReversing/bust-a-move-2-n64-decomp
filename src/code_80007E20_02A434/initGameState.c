@@ -47,9 +47,9 @@ extern s16 D_8007DBD0[];
 extern s16 D_8007DB58[];
 extern s16 D_8007DB20[];
 extern s16 D_8007DB3C[];
-extern s16 D_8007DBD4[];
+extern s16 rowAdvanceDelayTableAlt[];
 
-void func_8001ABA8(Obj2D *);
+void initBoardDefaults(Obj2D *);
 void freeStageGrid(Obj2D *);
 void getFieldSize(Anim2D *, u8 *);
 void *allocGameMemory(s32);
@@ -59,7 +59,7 @@ void refreshColorSetForGameState(Obj2D *);
 /* Resets the board for a new round: rebuilds the cell grid and camera bounds, places the 23 sprites and ball slots, and sets the starting speed and score offset. */ void initGameState(Obj2D *o) {
     s32 i;
 
-    func_8001ABA8(o);
+    initBoardDefaults(o);
     if (o->cells != NULL) {
         freeStageGrid(o);
     }
@@ -103,6 +103,6 @@ void refreshColorSetForGameState(Obj2D *);
         o->q[i].b = 0x400;
     }
     refreshColorSetForGameState(o);
-    o->x2C = o->x1DA + D_8007DBD4[o->ctx->x83A];
+    o->x2C = o->x1DA + rowAdvanceDelayTableAlt[o->ctx->x83A];
 }
 

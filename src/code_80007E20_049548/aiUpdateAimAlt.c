@@ -13,11 +13,11 @@ typedef struct {
     u8 p28[2];
     s16 x2A, x2C;
 } AI;
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern s32 nameConfirmMasks[];
 void aiGetColumnCandidates(void *, s32, Slot **, u8 **);
 s16 aiScoreCell(AI *, u8 *);
-void func_80048CE0(AI *);
+void aiResetAimAlt(AI *);
 void aiPushKeys(AI *, s32);
 
 /* Same column scan as aiUpdateAim, with the tie-break order changed, then steers the AI cursor toward the chosen column and fires. */ void aiUpdateAimAlt(AI *o) {
@@ -33,7 +33,7 @@ void aiPushKeys(AI *, s32);
 
     chan = o->x8->x4;
     keyMask = 0x20000;
-    if (D_8007BA9A != 0) {
+    if (ballUpdatesPaused != 0) {
         return;
     }
     side = o->x4;
@@ -104,7 +104,7 @@ void aiPushKeys(AI *, s32);
         break;
     case 2:
         if (o->x22 < side * 2 && !(chan->x48 & 0xA0)) {
-            func_80048CE0(o);
+            aiResetAimAlt(o);
         }
         break;
     }

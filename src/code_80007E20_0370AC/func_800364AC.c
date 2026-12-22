@@ -5,14 +5,14 @@ extern s32 D_8007E8B0[];
 extern s16 D_8007E8F4[];
 extern s32 *D_8007E8D8[];
 
-void func_800364AC(void *arg0, s32 arg1) {
-    s32 index;
+/* Sets the actor's sprite animation from animId using the alternate table set; animId 10 uses the default entry. */ void func_800364AC(void *actor, s32 animId) {
+    s32 frameIndex;
 
-    if (arg1 == 10) {
-        setSpriteAnimFrame(arg0, 0, D_8007E8B0);
+    if (animId == 10) {
+        setSpriteAnimFrame(actor, 0, D_8007E8B0);
     } else {
-        index = D_8007E8F4[arg1];
-        setSpriteAnimFrame(arg0, index, D_8007E8D8[index]);
+        frameIndex = D_8007E8F4[animId];
+        setSpriteAnimFrame(actor, frameIndex, D_8007E8D8[frameIndex]);
     }
 }
 

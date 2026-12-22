@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initStageObject(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_800378A0(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a 0x6C-byte stage object and initializes it for the given index and panel flag. */ s32 func_800378A0(s32 objIndex, M2C_UNK isPanel) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x6C);
-    initStageObject(temp_v0, arg0, arg1);
-    return temp_v0;
+    obj = allocGameMemory(0x6C);
+    initStageObject(obj, objIndex, isPanel);
+    return obj;
 }
 

@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
 void enableSpriteDraw(void);
-void func_80065AF0(void);
+void clearSfxMuteRequest(void);
 
 typedef struct ObjVT { void *a, *b; void (*f8)(struct Obj *, s32); void *r[6]; void (*f24)(struct Obj *, s32); } ObjVT;
 typedef struct Obj { ObjVT *vt; } Obj;
@@ -14,7 +14,7 @@ void updateReelSlot(ReelSet *set, ReelGroup *group, s32 slot);
 /* Per-frame update for a set of five reels: starts the set on its first frame, starts each reel once the timer passes its offset, steps the active reels, then marks both halves active. */
 void updateReelSet(ReelSet *set, ReelGroup *group) {
     s32 i;
-    if (set->state[0] == 0) { func_80065AF0(); group->obj->vt->f8(group->obj, 0x14); enableSpriteDraw(); }
+    if (set->state[0] == 0) { clearSfxMuteRequest(); group->obj->vt->f8(group->obj, 0x14); enableSpriteDraw(); }
     for (i = 0; i < 5; i++) {
         if (set->timer >= i * 4 && set->state[i] == 0) set->state[i] = 1;
         if (set->state[i] == 1) updateReelSlot(set, group, i);

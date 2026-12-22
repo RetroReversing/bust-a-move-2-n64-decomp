@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initActor(s32, s32, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 createActor(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
-    s32 temp_v0;
+/* Allocates a 0x94-byte actor and sets it up for the owner, kind and side. */ s32 createActor(s32 owner, M2C_UNK kind, M2C_UNK side, s32 spriteArg) {
+    s32 actor;
 
-    temp_v0 = allocGameMemory(0x94);
-    initActor(temp_v0, arg0, arg1, arg2, arg3);
-    return temp_v0;
+    actor = allocGameMemory(0x94);
+    initActor(actor, owner, kind, side, spriteArg);
+    return actor;
 }
 

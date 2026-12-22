@@ -4,8 +4,8 @@ typedef struct { u8 p0[0x2C]; s32 x2C, x30, x34, x38, x3C, x40[11], x6C[3], x78[
 void freeGameBlock(s32);
 void releaseObject(s32);
 void freeSpriteObject(s32);
-void func_8006750C(s32);
-void func_80066798(s32);
+void freeObjectChildList(s32);
+void freeObjectBlock(s32);
 void destroyLinkedObject(Obj *);
 /* Frees every sprite and sub-object the object owns, then the object's own resources; called when the object is torn down. */ void freeObjectSprites(Obj *obj) {
     s32 i;
@@ -34,8 +34,8 @@ void destroyLinkedObject(Obj *);
     releaseObject(obj->x3C);
     releaseObject(obj->x38);
     releaseObject(obj->x34);
-    func_8006750C(obj->x30);
-    func_80066798(obj->x2C);
+    freeObjectChildList(obj->x30);
+    freeObjectBlock(obj->x2C);
     destroyLinkedObject(obj);
 }
 

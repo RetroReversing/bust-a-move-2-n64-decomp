@@ -17,19 +17,19 @@ typedef s32 M2C_UNK32;
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
 
-void func_800552EC(void *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+/* Frees the two sprite blocks held at offsets 0x2C and 0x30 of a sprite pair object, then destroys the linked object. */ void func_800552EC(void *obj) {
+    s32 block;
+    s32 i;
+    void *slot;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    i = 0;
+    slot = obj;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x2C);
-        var_s0 += 4;
-        var_s1 += 1;
-        freeGameBlock(temp_a0);
-    } while (var_s1 < 2);
-    destroyLinkedObject(arg0);
+        block = M2C_FIELD(slot, s32 *, 0x2C);
+        slot += 4;
+        i += 1;
+        freeGameBlock(block);
+    } while (i < 2);
+    destroyLinkedObject(obj);
 }
 

@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80018300();
+s32 initObjectBase();
 extern char D_8007FCB4[];
 extern char D_8007FCCC[];
 
-void func_80043F14(void *arg0, s32 arg1, s32 arg2) {
-    func_80018300(arg0, D_8007FCB4, arg1, arg2);
-    M2C_FIELD(arg0, s32 **, 0) = D_8007FCCC;
-    M2C_FIELD(arg0, s16 *, 0x60) = 9;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0x100;
-    M2C_FIELD(M2C_FIELD(arg0, s32 **, 0), s32 (**)(void *, s32), 0x24)(arg0, 0);
+/* Initialises a ball object at (x, y) using the alternate sprite table, then calls its vtable slot 0x24 with frame 0. */ void func_80043F14(void *ball, s32 x, s32 y) {
+    initObjectBase(ball, D_8007FCB4, x, y);
+    M2C_FIELD(ball, s32 **, 0) = D_8007FCCC;
+    M2C_FIELD(ball, s16 *, 0x60) = 9;
+    M2C_FIELD(ball, s32 *, 0x68) = 0x100;
+    M2C_FIELD(M2C_FIELD(ball, s32 **, 0), s32 (**)(void *, s32), 0x24)(ball, 0);
 }
 

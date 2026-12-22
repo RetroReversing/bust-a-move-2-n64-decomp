@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void unlinkTwoNextNodes(s32); /* matched callee */
+void clearBallLinksAndFree(s32); /* matched callee */
 s32 unlinkObjects();
 
-void func_80005DF8(void *arg0) {
-    s32 (*temp_v0)(void **);
-    void **temp_a0;
-    void *var_s0;
+/* Destroys obj's links: detaches it from the objects it is linked to, calls each linked object's destroy method (vtable slot 1), then unlinks the two following nodes. */
+void func_80005DF8(void *obj) {
+    s32 (*destroy)(void **);
+    void **linkedObj;
+    void *link;
 
-    unlinkObjects(arg0, arg0);
-    var_s0 = M2C_FIELD(arg0, s32 **, 8);
-    if (var_s0 != NULL) {
+    unlinkObjects(obj, obj);
+    link = M2C_FIELD(obj, s32 **, 8);
+    if (link != NULL) {
         do {
-            temp_a0 = M2C_FIELD(var_s0, void ***, 4);
-            temp_v0 = M2C_FIELD(*temp_a0, s32 (**)(void **), 4);
-            var_s0 = M2C_FIELD(var_s0, s32 **, 0);
-            temp_v0(temp_a0);
-        } while (var_s0 != NULL);
+            linkedObj = M2C_FIELD(link, void ***, 4);
+            destroy = M2C_FIELD(*linkedObj, s32 (**)(void **), 4);
+            link = M2C_FIELD(link, s32 **, 0);
+            destroy(linkedObj);
+        } while (link != NULL);
     }
-    unlinkTwoNextNodes((s32) arg0);
+    clearBallLinksAndFree((s32) obj);
 }
-

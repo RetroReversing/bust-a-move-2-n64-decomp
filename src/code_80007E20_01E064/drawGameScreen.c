@@ -48,8 +48,8 @@ typedef struct {
     u8 p214[0x28];
     Spr *x23C;
 } O;
-extern s16 D_8007BAA4;
-extern s16 D_8007BA9A;
+extern s16 frameTimerPaused;
+extern s16 ballUpdatesPaused;
 extern s16 D_8007BA98;
 extern s16 D_8007BAA0;
 extern u8 D_800AF1AA;
@@ -71,7 +71,7 @@ void drawLargeTextString(Spr *, s32, s32);
                 drawTextString(scene->xF8[i], GFX(c));
             }
         }
-        if (scene->xEE >= 5 && D_8007BAA4 == 0) {
+        if (scene->xEE >= 5 && frameTimerPaused == 0) {
             switch (scene->x1D8) {
             case 1:
                 drawTextString(scene->x1D4, GFX(c));
@@ -119,7 +119,7 @@ void drawLargeTextString(Spr *, s32, s32);
             }
         }
     }
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         D_800AF1AA = 1;
         for (i = 0; i < scene->xF4; i++) {
             for (j = 0; j < 13; j++) {

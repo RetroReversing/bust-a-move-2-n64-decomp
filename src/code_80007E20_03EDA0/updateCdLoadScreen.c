@@ -56,9 +56,9 @@ void stepScreen(Obj *);
 void unlinkObjects(Obj *, Actor *);
 void *cdStreamOpen(void *);
 s32 cdStreamTick(void *, void *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 void cdStreamApply(void *);
-void func_80065E00(void *);
+void freeGameBlockWithPayload(void *);
 
 /* Runs the CD load screen: on first entry it places two actors and resets sprite scales, waits for the disc, then streams the data file once the screen finishes. */ s32 updateCdLoadScreen(Obj *screen, Arg *actors) {
     s32 done = 0;
@@ -112,10 +112,10 @@ void func_80065E00(void *);
         unlinkObjects(screen, screen->x64);
         stream = cdStreamOpen(D_800F1A78);
         while (cdStreamTick(stream, D_800F1A78) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
         cdStreamApply(stream);
-        func_80065E00(stream);
+        freeGameBlockWithPayload(stream);
     }
     return done;
 }

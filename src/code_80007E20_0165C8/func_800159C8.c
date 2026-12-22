@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800159C8(s32 arg0, s32 arg1) {
-    u16 temp_v0;
-    void *temp_a1;
+/* Counts down one slot's timer; when it reaches zero, moves the slot's state to 1. */ void func_800159C8(s32 task, s32 slot) {
+    u16 remaining;
+    void *slotFields;
 
-    temp_a1 = (arg1 * 2) + arg0;
-    temp_v0 = M2C_FIELD(temp_a1, u16 *, 0x5C) - 1;
-    M2C_FIELD(temp_a1, u16 *, 0x5C) = temp_v0;
-    if ((temp_v0 << 0x10) == 0) {
-        M2C_FIELD(temp_a1, u16 *, 0x5C) = 0U;
-        M2C_FIELD(temp_a1, s16 *, 0x58) = 1;
+    slotFields = (slot * 2) + task;
+    remaining = M2C_FIELD(slotFields, u16 *, 0x5C) - 1;
+    M2C_FIELD(slotFields, u16 *, 0x5C) = remaining;
+    if ((remaining << 0x10) == 0) {
+        M2C_FIELD(slotFields, u16 *, 0x5C) = 0U;
+        M2C_FIELD(slotFields, s16 *, 0x58) = 1;
     }
 }
 

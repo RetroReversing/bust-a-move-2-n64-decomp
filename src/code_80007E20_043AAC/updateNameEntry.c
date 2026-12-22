@@ -35,7 +35,7 @@ extern s32 fireButtonMasks[];
 extern s32 D_8007FBC8[];
 extern Off stageOffsets[];
 void setObjectText(void *, u8 *);
-void func_800554D4(void *, s32);
+void setSpriteAnimFrameWithDataC(void *, s32);
 void setMenuElementFrame(s32, s32);
 void linkObjects(O *, Ply *);
 void updateNameEntryInput(Ply *, s32);
@@ -78,7 +78,7 @@ void updateNameEntryInput(Ply *, s32);
                     MOVE(screen->x54, -0x70, 0);
                     screen->x64->x18->x4 = 0x800000;
                     screen->x10A = 7;
-                    func_800554D4(screen->x64, screen->x10C * 3 + 1);
+                    setSpriteAnimFrameWithDataC(screen->x64, screen->x10C * 3 + 1);
                     setMenuElementFrame(screen->x18, 3);
                 }
             } else if ((pad & 0x100) && screen->x106 > 0) {
@@ -89,7 +89,7 @@ void updateNameEntryInput(Ply *, s32);
                 MOVE(screen->x54, 0x70, 0);
                 screen->x64->x18->x4 = 0;
                 screen->x10A = 7;
-                func_800554D4(screen->x64, screen->x10C * 3 + 1);
+                setSpriteAnimFrameWithDataC(screen->x64, screen->x10C * 3 + 1);
                 setMenuElementFrame(screen->x18, 3);
             }
             buttonMask = fireButtonMasks[pad >> 16] | 0x1000;
@@ -98,7 +98,7 @@ void updateNameEntryInput(Ply *, s32);
                 if (screen->x10A != 0) {
                     screen->x10A = 1;
                 }
-                func_800554D4(screen->x64, screen->x10C * 3 + 2);
+                setSpriteAnimFrameWithDataC(screen->x64, screen->x10C * 3 + 2);
                 screen->x28 = 2;
             }
             if ((pad & 0xFFFF) && screen->xE8 != pad) {

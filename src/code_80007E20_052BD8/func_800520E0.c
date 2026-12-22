@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK queueAnimatedSprite(s32, s32, s32);               /* extern */
 
-void func_800520E0(void *arg0, void *arg1) {
-    s32 temp_a2;
+/* Queues the sprite at animSet's current index (its table entry at 0x1C) for drawing, using the target's 0x2C node. */ void func_800520E0(void *target, void *animSet) {
+    s32 index;
 
-    temp_a2 = M2C_FIELD(arg1, s32 *, 0x2C);
-    queueAnimatedSprite(M2C_FIELD(arg0, s32 *, 0x2C), M2C_FIELD(((temp_a2 * 4) + arg1), s32 *, 0x1C), temp_a2);
+    index = M2C_FIELD(animSet, s32 *, 0x2C);
+    queueAnimatedSprite(M2C_FIELD(target, s32 *, 0x2C), M2C_FIELD(((index * 4) + animSet), s32 *, 0x1C), index);
 }
 

@@ -24,17 +24,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alUnlink(void *arg0) {
-    void **temp_v1_2;
-    void *temp_v1;
+/* Removes node from its doubly linked list, joining its neighbours. Field 0 is the next link and field 4 is the prev link. */ void alUnlink(void *node) {
+    void **prev;
+    void *next;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0);
-    if (temp_v1 != NULL) {
-        M2C_FIELD(temp_v1, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+    next = M2C_FIELD(node, void **, 0);
+    if (next != NULL) {
+        M2C_FIELD(next, void ***, 4) = (void **) M2C_FIELD(node, void ***, 4);
     }
-    temp_v1_2 = M2C_FIELD(arg0, void ***, 4);
-    if (temp_v1_2 != NULL) {
-        *temp_v1_2 = M2C_FIELD(arg0, void **, 0);
+    prev = M2C_FIELD(node, void ***, 4);
+    if (prev != NULL) {
+        *prev = M2C_FIELD(node, void **, 0);
     }
 }
 

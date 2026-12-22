@@ -16,22 +16,22 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */
 
-void func_80055BB8(void *arg0, void *arg1) {
-    s32 temp_a0;
-    s32 temp_a2;
+/* Draws the 64 slot objects in owner's slot list (at 0x8C, 0x2C bytes each), each using a sprite from spriteTable. */ void func_80055BB8(void *owner, void *spriteTable) {
+    s32 slotObj;
+    s32 index;
     s32 temp_v0;
-    s32 var_s0;
-    s16 var_s1;
+    s32 slot;
+    s16 slotsLeft;
 
-    var_s1 = 0x40;
-    var_s0 = M2C_FIELD(arg0, s32 *, 0x8C);
+    slotsLeft = 0x40;
+    slot = M2C_FIELD(owner, s32 *, 0x8C);
     __repair_rows: {
-        temp_a2 = M2C_FIELD(arg1, s32 *, 0x2C);
-        temp_a0 = var_s0;
-        var_s0 += 0x2C;
-        drawSpriteObject(temp_a0, M2C_FIELD(((temp_a2 * 4) + arg1), s32 *, 0x1C), temp_a2);
-        var_s1 -= 1;
+        index = M2C_FIELD(spriteTable, s32 *, 0x2C);
+        slotObj = slot;
+        slot += 0x2C;
+        drawSpriteObject(slotObj, M2C_FIELD(((index * 4) + spriteTable), s32 *, 0x1C), index);
+        slotsLeft -= 1;
     }
-if (var_s1 > 0) goto __repair_rows;
+if (slotsLeft > 0) goto __repair_rows;
 }
 

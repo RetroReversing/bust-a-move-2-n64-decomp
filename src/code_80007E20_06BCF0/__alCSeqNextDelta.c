@@ -17,35 +17,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __alCSeqNextDelta(void *arg0, u32 *arg1) {
-    u32 temp_v1;
-    u32 var_a3;
-    u32 var_t0;
-    void *var_a2;
+/* Finds the smallest remaining delta across the sequence's active tracks, after subtracting the elapsed time, and returns it through nextDelta. */ s32 __alCSeqNextDelta(void *seq, u32 *nextDelta) {
+    u32 delta;
+    u32 trackIndex;
+    u32 minDelta;
+    void *track;
 
-    s32 previous = M2C_FIELD(arg0, s32 *, 0x10);
-    var_t0 = -1U;
-    if (M2C_FIELD(arg0, u32 *, 4) == 0) {
+    s32 prevDelta = M2C_FIELD(seq, s32 *, 0x10);
+    minDelta = -1U;
+    if (M2C_FIELD(seq, u32 *, 4) == 0) {
         return 0;
     }
-    var_a3 = 0;
-    var_a2 = arg0;
+    trackIndex = 0;
+    track = seq;
     __repair_rows: {
-        if (((u32) M2C_FIELD(arg0, u32 *, 4) >> var_a3) & 1) {
-            if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-                M2C_FIELD(var_a2, u32 *, 0xB8) = (u32) (M2C_FIELD(var_a2, u32 *, 0xB8) - previous);
+        if (((u32) M2C_FIELD(seq, u32 *, 4) >> trackIndex) & 1) {
+            if (M2C_FIELD(seq, s32 *, 0x14) != 0) {
+                M2C_FIELD(track, u32 *, 0xB8) = (u32) (M2C_FIELD(track, u32 *, 0xB8) - prevDelta);
             }
-            temp_v1 = M2C_FIELD(var_a2, u32 *, 0xB8);
-            if (temp_v1 < var_t0) {
-                var_t0 = temp_v1;
+            delta = M2C_FIELD(track, u32 *, 0xB8);
+            if (delta < minDelta) {
+                minDelta = delta;
             }
         }
-        var_a3 += 1;
-        var_a2 += 4;
+        trackIndex += 1;
+        track += 4;
     }
-if (var_a3 < 0x10U) goto __repair_rows;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    *arg1 = var_t0;
+if (trackIndex < 0x10U) goto __repair_rows;
+    M2C_FIELD(seq, s32 *, 0x14) = 0;
+    *nextDelta = minDelta;
     return 1;
 }
 

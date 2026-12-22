@@ -32,7 +32,7 @@ extern u8 D_80001148[];
 extern u8 D_80001150[];
 extern Off stageOffsets[];
 s32 createTextObject(s16, s16, s32, u8 *);
-void func_800554D4(Spr *, s32);
+void setSpriteAnimFrameWithDataC(Spr *, s32);
 void playAudioCue(s32, s32, s32);
 void cdControl(s32, s32, u8 *);
 void stepScreen(O *);
@@ -78,7 +78,7 @@ s32 startStageIntro(O *game, s32 stage, s32 count) {
     game->x50->x4 = 0x800000;
     game->x54->x8 = game->x102 - (s16)(stageOffsets[stage].x + 0x58);
     game->x54->xA = game->x104 - (s16)(stageOffsets[stage].y + 0x18);
-    func_800554D4(game->x64, game->x10C * 3);
+    setSpriteAnimFrameWithDataC(game->x64, game->x10C * 3);
     game->x64->x28 = -stageOffsets[stage].x + game->x102 - 0x80;
     game->x64->x2A = game->x104 - (s16)(stageOffsets[stage].y - 0x13);
     game->x64->x18->x4 = 0;

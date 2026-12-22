@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK drawSpriteString(s32, s32, s32);               /* extern */
 M2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */
 
-void func_8004A334(void *arg0, void *arg1) {
-    s32 temp_s0;
-    s32 temp_s1;
+/* Draws an item's sprite and its text label, both using the index and slot value read from the table. */ void func_8004A334(void *item, void *table) {
+    s32 index;
+    s32 slotValue;
 
-    temp_s0 = M2C_FIELD(arg1, s32 *, 0x2C);
-    temp_s1 = M2C_FIELD(((temp_s0 * 4) + arg1), s32 *, 0x1C);
-    drawSpriteObject(M2C_FIELD(arg0, s32 *, 0x2C), temp_s1, temp_s0);
-    drawSpriteString(M2C_FIELD(arg0, s32 *, 0x30), temp_s1, temp_s0);
+    index = M2C_FIELD(table, s32 *, 0x2C);
+    slotValue = M2C_FIELD(((index * 4) + table), s32 *, 0x1C);
+    drawSpriteObject(M2C_FIELD(item, s32 *, 0x2C), slotValue, index);
+    drawSpriteString(M2C_FIELD(item, s32 *, 0x30), slotValue, index);
 }
 

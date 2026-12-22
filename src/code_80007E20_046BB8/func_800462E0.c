@@ -17,11 +17,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK initStreamedObject(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_800462E0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_v0;
+/* Allocates a 0x44-byte streamed object and initializes it with the given slot and stream data. */
+s32 func_800462E0(s32 slot, M2C_UNK animData, M2C_UNK texData) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x44);
-    initStreamedObject(temp_v0, arg0, arg1, arg2);
-    return temp_v0;
+    obj = allocGameMemory(0x44);
+    initStreamedObject(obj, slot, animData, texData);
+    return obj;
 }
 

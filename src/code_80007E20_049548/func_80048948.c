@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80048CE0(void *); /* matched callee */
-void func_80049070(void *, s32); /* matched callee */
+void aiResetAimAlt(void *); /* matched callee */
+void initObjectTypeLinks(void *, s32); /* matched callee */
 extern M2C_UNK D_800801A0;
 
-void func_80048948(void *arg0, s32 arg1, void *arg2) {
-    func_80049070(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_800801A0;
-    M2C_FIELD(arg0, u16 *, 0x28) = (u16) M2C_FIELD(arg2, u16 *, 0);
-    M2C_FIELD(arg0, u16 *, 0x2A) = (u16) M2C_FIELD(arg2, u16 *, 2);
-    M2C_FIELD(arg0, u16 *, 0x2C) = (u16) M2C_FIELD(arg2, u16 *, 4);
-    func_80048CE0(arg0);
+/* Initializes an object's header from a 3-entry u16 record, sets its vtable and resets its default motion fields. */ void func_80048948(void *obj, s32 headerParam, void *record) {
+    initObjectTypeLinks(obj, headerParam);
+    M2C_FIELD(obj, M2C_UNK **, 0) = &D_800801A0;
+    M2C_FIELD(obj, u16 *, 0x28) = (u16) M2C_FIELD(record, u16 *, 0);
+    M2C_FIELD(obj, u16 *, 0x2A) = (u16) M2C_FIELD(record, u16 *, 2);
+    M2C_FIELD(obj, u16 *, 0x2C) = (u16) M2C_FIELD(record, u16 *, 4);
+    aiResetAimAlt(obj);
 }
 

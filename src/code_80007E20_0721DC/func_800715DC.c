@@ -13,5 +13,5 @@
 /* identical to func_8008B3B0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036C70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094580 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-int func_800715DC(char *arg0, int arg1, int arg2) { char *q = *(char **)(arg0 + 0x1C); if (arg1 == 2) { int n = *(int *)(arg0 + 0x14); *(int *)(arg0 + 0x14) = n + 1; ((int *)q)[n] = arg2; } return 0; }
+/* Handles a bus parameter command: for cmd 2, appends value to the bus's list and bumps its count at offset 0x14. Returns 0. */ int func_800715DC(char *bus, int cmd, int value) { char *list = *(char **)(bus + 0x1C); if (cmd == 2) { int count = *(int *)(bus + 0x14); *(int *)(bus + 0x14) = count + 1; ((int *)list)[count] = value; } return 0; }
 

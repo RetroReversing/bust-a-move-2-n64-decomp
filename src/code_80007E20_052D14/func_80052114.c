@@ -16,16 +16,17 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK stepScreen(void *);                      /* extern */
 
-s32 func_80052114(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 0x28) = 1;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s8 *, 0x18) = 0;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s8 *, 0x19) = 0;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s8 *, 0x1A) = 0;
-    if (M2C_FIELD(arg0, s16 *, 0x28) != 0) {
+/* Resets a screen's state, then calls stepScreen each frame until its running flag (+0x28) clears. */
+s32 func_80052114(void *screen) {
+    M2C_FIELD(screen, s32 *, 4) = 0;
+    M2C_FIELD(screen, s16 *, 0x28) = 1;
+    M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x18) = 0;
+    M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x19) = 0;
+    M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x1A) = 0;
+    if (M2C_FIELD(screen, s16 *, 0x28) != 0) {
         do {
-            stepScreen(arg0);
-        } while (M2C_FIELD(arg0, s16 *, 0x28) != 0);
+            stepScreen(screen);
+        } while (M2C_FIELD(screen, s16 *, 0x28) != 0);
     }
     return 0;
 }

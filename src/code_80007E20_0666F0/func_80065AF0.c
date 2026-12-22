@@ -3,7 +3,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s8 sfxMuteRequest;
 
-void func_80065AF0(void) {
+/* Clears the sound-effect mute request flag. */ void func_80065AF0(void) {
     sfxMuteRequest = 0;
 }
 

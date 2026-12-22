@@ -13,12 +13,12 @@ typedef struct {
     s16 arg;
 } SeqpVolEvt;
 
-void alSeqpSetVol(s32 arg0, s16 arg1) {
-    SeqpVolEvt ev;
+/* Queues a set-volume event (type 0xA) carrying vol for the sequence player seqp. The event queue is at offset 0x48. */ void alSeqpSetVol(s32 seqp, s16 vol) {
+    SeqpVolEvt evt;
     s32 pad[2];
 
-    ev.arg = arg1;
-    ev.type = 0xA;
-    alEvtqPostEvent(arg0 + 0x48, &ev, 0);
+    evt.arg = vol;
+    evt.type = 0xA;
+    alEvtqPostEvent(seqp + 0x48, &evt, 0);
 }
 

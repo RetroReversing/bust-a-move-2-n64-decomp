@@ -4,7 +4,7 @@
 s32 setSpriteAnimFrame();
 extern char D_8007F9D0[];
 
-void func_8004236C(s32 arg0, s32 arg1) {
-    setSpriteAnimFrame(arg0, arg1, D_8007F9D0);
+/* Sets a select-screen sprite to frameIndex, using the fixed animation data at D_8007F9D0 */ void func_8004236C(s32 sprite, s32 frameIndex) {
+    setSpriteAnimFrame(sprite, frameIndex, D_8007F9D0);
 }
 

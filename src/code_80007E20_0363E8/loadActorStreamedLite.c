@@ -6,13 +6,13 @@ typedef struct {
     s32 unk40; s16 unk44; s16 unk46;
 } Actor;
 s32 initSpriteObject();
-s32 func_80035A44();
-s32 func_80052CE4();
-s32 func_80065E00();
+s32 setActorAnimState();
+s32 releaseHandleStub();
+s32 freeGameBlockWithPayload();
 s32 cdStreamTick();
 s32 cdStreamOpen();
 s32 cdStreamApply();
-s32 func_80067770();
+s32 allocMenuScaleObject();
 s32 cdStreamUpdate();
 extern s16 D_8007E5A0[];
 extern s32 D_8007E62C[];
@@ -31,17 +31,17 @@ void loadActorStreamedLite(Actor *actor, s32 typeIndex, s32 keepSpriteFlags) {
     }
     actor->unk28 = D_8007E5A0[typeIndex];
     actor->unk2A = -15;
-    func_80035A44(actor, 1);
-    actor->unk40 = func_80067770(D_800F34E8 + 0x3A8, D_800F34E8 + 0x420);
+    setActorAnimState(actor, 1);
+    actor->unk40 = allocMenuScaleObject(D_800F34E8 + 0x3A8, D_800F34E8 + 0x420);
     while (cdStreamUpdate(actor->unk40, D_800F34E8 + 0x3A8, D_800F34E8 + 0x420) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     actor->unk44 = typeIndex;
     streamHandle = cdStreamOpen(D_800F34E8 - 0x9A8);
     while (cdStreamTick(streamHandle, D_800F2B40) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(streamHandle);
-    func_80065E00(streamHandle);
+    freeGameBlockWithPayload(streamHandle);
 }
 

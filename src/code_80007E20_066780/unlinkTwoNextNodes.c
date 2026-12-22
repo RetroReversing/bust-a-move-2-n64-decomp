@@ -18,8 +18,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK clearBallLinks();                            /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
 
-void unlinkTwoNextNodes(s32 arg0) {
+/* Clears the ball links, then frees the given game block. */ void unlinkTwoNextNodes(s32 block) {
     clearBallLinks();
-    freeGameBlock(arg0);
+    freeGameBlock(block);
 }
 

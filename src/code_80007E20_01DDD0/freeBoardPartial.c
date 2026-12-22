@@ -59,7 +59,7 @@ void freeGameBlock(void *arg0);
 void freeSpriteObject(void *arg0);
 void freeBall(void *arg0);
 void freeGameMemory(void *arg0);
-void func_8001B208(Obj29BA0 *arg0);
+void freeObjectSlots(Obj29BA0 *arg0);
 
 /* Frees the same board allocations as freeBoard, but leaves out the two sprites at 0x244 and 0x248. */ void freeBoardPartial(Obj29BA0 *board) {
     s32 i;
@@ -115,7 +115,7 @@ void func_8001B208(Obj29BA0 *arg0);
     if (board->grid != NULL) {
         freeGameMemory(board->grid);
     }
-    func_8001B208(board);
+    freeObjectSlots(board);
 }
 
 

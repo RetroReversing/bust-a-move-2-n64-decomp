@@ -24,17 +24,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alHeapInit(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v1;
+/* Sets up an audio heap over base..base+len, moving the start up to a 16-byte boundary. */ void alHeapInit(void *heap, s32 base, s32 len) {
+    s32 alignPad;
 
-    temp_v1 = 0x10 - (arg1 & 0xF);
-    if (temp_v1 != 0x10) {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (arg1 + temp_v1);
+    alignPad = 0x10 - (base & 0xF);
+    if (alignPad != 0x10) {
+        M2C_FIELD(heap, s32 *, 0) = (s32) (base + alignPad);
     } else {
-        M2C_FIELD(arg0, s32 *, 0) = arg1;
+        M2C_FIELD(heap, s32 *, 0) = base;
     }
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(heap, s32 *, 8) = len;
+    M2C_FIELD(heap, s32 *, 0xC) = 0;
+    M2C_FIELD(heap, s32 *, 4) = (s32) M2C_FIELD(heap, s32 *, 0);
 }
 

@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK contPadData;
 
-s32 func_80062740(void) {
+/* Returns nonzero while the Z button (0x2000) is held on either of the two pad entries in contPadData. */ s32 func_80062740(void) {
     return (M2C_FIELD(&contPadData, u16 *, 0) | M2C_FIELD(&contPadData, u16 *, 6)) & 0x2000;
 }
 

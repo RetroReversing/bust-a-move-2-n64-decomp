@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK sStreamDmaQueue;
-extern M2C_UNK D_800EF364;
+extern M2C_UNK sStreamDmaMsg;
 
-void func_800634C0(void) {
-    osRecvMesg(&sStreamDmaQueue, &D_800EF364, 1);
+/* Blocks until the stream DMA queue delivers a message, so the caller knows the transfer finished. */ void func_800634C0(void) {
+    osRecvMesg(&sStreamDmaQueue, &sStreamDmaMsg, 1);
 }
 

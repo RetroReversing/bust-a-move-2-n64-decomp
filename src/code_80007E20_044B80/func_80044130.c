@@ -3,9 +3,9 @@
 s32 setSpriteAnimFrame();
 extern s16 D_8007FD00[];
 
-void func_80044130(void *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        setSpriteAnimFrame(arg0, D_8007FD00[arg1], 0);
+/* Looks up a frame in D_8007FD00 and sets it on the sprite; index 0 does nothing. */ void func_80044130(void *sprite, s32 tableIndex) {
+    if (tableIndex != 0) {
+        setSpriteAnimFrame(sprite, D_8007FD00[tableIndex], 0);
     }
 }
 

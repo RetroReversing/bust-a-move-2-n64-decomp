@@ -58,7 +58,7 @@ typedef struct {
 typedef Ball23 *(*Make23)(s32, Obj23 *);
 extern Tbl23 D_80000AA8;
 extern Make23 sSpriteFactories[];
-extern s16 D_8007BAA4;
+extern s16 frameTimerPaused;
 void fillLevelGrid(Anim23 *, Cell23 *, s16);
 
 /* Clears the ball grid, sets the drop speed, fills it from the level record and spawns a ball for each filled cell. */
@@ -98,7 +98,7 @@ void layoutBallGrid(Obj23 *obj) {
                 (obj->grid + i)[j * obj->w].p->x18->x28 = 4;
                 (obj->grid + i)[j * obj->w].p->x28 = ((j + (obj->x1C & 1)) & 1) * 8 - 0x88 - (obj->w / 17) * 72 + (i << 4);
                 (obj->grid + i)[j * obj->w].p->x2A = j * 14 - 0x58;
-                if (D_8007BAA4 == 0) {
+                if (frameTimerPaused == 0) {
                     (obj->grid + i)[j * obj->w].p->vt->f24((obj->grid + i)[j * obj->w].p, 6);
                 }
             }

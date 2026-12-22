@@ -6,12 +6,12 @@ typedef struct { void *f0; void (*f4)(VObj *); char pad8[0x1C]; s32 (*f24)(VObj 
 struct VObj { VTbl *vt; };
 typedef struct { char pad0[0x18]; Ctx *x18; char pad1C[0xC]; VObj *x28; s32 x2C; s32 x30; s32 x34; s16 x38; } Obj;
 typedef VObj *(*Ctor)(Ctx *);
-s32 func_80052CE4();
-s32 func_80065E00();
+s32 releaseHandleStub();
+s32 freeGameBlockWithPayload();
 s32 cdStreamTick();
 s32 cdStreamOpen();
 s32 cdStreamApply();
-s32 func_8004AF70(Ctx *, s32, s32, s16);
+s32 allocScoreScreen(Ctx *, s32, s32, s16);
 s32 playAudioCue();
 s32 cdControl();
 s32 linkObjects();
@@ -31,12 +31,12 @@ s32 playCdSequence(Obj *seq, s16 kind) {
 
     stream = cdStreamOpen(D_800F24E0);
     while (cdStreamTick(stream, D_800F24E0) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(stream);
-    func_80065E00(stream);
+    freeGameBlockWithPayload(stream);
     seq->x28 = D_80080200[kind](seq->x18);
-    seq->x2C = func_8004AF70(seq->x18, seq->x30, seq->x34, seq->x38);
+    seq->x2C = allocScoreScreen(seq->x18, seq->x30, seq->x34, seq->x38);
     playAudioCue(seq->x18->x84, 0xB, 2);
     do {
         cdControl(1, 0, status);
@@ -53,9 +53,9 @@ s32 playCdSequence(Obj *seq, s16 kind) {
     seq->x28->vt->f4(seq->x28);
     stream = cdStreamOpen(D_800F1A30);
     while (cdStreamTick(stream, D_800F1A30) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(stream);
-    func_80065E00(stream);
+    freeGameBlockWithPayload(stream);
     return 0;
 }

@@ -20,19 +20,19 @@ extern f32 m2c_fbits;
 
 void freeSpriteObject(void *); /* matched callee */
 void releaseObject(void *); /* matched callee */
-void func_800414A4(void *); /* matched callee */
+void destroyObjectNoChildrenDup2(void *); /* matched callee */
 void freeGameBlock(s32); /* matched callee */
-void func_8006750C(void *); /* matched callee */
-void unlinkTwoNextNodes(s32); /* matched callee */
+void freeObjectChildList(void *); /* matched callee */
+void clearBallLinksAndFree(s32); /* matched callee */
 extern void *noControllerText;
 
-void func_8003C4F8(void *arg0) {
-    freeGameBlock(*(s32 *)((u8 *)(arg0) + 0x3c));
-    freeSpriteObject(M2C_FIELD(arg0, M2C_UNK **, 0x38));
+/* Frees a credit screen's sprites, objects and block, then unlinks the two nodes after it. */ void func_8003C4F8(void *screen) {
+    freeGameBlock(*(s32 *)((u8 *)(screen) + 0x3c));
+    freeSpriteObject(M2C_FIELD(screen, M2C_UNK **, 0x38));
     freeSpriteObject(noControllerText);
-    releaseObject(M2C_FIELD(arg0, M2C_UNK **, 0x34));
-    releaseObject(M2C_FIELD(arg0, M2C_UNK **, 0x2C));
-    func_800414A4(M2C_FIELD(arg0, M2C_UNK **, 0x28));
-    func_8006750C(M2C_FIELD(arg0, M2C_UNK **, 0x30));
-    unlinkTwoNextNodes((s32) arg0);
+    releaseObject(M2C_FIELD(screen, M2C_UNK **, 0x34));
+    releaseObject(M2C_FIELD(screen, M2C_UNK **, 0x2C));
+    destroyObjectNoChildrenDup2(M2C_FIELD(screen, M2C_UNK **, 0x28));
+    freeObjectChildList(M2C_FIELD(screen, M2C_UNK **, 0x30));
+    clearBallLinksAndFree((s32) screen);
 }

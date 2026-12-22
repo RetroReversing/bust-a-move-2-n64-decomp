@@ -5,7 +5,7 @@ typedef struct { u8 p0[0x18]; Spr *x18; s32 x1C; u8 p20[8]; s16 x, y; u8 p2C[8];
 static inline void getPos(Obj *p, s16 *x, s16 *y) { *x = p->x; *y = p->y; }
 static inline void setPos(Obj *p, s16 x, s16 y) { p->x = x; p->y = y; }
 void advanceSpriteAnim(Obj *, Obj *);
-Obj *func_8004C910(s32, s16);
+Obj *createBounceSprite(s32, s16);
 void setSpriteAnimFrame(Obj *, s32, void *);
 void linkObjects(Obj *, Obj *);
 s32 nextRandom(void);
@@ -34,7 +34,7 @@ extern u8 D_80080AD0[];
         if (p->x34 == 0) {
             getPos(p, &x, &y);
             if (p->x42 == 1) {
-                n = func_8004C910(p->x1C, p->x40);
+                n = createBounceSprite(p->x1C, p->x40);
 setPos(n, x + (p->x40 << 3), y);
                 setSpriteAnimFrame(n, 0xE, D_80080AD0);
                 linkObjects(r, n);

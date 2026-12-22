@@ -83,8 +83,8 @@ typedef struct { u8 p0[0x3E]; s16 x3E; } Arg;
 
 #define CELL(b, x, y) ((b)->xC0 + (x))[(y) * (b)->xF4]
 
-extern s16 D_8007BA9A;
-extern s16 D_8007BAA4;
+extern s16 ballUpdatesPaused;
+extern s16 frameTimerPaused;
 extern s16 D_8007D738[];
 extern u16 D_8007D770[];
 extern u16 D_8007D778[];
@@ -105,15 +105,15 @@ static inline s32 lvl(Pl *p) {
     return D_8007D738[p->x1BC] * 5 + 1;
 }
 
-void func_8001D9D0(Pl *p, Arg *arg1) {
-    s16 cnt = 0;
+/* Per-frame update for one player's board: runs the reveal/clear/game-over state machines, moves balls, drops rows on the timer, and checks for danger and cleared boards. */ void func_8001D9D0(Pl *p, Arg *game) {
+    s16 movingBalls = 0;
     s32 i;
     s32 j;
     s16 lim;
     s32 amt;
     Cell *c;
 
-    if (D_8007BA9A != 0) {
+    if (ballUpdatesPaused != 0) {
         return;
     }
     p->x4++;
@@ -166,23 +166,23 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
         break;
     case 2:
         p->x20->x48 = 4;
-        D_8007BA9A = 0;
+        ballUpdatesPaused = 0;
         p->x20->x90->vt->f[9](p->x20->x90, 8);
         stopAudioPlayer(p->x18->x84);
         p->xEC = 0;
         p->xEE = 3;
-        p->x1D0->x2C = (s16)(arg1->x3E / 60);
-        if (arg1->x3E < 360) {
+        p->x1D0->x2C = (s16)(game->x3E / 60);
+        if (game->x3E < 360) {
             p->x1D8 = 0;
             D_8007D848 = 500000;
             p->x1CC->x2C = 500000;
-        } else if (arg1->x3E >= 2800) {
+        } else if (game->x3E >= 2800) {
             p->x1D8 = 1;
             D_8007D848 = 0;
         } else {
             p->x1D8 = 2;
-            p->x1CC->x2C = 500000 - (arg1->x3E - 300) * 200;
-            D_8007D848 = 500000 - (arg1->x3E - 300) * 200;
+            p->x1CC->x2C = 500000 - (game->x3E - 300) * 200;
+            D_8007D848 = 500000 - (game->x3E - 300) * 200;
         }
         break;
     case 3:
@@ -229,7 +229,7 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
                 p->x20->x48 |= 0x20;
             } else {
                 initBoardLayout(p);
-                func_80015ED0(p->x20, arg1);
+                func_80015ED0(p->x20, game);
                 p->xEE = 0;
                 p->x2A |= 8;
                 p->x20->x48 |= 0x20;
@@ -240,18 +240,18 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
     for (i = 0; i < p->xF4; i++) {
         for (j = 0; j < 13; j++) {
             if (CELL(p, i, j).ball != 0) {
-                CELL(p, i, j).ball->vt->f[5](CELL(p, i, j).ball, arg1);
+                CELL(p, i, j).ball->vt->f[5](CELL(p, i, j).ball, game);
                 if (CELL(p, i, j).ball != 0 && CELL(p, i, j).ball->x46 != 0) {
-                    cnt++;
+                    movingBalls++;
                 }
             }
         }
     }
-    if (p->x28 == 0 && cnt == 0 && !(p->x20->x48 & 0x20)) {
+    if (p->x28 == 0 && movingBalls == 0 && !(p->x20->x48 & 0x20)) {
         updateDangerState(p);
     }
     if (!(p->x2A & 4) && p->xEE < 2) {
-        checkBoardCleared(p, arg1);
+        checkBoardCleared(p, game);
     }
     if (p->x2A & 2) {
         if (p->x18->x82 == 1) {
@@ -261,13 +261,13 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
         }
         p->x18->vt->f[2](p->x18, 0xB);
         initBoardLayout(p);
-        func_80015ED0(p->x20, arg1);
+        func_80015ED0(p->x20, game);
         p->xEE = 0;
         p->x2A |= 8;
         p->x20->x74->x54 = 1;
         p->x20->x90->vt->f[9](p->x20->x90, 1);
     }
-    if (p->xEE == 0 && cnt == 0 && !(p->x2A & 8)) {
+    if (p->xEE == 0 && movingBalls == 0 && !(p->x2A & 8)) {
         if (p->x30 != 0 && (p->x2C >= 3 || (p->x2E & 0xF) == 0)) {
             if (--p->x2C == 1) {
                 p->x18->vt->f[2](p->x18, 7);
@@ -336,8 +336,8 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
         }
     }
     p->x2E++;
-    if (D_8007BAA4 == 0) {
-        arg1->x3E++;
+    if (frameTimerPaused == 0) {
+        game->x3E++;
     }
 }
 

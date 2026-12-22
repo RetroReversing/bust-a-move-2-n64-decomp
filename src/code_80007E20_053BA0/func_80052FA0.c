@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
-M2C_UNK func_800514CC(s32);                         /* extern */
+M2C_UNK destroyStageObject(s32);                         /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
 
 /* Frees everything an actor owns: two data blocks, two rows of parts, one more block, then the actor object itself. */ void func_80052FA0(void *actor) {
     s32 block;
@@ -31,14 +31,14 @@ M2C_UNK func_8006750C(s32);                         /* extern */
     releaseObject(M2C_FIELD(actor, s32 *, 0x4C));
     __repair_rows: {
         row += 1;
-        func_800514CC(M2C_FIELD(part, s32 *, 0x40));
+        destroyStageObject(M2C_FIELD(part, s32 *, 0x40));
         freeGameBlock(M2C_FIELD(part, s32 *, 0x34));
         block = M2C_FIELD(part, s32 *, 0x2C);
         part += 4;
         freeGameBlock(block);
     }
 if (row < 2) goto __repair_rows;
-    func_8006750C(M2C_FIELD(actor, s32 *, 0x48));
+    freeObjectChildList(M2C_FIELD(actor, s32 *, 0x48));
     destroyLinkedObject(actor);
 }
 

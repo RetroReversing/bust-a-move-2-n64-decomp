@@ -1,10 +1,21 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
 typedef struct Obj { struct VT *vt; } Obj;
-typedef struct VT { void *f0; void (*f4)(Obj *); void *f8; } VT;
-typedef struct Rec { char p0[0x18]; Obj *o; char p1[0x54-0x1C]; } Rec;
+typedef struct VT { void *unk0; void (*destroy)(Obj *); void *unk8; } VT;
+typedef struct Ball { char pad0[0x18]; Obj *object; char pad1[0x54-0x1C]; } Ball;
 void freeGameMemory(void *);
-extern Rec *ballPool;
+extern Ball *ballPool;
 extern s32 ballPoolCount;
-void func_80034E7C(void) { s32 i; Rec *p; p = ballPool; for (i = 0; i < ballPoolCount; i++, p++) { p->o->vt->f4(p->o); } freeGameMemory(ballPool); }
+
+/* Destroys every ball in the pool, then frees the pool itself. */
+void func_80034E7C(void) {
+    s32 i;
+    Ball *ball;
+
+    ball = ballPool;
+    for (i = 0; i < ballPoolCount; i++, ball++) {
+        ball->object->vt->destroy(ball->object);
+    }
+    freeGameMemory(ballPool);
+}
 

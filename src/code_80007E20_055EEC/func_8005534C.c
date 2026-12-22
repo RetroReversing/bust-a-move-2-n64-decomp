@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005534C(void *arg0) {
-    u32 temp_v0;
+/* Advances the frame counter at +0x4; after 181 frames it clears the state at +0x28. */ void func_8005534C(void *obj) {
+    u32 frames;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 4) + 1;
-    M2C_FIELD(arg0, u32 *, 4) = temp_v0;
-    if (temp_v0 >= 0xB5U) {
-        M2C_FIELD(arg0, s16 *, 0x28) = 0;
+    frames = M2C_FIELD(obj, u32 *, 4) + 1;
+    M2C_FIELD(obj, u32 *, 4) = frames;
+    if (frames >= 0xB5U) {
+        M2C_FIELD(obj, s16 *, 0x28) = 0;
     }
 }
 

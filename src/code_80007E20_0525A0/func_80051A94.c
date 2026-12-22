@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003D94();                /* extern */
+M2C_UNK drawSpriteRecords();                /* extern */
 
-void func_80051A94(void *arg0, M2C_UNK arg1) {
-    func_80003D94();
-    func_80003D94(M2C_FIELD(arg0, s32 *, 0x40), arg1);
-    if (M2C_FIELD(arg0, s16 *, 0x52) == 1) {
-        func_80003D94(M2C_FIELD(arg0, s32 *, 0x44), arg1);
+/* Draws an object's sprite records, then the sprites at offsets 0x40 and (if the flag at 0x52 is 1) 0x44. */
+void func_80051A94(void *obj, M2C_UNK ctx) {
+    drawSpriteRecords(obj, ctx);
+    drawSpriteRecords(M2C_FIELD(obj, s32 *, 0x40), ctx);
+    if (M2C_FIELD(obj, s16 *, 0x52) == 1) {
+        drawSpriteRecords(M2C_FIELD(obj, s32 *, 0x44), ctx);
     }
 }
-

@@ -38,7 +38,7 @@ extern Blk2C D_800AE42C;
 
 void initSpriteObject(void *, s32, s32, s32, s32);
 void *allocGameMemory(s32);
-void func_80066C28(Item *);
+void initItemSlot(Item *);
 
 /* Sets up the item pool object: copies its default tables, allocates 64 item slots and clears each one. */
 void initItemPool(Obj *obj) {
@@ -53,7 +53,7 @@ void initItemPool(Obj *obj) {
     obj->xB4 = 0;
     item = obj->items = allocGameMemory(0x800);
     for (remaining = 0x40; remaining > 0; remaining--) {
-        func_80066C28(item);
+        initItemSlot(item);
         item->h[0] = 0;
         item->h[1] = 0;
         item->h[2] = 0;

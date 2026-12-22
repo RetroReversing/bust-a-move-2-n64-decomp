@@ -90,8 +90,8 @@ typedef struct { Ball *(*create)(s32, Pl *); } Ent;
 
 #define CELL(b, x, y) ((b)->xC0 + (x))[(y) * (b)->xF4]
 
-extern s16 D_8007BA9A;
-extern s16 D_8007BAA4;
+extern s16 ballUpdatesPaused;
+extern s16 frameTimerPaused;
 extern Ent ballSpawners[];
 extern u16 D_8007DA6C[];
 extern u16 D_8007DA74[];
@@ -110,279 +110,279 @@ void checkBoardDanger(Pl *, Arg *);
 void spawnBallInSlot(Pl *, Arg *, s16);
 s32 updateFallingBallsAlt(Pl *, Arg *);
 
-void func_800259F0(Pl *p, Arg *arg1) {
-    s16 cnt = 0;
-    s32 i;
-    s32 j;
-    s16 lim;
+/* Per-frame update for one player's playfield in versus mode: runs the round state machine, moves the balls, drops rows and spawns new garbage. */ void func_800259F0(Pl *player, Arg *timing) {
+    s16 activeBalls = 0;
+    s32 col;
+    s32 row;
+    s16 stateLimit;
     s32 x;
-    Cell *c;
-    s16 k;
-    s32 kk;
+    Cell *cell;
+    s16 slot;
+    s32 slotIdx;
 
-    if (D_8007BA9A != 0) {
+    if (ballUpdatesPaused != 0) {
         return;
     }
-    p->x4++;
-    switch (p->x28) {
+    player->x4++;
+    switch (player->x28) {
     case 0:
         break;
     case 1:
-        stepBoardClearSweepAlt(p);
-        p->x20->x48 |= 0x20;
-        p->xEC = 0;
+        stepBoardClearSweepAlt(player);
+        player->x20->x48 |= 0x20;
+        player->xEC = 0;
         break;
     case 2:
-        if (++p->xEC == 1) {
-            p->x2A |= 0x40;
+        if (++player->xEC == 1) {
+            player->x2A |= 0x40;
         }
         break;
     case 3:
-        p->xEC = 0;
-        p->x1D0->x2C = (s16)(arg1->x3E / 60);
-        p->x28 = 4;
+        player->xEC = 0;
+        player->x1D0->x2C = (s16)(timing->x3E / 60);
+        player->x28 = 4;
         break;
     case 4:
-        updateBoardBalls(p);
+        updateBoardBalls(player);
         break;
     case 5:
-        if (p->xEC == 0 && p->x18->x9C == 1) {
-            if (arg1->x3E < 360) {
-                p->x1D8 = 0;
-                p->x1CC->x2C = 500000;
-                p->x18->xA4 += 500000;
-            } else if (arg1->x3E >= 2800) {
-                p->x1D8 = 1;
+        if (player->xEC == 0 && player->x18->x9C == 1) {
+            if (timing->x3E < 360) {
+                player->x1D8 = 0;
+                player->x1CC->x2C = 500000;
+                player->x18->xA4 += 500000;
+            } else if (timing->x3E >= 2800) {
+                player->x1D8 = 1;
             } else {
-                p->x1D8 = 2;
-                p->x1CC->x2C = 500000 - (arg1->x3E - 300) * 200;
-                p->x18->xA4 += 500000 - (arg1->x3E - 300) * 200;
+                player->x1D8 = 2;
+                player->x1CC->x2C = 500000 - (timing->x3E - 300) * 200;
+                player->x18->xA4 += 500000 - (timing->x3E - 300) * 200;
             }
-            p->x1D0->x2C = (s16)(arg1->x3E / 60);
+            player->x1D0->x2C = (s16)(timing->x3E / 60);
         }
-        p->xEC++;
-        if (p->x18->x9C == 1) {
-            lim = 120;
-            if (p->x18->x9E == 0) {
-                if (p->x1BC == 2) {
-                    lim = 1200;
+        player->xEC++;
+        if (player->x18->x9C == 1) {
+            stateLimit = 120;
+            if (player->x18->x9E == 0) {
+                if (player->x1BC == 2) {
+                    stateLimit = 1200;
                 }
             } else {
-                if (p->x1BC == 11) {
-                    lim = 1200;
+                if (player->x1BC == 11) {
+                    stateLimit = 1200;
                 }
             }
         }
-        if (p->xEC == lim) {
-            p->xEC = 0;
-            p->x28 = 10;
+        if (player->xEC == stateLimit) {
+            player->xEC = 0;
+            player->x28 = 10;
         }
         break;
     case 6:
-        p->xEC = 0;
-        p->x2A |= 0x200;
+        player->xEC = 0;
+        player->x2A |= 0x200;
         break;
     case 7:
-        p->x1AE = nextRandom() % 16;
-        setupBoard(p);
-        func_80016BBC(p->x20, arg1);
-        p->xEE = 0;
-        p->x2A |= 8;
-        p->x20->x48 |= 0x20;
-        p->x28 = 0;
+        player->x1AE = nextRandom() % 16;
+        setupBoard(player);
+        func_80016BBC(player->x20, timing);
+        player->xEE = 0;
+        player->x2A |= 8;
+        player->x20->x48 |= 0x20;
+        player->x28 = 0;
         break;
     case 8:
     case 9:
         break;
     case 10:
-        if (++p->xEC == 150) {
-            p->xEC = 0;
-            p->x28 = 6;
+        if (++player->xEC == 150) {
+            player->xEC = 0;
+            player->x28 = 6;
         }
         break;
     }
-    switch (p->xEE) {
+    switch (player->xEE) {
     case 0:
         break;
     case 1:
-        p->x28 = 0;
-        p->x20->x48 |= 0x20;
-        p->x20->x40 = 1;
+        player->x28 = 0;
+        player->x20->x48 |= 0x20;
+        player->x20->x40 = 1;
         break;
     case 2:
-        p->x20->x48 |= 4;
-        p->x20->x90->vt->f[9](p->x20->x90, 8);
-        stopAudioPlayer(p->x18->x84);
-        p->xEC = 0;
-        p->xEE = 3;
+        player->x20->x48 |= 4;
+        player->x20->x90->vt->f[9](player->x20->x90, 8);
+        stopAudioPlayer(player->x18->x84);
+        player->xEC = 0;
+        player->xEE = 3;
         break;
     case 3:
-        if (++p->xEC >= 31) {
-            if (arg1->x3E < 360) {
-                p->x1D8 = 0;
-                p->x1CC->x2C = 500000;
-            } else if (arg1->x3E >= 2800) {
-                p->x1D8 = 1;
+        if (++player->xEC >= 31) {
+            if (timing->x3E < 360) {
+                player->x1D8 = 0;
+                player->x1CC->x2C = 500000;
+            } else if (timing->x3E >= 2800) {
+                player->x1D8 = 1;
             } else {
-                p->x1D8 = 2;
-                p->x1CC->x2C = 500000 - (arg1->x3E - 300) * 200;
+                player->x1D8 = 2;
+                player->x1CC->x2C = 500000 - (timing->x3E - 300) * 200;
             }
-            p->x1D0->x2C = (s16)(arg1->x3E / 60);
-            p->x18->vt->f[2](p->x18, 0x1A);
-            p->xEE = 4;
-            p->xEC = 0;
+            player->x1D0->x2C = (s16)(timing->x3E / 60);
+            player->x18->vt->f[2](player->x18, 0x1A);
+            player->xEE = 4;
+            player->xEC = 0;
         }
         break;
     case 4:
-        updateBoardBalls(p);
+        updateBoardBalls(player);
         break;
     case 5:
-        if (++p->xEC == 100) {
-            p->x20->x90->vt->f[9](p->x20->x90, 0);
-            if (++p->x1AE >= 5) {
-                p->x1AE = 0;
-                p->xEE = 0;
-                p->x2A |= 4;
-                p->x20->x48 |= 0x20;
+        if (++player->xEC == 100) {
+            player->x20->x90->vt->f[9](player->x20->x90, 0);
+            if (++player->x1AE >= 5) {
+                player->x1AE = 0;
+                player->xEE = 0;
+                player->x2A |= 4;
+                player->x20->x48 |= 0x20;
             } else {
-                setupBoard(p);
-                func_80015ED0(p->x20, arg1);
-                p->xEE = 0;
-                p->x2A |= 8;
-                p->x20->x48 |= 0x20;
+                setupBoard(player);
+                func_80015ED0(player->x20, timing);
+                player->xEE = 0;
+                player->x2A |= 8;
+                player->x20->x48 |= 0x20;
             }
         }
         break;
     }
-    if (p->x2A & 0x80) {
-        sweepBallGridAlt(p, arg1);
+    if (player->x2A & 0x80) {
+        sweepBallGridAlt(player, timing);
     }
-    for (i = 0; i < p->xF4; i++) {
-        for (j = 0; j < 13; j++) {
-            if (CELL(p, i, j).ball != 0) {
-                CELL(p, i, j).ball->vt->f[5](CELL(p, i, j).ball, arg1);
-                if (CELL(p, i, j).ball != 0 && CELL(p, i, j).ball->x46 != 0) {
-                    cnt++;
+    for (col = 0; col < player->xF4; col++) {
+        for (row = 0; row < 13; row++) {
+            if (CELL(player, col, row).ball != 0) {
+                CELL(player, col, row).ball->vt->f[5](CELL(player, col, row).ball, timing);
+                if (CELL(player, col, row).ball != 0 && CELL(player, col, row).ball->x46 != 0) {
+                    activeBalls++;
                 }
             }
         }
     }
-    if (p->x28 == 0 && !(p->x2A & 0x10) && cnt == 0 && !(p->x20->x48 & 0x20)) {
-        checkBoardDanger(p, arg1);
+    if (player->x28 == 0 && !(player->x2A & 0x10) && activeBalls == 0 && !(player->x20->x48 & 0x20)) {
+        checkBoardDanger(player, timing);
     }
-    if (p->x28 == 0 && p->xEE == 0 && cnt == 0 && !(p->x20->x48 & 0x20) && !(p->x2A & 8)) {
-        if (p->x30 != 0 && (p->x2C >= 3 || (p->x2E & 0xF) == 0)) {
-            if (--p->x2C == 1) {
-                p->x18->vt->f[2](p->x18, 7);
+    if (player->x28 == 0 && player->xEE == 0 && activeBalls == 0 && !(player->x20->x48 & 0x20) && !(player->x2A & 8)) {
+        if (player->x30 != 0 && (player->x2C >= 3 || (player->x2E & 0xF) == 0)) {
+            if (--player->x2C == 1) {
+                player->x18->vt->f[2](player->x18, 7);
             }
-            p->x2E = 0;
-            p->x30 = 0;
-            if (p->x2C == 0) {
-                p->x20->x40 = 1;
-            } else if (!(p->x20->x48 & 4)) {
-                p->x20->x40 = 0;
+            player->x2E = 0;
+            player->x30 = 0;
+            if (player->x2C == 0) {
+                player->x20->x40 = 1;
+            } else if (!(player->x20->x48 & 4)) {
+                player->x20->x40 = 0;
             }
-        } else if (p->x2C != 1 && !(p->x20->x48 & 4)) {
-            p->x20->x40 = 0;
+        } else if (player->x2C != 1 && !(player->x20->x48 & 4)) {
+            player->x20->x40 = 0;
         }
     }
-    if (p->x2C == 0 && !(p->x2E & 3)) {
-        p->x1C++;
-        p->x18->vt->f[2](p->x18, 8);
-        for (i = 0; i < p->xF4; i++) {
-            for (j = 11; j >= 0; j--) {
-                if (CELL(p, i, j).ball != 0) {
-                    CELL(p, i, j).ball->x28 += 0;
-                    CELL(p, i, j).ball->x2A += 14;
-                    CELL(p, i, j).ball->x66++;
+    if (player->x2C == 0 && !(player->x2E & 3)) {
+        player->x1C++;
+        player->x18->vt->f[2](player->x18, 8);
+        for (col = 0; col < player->xF4; col++) {
+            for (row = 11; row >= 0; row--) {
+                if (CELL(player, col, row).ball != 0) {
+                    CELL(player, col, row).ball->x28 += 0;
+                    CELL(player, col, row).ball->x2A += 14;
+                    CELL(player, col, row).ball->x66++;
                 }
-                CELL(p, i, j + 1).ball = CELL(p, i, j).ball;
-                CELL(p, i, j + 1).x4 = CELL(p, i, j).x4;
-                CELL(p, i, j + 1).x6 = CELL(p, i, j).x6;
-                if (j == 0) {
-                    if (!(p->x1C & 1) || i != 7) {
-                        CELL(p, i, 0).x4 = nextRandom() % 7 + 1;
-                        CELL(p, i, 0).ball = ballSpawners[CELL(p, i, 0).x4].create(p->x18->x14, p);
-                        CELL(p, i, 0).x6 = 0;
-                        CELL(p, i, 0).ball->x68 = 0x100;
-                        CELL(p, i, 0).ball->x64 = i;
-                        CELL(p, i, 0).ball->x66 = 0;
-                        CELL(p, i, 0).ball->x18->x28 = 4;
-                        CELL(p, i, 0).ball->x28 = (p->x1C & 1) * 8 + (8 - p->xF4 / 17 * 72) + i * 16;
-                        CELL(p, i, 0).ball->x2A = -0x58;
+                CELL(player, col, row + 1).ball = CELL(player, col, row).ball;
+                CELL(player, col, row + 1).x4 = CELL(player, col, row).x4;
+                CELL(player, col, row + 1).x6 = CELL(player, col, row).x6;
+                if (row == 0) {
+                    if (!(player->x1C & 1) || col != 7) {
+                        CELL(player, col, 0).x4 = nextRandom() % 7 + 1;
+                        CELL(player, col, 0).ball = ballSpawners[CELL(player, col, 0).x4].create(player->x18->x14, player);
+                        CELL(player, col, 0).x6 = 0;
+                        CELL(player, col, 0).ball->x68 = 0x100;
+                        CELL(player, col, 0).ball->x64 = col;
+                        CELL(player, col, 0).ball->x66 = 0;
+                        CELL(player, col, 0).ball->x18->x28 = 4;
+                        CELL(player, col, 0).ball->x28 = (player->x1C & 1) * 8 + (8 - player->xF4 / 17 * 72) + col * 16;
+                        CELL(player, col, 0).ball->x2A = -0x58;
                     } else {
-                        c = &CELL(p, i, 0);
-                        c->x6 = 0;
-                        c->x4 = 0;
-                        c->ball = 0;
+                        cell = &CELL(player, col, 0);
+                        cell->x6 = 0;
+                        cell->x4 = 0;
+                        cell->ball = 0;
                     }
                 }
             }
         }
-        for (i = 0; i < 6; i++) {
-            p->xCC[i]->x8 += 0;
-            p->xCC[i]->xA += 14;
+        for (col = 0; col < 6; col++) {
+            player->xCC[col]->x8 += 0;
+            player->xCC[col]->xA += 14;
         }
-        if (p->x18->x9C == 1) {
-            p->x2C = D_8007DA74[p->x1BC] * (u16)p->x1DA + D_8007DA6C[p->x18->x83A];
+        if (player->x18->x9C == 1) {
+            player->x2C = D_8007DA74[player->x1BC] * (u16)player->x1DA + D_8007DA6C[player->x18->x83A];
         } else {
-            p->x2C = D_8007DA6C[p->x18->x83A] + p->x1DA * 2;
+            player->x2C = D_8007DA6C[player->x18->x83A] + player->x1DA * 2;
         }
-    } else if (p->x2C == 1) {
-        for (i = 0; i < p->xF4; i++) {
-            for (j = 0; j < 13; j++) {
-                if (CELL(p, i, j).ball != 0 && CELL(p, i, j).ball->x46 == 0 && !(CELL(p, i, j).ball->x68 & 0x100000)) {
-                    CELL(p, i, j).ball->x28 += D_8007DA20[p->x2E & 3];
-                    CELL(p, i, j).ball->x2A += 0;
+    } else if (player->x2C == 1) {
+        for (col = 0; col < player->xF4; col++) {
+            for (row = 0; row < 13; row++) {
+                if (CELL(player, col, row).ball != 0 && CELL(player, col, row).ball->x46 == 0 && !(CELL(player, col, row).ball->x68 & 0x100000)) {
+                    CELL(player, col, row).ball->x28 += D_8007DA20[player->x2E & 3];
+                    CELL(player, col, row).ball->x2A += 0;
                 }
             }
         }
-    } else if (p->x2C == 2) {
-        for (i = 0; i < p->xF4; i++) {
-            for (j = 0; j < 13; j++) {
-                if (CELL(p, i, j).ball != 0 && CELL(p, i, j).ball->x46 == 0 && !(CELL(p, i, j).ball->x68 & 0x100000)) {
-                    CELL(p, i, j).ball->x28 += D_8007DA28[p->x2E & 0xF];
-                    CELL(p, i, j).ball->x2A += 0;
+    } else if (player->x2C == 2) {
+        for (col = 0; col < player->xF4; col++) {
+            for (row = 0; row < 13; row++) {
+                if (CELL(player, col, row).ball != 0 && CELL(player, col, row).ball->x46 == 0 && !(CELL(player, col, row).ball->x68 & 0x100000)) {
+                    CELL(player, col, row).ball->x28 += D_8007DA28[player->x2E & 0xF];
+                    CELL(player, col, row).ball->x2A += 0;
                 }
             }
         }
     }
-    p->x2E++;
-    if (D_8007BAA4 == 0 && p->x18->x82 == 2) {
-        arg1->x3E++;
+    player->x2E++;
+    if (frameTimerPaused == 0 && player->x18->x82 == 2) {
+        timing->x3E++;
     }
-    if (p->x3A < 7 && p->x38 != 0 && p->x28 == 0 && (p->x2A & 0x2400) == 0x400) {
-        if (p->x3A == 0) {
-            if (p->x38 >= 7) {
-                p->x254 = 16;
-                p->x20->x90->vt->f[10](p->x20->x90, 2);
+    if (player->x3A < 7 && player->x38 != 0 && player->x28 == 0 && (player->x2A & 0x2400) == 0x400) {
+        if (player->x3A == 0) {
+            if (player->x38 >= 7) {
+                player->x254 = 16;
+                player->x20->x90->vt->f[10](player->x20->x90, 2);
             }
-            if (p->x3A == 0 && !(p->x20->x48 & 0x14)) {
-                p->x20->x90->vt->f[9](p->x20->x90, 6);
+            if (player->x3A == 0 && !(player->x20->x48 & 0x14)) {
+                player->x20->x90->vt->f[9](player->x20->x90, 6);
             }
         }
-        if (p->x3A < 3) {
-            p->x18->vt->f[2](p->x18, 6);
+        if (player->x3A < 3) {
+            player->x18->vt->f[2](player->x18, 6);
         }
-        p->x20->x48 |= 0x20;
-        p->x2A |= 0x1000;
-        k = nextRandom() % 7;
+        player->x20->x48 |= 0x20;
+        player->x2A |= 0x1000;
+        slot = nextRandom() % 7;
         for (;;) {
-            kk = k;
-            if (p->x1E0[kk].x0 == 0) break;
-            k = k < 6 ? k + 1 : 0;
+            slotIdx = slot;
+            if (player->x1E0[slotIdx].x0 == 0) break;
+            slot = slot < 6 ? slot + 1 : 0;
         }
-        spawnBallInSlot(p, arg1, kk);
-        p->x3A++;
-        p->x38--;
+        spawnBallInSlot(player, timing, slotIdx);
+        player->x3A++;
+        player->x38--;
     }
-    if ((p->x2A & 0x400) && updateFallingBallsAlt(p, arg1)) {
-        p->x3A = 0;
-        p->x2A &= ~0x1000;
-        p->x20->x48 &= ~0x20;
-        p->x2A &= ~0x400;
-        if (p->x2A & 0x1000) {
-            p->x20->x90->vt->f[9](p->x20->x90, 1);
+    if ((player->x2A & 0x400) && updateFallingBallsAlt(player, timing)) {
+        player->x3A = 0;
+        player->x2A &= ~0x1000;
+        player->x20->x48 &= ~0x20;
+        player->x2A &= ~0x400;
+        if (player->x2A & 0x1000) {
+            player->x20->x90->vt->f[9](player->x20->x90, 1);
         }
     }
 }

@@ -1,20 +1,24 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-typedef struct { s32 *vt; u8 pad4[0x3C]; s16 x40; u8 pad42[2]; } Obj;
-extern Obj *spriteArray;
+typedef struct { s32 *vt; u8 pad4[0x3C]; s16 active; u8 pad42[2]; } Sprite;
+extern Sprite *spriteArray;
 extern s32 spriteArrayCount;
-void func_80031FE0(Obj *);
-Obj *func_80031F60(void) {
-    s32 i;
-    Obj *p;
+void initSpriteHeader(Sprite *);
 
-    p = spriteArray;
-    for (i = 0; i < spriteArrayCount; i++, p++) {
-        if (p->x40 == 0) break;
+/* Finds the first inactive sprite in the array, initialises it and returns it, or NULL if every slot is in use. */
+Sprite *func_80031F60(void) {
+    s32 i;
+    Sprite *sprite;
+
+    sprite = spriteArray;
+    for (i = 0; i < spriteArrayCount; i++, sprite++) {
+        if (sprite->active == 0) {
+            break;
+        }
     }
     if (i < spriteArrayCount) {
-        func_80031FE0(p);
-        return p;
+        initSpriteHeader(sprite);
+        return sprite;
     }
     return NULL;
 }

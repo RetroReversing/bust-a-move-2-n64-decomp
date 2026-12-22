@@ -2,7 +2,7 @@
 #line 1 "func.c"
 typedef struct { void *vt; u8 p4[0x18]; s32 unk1C; u8 p20[0x20]; void *childA; void *childB; s32 unk48; u8 p4C[2]; s16 unk4E; s16 unk50; } SpriteGroup;
 void initSpriteObject(void *, s32, s32, u8 *, s32);
-s32 allocSpriteFromDesc(u8 *);
+s32 createDescSprite(u8 *);
 extern u8 defaultSpriteDesc[];
 void setSpriteAnimFrame(void *, s32, u8 *);
 void *createSpriteChild(s32);

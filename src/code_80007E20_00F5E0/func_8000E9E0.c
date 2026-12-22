@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000E9E0(void *arg0) {
-    void *temp_a1;
-    void *temp_a1_2;
-    void *temp_v1;
-    void *temp_v1_2;
+/* For each of the pair's two slots: if it has a pending count, move one unit to the other slot's done count. */ void func_8000E9E0(void *pair) {
+    void *slotA;
+    void *slotB;
+    void *slotB2;
+    void *slotA2;
 
-    temp_a1 = M2C_FIELD(arg0, M2C_UNK **, 0x28);
-    if (M2C_FIELD(temp_a1, s16 *, 0x36) != 0) {
-        M2C_FIELD(temp_a1, s16 *, 0x36) = (s16) ((u16) M2C_FIELD(temp_a1, s16 *, 0x36) - 1);
-        temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x2C);
-        M2C_FIELD(temp_v1, u16 *, 0x38) = (u16) (M2C_FIELD(temp_v1, u16 *, 0x38) + 1);
+    slotA = M2C_FIELD(pair, M2C_UNK **, 0x28);
+    if (M2C_FIELD(slotA, s16 *, 0x36) != 0) {
+        M2C_FIELD(slotA, s16 *, 0x36) = (s16) ((u16) M2C_FIELD(slotA, s16 *, 0x36) - 1);
+        slotB2 = M2C_FIELD(pair, M2C_UNK **, 0x2C);
+        M2C_FIELD(slotB2, u16 *, 0x38) = (u16) (M2C_FIELD(slotB2, u16 *, 0x38) + 1);
     }
-    temp_a1_2 = M2C_FIELD(arg0, M2C_UNK **, 0x2C);
-    if (M2C_FIELD(temp_a1_2, s16 *, 0x36) != 0) {
-        M2C_FIELD(temp_a1_2, s16 *, 0x36) = (s16) ((u16) M2C_FIELD(temp_a1_2, s16 *, 0x36) - 1);
-        temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 0x28);
-        M2C_FIELD(temp_v1_2, u16 *, 0x38) = (u16) (M2C_FIELD(temp_v1_2, u16 *, 0x38) + 1);
+    slotB = M2C_FIELD(pair, M2C_UNK **, 0x2C);
+    if (M2C_FIELD(slotB, s16 *, 0x36) != 0) {
+        M2C_FIELD(slotB, s16 *, 0x36) = (s16) ((u16) M2C_FIELD(slotB, s16 *, 0x36) - 1);
+        slotA2 = M2C_FIELD(pair, M2C_UNK **, 0x28);
+        M2C_FIELD(slotA2, u16 *, 0x38) = (u16) (M2C_FIELD(slotA2, u16 *, 0x38) + 1);
     }
 }
 

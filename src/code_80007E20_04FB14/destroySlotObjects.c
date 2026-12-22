@@ -17,20 +17,20 @@ typedef s32 M2C_UNK32;
 M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK destroySlotObject(s32);                         /* extern */
 
-void destroySlotObjects(void *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+/* Destroys the 14 slot objects stored at offset 0x40 of an object, clears its slot-0x1C link, then destroys the object itself. */ void destroySlotObjects(void *object) {
+    s32 slotObject;
+    s32 slotIndex;
+    void *slotPtr;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    slotIndex = 0;
+    slotPtr = object;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x40);
-        var_s0 += 4;
-        var_s1 += 1;
-        destroySlotObject(temp_a0);
-    } while (var_s1 < 0xE);
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    destroyObject(arg0);
+        slotObject = M2C_FIELD(slotPtr, s32 *, 0x40);
+        slotPtr += 4;
+        slotIndex += 1;
+        destroySlotObject(slotObject);
+    } while (slotIndex < 0xE);
+    M2C_FIELD(object, s32 *, 0x1C) = 0;
+    destroyObject(object);
 }
 

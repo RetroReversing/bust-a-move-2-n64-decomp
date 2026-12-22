@@ -17,11 +17,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK initRankingScreen(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8003EB70(s32 arg0) {
-    s32 temp_v0;
+/**
+ * Name owner parameter and screen local; add comment.
+ */
+s32 func_8003EB70(s32 owner) {
+    s32 screen;
 
-    temp_v0 = allocGameMemory(0x10C);
-    initRankingScreen(temp_v0, arg0);
-    return temp_v0;
+    screen = allocGameMemory(0x10C);
+    initRankingScreen(screen, owner);
+    return screen;
 }
 

@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK clearBallLinks();                            /* extern */
 
-void func_80031FF8(void *arg0) {
+/* Clears the ball links, then zeroes the ball's state word at offset 0x40. */ void func_80031FF8(void *ball) {
     clearBallLinks();
-    M2C_FIELD(arg0, s16 *, 0x40) = 0;
+    M2C_FIELD(ball, s16 *, 0x40) = 0;
 }
 

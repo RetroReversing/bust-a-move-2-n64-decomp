@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK advanceSpriteAnim();                            /* extern */
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 
-void func_80035F38(void) {
-    if (D_8007BA9A == 0) {
+/* Advances the sprite animation by one frame unless ball updates are suspended; a duplicate of tickSpriteAnim. */ void func_80035F38(void) {
+    if (ballUpdatesPaused == 0) {
         advanceSpriteAnim();
     }
 }

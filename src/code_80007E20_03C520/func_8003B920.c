@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initGameOverScreen(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8003B920(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_v0;
+/* Allocates an 0x88-byte game-over screen object and sets it up for the given round. */ s32 func_8003B920(s32 initParam, M2C_UNK roundIndex, M2C_UNK savedValue) {
+    s32 screen;
 
-    temp_v0 = allocGameMemory(0x88);
-    initGameOverScreen(temp_v0, arg0, arg1, arg2);
-    return temp_v0;
+    screen = allocGameMemory(0x88);
+    initGameOverScreen(screen, initParam, roundIndex, savedValue);
+    return screen;
 }
 

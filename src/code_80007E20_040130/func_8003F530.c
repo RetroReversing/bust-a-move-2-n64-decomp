@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initTitleMenuScreen(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8003F530(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x64-byte title menu screen object under parent and initializes it. */ s32 func_8003F530(s32 parent) {
+    s32 screen;
 
-    temp_v0 = allocGameMemory(0x64);
-    initTitleMenuScreen(temp_v0, arg0);
-    return temp_v0;
+    screen = allocGameMemory(0x64);
+    initTitleMenuScreen(screen, parent);
+    return screen;
 }
 

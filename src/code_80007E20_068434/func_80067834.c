@@ -16,11 +16,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeGameMemory(s32);                         /* extern */
 M2C_UNK func_8005AD38(s16);                         /* extern */
-M2C_UNK func_80065E00(void *);                      /* extern */
+M2C_UNK freeGameBlockWithPayload(void *);                      /* extern */
 
-void func_80067834(void *arg0) {
-    func_8005AD38(M2C_FIELD(arg0, s16 *, 0x18));
-    func_80065E00(arg0);
-    freeGameMemory(M2C_FIELD(arg0, s32 *, 0xC));
+/**
+ * Rename arg0 to stream; describe the three frees
+ */
+void func_80067834(void *stream) {
+    func_8005AD38(M2C_FIELD(stream, s16 *, 0x18));
+    freeGameBlockWithPayload(stream);
+    freeGameMemory(M2C_FIELD(stream, s32 *, 0xC));
 }
 

@@ -70,7 +70,7 @@ typedef struct {
 
 extern u32 fireButtonMasks[];
 extern Ang16 aimAngle;
-s32 func_80062700(s32, u32);
+s32 getStickAxis(s32, u32);
 s16 lookupSinTable(s16);
 s16 lookupCosTable(s16);
 void lookupAimTableEntry(Gm16 *, s32, s32 *, s32 *);
@@ -102,7 +102,7 @@ void updatePlayerAim(Pl16 *player, u32 buttons) {
     } else if ((buttons & 0xA00) == 0xA00) {
         player->x80->x70 -= (player->x80->x70 != -60);
     } else if (buttons & 0x300) {
-        player->x80->x70 += func_80062700(1, buttons);
+        player->x80->x70 += getStickAxis(1, buttons);
         if (player->x80->x70 > 60) {
             player->x80->x70 = 60;
         }

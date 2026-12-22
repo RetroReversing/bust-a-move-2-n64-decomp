@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,13 +13,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void getFieldSize(void *arg0, void *arg1) {
-    s32 temp_v1;
-    void *temp_v1_2;
+/* Looks up the two size bytes for a field in the board layout table and copies them to out[0] and out[1]. */
+void getFieldSize(void *layout, void *out) {
+    s32 table;
+    void *entry;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4);
-    temp_v1_2 = temp_v1 + M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0xC) * 4) + temp_v1), s32 *, 8);
-    M2C_FIELD(arg1, u8 *, 0) = (u8) M2C_FIELD(temp_v1_2, u8 *, 4);
-    M2C_FIELD(arg1, u8 *, 1) = (u8) M2C_FIELD(temp_v1_2, u8 *, 5);
+    table = M2C_FIELD(layout, s32 *, 4);
+    entry = table + M2C_FIELD(((M2C_FIELD(layout, s16 *, 0xC) * 4) + table), s32 *, 8);
+    M2C_FIELD(out, u8 *, 0) = (u8) M2C_FIELD(entry, u8 *, 4);
+    M2C_FIELD(out, u8 *, 1) = (u8) M2C_FIELD(entry, u8 *, 5);
 }
 

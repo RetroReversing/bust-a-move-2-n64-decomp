@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK stepScreen(void *);                      /* extern */
-M2C_UNK func_80065AF0();                            /* extern */
+M2C_UNK clearSfxMuteRequest();                            /* extern */
 extern s16 transitionDone;
 extern s16 D_8007F498;
 
@@ -30,26 +30,26 @@ typedef struct {
     s16 m28;
 } Rec_func_8003D800_arg0;
 
-s32 func_8003D800(void *arg0) {
-    s16 var_v0;
-    s32 var_s1;
+/* Runs one frame of a transition screen: starts or advances its phase, steps the screen, and returns 1 once the phase reaches 0. */ s32 func_8003D800(void *screen) {
+    s16 nextPhase;
+    s32 isFinished;
 
-    var_s1 = 0;
-    func_80065AF0();
-    if ((((Rec_func_8003D800_arg0 *) arg0)->m28) == 1) {
-        (((Rec_func_8003D800_arg0 *) arg0)->m4) = 0;
+    isFinished = 0;
+    clearSfxMuteRequest();
+    if ((((Rec_func_8003D800_arg0 *) screen)->m28) == 1) {
+        (((Rec_func_8003D800_arg0 *) screen)->m4) = 0;
         if (D_8007F498 == 0) {
             transitionDone = 0;
-            var_v0 = 0xC;
+            nextPhase = 0xC;
         } else {
-            var_v0 = 8;
+            nextPhase = 8;
         }
-        (((Rec_func_8003D800_arg0 *) arg0)->m28) = var_v0;
+        (((Rec_func_8003D800_arg0 *) screen)->m28) = nextPhase;
     }
-    stepScreen(arg0);
-    if ((((Rec_func_8003D800_arg0 *) arg0)->m28) == 0) {
-        var_s1 = 1;
+    stepScreen(screen);
+    if ((((Rec_func_8003D800_arg0 *) screen)->m28) == 0) {
+        isFinished = 1;
     }
-    return var_s1;
+    return isFinished;
 }
 

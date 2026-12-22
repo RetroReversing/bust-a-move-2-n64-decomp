@@ -6,8 +6,8 @@ extern u8 __osMaxControllers;
 extern char D_800E95E6[];
 s32 __osPfsRequestData(s32);
 void readChannelInitData();
-void func_800753F4();
-void func_80075460();
+void waitForPiAccess();
+void __osSiRelAccess();
 s32 __osSiRawStartDma();
 s32 osRecvMesg(s32, s32 *, s32);
 
@@ -22,7 +22,7 @@ s32 osRecvMesg(s32, s32 *, s32);
     CS data[4];
     s32 retriesLeft = 3;
     u8 *pifCmd;
-    func_800753F4();
+    waitForPiAccess();
     pifCmd = (u8*)(D_800E95E6 + 0x7E82);
     do {
         __osPfsRequestData(0);
@@ -40,7 +40,7 @@ s32 osRecvMesg(s32, s32 *, s32);
     for (channel = 0; channel < __osMaxControllers; channel++) {
         if (data[channel].errno == 0 && (data[channel].status & 1)) pakMask |= 1 << channel;
     }
-    func_80075460();
+    __osSiRelAccess();
     *pattern = pakMask;
     return ret;
 }

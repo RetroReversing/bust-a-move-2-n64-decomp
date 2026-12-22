@@ -1,15 +1,17 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-typedef struct { u8 p0[0x14]; u16 x14; u16 x16; } Sub;
-typedef struct { s32 x0; u32 x4; u8 p8[0x24]; Sub *x2C; u8 p30[0xC8]; s16 xF8; } Obj;
-void func_8004F5B8(Obj *p) {
-    p->x4++;
-    if ((p->x4 & 1) == 0) {
-        p->x2C->x14++;
-        p->x2C->x16--;
+typedef struct { u8 pad0[0x14]; u16 countUp; u16 countDown; } Counters;
+typedef struct { s32 unk0; u32 frameCount; u8 pad8[0x24]; Counters *counters; u8 pad30[0xC8]; s16 secondsLeft; } CountdownObj;
+
+/* Advances a countdown object one frame: every other frame its counters tick, and once per second (60 frames) secondsLeft drops while it is still positive. */
+void func_8004F5B8(CountdownObj *timer) {
+    timer->frameCount++;
+    if ((timer->frameCount & 1) == 0) {
+        timer->counters->countUp++;
+        timer->counters->countDown--;
     }
-    if (p->xF8 >= 0 && p->x4 % 60 == 0) {
-        p->xF8--;
+    if (timer->secondsLeft >= 0 && timer->frameCount % 60 == 0) {
+        timer->secondsLeft--;
     }
 }
 

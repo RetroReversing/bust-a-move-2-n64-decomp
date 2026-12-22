@@ -23,11 +23,11 @@ s32 createTextObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 s32 createIndexedIconObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 s32 createIconSprite(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 createSpriteChild(s32);                             /* extern */
-M2C_UNK func_8003CF50();                            /* extern */
+M2C_UNK initSelfLinkedObject();                            /* extern */
 s32 createSpriteFromDesc(M2C_UNK *);                       /* extern */
 s32 updateSpriteStreamLoad(s32, M2C_UNK *);                  /* extern */
-s32 func_80066670(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 func_80067490(M2C_UNK *);                       /* extern */
+s32 createTileMap(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 allocSpriteStreamObject(M2C_UNK *);                       /* extern */
 s32 resolveStreamTable(s32, M2C_UNK *);                  /* extern */
 extern M2C_UNK D_80000DE0;
 extern M2C_UNK D_80000DE8;
@@ -41,9 +41,9 @@ extern M2C_UNK D_800F3068;
 extern M2C_UNK D_800F3248;
 
 /* Creates the result screen's text, number and sprite objects, storing each handle in the screen state from offset 0x2C on. */ void initResultScreenObjects(void *screen) {
-    func_8003CF50();
+    initSelfLinkedObject();
     M2C_FIELD(screen, M2C_UNK **, 0) = &D_8007F0F0;
-    M2C_FIELD(screen, s32 *, 0x2C) = func_80066670(&D_800F3068, 0, 0, 1);
+    M2C_FIELD(screen, s32 *, 0x2C) = createTileMap(&D_800F3068, 0, 0, 1);
     do {
 
     } while (updateSpriteStreamLoad(M2C_FIELD(screen, s32 *, 0x2C), &D_800F3068) != 0);
@@ -58,7 +58,7 @@ extern M2C_UNK D_800F3248;
     M2C_FIELD(screen, s32 *, 0x50) = createIndexedIconObj(0, 0, 0, &D_80000DF0, 2);
     M2C_FIELD(screen, s32 *, 0x54) = createSpriteFromDesc(&D_8007F050);
     M2C_FIELD(screen, s32 *, 0x58) = createSpriteFromDesc(&D_8007F050);
-    M2C_FIELD(screen, s32 *, 0x5C) = func_80067490(&D_800F3248);
+    M2C_FIELD(screen, s32 *, 0x5C) = allocSpriteStreamObject(&D_800F3248);
     do {
 
     } while (resolveStreamTable(M2C_FIELD(screen, s32 *, 0x5C), &D_800F3248) != 0);

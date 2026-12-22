@@ -14,11 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setSpriteTint(u8, u8, u8);                  /* extern */
-M2C_UNK func_800601BC(void *, M2C_UNK);             /* extern */
+typedef struct Layer {
+    u8 pad0[0x10];
+    u8 r;
+    u8 g;
+    u8 b;
+} Layer;
 
-void func_8006007C(void *arg0) {
-    setSpriteTint(M2C_FIELD(arg0, u8 *, 0x10), M2C_FIELD(arg0, u8 *, 0x11), M2C_FIELD(arg0, u8 *, 0x12));
-    func_800601BC(arg0, 1);
+void setSpriteTint(s32 r, s32 g, s32 b);
+void drawSpriteLayer(Layer *layer, s32 useCamera);
+
+/* Draws a sprite layer with its own tint, using camera-relative positioning. */
+void func_8006007C(Layer *layer) {
+    setSpriteTint(layer->r, layer->g, layer->b);
+    drawSpriteLayer(layer, 1);
 }
 

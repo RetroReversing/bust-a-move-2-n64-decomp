@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800055C0();                            /* extern */
+M2C_UNK initObjectHeader();                            /* extern */
 
-void func_80005DB8(void *arg0) {
-    func_800055C0();
-    M2C_FIELD(arg0, s16 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x3E) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+/* Runs the object header init, then clears the object's state fields at +0x28..+0x3E. */ void func_80005DB8(void *obj) {
+    initObjectHeader();
+    M2C_FIELD(obj, s16 *, 0x3C) = 0;
+    M2C_FIELD(obj, s16 *, 0x3E) = 0;
+    M2C_FIELD(obj, s32 *, 0x38) = 0;
+    M2C_FIELD(obj, s32 *, 0x34) = 0;
+    M2C_FIELD(obj, s32 *, 0x30) = 0;
+    M2C_FIELD(obj, s32 *, 0x28) = 0;
 }
 

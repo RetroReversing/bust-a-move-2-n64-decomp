@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x9C]; s16 animVariant; s16 hideSprite; } ActorState;
 typedef struct Actor { void *vt; u8 pad04[0x40]; ActorState *state; u8 pad48[0x2C]; SpriteItem *sprite; s16 unk78, unk7A; s32 unk7C; void *anim; s32 unk84, unk88, unk8C; void *shape; } Actor;
 
 void initPooledObject(Actor *, void *, s32, s32);
-SpriteItem *func_80033E70(void *, s32);
+SpriteItem *createDiagonalSprite(void *, s32);
 extern u16 actorSideX[];
 extern void *(*actorShapeMakers[])(s32, s32);
 extern void *(*actorAnimMakers[])(s32);
@@ -23,7 +23,7 @@ void initActor(Actor *actor, ActorOwner *owner, s32 kind, s32 side, s32 arg4) {
     if (kind == 0xC) variant = actor->state->animVariant == 1;
     actor->anim = actorAnimMakers[variant](side);
     actor->shape = actorShapeMakers[kind](side, 0);
-    actor->sprite = func_80033E70(actor->anim, arg4);
+    actor->sprite = createDiagonalSprite(actor->anim, arg4);
     owner->vt->attachSprite(owner, actor->sprite);
     actor->sprite->x = actorSideX[side] - 4; actor->sprite->y = 0x4C;
     if (actor->state->hideSprite) actor->sprite->visible = 0; else actor->sprite->visible = 1;

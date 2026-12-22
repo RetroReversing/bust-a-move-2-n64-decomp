@@ -9,11 +9,11 @@ typedef struct { s32 unk0; u32 unk4; char pad8[0x20]; s16 unk28; P *unk2C, *unk3
 void aiUpdateAim(s32, s32);
 void func_800162D8(s32, s32);
 void func_80016FCC(s32, s32);
-void func_800212A8(P *, s32);
-void func_800259F0(P *, s32);
+void updateVersusPlayerBoard(P *, s32);
+void updateVersusPlayfield(P *, s32);
 s32 nextRandom(void);
-void func_80034518(Spr *, s32);
-void func_800344EC(Spr *, s32);
+void setSpriteAnimFrameWithData(Spr *, s32);
+void tickSpriteAnim(Spr *, s32);
 void advanceSpriteAnim(Spr *, s32);
 void setSpriteAnimFrame(Spr *, s32, s32);
 /* Advances one frame of the versus match: moves the scroll and sprites, runs both players' per-frame updates, and sets the sprite animations. */ /* Advances one frame of the versus match: moves the scroll and both players' sprites, counts down the hit timers, and picks the sprite animations. */ void updateVersusFrame(Obj *match, s32 arg1) {
@@ -28,8 +28,8 @@ void setSpriteAnimFrame(Spr *, s32, s32);
     aiUpdateAim(match->unk44, arg1);
     func_800162D8(match->unk38, arg1);
     func_80016FCC(match->unk3C, arg1);
-    func_800212A8(match->unk2C, arg1);
-    func_800259F0(match->unk30, arg1);
+    updateVersusPlayerBoard(match->unk2C, arg1);
+    updateVersusPlayfield(match->unk30, arg1);
     if (match->unk2C->unk36 != 0) {
         match->unk2C->unk36--;
         match->unk30->unk38++;
@@ -39,9 +39,9 @@ void setSpriteAnimFrame(Spr *, s32, s32);
         match->unk2C->unk38++;
     }
     if (match->unk54->unk34 == 0) {
-        func_80034518(match->unk54, nextRandom() % 6);
+        setSpriteAnimFrameWithData(match->unk54, nextRandom() % 6);
     }
-    func_800344EC(match->unk54, arg1);
+    tickSpriteAnim(match->unk54, arg1);
     advanceSpriteAnim(match->unk5C, arg1);
     advanceSpriteAnim(match->unk60, arg1);
     if (match->unk2C->unk254 == 0x10) {

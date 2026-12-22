@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80005658(s32, s32);                    /* extern */
+M2C_UNK initObjectVtable(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80005610(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x28-byte object, sets up its vtable, and returns it. param is passed through to initObjectVtable, which ignores it. */ s32 func_80005610(s32 param) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x28);
-    func_80005658(temp_v0, arg0);
-    return temp_v0;
+    obj = allocGameMemory(0x28);
+    initObjectVtable(obj, param);
+    return obj;
 }
 

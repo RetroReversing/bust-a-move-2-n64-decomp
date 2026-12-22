@@ -4,11 +4,11 @@ extern s32 D_800EF348;
 extern u32 D_800F3218;
 
 void initSpriteObject(void *, s32, s32, s32, s32);
-void *func_800334B0(s32, s32, s32);
-s32 func_80067490(void *);
+void *allocSpriteFromParams(s32, s32, s32);
+s32 allocSpriteStreamObject(void *);
 s32 resolveStreamTable(s32, void *);
-void func_80052CE4(s32);
-void func_80015C98(void *);
+void releaseHandleStub(s32);
+void resetPooledObjectState(void *);
 
 typedef struct {
     u8 pad0[0x44];
@@ -32,15 +32,15 @@ typedef struct {
     obj->x44 = kind;
     obj->x70 = mode;
     obj->x4C = 0;
-    obj->x64 = func_80067490(&D_800F3218);
+    obj->x64 = allocSpriteStreamObject(&D_800F3218);
     while (resolveStreamTable(obj->x64, &D_800F3218) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
-    child = func_800334B0(obj->x64, kind, variant);
+    child = allocSpriteFromParams(obj->x64, kind, variant);
     obj->x68 = child;
     *(s16 *)(*(u8 **)((u8 *)child + 0x18) + 0x28) = 0;
     obj->x6E = variant;
     obj->x78 = 0x1000;
-    func_80015C98(obj);
+    resetPooledObjectState(obj);
 }
 

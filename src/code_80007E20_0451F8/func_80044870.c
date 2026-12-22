@@ -1,11 +1,11 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
 void *allocGameMemory(s32);
-void func_800448B8(void *, s32);
+void initStreamedObjectWithVtable(void *, s32);
 
-void *func_80044870(s32 arg0) {
-    void *p = allocGameMemory(0x48);
-    func_800448B8(p, arg0);
-    return p;
+/* Allocates a 0x48-byte streamed object, initializes it with the stream vtable, and returns it. */ void *func_80044870(s32 streamType) {
+    void *obj = allocGameMemory(0x48);
+    initStreamedObjectWithVtable(obj, streamType);
+    return obj;
 }
 

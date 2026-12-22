@@ -24,21 +24,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Sums the 14 halfwords of data into *sum and their one's complements into *inv_sum. */ s32 __osIdCheckSum(u16 *data, u16 *sum, u16 *inv_sum) {
-    char *p;
-    u16 word;
-    u32 end;
+/* Sums the 14 halfwords of an ID block into a checksum and its one's complement. */ /* Sums the 14 halfwords of data into *sum and their one's complements into *inv_sum. */ s32 __osIdCheckSum(u16 *data, u16 *sum, u16 *invSum) {
+    char *cursor;
+    u16 halfword;
+    u32 endPtr;
 
-    p = data;
-    end = p + 0x1C;
-    *inv_sum = 0;
+    cursor = data;
+    endPtr = cursor + 0x1C;
+    *invSum = 0;
     *sum = 0;
     do {
-        word = *(u16 *)p;
-        *sum += word;
-        p += 2;
-        *inv_sum += ~word;
-    } while ((u32) p < end);
+        halfword = *(u16 *)cursor;
+        *sum += halfword;
+        cursor += 2;
+        *invSum += ~halfword;
+    } while ((u32) cursor < endPtr);
     return 0;
 }
 

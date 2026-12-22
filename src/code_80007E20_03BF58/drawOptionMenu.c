@@ -6,11 +6,11 @@ typedef struct {
     u8 pad0[0x2C]; Spr *unk2C[2]; Spr *unk34[2]; Spr *unk3C; u8 unk40[0x18]; Spr *unk58[2]; Spr *unk60; u8 pad64[4]; Spr *unk68; Spr *unk6C; u8 pad70[8]; s16 unk78[2]; s16 unk7C;
 } Obj;
 
-void func_80003D94(Spr *, Gfx *);
+void drawSpriteRecords(Spr *, Gfx *);
 void drawNumber(Spr *, s32, s32);
 void drawTextString(Spr *, s32, s32);
 void drawLargeTextString(Spr *, s32, s32);
-void func_8005FFF4();
+void noopRowFill();
 void drawSpriteObject(Spr *, s32, s32);
 void wrapAnimCounters(Spr *, s32, s32);
 
@@ -41,9 +41,9 @@ void wrapAnimCounters(Spr *, s32, s32);
         drawTextString(arg0->unk58[row], gfx, cur);
         drawNumber(arg0->unk60, gfx, cur);
     }
-    func_80003D94(arg0->unk68, arg1);
+    drawSpriteRecords(arg0->unk68, arg1);
     drawLargeTextString(arg0->unk6C, gfx, cur);
-    func_8005FFF4(arg0->unk40, gfx, 0);
+    noopRowFill(arg0->unk40, gfx, 0);
     for (row = 0; row < 2; row++) {
         drawSpriteObject(arg0->unk2C[row], gfx, cur);
         drawSpriteObject(arg0->unk34[row], gfx, cur);

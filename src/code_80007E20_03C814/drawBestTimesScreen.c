@@ -16,8 +16,8 @@ void drawTextString(Txt *, s32, s32);
 void drawNumber(Txt *, s32, s32);
 void setObjectText(Txt *, char *);
 void drawElapsedTime(Txt *, s32, s32);
-void func_80003D94(void *, Ctx *);
-void func_8005FFF4(void *, s32, s32);
+void drawSpriteRecords(void *, Ctx *);
+void noopRowFill(void *, s32, s32);
 void drawSpriteObject(void *, s32, s32);
 void wrapAnimCounters(void *, s32, s32);
 extern char *D_8007F150[];
@@ -48,8 +48,8 @@ extern char *D_8007F150[];
     if (screen->x4 & 0x20) {
         drawTextString(screen->x60, layer, viewIndex);
     }
-    func_80003D94(screen->x7C, ctx);
-    func_8005FFF4(screen->x44, layer, 0);
+    drawSpriteRecords(screen->x7C, ctx);
+    noopRowFill(screen->x44, layer, 0);
     for (rank = 0; rank < 2; rank++) {
         drawSpriteObject(screen->x30[rank], layer, viewIndex);
         drawSpriteObject(screen->x38[rank], layer, viewIndex);

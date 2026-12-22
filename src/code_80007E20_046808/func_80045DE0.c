@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK drawSpritePair();                            /* extern */
 M2C_UNK wrapAnimCounters(s32, s32, s32);               /* extern */
 
-void func_80045DE0(void *arg0, void *arg1) {
-    s32 temp_a2;
+/* Draws the object's sprite pair, then wraps its animation counters for the current frame. */ /* Wraps the animation counters for the current frame, then draws the sprite pair. */ void func_80045DE0(void *obj, void *ctx) {
+    s32 idx;
 
     drawSpritePair();
-    temp_a2 = M2C_FIELD(arg1, s32 *, 0x2C);
-    wrapAnimCounters(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(((temp_a2 * 4) + arg1), s32 *, 0x1C), temp_a2);
+    idx = M2C_FIELD(ctx, s32 *, 0x2C);
+    wrapAnimCounters(M2C_FIELD(obj, s32 *, 0x44), M2C_FIELD(((idx * 4) + ctx), s32 *, 0x1C), idx);
 }
 

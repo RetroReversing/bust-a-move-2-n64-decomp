@@ -6,7 +6,7 @@
 s32 osPiGetCmdQueue();
 s32 osSendMesg();
 s32 osJamMesg();
-extern s32 D_800B15F0;
+extern s32 piInitialized;
 
 /* Fills in a PI DMA request message (type, priority, device and DRAM addresses, size, handle) and
  * queues it on the PI command queue: a jam for high-priority requests (priority 1), a send
@@ -15,7 +15,7 @@ extern s32 D_800B15F0;
 /* Fills in a PI DMA request message and queues it on the PI command queue: a jam for high-priority requests (priority 1), a send otherwise. Returns -1 when the PI manager is not initialised. */ s32 osPiStartDma(u8 *msg, s32 priority, s32 direction, s32 devAddr, s32 dramAddr, s32 size, s32 handle) {
     s16 msgType;
 
-    if (D_800B15F0 == 0) {
+    if (piInitialized == 0) {
         return -1;
     }
     msgType = 0xC;

@@ -2,10 +2,10 @@
 #line 1 "func.c"
 void * allocGameMemory(s32); /* matched callee */
 void initFriendsActor(void *, s32); /* matched callee */
-void *func_8004A790(s32 arg0) {
-    void *temp_v0;
+/* Allocates a 0x34-byte friends actor, runs initFriendsActor on it (the argument is forwarded but unused), and returns it. */ void *func_8004A790(s32 unusedArg) {
+    void *actor;
 
-    temp_v0 = allocGameMemory(0x34);
-    initFriendsActor(temp_v0, arg0);
-    return temp_v0;
+    actor = allocGameMemory(0x34);
+    initFriendsActor(actor, unusedArg);
+    return actor;
 }

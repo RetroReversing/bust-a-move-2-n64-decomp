@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80018300();
-s32 func_8001A824();
+s32 initObjectBase();
+s32 setObjectAnimByIndex();
 extern char D_8007D3DC[];
 extern char D_8007D3F4[];
 
-void func_8001A684(void *arg0, s32 arg1, s32 arg2) {
-    func_80018300(arg0, D_8007D3DC, arg1, arg2);
-    M2C_FIELD(arg0, s32 **, 0) = D_8007D3F4;
-    M2C_FIELD(arg0, s16 *, 0x60) = 0xA;
-    func_8001A824(arg0, 0);
+/* Sets up an animated object: runs the base init with its own class, sets its vtable, and selects animation frame 0. */ void func_8001A684(void *obj, s32 arg1, s32 arg2) {
+    initObjectBase(obj, D_8007D3DC, arg1, arg2);
+    M2C_FIELD(obj, s32 **, 0) = D_8007D3F4;
+    M2C_FIELD(obj, s16 *, 0x60) = 0xA;
+    setObjectAnimByIndex(obj, 0);
 }
 

@@ -44,12 +44,12 @@ extern u8 D_80080C40[];
 extern s32 D_800EF348;
 extern Desc D_800F2FF0[];
 
-void func_8003CF50(Obj *, s32);
-Child *func_8004EB50(s32);
-void func_80052CE4(s32);
+void initSelfLinkedObject(Obj *, s32);
+Child *createOwnedSprite(s32);
+void releaseHandleStub(s32);
 void linkObjects(Obj *, Child *);
 s32 updateSpriteStreamLoad(Layer *, Desc *);
-Layer *func_80066880(Desc *, s32, s32, s32);
+Layer *createSpriteObjectWithData(Desc *, s32, s32, s32);
 
 /* Sets up the sprite grid object: runs the base init, creates the two background layers (black), then fills and links 16 child sprites, the first 11 shown and the rest hidden. */
 void initSpriteGridObject(Obj *obj, Arg *args) {
@@ -57,16 +57,16 @@ void initSpriteGridObject(Obj *obj, Arg *args) {
     s32 k;
     Child *child;
 
-    func_8003CF50(obj, args->x18);
+    initSelfLinkedObject(obj, args->x18);
     obj->vtbl = D_80080C40;
-    obj->x2C = func_80066880(&D_800F2FF0[0], 0, 0, 3);
+    obj->x2C = createSpriteObjectWithData(&D_800F2FF0[0], 0, 0, 3);
     while (updateSpriteStreamLoad(obj->x2C, &D_800F2FF0[0]) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     obj->x2C->x8 = 0;
-    obj->x30 = func_80066880(&D_800F2FF0[1], 0, 0x78, 1);
+    obj->x30 = createSpriteObjectWithData(&D_800F2FF0[1], 0, 0x78, 1);
     while (updateSpriteStreamLoad(obj->x30, &D_800F2FF0[1]) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     obj->x30->x8 = 0x1000000;
     obj->x2C->r = 0;
@@ -77,7 +77,7 @@ void initSpriteGridObject(Obj *obj, Arg *args) {
     obj->x30->b = 0;
     k = args->x28;
     for (i = 0; i < sizeof(obj->x34) / sizeof(obj->x34[0]); i++) {
-        child = func_8004EB50(k);
+        child = createOwnedSprite(k);
         obj->x34[i] = child;
         if (i < 11) {
             child->spr->x28 = 2;

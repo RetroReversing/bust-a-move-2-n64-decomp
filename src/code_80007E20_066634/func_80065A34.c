@@ -1,19 +1,19 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
-extern s32 D_800B01B8;
-extern u8 D_800B01C6;
-void func_80065A34(s32 arg0, s32 arg1) {
-    if (arg1 != 0x1B) {
-        arg1 <<= 8;
-        arg1 += 0xFF;
+extern s32 musicVolume;
+extern u8 sMusicVolumeDirty;
+/* Converts a volume level to the 15-bit music volume (level 0x1B mutes, other levels are scaled by 256 and capped at 0x7FFF), then marks it dirty so the audio update applies it. */ void func_80065A34(s32 unused, s32 volume) {
+    if (volume != 0x1B) {
+        volume <<= 8;
+        volume += 0xFF;
     } else {
-        arg1 = 0;
+        volume = 0;
     }
-    if (arg1 > 0x7FFF) {
-        arg1 = 0x7FFF;
+    if (volume > 0x7FFF) {
+        volume = 0x7FFF;
     }
-    D_800B01B8 = arg1;
-    D_800B01C6 = 1;
+    musicVolume = volume;
+    sMusicVolumeDirty = 1;
 }
 

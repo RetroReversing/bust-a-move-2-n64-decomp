@@ -19,15 +19,15 @@ extern f32 m2c_fbits;
 #endif
 
 void aiResetSearch(void *); /* matched callee */
-void func_80049070(void *, s32); /* matched callee */
+void initObjectTypeLinks(void *, s32); /* matched callee */
 extern M2C_UNK D_800801D0;
 
-void func_80048D58(void *arg0, s32 arg1, void *arg2) {
-    func_80049070(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_800801D0;
-    M2C_FIELD(arg0, u16 *, 0x28) = (u16) M2C_FIELD(arg2, u16 *, 0);
-    M2C_FIELD(arg0, u16 *, 0x2A) = (u16) M2C_FIELD(arg2, u16 *, 2);
-    M2C_FIELD(arg0, u16 *, 0x2C) = (u16) M2C_FIELD(arg2, u16 *, 4);
-    aiResetSearch(arg0);
+/* Sets up a search-type AI object: stores its class pointer and owner, copies three 16-bit spawn coordinates, and resets its search state. */ void func_80048D58(void *obj, s32 ownerId, void *spawnPos) {
+    initObjectTypeLinks(obj, ownerId);
+    M2C_FIELD(obj, M2C_UNK **, 0) = &D_800801D0;
+    M2C_FIELD(obj, u16 *, 0x28) = (u16) M2C_FIELD(spawnPos, u16 *, 0);
+    M2C_FIELD(obj, u16 *, 0x2A) = (u16) M2C_FIELD(spawnPos, u16 *, 2);
+    M2C_FIELD(obj, u16 *, 0x2C) = (u16) M2C_FIELD(spawnPos, u16 *, 4);
+    aiResetSearch(obj);
 }
 

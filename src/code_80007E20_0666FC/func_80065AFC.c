@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK _memset(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK fillMemory(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern M2C_UNK D_800E85F0;
 
-void func_80065AFC(void) {
-    _memset(M2C_FIELD(&D_800E85F0, s32 *, 0), 0, 0xC00);
-    _memset(M2C_FIELD(&D_800E85F0, s32 *, 4), 0, 0xC00);
-    _memset(M2C_FIELD(&D_800E85F0, s32 *, 8), 0, 0xC00);
+/* Zeroes 0xC00 bytes at three offsets (0, 4, 8) of the sound buffer block at D_800E85F0. */ void func_80065AFC(void) {
+    fillMemory(M2C_FIELD(&D_800E85F0, s32 *, 0), 0, 0xC00);
+    fillMemory(M2C_FIELD(&D_800E85F0, s32 *, 4), 0, 0xC00);
+    fillMemory(M2C_FIELD(&D_800E85F0, s32 *, 8), 0, 0xC00);
 }
 

@@ -86,20 +86,20 @@ typedef struct {
     s16 u88;
 } Ball183C8;
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 void advanceSpriteAnim(void);
 void settleBallOnBoard(Ball183C8 *arg0, Thing183C8 *arg1);
 s32 stepFallingBall(Ball183C8 *arg0, Thing183C8 *arg1);
-void func_80031FF8(Pop183C8 *arg0);
-void func_80043B10(Fx183C8 *arg0);
+void resetBallLinkState(Pop183C8 *arg0);
+void resetBallFx(Fx183C8 *arg0);
 void clearBallLinks(Ball183C8 *arg0);
-void func_80043BD4(Fx183C8 *arg0, s32 arg1);
+void setBallAnimFrame(Fx183C8 *arg0, s32 arg1);
 
 /* Per-frame ball update: advances the flight or fall, settles the ball when it lands, and frees it once it is popped or leaves the screen. */ void updateBall(Ball183C8 *b, Thing183C8 *arg1) {
     s32 step;
     s16 speedX;
 
-    if (D_8007BA9A != 0) {
+    if (ballUpdatesPaused != 0) {
         return;
     }
     advanceSpriteAnim();
@@ -161,10 +161,10 @@ void func_80043BD4(Fx183C8 *arg0, s32 arg1);
 destroy:
             b->u1C = 0;
             if (b->u74 != NULL) {
-                func_80031FF8(b->u74);
+                resetBallLinkState(b->u74);
             }
             if (b->u78 != NULL) {
-                func_80043B10(b->u78);
+                resetBallFx(b->u78);
             }
             clearBallLinks(b);
             b->u88 = 0;
@@ -175,7 +175,7 @@ destroy:
             b->u78->u48 = (b->u2A + 8) << 16;
             b->u78->u18->u28 = 1;
             arg1->vt->f8(arg1, b->u78);
-            func_80043BD4(b->u78, 0);
+            setBallAnimFrame(b->u78, 0);
             b->u78 = NULL;
         }
     }

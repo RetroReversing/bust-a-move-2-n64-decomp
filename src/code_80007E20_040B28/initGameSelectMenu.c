@@ -44,40 +44,40 @@ extern u8 D_800010F0[];
 extern u8 D_80001104[];
 extern u8 D_800F3230[];
 
-void func_8003CF50(void *);
-Res *func_80066670(void *, s32, s32, s32);
-Res *func_80066880(void *, s32, s32, s32);
+void initSelfLinkedObject(void *);
+Res *createTileMap(void *, s32, s32, s32);
+Res *createSpriteObjectWithData(void *, s32, s32, s32);
 s32 updateSpriteStreamLoad(Res *, void *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 s32 createTextObj(s16, s16, s16, void *, s32);
 s32 createIndexedIconObj(s16, s16, s16, void *, s32);
 s32 createNumberObj(s16, s16, s16, void *, s32);
 s32 createSpriteFromDesc(void *);
-s32 func_80041FC0(void);
+s32 createStreamedSpriteObject(void);
 void linkObjects(void *, s32);
-s32 func_80067490(void *);
+s32 allocSpriteStreamObject(void *);
 s32 resolveStreamTable(s32, void *);
-s32 func_80042390(s16, s32);
+s32 createDefaultSprite(s16, s32);
 
 /* Sets up the game-select screen: its labels (GAME SELECT, DIFFICULTY SELECT, GAME TYPE SELECT), sprites and the linked object lists. */ void initGameSelectMenu(Obj *menu) {
     s32 i;
     s32 j;
     s32 r;
 
-    func_8003CF50(menu);
+    initSelfLinkedObject(menu);
     menu->vtbl = D_8007F7C8;
-    menu->x2C = func_80066670(&D_800F2ED0[0], 0, 0, 3);
+    menu->x2C = createTileMap(&D_800F2ED0[0], 0, 0, 3);
     while (updateSpriteStreamLoad(menu->x2C, &D_800F2ED0[0]) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
-    menu->x30 = func_80066880(&D_800F2ED0[1], 0, 0, 2);
+    menu->x30 = createSpriteObjectWithData(&D_800F2ED0[1], 0, 0, 2);
     while (updateSpriteStreamLoad(menu->x30, &D_800F2ED0[1]) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     menu->x30->x8 = 0x40000000;
-    menu->x34 = func_80066880(&D_800F2ED0[2], 0, 0, 2);
+    menu->x34 = createSpriteObjectWithData(&D_800F2ED0[2], 0, 0, 2);
     while (updateSpriteStreamLoad(menu->x34, &D_800F2ED0[2]) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     menu->x34->x8 = 0x40000000;
     for (i = 0; i < 3; i++) {
@@ -92,7 +92,7 @@ s32 func_80042390(s16, s32);
     }
     menu->x74 = createSpriteFromDesc(D_8007F6C0);
     menu->x78 = createNumberObj(0, 0x60, 0, 0, 0);
-    menu->x7C = r = func_80041FC0();
+    menu->x7C = r = createStreamedSpriteObject();
     linkObjects(menu, r);
     for (i = 0; i < 4; i++) {
         menu->x80[i] = createSpriteFromDesc(D_8007F78C[i]);
@@ -101,12 +101,12 @@ s32 func_80042390(s16, s32);
     menu->x94 = createIndexedIconObj(-0x58, -0x6C, 0, D_800010D0, 0);
     menu->x98 = createIndexedIconObj(-0x88, 0x80, 0, D_800010DC, 0);
     menu->x9C = createIndexedIconObj(-0x80, 0x80, 0, D_800010F0, 0);
-    menu->xB0 = func_80067490(D_800F3230);
+    menu->xB0 = allocSpriteStreamObject(D_800F3230);
     while (resolveStreamTable(menu->xB0, D_800F3230) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     for (i = 0; i < 3; i++) {
-        r = func_80042390(i, menu->xB0);
+        r = createDefaultSprite(i, menu->xB0);
         menu->xA0[i] = r;
         linkObjects(menu, r);
     }

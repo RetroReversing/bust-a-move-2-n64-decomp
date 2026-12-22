@@ -57,10 +57,10 @@ typedef struct {
     s32 x20;
 } Img5D;
 
-extern s32 D_800F6AE4;
-extern s32 D_800F6AE8;
+extern s32 viewOffsetX;
+extern s32 viewOffsetY;
 extern s16 sTintActive;
-extern u8 D_800AF1AB;
+extern u8 tintDirty;
 extern u8 D_800B52B0;
 extern s16 spriteOverlayEnabled;
 
@@ -71,166 +71,167 @@ void drawFramedPanel(s32, s32, s32, s32, Img5D *);
 void drawImageRectStrips(Img5D *, s32, s32);
 void func_8005F874(Img5D *, s32, s32);
 
-void func_8005D668(Img5D *img) {
+/* Draws one sprite image as N64 display-list commands: sets its palette and tint, then
+   emits texture-rectangle strips, cutting the image into pieces that fit the texture memory. */
+void func_8005D668(Img5D *image) {
     s32 term;
-    s32 tlut;
-    u16 pal;
-    s32 tx;
-    s32 ty;
-    s32 tex;
-    s32 x;
-    s32 y;
+    s32 clutAddr;
+    u16 palette;
+    s32 palTexX;
+    s32 palTexY;
+    s32 texAddr;
+    s32 screenX;
+    s32 screenY;
     u32 flags;
-    s32 flips;
-    s32 flipt;
-    s32 done;
-    s32 done2;
-    s32 rows;
-    s32 n;
-    s32 off;
-    s32 rem;
-    s32 s;
-    s32 t;
+    s32 flipS;
+    s32 flipT;
+    s32 lastRowFlag;
+    s32 lastStripFlag;
+    s32 rowsPerStrip;
+    s32 stripRows;
+    s32 rowOffset;
+    s32 rowsLeft;
+    s32 texS;
+    s32 texT;
     s32 dsdx;
     s32 dtdy;
-    s32 rem_a1;
-    s32 off_a1;
-    s32 n_a1;
-    s32 rows_a1;
+    s32 rowsLeftAlt;
+    s32 rowOffsetAlt;
+    s32 stripRowsAlt;
+    s32 rowsPerStripAlt;
 
-    if (img->w == 0 || img->h == 0) {
+    if (image->w == 0 || image->h == 0) {
         return;
     }
-    if (img->flags & 0x40000000) {
-        D_800B52B0 = (img->flags >> 22) & 0xC0;
+    if (image->flags & 0x40000000) {
+        D_800B52B0 = (image->flags >> 22) & 0xC0;
         if (D_800B52B0 != 0) {
-            D_800AF1AB = 1;
+            tintDirty = 1;
         }
     }
-    pal = img->pal;
-    tx = (pal & 0xF) << 6;
-    ty = (pal & 0x10) << 4;
-    tlut = spriteSheetAddr(img->x10, img->x12);
-    tex = spriteSheetAddr(tx, ty);
-    if (img->flags & 0x02000000) {
-        drawImageRectStrips(img, tex, 1);
+    palette = image->pal;
+    palTexX = (palette & 0xF) << 6;
+    palTexY = (palette & 0x10) << 4;
+    clutAddr = spriteSheetAddr(image->x10, image->x12);
+    texAddr = spriteSheetAddr(palTexX, palTexY);
+    if (image->flags & 0x02000000) {
+        drawImageRectStrips(image, texAddr, 1);
         return;
     }
-    setSpriteTint(img->r, img->g, img->b);
-    x = img->x + D_800F6AE4 - img->x18;
-    y = img->y + D_800F6AE8 - img->x1A;
-    if (img->w == 0xA0 && img->h >= 0xE8 && spriteOverlayEnabled != 0) {
-        if ((img->pal & 0x1F) == 0xE) {
-            drawIndexedSprite(x, y, tex, tlut, img);
+    setSpriteTint(image->r, image->g, image->b);
+    screenX = image->x + viewOffsetX - image->x18;
+    screenY = image->y + viewOffsetY - image->x1A;
+    if (image->w == 0xA0 && image->h >= 0xE8 && spriteOverlayEnabled != 0) {
+        if ((image->pal & 0x1F) == 0xE) {
+            drawIndexedSprite(screenX, screenY, texAddr, clutAddr, image);
             return;
         }
-        if ((img->pal & 0x1F) == 0xF) {
-            drawIndexedSprite(x, y, tex, tlut, img);
+        if ((image->pal & 0x1F) == 0xF) {
+            drawIndexedSprite(screenX, screenY, texAddr, clutAddr, image);
             return;
         }
     }
-    flags = img->flags;
-    flips = flags & 0x800000;
-    flipt = flags & 0x400000;
+    flags = image->flags;
+    flipS = flags & 0x800000;
+    flipT = flags & 0x400000;
     if (flags & 0x01000000) {
-        done = 0;
-        rem_a1 = img->h;
-        rows_a1 = 0x780 / ((((img->s + img->w - 1) - img->s + 1) + 16) & ~15);
-        WORDS(gfxCursor++, 0xFD100000, tlut);
+        lastRowFlag = 0;
+        rowsLeftAlt = image->h;
+        rowsPerStripAlt = 0x780 / ((((image->s + image->w - 1) - image->s + 1) + 16) & ~15);
+        WORDS(gfxCursor++, 0xFD100000, clutAddr);
         WORDS(gfxCursor++, 0xE8000000, 0);
         WORDS(gfxCursor++, 0xF5000100, 0x07000000);
         WORDS(gfxCursor++, 0xE6000000, 0);
         WORDS(gfxCursor++, 0xF0000000, 0x073FC000);
         WORDS(gfxCursor++, 0xE7000000, 0);
-        off_a1 = 0;
+        rowOffsetAlt = 0;
         do {
-            if (rows_a1 < rem_a1) {
-                n_a1 = rows_a1;
+            if (rowsPerStripAlt < rowsLeftAlt) {
+                stripRowsAlt = rowsPerStripAlt;
             } else {
-                n_a1 = rem_a1;
-                done = 1;
+                stripRowsAlt = rowsLeftAlt;
+                lastRowFlag = 1;
             }
-            WORDS(gfxCursor++, 0xFD4803FF, tex);
-            WORDS(gfxCursor++, 0xF5480000 | SHIFTL(((img->w + 7) >> 3), 9, 9), 0x07000000);
+            WORDS(gfxCursor++, 0xFD4803FF, texAddr);
+            WORDS(gfxCursor++, 0xF5480000 | SHIFTL(((image->w + 7) >> 3), 9, 9), 0x07000000);
             WORDS(gfxCursor++, 0xE6000000, 0);
-            WORDS(gfxCursor++, 0xF4000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + off_a1) << 2, 0, 12),
-                  0x07000000 | SHIFTL((img->s + img->w - 1) << 2, 12, 12) | SHIFTL((img->t + n_a1 + off_a1 - 1) << 2, 0, 12));
+            WORDS(gfxCursor++, 0xF4000000 | SHIFTL(image->s << 2, 12, 12) | SHIFTL((image->t + rowOffsetAlt) << 2, 0, 12),
+                  0x07000000 | SHIFTL((image->s + image->w - 1) << 2, 12, 12) | SHIFTL((image->t + stripRowsAlt + rowOffsetAlt - 1) << 2, 0, 12));
             WORDS(gfxCursor++, 0xE7000000, 0);
-            WORDS(gfxCursor++, 0xF5480000 | SHIFTL(((img->w + 7) >> 3), 9, 9), 0);
-            WORDS(gfxCursor++, 0xF2000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + off_a1) << 2, 0, 12),
-                  SHIFTL((img->s + img->w - 1) << 2, 12, 12) | SHIFTL((img->t + n_a1 + off_a1 - 1) << 2, 0, 12));
-            TEXRECT(gfxCursor++, x << 2, (y + off_a1) << 2, (x + img->w) << 2, (y + n_a1 + off_a1) << 2, 0, img->s << 5,
-                    (img->t + off_a1) << 5, 1 << 10, 1 << 10);
-            off_a1 += rows_a1;
-            rem_a1 -= n_a1;
-        } while (!done);
+            WORDS(gfxCursor++, 0xF5480000 | SHIFTL(((image->w + 7) >> 3), 9, 9), 0);
+            WORDS(gfxCursor++, 0xF2000000 | SHIFTL(image->s << 2, 12, 12) | SHIFTL((image->t + rowOffsetAlt) << 2, 0, 12),
+                  SHIFTL((image->s + image->w - 1) << 2, 12, 12) | SHIFTL((image->t + stripRowsAlt + rowOffsetAlt - 1) << 2, 0, 12));
+            TEXRECT(gfxCursor++, screenX << 2, (screenY + rowOffsetAlt) << 2, (screenX + image->w) << 2, (screenY + stripRowsAlt + rowOffsetAlt) << 2, 0, image->s << 5,
+                    (image->t + rowOffsetAlt) << 5, 1 << 10, 1 << 10);
+            rowOffsetAlt += rowsPerStripAlt;
+            rowsLeftAlt -= stripRowsAlt;
+        } while (!lastRowFlag);
     } else {
-        done2 = 0;
-        if (img->x20 != 0) {
-            func_8005F874(img, tex, tlut);
+        lastStripFlag = 0;
+        if (image->x20 != 0) {
+            func_8005F874(image, texAddr, clutAddr);
             return;
         }
-        WORDS(gfxCursor++, 0xFD100000, tlut);
+        WORDS(gfxCursor++, 0xFD100000, clutAddr);
         WORDS(gfxCursor++, 0xE8000000, 0);
         WORDS(gfxCursor++, 0xF5000100, 0x07000000);
         WORDS(gfxCursor++, 0xE6000000, 0);
         WORDS(gfxCursor++, 0xF0000000, 0x0703C000);
         WORDS(gfxCursor++, 0xE7000000, 0);
-        if (img->w == 0xA0 && img->h >= 0xE8) {
-            if ((img->pal & 0x1F) == 0xE) {
-                drawFramedPanel(x, y, tex, 0, img);
+        if (image->w == 0xA0 && image->h >= 0xE8) {
+            if ((image->pal & 0x1F) == 0xE) {
+                drawFramedPanel(screenX, screenY, texAddr, 0, image);
                 return;
             }
-            if ((img->pal & 0x1F) == 0xF) {
-                drawFramedPanel(x, y, tex, 1, img);
+            if ((image->pal & 0x1F) == 0xF) {
+                drawFramedPanel(screenX, screenY, texAddr, 1, image);
                 return;
             }
         }
-        rem = img->h;
-        rows = 0x7A0 / (((((u16)((img->s + img->w - 1) - img->s + 1)) >> 1) + 16) & ~15);
-        off = 0;
-        while (!done2) {
-            if (rows < rem) {
-                n = rows;
+        rowsLeft = image->h;
+        rowsPerStrip = 0x7A0 / (((((u16)((image->s + image->w - 1) - image->s + 1)) >> 1) + 16) & ~15);
+        rowOffset = 0;
+        while (!lastStripFlag) {
+            if (rowsPerStrip < rowsLeft) {
+                stripRows = rowsPerStrip;
             } else {
-                n = rem;
-                done2 = 1;
+                stripRows = rowsLeft;
+                lastStripFlag = 1;
             }
-            WORDS(gfxCursor++, 0xFD4803FF, tex);
-            WORDS(gfxCursor++, 0xF5480000 | SHIFTL((((((img->s + img->w - 1) - img->s + 1) >> 1) + 7) >> 3), 9, 9), 0x07000000);
+            WORDS(gfxCursor++, 0xFD4803FF, texAddr);
+            WORDS(gfxCursor++, 0xF5480000 | SHIFTL((((((image->s + image->w - 1) - image->s + 1) >> 1) + 7) >> 3), 9, 9), 0x07000000);
             WORDS(gfxCursor++, 0xE6000000, 0);
-            WORDS(gfxCursor++, 0xF4000000 | SHIFTL(img->s << 1, 12, 12) | SHIFTL((img->t + off) << 2, 0, 12),
-                  0x07000000 | SHIFTL((img->s + img->w - 1) << 1, 12, 12) | SHIFTL((img->t + n + off - 1) << 2, 0, 12));
+            WORDS(gfxCursor++, 0xF4000000 | SHIFTL(image->s << 1, 12, 12) | SHIFTL((image->t + rowOffset) << 2, 0, 12),
+                  0x07000000 | SHIFTL((image->s + image->w - 1) << 1, 12, 12) | SHIFTL((image->t + stripRows + rowOffset - 1) << 2, 0, 12));
             WORDS(gfxCursor++, 0xE7000000, 0);
-            WORDS(gfxCursor++, 0xF5400000 | SHIFTL((((((img->s + img->w - 1) - img->s + 1) >> 1) + 7) >> 3), 9, 9), 0);
-            WORDS(gfxCursor++, 0xF2000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + off) << 2, 0, 12),
-                  SHIFTL((img->s + img->w - 1) << 2, 12, 12) | SHIFTL((img->t + n + off - 1) << 2, 0, 12));
-            if (flips) {
+            WORDS(gfxCursor++, 0xF5400000 | SHIFTL((((((image->s + image->w - 1) - image->s + 1) >> 1) + 7) >> 3), 9, 9), 0);
+            WORDS(gfxCursor++, 0xF2000000 | SHIFTL(image->s << 2, 12, 12) | SHIFTL((image->t + rowOffset) << 2, 0, 12),
+                  SHIFTL((image->s + image->w - 1) << 2, 12, 12) | SHIFTL((image->t + stripRows + rowOffset - 1) << 2, 0, 12));
+            if (flipS) {
                 dsdx = -1;
-                s = img->s + img->w - 1;
+                texS = image->s + image->w - 1;
             } else {
-                s = img->s;
+                texS = image->s;
                 dsdx = 1;
             }
             dtdy = -1;
-            if (flipt) {
-                term = img->t + off + 1;
-                t = img->h - term;
+            if (flipT) {
+                term = image->t + rowOffset + 1;
+                texT = image->h - term;
             } else {
                 dtdy = 1;
-                t = img->t + off;
+                texT = image->t + rowOffset;
             }
-            TEXRECT(gfxCursor++, x << 2, (y + off) << 2, (x + img->w) << 2, (y + n + off) << 2, 0, s << 5,
-                    t << 5, dsdx << 10, dtdy << 10);
-            off += rows;
-            rem -= n;
+            TEXRECT(gfxCursor++, screenX << 2, (screenY + rowOffset) << 2, (screenX + image->w) << 2, (screenY + stripRows + rowOffset) << 2, 0, texS << 5,
+                    texT << 5, dsdx << 10, dtdy << 10);
+            rowOffset += rowsPerStrip;
+            rowsLeft -= stripRows;
         }
     }
     if (sTintActive != 0) {
-        D_800AF1AB = 0;
+        tintDirty = 0;
         WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);
         WORDS(gfxCursor++, 0xB900031D, 0x0F0A4000);
         WORDS(gfxCursor++, 0xE7000000, 0);
     }
 }
-

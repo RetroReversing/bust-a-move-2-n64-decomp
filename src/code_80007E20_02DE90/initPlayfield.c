@@ -47,9 +47,9 @@ extern s16 D_8007DD30[];
 extern s16 D_8007DCB8[];
 extern s16 D_8007DC80[];
 extern s16 D_8007DC9C[];
-extern s16 D_8007DD34[];
+extern s16 rowAdvanceDelayTable[];
 
-void func_8001ABA8(Obj2D *);
+void initBoardDefaults(Obj2D *);
 void freeBoardGridAlt(Obj2D *);
 void getFieldSize(Anim2D *, u8 *);
 void *allocGameMemory(s32);
@@ -61,7 +61,7 @@ void refreshColorSetForPlayfield(Obj2D *);
 void initPlayfield(Obj2D *o) {
     s32 i;
 
-    func_8001ABA8(o);
+    initBoardDefaults(o);
     if (o->cells != NULL) {
         freeBoardGridAlt(o);
     }
@@ -105,6 +105,6 @@ void initPlayfield(Obj2D *o) {
         o->q[i].b = 0x400;
     }
     refreshColorSetForPlayfield(o);
-    o->x2C = o->x1DA + D_8007DD34[o->ctx->x83A];
+    o->x2C = o->x1DA + rowAdvanceDelayTable[o->ctx->x83A];
 }
 

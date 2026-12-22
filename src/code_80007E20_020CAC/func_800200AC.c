@@ -64,13 +64,13 @@ extern u8 D_800F34B8[];
 void initCdStreamObject(Obj *p, s32 arg1);
 s32 createNumberObj(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4);
 s32 createTextObj(s16 arg0, s16 arg1, s16 arg2, u8 *arg3, s32 arg4);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 s32 func_8005ACE8(void);
 Sp *createSpriteFromDesc(Spr *);
-s32 func_80067490(u8 *);
+s32 allocSpriteStreamObject(u8 *);
 s32 resolveStreamTable(s32, u8 *);
 
-void func_800200AC(Obj *o, s32 arg1, s16 arg2) {
+/* Sets up the bonus screen: builds its sprite panels, the stage name and time-bonus text lines, and the number objects, then loads its stream data. */ void func_800200AC(Obj *o, s32 arg1, s16 arg2) {
     Spr spr;
     Names names = D_80000A08;
     s32 i;
@@ -385,9 +385,9 @@ void func_800200AC(Obj *o, s32 arg1, s16 arg2) {
     o->x1CC = createNumberObj(0x14, 6, 0, 0, 0);
     o->x1D0 = createNumberObj(-0xC, 0x26, 0, 0, 0);
     o->x1BC = 0;
-    o->x250 = func_80067490(D_800F34B8);
+    o->x250 = allocSpriteStreamObject(D_800F34B8);
     while (resolveStreamTable(o->x250, D_800F34B8) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
 }
 

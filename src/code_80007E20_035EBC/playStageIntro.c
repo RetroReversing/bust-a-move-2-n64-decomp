@@ -56,9 +56,9 @@ extern s32 D_800EF348;
 void setSpriteAnimFrame(Spr35 *, s32, void *);
 s32 cdStreamOpen(s32);
 s32 cdStreamTick(s32, s32);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 void cdStreamApply(s32);
-void func_80065E00(s32);
+void freeGameBlockWithPayload(s32);
 void playAudioCue(s32, s32, s32);
 void cdControl(s32, s32, u8 *);
 void stepScreen(Obj35 *);
@@ -108,10 +108,10 @@ void stopAudioPlayer(s32);
     handle = cdStreamOpen(D_8007E514[idx]);
     q = &D_8007E514[idx];
     while (cdStreamTick(handle, *q) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(handle);
-    func_80065E00(handle);
+    freeGameBlockWithPayload(handle);
     playAudioCue(o->x18->x84, 3, 1);
     do {
         cdControl(1, 0, buf);

@@ -17,23 +17,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alSeqFileNew(void *arg0, s32 arg1) {
+/* Relocates each sequence entry in a sequence file by adding base to its 32-bit offset field at +4 (entries are 8 bytes, count at +2). */ void alSeqFileNew(void *seqFile, s32 base) {
 int __repair_literal;
 
-    s32 var_a2;
-    void *var_v1;
+    s32 i;
+    void *entry;
 
-    var_a2 = 0;
+    i = 0;
 __repair_literal = 0;
 
-    if (M2C_FIELD(arg0, s16 *, 2) > __repair_literal) {
-        var_v1 = arg0;
+    if (M2C_FIELD(seqFile, s16 *, 2) > __repair_literal) {
+        entry = seqFile;
         __repair_rows: {
-            M2C_FIELD(var_v1, s32 *, 4) = (s32) (M2C_FIELD(var_v1, s32 *, 4) + arg1);
-            var_a2 += 1;
-            var_v1 += 8;
+            M2C_FIELD(entry, s32 *, 4) = (s32) (M2C_FIELD(entry, s32 *, 4) + base);
+            i += 1;
+            entry += 8;
         }
-if (var_a2 < M2C_FIELD(arg0, s16 *, 2)) goto __repair_rows;
+if (i < M2C_FIELD(seqFile, s16 *, 2)) goto __repair_rows;
     }
 }
 

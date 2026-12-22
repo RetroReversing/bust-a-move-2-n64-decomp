@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK destroyObject(void *);                      /* extern */
-M2C_UNK func_80067834(s32);                         /* extern */
+M2C_UNK freeStreamObject(s32);                         /* extern */
 
-void func_8001C044(void *arg0) {
-    func_80067834(M2C_FIELD(arg0, s32 *, 0x40));
-    destroyObject(arg0);
+/* Frees the stream attached to an object at +0x40, then destroys the object itself. */ void func_8001C044(void *obj) {
+    freeStreamObject(M2C_FIELD(obj, s32 *, 0x40));
+    destroyObject(obj);
 }

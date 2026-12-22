@@ -9,7 +9,7 @@ typedef struct {
     u8 bankChanged;
 } PfsHandle;
 
-s32 __osPfsSelectBank(void);
+s32 pfsSelectBank(void);
 s32 __osContRamRead(s32, s32, s32, u8 *);
 
 /* Checks that the pak's ID block matches the ID stored in the handle, re-reading the block once if the first read was retried. */
@@ -21,7 +21,7 @@ s32 __osCheckId(PfsHandle *pfs) {
 
     if (pfs->bankChanged != 0) {
         pfs->bankChanged = 0;
-        result = __osPfsSelectBank();
+        result = pfsSelectBank();
         if (result != 0) return result;
     }
     result = __osContRamRead(pfs->channel, pfs->address, 1, buf);

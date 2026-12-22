@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
-M2C_UNK func_800417B0(s32);                         /* extern */
+M2C_UNK freeObjectGameBlocks(s32);                         /* extern */
 M2C_UNK unlinkObjects(void *, s32);                 /* extern */
 M2C_UNK freeGameBlockObject(s32);                         /* extern */
 
-void func_8003E8CC(void *arg0) {
-    func_800417B0(M2C_FIELD(arg0, s32 *, 0x38));
-    freeGameBlockObject(M2C_FIELD(arg0, s32 *, 0x30));
-    freeGameBlockObject(M2C_FIELD(arg0, s32 *, 0x2C));
-    unlinkObjects(arg0, M2C_FIELD(arg0, s32 *, 0x34));
-    destroyLinkedObject(arg0);
+/* Frees the three game blocks owned by an object, unlinks it from its partner, then destroys it. */ void func_8003E8CC(void *obj) {
+    freeObjectGameBlocks(M2C_FIELD(obj, s32 *, 0x38));
+    freeGameBlockObject(M2C_FIELD(obj, s32 *, 0x30));
+    freeGameBlockObject(M2C_FIELD(obj, s32 *, 0x2C));
+    unlinkObjects(obj, M2C_FIELD(obj, s32 *, 0x34));
+    destroyLinkedObject(obj);
 }
 

@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK freeGameMemory(s32);                         /* extern */
 M2C_UNK freeGameBlock(void *);                      /* extern */
 
-void func_80065E00(void *arg0) {
-    s32 temp_a0;
+/* Frees the payload pointed to by the block's +4 field, if set, then frees the block itself. */ void func_80065E00(void *block) {
+    s32 payload;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_a0 != 0) {
-        freeGameMemory(temp_a0);
+    payload = M2C_FIELD(block, s32 *, 4);
+    if (payload != 0) {
+        freeGameMemory(payload);
     }
-    freeGameBlock(arg0);
+    freeGameBlock(block);
 }
 

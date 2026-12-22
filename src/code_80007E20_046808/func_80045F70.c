@@ -14,14 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80045FB8(s32, s32);                    /* extern */
+M2C_UNK initAltDefaultStreamedObject(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80045F70(s32 arg0) {
-    s32 temp_v0;
+/**
+ * Name owner parameter and handle local; add comment.
+ */
+s32 func_80045F70(s32 owner) {
+    s32 handle;
 
-    temp_v0 = allocGameMemory(0x48);
-    func_80045FB8(temp_v0, arg0);
-    return temp_v0;
+    handle = allocGameMemory(0x48);
+    initAltDefaultStreamedObject(handle, owner);
+    return handle;
 }
 

@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initFixedSpriteObject(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8003C210(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a fixed sprite object and initializes it with the given resource and value. */ s32 func_8003C210(s32 resource, M2C_UNK value) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x4C);
-    initFixedSpriteObject(temp_v0, arg0, arg1);
-    return temp_v0;
+    obj = allocGameMemory(0x4C);
+    initFixedSpriteObject(obj, resource, value);
+    return obj;
 }
 

@@ -19,12 +19,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern s32 D_800B1620;
-extern M2C_UNK D_800EAB10;
-extern M2C_UNK D_800EE288;
+extern M2C_UNK piMesgBuffer;
+extern M2C_UNK piMesgQueue;
 
-void func_8007ACD0(void) {
+/* Creates the PI manager message queue (one slot) and posts one message to it, setting the flag at D_800B1620. */ void func_8007ACD0(void) {
     D_800B1620 = 1;
-    osCreateMesgQueue(&D_800EE288, &D_800EAB10, 1);
-    osSendMesg(&D_800EE288, 0, 0);
+    osCreateMesgQueue(&piMesgQueue, &piMesgBuffer, 1);
+    osSendMesg(&piMesgQueue, 0, 0);
 }
 

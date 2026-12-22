@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void aiResetAim(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x1C) = -0x3C;
-    M2C_FIELD(arg0, s16 *, 0x1E) = 0;
-    M2C_FIELD(arg0, s16 *, 0x22) = 0x7FFF;
-    M2C_FIELD(arg0, s16 *, 0x20) = 0x7FFF;
-    M2C_FIELD(arg0, s16 *, 0x26) = 0;
+/* Resets the aim fields (s16 at +0x1C..+0x26) of an AI object to their default values. */ void aiResetAim(void *ai) {
+    M2C_FIELD(ai, s16 *, 0x1C) = -0x3C;
+    M2C_FIELD(ai, s16 *, 0x1E) = 0;
+    M2C_FIELD(ai, s16 *, 0x22) = 0x7FFF;
+    M2C_FIELD(ai, s16 *, 0x20) = 0x7FFF;
+    M2C_FIELD(ai, s16 *, 0x26) = 0;
 }
 

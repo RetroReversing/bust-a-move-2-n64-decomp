@@ -56,8 +56,8 @@ extern Pos D_8007FFD0[];
 extern s16 D_80080010[];
 
 void setSpriteAnimFrame(Spr *, s32, s32);
-void func_80048340(Ball *, s32);
-void func_80048310(Ball *);
+void setSlideOffset(Ball *, s32);
+void resetSpriteState(Ball *);
 s32 nextRandom(void);
 void playAudioCue(s32, s32, s32);
 void cdControl(s32, s32, Cont *);
@@ -97,9 +97,9 @@ void stepScreen(Obj *);
     for (idx = 0; idx < 16; idx++) {
         scene->x44[idx]->x = -0x78;
         scene->x44[idx]->y = -0x58;
-        func_80048340(scene->x44[idx], D_80080010[idx]);
+        setSlideOffset(scene->x44[idx], D_80080010[idx]);
         scene->x44[idx]->x54 = nextRandom() & 0x1F;
-        func_80048310(scene->x44[idx]);
+        resetSpriteState(scene->x44[idx]);
     }
     playAudioCue(scene->x18->x84, 4, 1);
     do {

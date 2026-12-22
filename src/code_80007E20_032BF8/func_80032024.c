@@ -19,15 +19,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK clearBallLinks();                            /* extern */
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 
-void func_80032024(void *arg0) {
-    if (D_8007BA9A == 0) {
-        M2C_FIELD(arg0, s16 *, 0x28) += 0;
-        M2C_FIELD(arg0, s16 *, 0x2A) += -1;
-        if (--M2C_FIELD(arg0, s16 *, 0x40) == 0) {
+/* Counts down a ball's timers while ball updates are not suspended, and clears the ball links when the 0x40 countdown reaches zero. */ void func_80032024(void *ball) {
+    if (ballUpdatesPaused == 0) {
+        M2C_FIELD(ball, s16 *, 0x28) += 0;
+        M2C_FIELD(ball, s16 *, 0x2A) += -1;
+        if (--M2C_FIELD(ball, s16 *, 0x40) == 0) {
             clearBallLinks();
-            M2C_FIELD(arg0, s16 *, 0x40) = 0;
+            M2C_FIELD(ball, s16 *, 0x40) = 0;
         }
     }
 }

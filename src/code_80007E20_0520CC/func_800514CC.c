@@ -17,10 +17,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK releaseObject(s32);                         /* extern */
 
-void func_800514CC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    releaseObject(M2C_FIELD(arg0, s32 *, 0x44));
-    releaseObject(M2C_FIELD(arg0, s32 *, 0x40));
-    destroyObject(arg0);
+/**
+ * Rename arg0 to obj; describe the detach and releases
+ */
+void func_800514CC(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x1C) = 0;
+    releaseObject(M2C_FIELD(obj, s32 *, 0x44));
+    releaseObject(M2C_FIELD(obj, s32 *, 0x40));
+    destroyObject(obj);
 }
 

@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 s32 nextRandom();                                /* extern */
 extern M2C_UNK D_8007FC18;
 
-void func_80043A88(void *arg0, s16 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_8007FC18;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (((nextRandom() & 0x3FF) << 7) + 0xFFFF0040);
-    M2C_FIELD(arg0, s32 *, 0x50) = (s32) (((nextRandom() & 0x3FF) * 0x10) - 0x3FF0);
-    M2C_FIELD(arg0, s16 *, 0x54) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
+/* Sets up a sprite with a random sideways velocity and a small upward velocity, zeroes its counters, and stores its kind and data. */ void func_80043A88(void *sprite, s16 kind, s32 animData) {
+    M2C_FIELD(sprite, M2C_UNK **, 0) = &D_8007FC18;
+    M2C_FIELD(sprite, s32 *, 0x48) = 0;
+    M2C_FIELD(sprite, s32 *, 0x44) = 0;
+    M2C_FIELD(sprite, s32 *, 0x4C) = (s32) (((nextRandom() & 0x3FF) << 7) + 0xFFFF0040);
+    M2C_FIELD(sprite, s32 *, 0x50) = (s32) (((nextRandom() & 0x3FF) * 0x10) - 0x3FF0);
+    M2C_FIELD(sprite, s16 *, 0x54) = kind;
+    M2C_FIELD(sprite, s32 *, 0x1C) = animData;
 }
 

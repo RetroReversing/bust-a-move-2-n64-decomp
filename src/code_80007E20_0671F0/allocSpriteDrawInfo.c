@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocGameMemory(M2C_UNK);                         /* extern */
-M2C_UNK func_80066638(s32, s32);                    /* extern */
+M2C_UNK initSpriteDrawInfo(s32, s32);                    /* extern */
 
-s32 allocSpriteDrawInfo(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0xC-byte sprite draw info block, initializes it for the given owner, and returns it. */ s32 allocSpriteDrawInfo(s32 owner) {
+    s32 info;
 
-    temp_v0 = allocGameMemory(0xC);
-    func_80066638(temp_v0, arg0);
-    return temp_v0;
+    info = allocGameMemory(0xC);
+    initSpriteDrawInfo(info, owner);
+    return info;
 }
 

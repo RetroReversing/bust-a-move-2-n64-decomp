@@ -17,11 +17,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK initResultScreenObjects(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80039DF0(s32 arg0) {
-    s32 temp_v0;
+/**
+ * Name stage parameter and objs local; add comment.
+ */
+s32 func_80039DF0(s32 stage) {
+    s32 objs;
 
-    temp_v0 = allocGameMemory(0x8C);
-    initResultScreenObjects(temp_v0, arg0);
-    return temp_v0;
+    objs = allocGameMemory(0x8C);
+    initResultScreenObjects(objs, stage);
+    return objs;
 }
 

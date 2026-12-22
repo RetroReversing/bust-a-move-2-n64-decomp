@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocGameMemory(M2C_UNK);                         /* extern */
-M2C_UNK func_80066D10(s32, s32, s16, s16, s32);     /* extern */
+M2C_UNK initSpriteDrawObject(s32, s32, s16, s16, s32);     /* extern */
 
-s32 func_80066C90(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    s32 temp_v0;
+/* Allocates a 0x20-byte sprite object, initialises it at the given position and frame, and returns it. */ s32 func_80066C90(s32 drawParam, s16 x, s16 y, s16 frame) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x20);
-    func_80066D10(temp_v0, arg0, arg1, arg2, (s32) arg3);
-    return temp_v0;
+    obj = allocGameMemory(0x20);
+    initSpriteDrawObject(obj, drawParam, x, y, (s32) frame);
+    return obj;
 }
 

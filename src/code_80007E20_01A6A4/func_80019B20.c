@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_8005CAC8 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,9 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK freeBall();                            /* extern */
+void freeBall(void *ball);
 
-void func_80019B20(void) {
-    freeBall();
+/* Same as freeBallEntry: a table entry that forwards its ball pointer to freeBall. */
+void func_80019B20(void *ball) {
+    freeBall(ball);
 }
 

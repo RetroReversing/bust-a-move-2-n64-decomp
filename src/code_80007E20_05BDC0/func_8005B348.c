@@ -22,16 +22,16 @@ s32 osRecvMesg(void *, void *, s32); /* matched callee */
 extern s32 sStreamPendingDma;
 extern M2C_UNK sStreamDmaQueue;
 
-void func_8005B348(void) {
-    M2C_UNK sp10;
-    s32 temp_v0;
+/* Receives one message from the stream DMA queue for each pending DMA, so the queue is empty afterwards. */ void func_8005B348(void) {
+    M2C_UNK msg;
+    s32 remaining;
 
     if (sStreamPendingDma > 0) {
         do {
-            osRecvMesg(&sStreamDmaQueue, &sp10, 1);
-            temp_v0 = sStreamPendingDma - 1;
-            sStreamPendingDma = temp_v0;
-        } while (temp_v0 > 0);
+            osRecvMesg(&sStreamDmaQueue, &msg, 1);
+            remaining = sStreamPendingDma - 1;
+            sStreamPendingDma = remaining;
+        } while (remaining > 0);
     }
 }
 

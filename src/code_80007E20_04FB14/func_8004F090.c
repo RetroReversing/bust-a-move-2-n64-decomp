@@ -1,13 +1,13 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
 typedef struct Obj { u8 pad0[0x40]; struct Obj *child[14]; } Obj;
-void func_80003D94(Obj *, s32);
-void func_8004F090(Obj *arg0, s32 arg1) {
-    s32 i;
+void drawSpriteRecords(Obj *, s32);
+/* Draws an object's own sprite records, then the sprite records of each of its 14 child slots. */ void func_8004F090(Obj *obj, s32 drawCtx) {
+    s32 childIndex;
 
-    func_80003D94(arg0, arg1);
-    for (i = 0; i < 14; i++) {
-        func_80003D94(arg0->child[i], arg1);
+    drawSpriteRecords(obj, drawCtx);
+    for (childIndex = 0; childIndex < 14; childIndex++) {
+        drawSpriteRecords(obj->child[childIndex], drawCtx);
     }
 }
 

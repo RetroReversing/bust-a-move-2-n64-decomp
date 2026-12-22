@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80048340(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x56) = (s16) (arg1 + 2);
+/* Stores the slide offset plus 2 in the slide object's halfword field at 0x56. */ void func_80048340(void *slide, s32 value) {
+    M2C_FIELD(slide, s16 *, 0x56) = (s16) (value + 2);
 }
 

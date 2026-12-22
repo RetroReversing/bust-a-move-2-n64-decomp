@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80028C5C(s32, s32, s16);               /* extern */
+M2C_UNK initResultScreenObj(s32, s32, s16);               /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80028C00(s32 arg0, s16 arg1) {
-    s32 temp_v0;
+/* Allocates a 0x24C-byte result screen object and initializes it. */ s32 func_80028C00(s32 streamId, s16 mode) {
+    s32 screen;
 
-    temp_v0 = allocGameMemory(0x24C);
-    func_80028C5C(temp_v0, arg0, arg1);
-    return temp_v0;
+    screen = allocGameMemory(0x24C);
+    initResultScreenObj(screen, streamId, mode);
+    return screen;
 }
 

@@ -17,24 +17,24 @@ typedef s32 M2C_UNK32;
 M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
 
-void func_80046484(void *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+/* Frees the two game blocks, two release objects, and the linked object of a game object, then destroys the object itself. */ void func_80046484(void *obj) {
+    s32 block;
+    s32 slotIndex;
+    void *slot;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    slotIndex = 0;
+    slot = obj;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x38);
-        var_s0 += 4;
-        var_s1 += 1;
-        freeGameBlock(temp_a0);
-    } while (var_s1 < 2);
-    releaseObject(M2C_FIELD(arg0, s32 *, 0x34));
-    releaseObject(M2C_FIELD(arg0, s32 *, 0x30));
-    func_8006750C(M2C_FIELD(arg0, s32 *, 0x2C));
-    destroyLinkedObject(arg0);
+        block = M2C_FIELD(slot, s32 *, 0x38);
+        slot += 4;
+        slotIndex += 1;
+        freeGameBlock(block);
+    } while (slotIndex < 2);
+    releaseObject(M2C_FIELD(obj, s32 *, 0x34));
+    releaseObject(M2C_FIELD(obj, s32 *, 0x30));
+    freeObjectChildList(M2C_FIELD(obj, s32 *, 0x2C));
+    destroyLinkedObject(obj);
 }
 

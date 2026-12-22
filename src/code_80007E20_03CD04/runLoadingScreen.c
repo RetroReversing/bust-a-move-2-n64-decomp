@@ -12,7 +12,7 @@ typedef struct LoadingScreen {
     s32 timeout; s16 result; s16 duration;
 } LoadingScreen;
 
-extern s16 D_8007BA98, D_8007BAA4;
+extern s16 D_8007BA98, frameTimerPaused;
 
 /* Runs the CD loading screen: resets the HUD, plays the loading cue, waits for the CD drive to report
  * ready, then steps the screen until it finishes. Returns the final result value. */
@@ -29,7 +29,7 @@ s16 runLoadingScreen(LoadingScreen *screen) {
     screen->duration = screen->game->loadDelay;
     screen->duration = screen->duration > 0x50 ? 0x50 : screen->duration;
     D_8007BA98 = 1;
-    D_8007BAA4 = 1;
+    frameTimerPaused = 1;
     playAudioCue(screen->game->audioHandle, 3, 1);
     do {
         cdControl(1, 0, status);
@@ -38,7 +38,7 @@ s16 runLoadingScreen(LoadingScreen *screen) {
         stepScreen(screen);
     }
     D_8007BA98 = 0;
-    D_8007BAA4 = 0;
+    frameTimerPaused = 0;
     return screen->result;
 }
 

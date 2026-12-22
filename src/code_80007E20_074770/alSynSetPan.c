@@ -1,60 +1,50 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* identical to func_800A1610 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80048B40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 void *__allocParam();
 
-/* Queues a pan change for a voice. If the voice has a handler and a parameter block can be
- * allocated, the block gets type 0xC, the pan value (low byte), a time of the synth's time
- * (+0x1C) plus the voice object's +0xD8 field, and no next link. The voice's object at +0xC
- * then gets it through its handler (msg 3). */
+/* Queues a pan change for a voice: allocates a parameter block of type 0xC with the pan byte and a timestamp, then sends it to the voice's handler (message 3). The timestamp is the synth time (+0x1C) plus the voice object's +0xD8 field. */
 void alSynSetPan(void *synth, void *voice, s32 pan)
 {
   s32 (*handler)(void *, s32, void *);
   s32 time;
-  s32 panValue;
-  void *param;
-  void *obj;
-  void *voicePtr;
-  void *synthPtr;
+  s32 panByte;
+  void *msg;
+  void *voiceObj;
+  void *voiceRec;
+  void *synthRec;
 
-  voicePtr = voice;
-  handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-  synthPtr = synth;
-  panValue = pan;
+  voiceRec = voice;
+  handler = *((s32 (**)(void *, s32, void *)) (((char *) voiceRec) + 8));
+  synthRec = synth;
+  panByte = pan;
   if (handler != NULL)
   {
-    param = __allocParam();
-    if (param != NULL)
+    msg = __allocParam();
+    if (msg != NULL)
     {
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-      time = *((s32 *) (((char *) synthPtr) + 0x1C));
-      obj = *((void **) (((char *) handler) + 0xD8));
+      handler = *((s32 (**)(void *, s32, void *)) (((char *) voiceRec) + 8));
+      time = *((s32 *) (((char *) synthRec) + 0x1C));
+      voiceObj = *((void **) (((char *) handler) + 0xD8));
       handler = (s32 (*)(void *, s32, void *)) 0xC;
-      *((s16 *) (((char *) param) + 8)) = 0xC;
+      *((s16 *) (((char *) msg) + 8)) = 0xC;
       do
       {
 #ifdef PORT
-        *((s32 *) (((char *) param) + 0xC)) = panValue & 0xFF;
-        *((s32 *) (((char *) param) + 0)) = 0;
+        *((s32 *) (((char *) msg) + 0xC)) = panByte & 0xFF;
+        *((s32 *) (((char *) msg) + 0)) = 0;
         time += *((s32 *) (((char *) handler) + 0xD8));
 #else
-        handler = (s32 (*)(void *, s32, void *)) (panValue & 0xFF);
-        do { *((s32 (**)(void *, s32, void *)) (((char *) param) + 0xC)) = handler; *((s32 *) (((char *) param) + 0)) = 0; } while (0);
-        time += obj;
+        handler = (s32 (*)(void *, s32, void *)) (panByte & 0xFF);
+        do { *((s32 (**)(void *, s32, void *)) (((char *) msg) + 0xC)) = handler; *((s32 *) (((char *) msg) + 0)) = 0; } while (0);
+        time += voiceObj;
 #endif
-        *((s32 *) (((char *) param) + 4)) = time;
+        *((s32 *) (((char *) msg) + 4)) = time;
       }
       while (0);
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-      obj = *((void **) (((char *) handler) + 0xC));
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) obj) + 8));
-      handler(obj, 3, param);
+      handler = *((s32 (**)(void *, s32, void *)) (((char *) voiceRec) + 8));
+      voiceObj = *((void **) (((char *) handler) + 0xC));
+      handler = *((s32 (**)(void *, s32, void *)) (((char *) voiceObj) + 8));
+      handler(voiceObj, 3, msg);
     }
   }
 }
-

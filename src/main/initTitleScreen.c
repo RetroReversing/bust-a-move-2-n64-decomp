@@ -105,40 +105,40 @@ extern u8 D_80000604[];
 extern Pair05 D_800F61A0;
 extern s16 D_800F6F8A;
 
-void func_80005DB8(Obj05 *, Gm05 *);
-Win05 *func_80066670(void *, s32, s32, s32);
+void initObjectState(Obj05 *, Gm05 *);
+Win05 *createTileMap(void *, s32, s32, s32);
 s32 updateSpriteStreamLoad(Win05 *, void *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 void *createTextObject(s32, s32, s32, void *);
-void *func_800321A0(s32, s32, s32, s32);
+void *createSpriteObject(s32, s32, s32, s32);
 void *createTextObj(s16, s32, s32, void *, s32);
 void *createNumberObj(s16, s32, s32, s32, s32);
 void *createIndexedIconObj(s32, s32, s32, void *, s32);
 void *createIndexedSpriteObj(s32, s32, s32, s32, s32);
-void *func_8002FEC0(Obj05 *);
-void *func_8001C130(Gm05 *, s32);
+void *createHudSprites(Obj05 *);
+void *createScreenObject(Gm05 *, s32);
 Spr05 *createSpriteChild(s32);
 void setSpriteAnimFrame(Spr05 *, s32, s32);
 
 /* Sets up the title/attract screen: creates the credit and prompt text windows, the sprites and the player-panel objects, and copies the player-select state. */ void initTitleScreen(Obj05 *o, Gm05 *g) {
     s32 unused[6];
 
-    func_80005DB8(o, g);
+    initObjectState(o, g);
     g->x14 = g->x94;
     o->vt = D_8007C400;
-    o->x40 = func_80066670(D_800F2FA8, 0, 0, 7);
+    o->x40 = createTileMap(D_800F2FA8, 0, 0, 7);
     o->x40->x8 = 0;
     o->x40->r = 0x20;
     o->x40->g = 0x20;
     o->x40->b = 0x20;
     while (updateSpriteStreamLoad(o->x40, D_800F2FA8) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     o->x40->x14 = 0;
     o->x40->x16 = D_8007BAA2[0];
     D_800EE24A = D_8007BA9E[0];
     o->x74 = createTextObject(0x3D, 0x68, 0, D_80000580);
-    o->x78 = func_800321A0(0x75, 0x68, 0, g->x58);
+    o->x78 = createSpriteObject(0x75, 0x68, 0, g->x58);
     D_800B1630 = o->x18->x82;
     D_800B1634 = createTextObject(-0x34, 0x20, 0, D_80000588);
     D_800B1638 = createTextObject(-0x68, 0x5C, 0, D_80000598);
@@ -155,9 +155,9 @@ void setSpriteAnimFrame(Spr05 *, s32, s32);
     o->x90 = createTextObj(0x36 - D_8007C1A2[o->x18->x82], -0x6E, 0, D_800005E0, 0);
     o->x64 = createIndexedIconObj(-0x40, -8, 0, D_800005F0, 3);
     o->x60 = createIndexedSpriteObj(-0x10, 0x20, 0, 10, 0);
-    o->x38 = func_8002FEC0(o);
+    o->x38 = createHudSprites(o);
     o->x68 = 0;
-    o->x28 = func_8001C130(g, 0);
+    o->x28 = createScreenObject(g, 0);
     g->xA0.a = D_800F61A0.a;
     g->xA0.b = D_800F61A0.b;
     o->x5C = 10;

@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK freeGameMemory(s32);                         /* extern */
 M2C_UNK unlinkObjects(void *, s32);                 /* extern */
-M2C_UNK func_80066798(s32);                         /* extern */
-M2C_UNK func_80066D7C(s32);                         /* extern */
+M2C_UNK freeObjectBlock(s32);                         /* extern */
+M2C_UNK freeObjectSubBlocks(s32);                         /* extern */
 
-void func_8003DD40(void *arg0) {
-    freeGameMemory(M2C_FIELD(arg0, s32 *, 0x38));
-    func_80066798(M2C_FIELD(arg0, s32 *, 0x2C));
-    func_80066D7C(M2C_FIELD(arg0, s32 *, 0x30));
-    unlinkObjects(arg0, M2C_FIELD(arg0, s32 *, 0x34));
-    destroyLinkedObject(arg0);
+/* Frees the sub-blocks owned by an object (offsets 0x2C, 0x30, 0x38), unlinks it from the object at 0x34, then destroys the linked object. */ void func_8003DD40(void *obj) {
+    freeGameMemory(M2C_FIELD(obj, s32 *, 0x38));
+    freeObjectBlock(M2C_FIELD(obj, s32 *, 0x2C));
+    freeObjectSubBlocks(M2C_FIELD(obj, s32 *, 0x30));
+    unlinkObjects(obj, M2C_FIELD(obj, s32 *, 0x34));
+    destroyLinkedObject(obj);
 }
 

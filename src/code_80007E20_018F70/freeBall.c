@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80031FF8(s32);                         /* extern */
-M2C_UNK func_80043B10(s32);                         /* extern */
+M2C_UNK resetBallLinkState(s32);                         /* extern */
+M2C_UNK resetBallFx(s32);                         /* extern */
 M2C_UNK clearBallLinks(void *);                      /* extern */
 
-void freeBall(void *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
+/* Releases a ball's two sub-objects, clears its links, and resets its state flag at 0x88. */ void freeBall(void *ball) {
+    s32 partA;
+    s32 partB;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x74);
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    if (temp_a0 != 0) {
-        func_80031FF8(temp_a0);
+    partA = M2C_FIELD(ball, s32 *, 0x74);
+    M2C_FIELD(ball, s32 *, 0x1C) = 0;
+    if (partA != 0) {
+        resetBallLinkState(partA);
     }
-    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x78);
-    if (temp_a0_2 != 0) {
-        func_80043B10(temp_a0_2);
+    partB = M2C_FIELD(ball, s32 *, 0x78);
+    if (partB != 0) {
+        resetBallFx(partB);
     }
-    clearBallLinks(arg0);
-    M2C_FIELD(arg0, s16 *, 0x88) = 0;
+    clearBallLinks(ball);
+    M2C_FIELD(ball, s16 *, 0x88) = 0;
 }
 

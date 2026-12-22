@@ -2,13 +2,13 @@
 #line 1 "func.c"
 /* identical to func_8008F900 in Bust A Move '99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_8005F770(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    s32 temp_v0;
-    s32 temp_v1;
+/* Rotates the 2D point (*xPtr, *yPtr) by an angle given as 4.12 fixed-point sine and cosine. */ void func_8005F770(s32 *xPtr, s32 *yPtr, s32 sin, s32 cos) {
+    s32 y;
+    s32 x;
 
-    temp_v1 = *arg0;
-    temp_v0 = *arg1;
-    *arg0 = (s32) ((temp_v1 * arg3) - (temp_v0 * arg2)) >> 0xC;
-    *arg1 = (s32) ((temp_v1 * arg2) + (temp_v0 * arg3)) >> 0xC;
+    x = *xPtr;
+    y = *yPtr;
+    *xPtr = (s32) ((x * cos) - (y * sin)) >> 0xC;
+    *yPtr = (s32) ((x * sin) + (y * cos)) >> 0xC;
 }
 

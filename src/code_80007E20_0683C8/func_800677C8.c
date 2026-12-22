@@ -1,8 +1,21 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-typedef struct { s16 a,b; } R; extern R menuScaleTable[]; extern s32 D_800B0360[];
-typedef struct { s32* v; u8 p[0x14]; s16 x18; } P;
-void func_80065E40(P*,s32);
+typedef struct { s16 scaleX; s16 scaleY; } MenuScale;
+extern MenuScale menuScaleTable[];
+extern s32 D_800B0360[];
+typedef struct { s32 *table; u8 pad4[0x14]; s16 unk18; } MenuScaleObject;
+void resetCdStreamObject(MenuScaleObject *, s32);
 
-void func_800677C8(P *p, s32 a){ s32 i; func_80065E40(p,a); p->v=D_800B0360; p->x18=-1; if (menuScaleTable[0].a<0) { for(i=0;i<0x18;i++) {menuScaleTable[i].a=menuScaleTable[i].b=0x80;} } }
+/* Initializes a menu scale object: resets its CD stream state, points it at D_800B0360 and, the first time, sets all 0x18 menu scales to 0x80. */
+void func_800677C8(MenuScaleObject *obj, s32 pumpStream) {
+    s32 i;
 
+    resetCdStreamObject(obj, pumpStream);
+    obj->table = D_800B0360;
+    obj->unk18 = -1;
+    if (menuScaleTable[0].scaleX < 0) {
+        for (i = 0; i < 0x18; i++) {
+            menuScaleTable[i].scaleX = menuScaleTable[i].scaleY = 0x80;
+        }
+    }
+}

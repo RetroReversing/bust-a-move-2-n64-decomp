@@ -22,11 +22,11 @@ extern f32 m2c_fbits;
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 M2C_UNK initHighScores(s32);                         /* extern */
 
-s32 func_80004380(void) {
-    s32 temp_v0;
+/* Allocates the 0x85C-byte high score table, initializes it, and returns it. */ s32 func_80004380(void) {
+    s32 table;
 
-    temp_v0 = allocGameMemory(0x85C);
-    initHighScores(temp_v0);
-    return temp_v0;
+    table = allocGameMemory(0x85C);
+    initHighScores(table);
+    return table;
 }
 

@@ -50,12 +50,12 @@ typedef struct Game {
 
 extern u32 fireButtonMasks[];
 extern u16 D_8007BA98;
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern u16 D_8007BA9C;
 extern s16 D_8007BA9E;
 extern s16 D_8007BAA0;
 extern s16 D_8007BAA2;
-extern s16 D_8007BAA6;
+extern s16 pauseMenuOpen;
 extern s32 D_8007C934;
 extern s32 D_8007C938;
 extern s16 D_8007C93E[];
@@ -63,11 +63,11 @@ extern s32 D_800B1650;
 extern s16 D_800EE24A;
 extern s16 D_800F6F7C;
 
-s32 func_80062CB4(s32 arg0);
+s32 isUnconnectedPadReset(s32 arg0);
 void updateCdRequest(void *o);
 void stopAudioPlayer(void *arg0);
 
-void func_8000E130(Game *g, u32 in) {
+/* Handles one pad's input for the ball screen: the other player's pause/cancel buttons, the shot and pause buttons for the active player, and the pause menu cursor and selection. */ void func_8000E130(Game *g, u32 in) {
     u32 m;
     Side *s;
 
@@ -76,7 +76,7 @@ void func_8000E130(Game *g, u32 in) {
             if ((in & 0x1000) && !(PREV(in >> 16) & 0x1000)) {
                 s = g->x28;
                 if (!(s->x20->x48 & 0x20) && s->x28 == 0 && s->xEE == 0 && g->x18->x58 != 0 &&
-                    D_8007BA9A == 0 && D_800F6F7C == 0) {
+                    ballUpdatesPaused == 0 && D_800F6F7C == 0) {
                     s->x2A = -0x8000;
                     g->x18->vt->f8(g->x18, 0xB);
                     D_800F6F7C = 1;
@@ -87,7 +87,7 @@ void func_8000E130(Game *g, u32 in) {
             if ((in & 0x1000) && !(PREV(in >> 16) & 0x1000)) {
                 s = g->x2C;
                 if (!(s->x20->x48 & 0x20) && s->x28 == 0 && s->xEE == 0 && g->x18->x58 != 0 &&
-                    D_8007BA9A == 0 && D_800F6F7C == 0) {
+                    ballUpdatesPaused == 0 && D_800F6F7C == 0) {
                     g->x18->vt->f8(g->x18, 0xB);
                     g->x2C->x2A = -0x8000;
                     D_800F6F7C = 1;
@@ -103,22 +103,22 @@ void func_8000E130(Game *g, u32 in) {
         } else {
             D_8007BA9C &= ~(1 << (in >> 16));
         }
-        if ((in & 0xFFFF) && D_8007BA9A != 0 && (in >> 16) == g->x18->x82) {
+        if ((in & 0xFFFF) && ballUpdatesPaused != 0 && (in >> 16) == g->x18->x82) {
             if (g->xF2 == 0) {
                 PREV(in >> 16) = in;
             }
             g->xF2 = g->x18->xAE;
         }
-        if (D_8007BA9A == 0 && g->x18->x82 == D_800B1650) {
-            if (func_80062CB4(g->x18->x82)) {
+        if (ballUpdatesPaused == 0 && g->x18->x82 == D_800B1650) {
+            if (isUnconnectedPadReset(g->x18->x82)) {
                 in |= 0x1000;
             }
         }
         if ((in & 0x1000) && !(PREV(in >> 16) & 0x1000) && !(g->x28->x20->x48 & 0x20) &&
-            !(g->x2C->x20->x48 & 0x20) && !(in & 0x4000) && D_800F6F7C == 0 && D_8007BAA6 == 0) {
+            !(g->x2C->x20->x48 & 0x20) && !(in & 0x4000) && D_800F6F7C == 0 && pauseMenuOpen == 0) {
             updateCdRequest(g->x18->x84);
-            D_8007BA9A ^= 1;
-            if (D_8007BA9A != 0) {
+            ballUpdatesPaused ^= 1;
+            if (ballUpdatesPaused != 0) {
                 if (g->x18->x82 == 1) {
                     D_8007C934 = g->x18->x8->x8;
                     g->x18->x8->x8 = 0;
@@ -152,7 +152,7 @@ void func_8000E130(Game *g, u32 in) {
         if ((in & 2) && !(PREV(in >> 16) & 2)) {
             D_8007BA98 ^= 1;
         }
-        if (D_8007BA9A != 0 && (in & 0x2024)) {
+        if (ballUpdatesPaused != 0 && (in & 0x2024)) {
             if ((in & 0x800) && !(PREV(in >> 16) & 0x800)) {
                 if (D_8007BA9E > 0x68) {
                     D_8007BA9E--;
@@ -169,7 +169,7 @@ void func_8000E130(Game *g, u32 in) {
                 }
             }
             D_800EE24A = D_8007BA9E;
-        } else if (D_8007BA9A != 0 && (in & 0x18)) {
+        } else if (ballUpdatesPaused != 0 && (in & 0x18)) {
             if ((in & 0x800) && !(PREV(in >> 16) & 0x800)) {
                 if (D_8007BAA0 >= -0x7D) {
                     D_8007BAA0--;
@@ -183,18 +183,18 @@ void func_8000E130(Game *g, u32 in) {
             PREV(in >> 16) = in;
             return;
         } else {
-            if ((in & 0x5000) == 0x5000 && D_8007BA9A == 0) {
+            if ((in & 0x5000) == 0x5000 && ballUpdatesPaused == 0) {
                 if (++D_8007C93E[in >> 16] > 0x78) {
                     g->x28->x2A = 0x4000;
                 }
             } else {
                 D_8007C93E[in >> 16] = 0;
             }
-            if ((in & 0x4000) && !(PREV(in >> 16) & 0x4000) && D_8007BA9A != 0 && D_8007BAA6 == 0) {
-                D_8007BAA6 = 1;
+            if ((in & 0x4000) && !(PREV(in >> 16) & 0x4000) && ballUpdatesPaused != 0 && pauseMenuOpen == 0) {
+                pauseMenuOpen = 1;
                 g->x18->vt->f8(g->x18, 3);
             }
-            if (D_8007BAA6 != 0) {
+            if (pauseMenuOpen != 0) {
                 if ((in & 0x800) && !(PREV(in >> 16) & 0x800)) {
                     g->x18->vt->f8(g->x18, 3);
                     g->x144 = (g->x144 - 1) & 1;
@@ -206,15 +206,15 @@ void func_8000E130(Game *g, u32 in) {
                     if ((in & m2) && !(PREV(in >> 16) & m2)) {
                         switch (g->x144) {
                         case 0:
-                            D_8007BAA6 = 0;
+                            pauseMenuOpen = 0;
                             g->x18->vt->f8(g->x18, 3);
                             break;
                         case 1:
                             g->x28->x2A = 0x4000;
                             g->x18->vt->f8(g->x18, 0xB);
                             stopAudioPlayer(g->x18->x84);
-                            D_8007BAA6 = 0;
-                            D_8007BA9A = 0;
+                            pauseMenuOpen = 0;
+                            ballUpdatesPaused = 0;
                             break;
                         }
                     }

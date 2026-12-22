@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003C324(s32);                         /* extern */
-M2C_UNK unlinkTwoNextNodes(void *);                      /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK clearAndDestroySlot(s32);                         /* extern */
+M2C_UNK clearBallLinksAndFree(void *);                      /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
 
-void func_8001B208(void *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+/* Frees the 20 slot objects, the child list and unlinks the object. */ void func_8001B208(void *obj) {
+    s32 slot;
+    s32 i;
+    void *slotPtr;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    i = 0;
+    slotPtr = obj;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x3C);
-        var_s0 += 4;
-        var_s1 += 1;
-        func_8003C324(temp_a0);
-    } while (var_s1 < 0x14);
-    func_8006750C(M2C_FIELD(arg0, s32 *, 0x8C));
-    unlinkTwoNextNodes(arg0);
+        slot = M2C_FIELD(slotPtr, s32 *, 0x3C);
+        slotPtr += 4;
+        i += 1;
+        clearAndDestroySlot(slot);
+    } while (i < 0x14);
+    freeObjectChildList(M2C_FIELD(obj, s32 *, 0x8C));
+    clearBallLinksAndFree(obj);
 }
 

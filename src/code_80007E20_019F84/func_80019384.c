@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80018300();
-s32 func_80019420();
-s32 func_80031F60();
-s32 func_80043A00();
+s32 initObjectBase();
+s32 setSpriteAnimByIndex();
+s32 allocSprite();
+s32 allocSpriteObject();
 extern char D_8007CDE8[];
 extern char D_8007CE00[];
 
-void func_80019384(void *arg0, s32 arg1, s32 arg2) {
-    func_80018300(arg0, D_8007CDE8, arg1, arg2);
-    M2C_FIELD(arg0, s32 **, 0) = D_8007CE00;
-    M2C_FIELD(arg0, s16 *, 0x60) = 1;
-    M2C_FIELD(arg0, s32 *, 0x78) = func_80043A00(1, arg1);
-    M2C_FIELD(arg0, s32 *, 0x74) = func_80031F60();
-    func_80019420(arg0, 0xA);
+/* Sets up an object's class table and flags, allocates its sprite object and sprite, then runs the common init with 10. */ void func_80019384(void *obj, s32 drawParam, s32 arg2) {
+    initObjectBase(obj, D_8007CDE8, drawParam, arg2);
+    M2C_FIELD(obj, s32 **, 0) = D_8007CE00;
+    M2C_FIELD(obj, s16 *, 0x60) = 1;
+    M2C_FIELD(obj, s32 *, 0x78) = allocSpriteObject(1, drawParam);
+    M2C_FIELD(obj, s32 *, 0x74) = allocSprite();
+    setSpriteAnimByIndex(obj, 0xA);
 }
 

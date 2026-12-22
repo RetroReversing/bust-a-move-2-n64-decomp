@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005AC58(M2C_UNK);                     /* extern */
+M2C_UNK emptySceneHook(M2C_UNK);                     /* extern */
 M2C_UNK beginFrame(M2C_UNK, M2C_UNK, s32);       /* extern */
 M2C_UNK runRenderFrame(s32);                         /* extern */
-M2C_UNK func_8005D098(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_80061354(s16, s16);                    /* extern */
+M2C_UNK addFillColorNode(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK setViewOffset(s16, s16);                    /* extern */
 M2C_UNK func_80061368();                            /* extern */
 M2C_UNK stampFrameTime();                           /* extern */
 M2C_UNK measureFrameTime(M2C_UNK);                  /* extern */
-M2C_UNK func_800633C4(s32);                         /* extern */
+M2C_UNK resetDispListCursor(s32);                         /* extern */
 extern s16 transitionDone;
 extern s16 D_800AF1A8;
 extern M2C_UNK D_800EE248;
@@ -34,9 +34,9 @@ void runSceneFrame(void *state, void *callbackList) {
     void *entry;
 
     M2C_FIELD(state, s32 *, 0x2C) = (s32) D_800AF1A8;
-    func_800633C4(M2C_FIELD(((D_800AF1A8 * 4) + state), s32 *, 0x24));
+    resetDispListCursor(M2C_FIELD(((D_800AF1A8 * 4) + state), s32 *, 0x24));
     beginFrame(0, 0, M2C_FIELD(((M2C_FIELD(state, s32 *, 0x2C) * 4) + state), s32 *, 0x1C));
-    func_80061354(M2C_FIELD(&D_800EE248, s16 *, 0), M2C_FIELD(&D_800EE248, s16 *, 2));
+    setViewOffset(M2C_FIELD(&D_800EE248, s16 *, 0), M2C_FIELD(&D_800EE248, s16 *, 2));
     entry = M2C_FIELD(callbackList, void **, 8);
     if (entry != NULL) {
         do {
@@ -47,10 +47,10 @@ void runSceneFrame(void *state, void *callbackList) {
         } while (entry != NULL);
     }
     measureFrameTime(0);
-    func_8005AC58(1);
+    emptySceneHook(1);
     func_80061368();
     if (transitionDone != 0) {
-        func_8005D098(0, 0, 0, M2C_FIELD(((M2C_FIELD(state, s32 *, 0x2C) * 4) + state), s32 *, 0x1C));
+        addFillColorNode(0, 0, 0, M2C_FIELD(((M2C_FIELD(state, s32 *, 0x2C) * 4) + state), s32 *, 0x1C));
     }
     runRenderFrame(M2C_FIELD(((M2C_FIELD(state, s32 *, 0x2C) * 4) + state), s32 *, 0x1C));
     stampFrameTime();

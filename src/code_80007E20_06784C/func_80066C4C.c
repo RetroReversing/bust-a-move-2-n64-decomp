@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005FFF4(void *, s32 *, s32);                 /* extern */
+M2C_UNK noopRowFill(void *, s32 *, s32);                 /* extern */
 
-void func_80066C4C(void *arg0, s32 *arg1) {
-    func_8005FFF4(arg0 + 4, arg1, ((s16) M2C_FIELD(arg0, s16 *, 0x1C) >> (0xE - *arg1)) & 0xFFFF);
+/* Passes the object's row value at 0x1C, shifted by the level index, to the row-fill hook for the sub-block at +4. */ void func_80066C4C(void *obj, s32 *pLevel) {
+    noopRowFill(obj + 4, pLevel, ((s16) M2C_FIELD(obj, s16 *, 0x1C) >> (0xE - *pLevel)) & 0xFFFF);
 }
 

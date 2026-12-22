@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSelectMenu(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80052CF0(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a 0x78-byte select menu object and initializes it with the given mode. */ s32 func_80052CF0(s32 unused, M2C_UNK mode) {
+    s32 menu;
 
-    temp_v0 = allocGameMemory(0x78);
-    initSelectMenu(temp_v0, arg0, arg1);
-    return temp_v0;
+    menu = allocGameMemory(0x78);
+    initSelectMenu(menu, unused, mode);
+    return menu;
 }
 

@@ -69,13 +69,13 @@ typedef struct {
 } Obj20;
 
 extern s16 D_8007D8FC[];
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern u8 D_800AF1AA;
 void drawTextString(void *, s32, s32);
 void drawSpriteObject(void *, s32, s32);
 void drawNumber(void *, s32, s32);
-void func_8003C370(Spr20 *, s32);
-void func_80003D94(Spr20 *, Ctx20 *);
+void setSpriteAnimFrameWithDataB(Spr20 *, s32);
+void drawSpriteRecords(Spr20 *, Ctx20 *);
 
 /* Draws the left-hand board's sprites, grid balls, and the pending-garbage icon row for one frame; the icons slide in from the left edge. */ void drawLeftBoardObjects(Obj20 *o, Ctx20 *c) {
     s32 i;
@@ -108,7 +108,7 @@ void func_80003D94(Spr20 *, Ctx20 *);
     do { drawSpriteObject(o->xB8, c->x1C[c->x2C], c->x2C);
     drawSpriteObject(o->x98[D_8007D8FC[o->x1BC]], c->x1C[c->x2C], c->x2C);
     drawSpriteObject(o->xA0[D_8007D8FC[o->x1BC]], c->x1C[c->x2C], c->x2C); } while (0);
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         D_800AF1AA = 1;
         for (i = 0; i < o->w; i++) {
             for (j = 0; j < 13; j++) {
@@ -128,11 +128,11 @@ void func_80003D94(Spr20 *, Ctx20 *);
             o->x3C[i]->x28 = (m < (s16)(o->x38 / 7)) ? -0x18 - i * 0x11 : -0x18 - i * 0xB;
             o->x3C[i]->x2A = 0x37;
             if (i < (s16)(o->x38 / 7)) {
-                func_8003C370(o->x3C[i], 1);
+                setSpriteAnimFrameWithDataB(o->x3C[i], 1);
             } else {
-                func_8003C370(o->x3C[i], 0);
+                setSpriteAnimFrameWithDataB(o->x3C[i], 0);
             }
-            func_80003D94(o->x3C[i], c);
+            drawSpriteRecords(o->x3C[i], c);
         }
     }
 }

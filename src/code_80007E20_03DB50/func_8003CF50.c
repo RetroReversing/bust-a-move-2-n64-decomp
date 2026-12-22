@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800055C0();                            /* extern */
+M2C_UNK initObjectHeader();                            /* extern */
 M2C_UNK linkObjects(void *, void *);              /* extern */
 
-void func_8003CF50(void *arg0) {
-    func_800055C0();
-    M2C_FIELD(arg0, s16 *, 0x28) = 0;
-    linkObjects(arg0, arg0);
+/* Initialises the object header, clears the halfword at 0x28, and links the object to itself. */ void func_8003CF50(void *object) {
+    initObjectHeader();
+    M2C_FIELD(object, s16 *, 0x28) = 0;
+    linkObjects(object, object);
 }
 

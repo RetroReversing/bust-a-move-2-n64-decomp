@@ -18,13 +18,13 @@ typedef struct {
     u8 x57, x58, x59, x5A, x5B;
     s16 x5C, x5E, x60, x62, x64, x66, x68, x6A;
 } O;
-void func_8003CF50(O *);
-s32 func_80067490(u8 *);
+void initSelfLinkedObject(O *);
+s32 allocSpriteStreamObject(u8 *);
 s32 resolveStreamTable(s32, u8 *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 void enableSpriteDraw(void);
 Spr *createSpriteFromDesc(SprDef *);
-Btn *func_800513D0(s32);
+Btn *createSpriteGroupWithChildren(s32);
 Act *createSpriteChild(s32);
 void setSpriteAnimFrame(void *, s32, s32);
 void linkObjects(O *, void *);
@@ -37,11 +37,11 @@ extern SprDef D_8007FF40[];
 /* Sets up a selection menu object: two sprite pairs and buttons laid out left/right, plus two cursor sprites, then links the buttons into the menu. */ void initSelectMenu(O *menu, s32 unused1, s32 mode) {
     s32 slot;
 
-    func_8003CF50(menu);
+    initSelfLinkedObject(menu);
     menu->vt = D_800ADF8C;
-    menu->x48 = func_80067490(D_800F3260);
+    menu->x48 = allocSpriteStreamObject(D_800F3260);
     while (resolveStreamTable(menu->x48, D_800F3260) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     enableSpriteDraw();
     for (slot = 0; slot < 2; slot++) {
@@ -49,7 +49,7 @@ extern SprDef D_8007FF40[];
         menu->x2C[slot]->x4 = 0;
         menu->x34[slot] = createSpriteFromDesc(&D_8007FF40[slot]);
         menu->x34[slot]->x4 = 0x1000000;
-        menu->x40[slot] = func_800513D0(menu->x48);
+        menu->x40[slot] = createSpriteGroupWithChildren(menu->x48);
         menu->x40[slot]->x28 = slot * 0x90 - 0x58;
         menu->x40[slot]->x2A = -0x14;
         menu->x40[slot]->x40->x28 = slot * 0x90 - 0x58;

@@ -24,23 +24,23 @@ M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK freeGameBlockObject(s32);                         /* extern */
 extern s32 transitionGame;
 
-void func_8003D294(void *arg0) {
-    s32 temp_a0;
-    u32 var_s1;
-    void *var_s0;
+/* Frees the object's 12 sprite slots and, outside a game transition, releases its two linked objects. Then destroys the object itself. */ void func_8003D294(void *obj) {
+    s32 sprite;
+    u32 slotIndex;
+    void *slot;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    slotIndex = 0;
+    slot = obj;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x34);
-        var_s0 += 4;
-        var_s1 += 1;
-        freeSpriteObject(temp_a0);
-    } while (var_s1 < 0xBU);
+        sprite = M2C_FIELD(slot, s32 *, 0x34);
+        slot += 4;
+        slotIndex += 1;
+        freeSpriteObject(sprite);
+    } while (slotIndex < 0xBU);
     if (transitionGame == 0) {
-        releaseObject(M2C_FIELD(arg0, s32 *, 0x30));
-        freeGameBlockObject(M2C_FIELD(arg0, s32 *, 0x2C));
+        releaseObject(M2C_FIELD(obj, s32 *, 0x30));
+        freeGameBlockObject(M2C_FIELD(obj, s32 *, 0x2C));
     }
-    destroyLinkedObject(arg0);
+    destroyLinkedObject(obj);
 }
 

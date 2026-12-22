@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initScoreScreen(s32, s32, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8004AF70(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s16 arg3) {
-    s32 temp_v0;
+/* Allocates a 0x200-byte score screen object, sets it up for the stage, and returns it. */ s32 func_8004AF70(s32 stage, M2C_UNK cfg, M2C_UNK value, s16 mode) {
+    s32 screen;
 
-    temp_v0 = allocGameMemory(0x200);
-    initScoreScreen(temp_v0, arg0, arg1, arg2, (s32) arg3);
-    return temp_v0;
+    screen = allocGameMemory(0x200);
+    initScoreScreen(screen, stage, cfg, value, (s32) mode);
+    return screen;
 }
 

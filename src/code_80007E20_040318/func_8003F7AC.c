@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003F7AC(void *arg0) {
-    u32 temp_v0;
+/* Counts idle frames in obj (at +4); after 0x709 frames it clears the field at +0x5E to -1 and the field at +0x28 to 0. */ void func_8003F7AC(void *obj) {
+    u32 idleFrames;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 4) + 1;
-    M2C_FIELD(arg0, u32 *, 4) = temp_v0;
-    if (temp_v0 >= 0x709U) {
-        M2C_FIELD(arg0, s16 *, 0x5E) = -1;
-        M2C_FIELD(arg0, s16 *, 0x28) = 0;
+    idleFrames = M2C_FIELD(obj, u32 *, 4) + 1;
+    M2C_FIELD(obj, u32 *, 4) = idleFrames;
+    if (idleFrames >= 0x709U) {
+        M2C_FIELD(obj, s16 *, 0x5E) = -1;
+        M2C_FIELD(obj, s16 *, 0x28) = 0;
     }
 }
 

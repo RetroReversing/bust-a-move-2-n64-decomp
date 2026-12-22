@@ -335,7 +335,7 @@ typedef struct {
    char ext_name[4];
    char game_name[16];
 } OSPfsState;
-extern s32 func_8005A6E0(OSMesgQueue *, OSPfs *, int);
+extern s32 initGameHeap(OSMesgQueue *, OSPfs *, int);
 extern s32 func_8005A8B0(OSPfs *);
 extern s32 osPfsInit(OSMesgQueue *, OSPfs *, int);
 extern s32 osPfsReFormat(OSPfs *, OSMesgQueue *, int);
@@ -475,7 +475,7 @@ extern void osDpSetStatus(u32);
 extern void osDpGetCounters(u32 *);
 extern s32 func_80061F40(void *, u64);
 extern s32 func_8005AFE0(OSMesgQueue *, OSPfs *, int);
-extern s32 func_8005AC60(OSPfs *);
+extern s32 emptySceneInitStep(OSPfs *);
 extern s32 func_8005AE20(OSPfs *);
 extern void D_800A5CB0(const void *, void *, int);
 extern int bcmp(const void *, const void *, int);
@@ -547,7 +547,7 @@ typedef struct
                __OSViScale y;
 } __OSViContext;
 void __osViSwapContext(void);
-extern __OSViContext *D_800B07A0;
+extern __OSViContext *viMgrPtr;
 extern __OSViContext *__osViCurr;
 extern u32 __additional_scanline;
 __OSViContext *func_80066480(void);
@@ -603,8 +603,8 @@ extern OSDevMgr D_80079990;
     (*(vu32*)((u32)((0x04400000 + 0x30))|0xA0000000)=(u32)(ctx->x.scale));
     (*(vu32*)((u32)((0x04400000 + 0x34))|0xA0000000)=(u32)(ctx->y.scale));
     (*(vu32*)((u32)((0x04400000 + 0x00))|0xA0000000)=(u32)(ctx->control));
-    __osViCurr = D_800B07A0;
-    D_800B07A0 = ctx;
-    *__osViCurr = *D_800B07A0;
+    __osViCurr = viMgrPtr;
+    viMgrPtr = ctx;
+    *__osViCurr = *viMgrPtr;
 }
 

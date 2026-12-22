@@ -8,7 +8,7 @@ typedef void *OSMesg;
 extern s32 osTvType;
 extern OSViMode viModeNtsc;
 extern OSViMode viModeMpal;
-extern OSThread initThread;
+extern OSThread bootThreadStack;
 extern OSMesgQueue piMsgQueue;
 extern OSMesg piMsgBuf[];
 extern u8 initThreadStack[];
@@ -16,7 +16,7 @@ extern u8 initThreadStack[];
 void osCreateViManager(s32 pri);
 void osViSetMode(OSViMode *mode);
 void osViBlack(u8 active);
-void func_8005A6E0(void);
+void initGameHeap(void);
 void osViSetSpecialFeatures(u32 func);
 void osCreatePiManager(s32 pri, OSMesgQueue *cmdQ, OSMesg *cmdBuf, s32 cmdMsgCnt);
 void osCreateThread(OSThread *t, s32 id, void (*entry)(void *), void *arg, void *sp, s32 pri);
@@ -38,11 +38,11 @@ void bootThreadEntry(void *arg) {
         osViSetMode(&viModeMpal);
     }
     osViBlack(1);
-    func_8005A6E0();
+    initGameHeap();
     osViSetSpecialFeatures(0x82);
     osCreatePiManager(0x96, &piMsgQueue, piMsgBuf, 0x30);
-    osCreateThread(&initThread, 3, initSystemHardware, arg, initThreadStack, 10);
-    osStartThread(&initThread);
+    osCreateThread(&bootThreadStack, 3, initSystemHardware, arg, initThreadStack, 10);
+    osStartThread(&bootThreadStack);
     osSetThreadPri(NULL, 0);
     for (;;) {
     }

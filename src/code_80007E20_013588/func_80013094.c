@@ -72,20 +72,20 @@ typedef struct Obj {
     W *x130;
 } Obj;
 
-extern u8 D_800008C0[];
-extern u8 D_800008C8[];
-extern u8 D_800008D0[];
+extern u8 textTimeBest[];
+extern u8 textBestContinueCancelQuit[];
+extern u8 textContinueCancelQuitGame[];
 extern s16 D_8007BA98;
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern s16 D_8007BA9C;
 extern u16 D_8007BAA0;
-extern s16 D_8007BAA6;
+extern s16 pauseMenuOpen;
 extern u16 D_8007C928[];
 extern s32 D_8007CAC4;
 extern W *D_800B1670;
 extern W *D_800B1674;
 
-void func_80003D94(s32, Arg *);
+void drawSpriteRecords(s32, Arg *);
 void drawPackedText(W *, s32, s32);
 void setObjectText(W *, u8 *);
 void drawNumber(W *, s32, s32);
@@ -94,15 +94,15 @@ void drawElapsedTime(W *, s32, s32);
 void drawLargeTextString(W *, s32, s32);
 void drawHudNumber(W *, s32, s32);
 void drawHudSegments(void);
-s32 func_80062CA4(s32);
+s32 getConnectedPadBits(s32);
 void drawSpriteObject(W *, s32, s32);
-void func_800662CC(W *, s32, s32);
+void addObjectDrawNode(W *, s32, s32);
 void wrapAnimCounters(W *, s32, s32);
 
 #define DRAW(f, w) f(w, a->x1C[a->x2C], a->x2C)
 #define BLINK(n) (o->x120 != (n) || (o->x4 & 0x3F) > 0x20)
 
-void func_80013094(Obj *o, Arg *a) {
+/* Draws the play-screen HUD each frame: the time and best labels, the score and results text, the continue/cancel/quit prompt, and the pause overlay. */ void func_80013094(Obj *o, Arg *a) {
     s32 i;
 
     o->x38->vt->f[7](o->x38);
@@ -110,11 +110,11 @@ void func_80013094(Obj *o, Arg *a) {
     o->x2C->vt->f[7](o->x2C, a);
     DRAW(drawSpriteObject, o->x74);
     if (o->x28->x28 == 0 || o->x2C->x28 == 0) {
-        setObjectText(o->x44, D_800008C0);
+        setObjectText(o->x44, textTimeBest);
         o->x54->x2C = o->xF4;
         o->x4C->x2C = o->x18->x470[0].a / 3600;
         o->x50->x2C = o->x18->x470[0].a / 60;
-        setObjectText(o->x48, D_800008C8);
+        setObjectText(o->x48, textBestContinueCancelQuit);
         o->xEC->x2C = o->x18->x470[o->x28->x1AE].a;
     }
     if ((o->x28->xEE == 5 || o->x2C->xEE == 5) && o->xB0 == 0) {
@@ -173,8 +173,8 @@ void func_80013094(Obj *o, Arg *a) {
             o->x60->x28 = -0x10;
             o->x60->xA = 0x20;
         }
-        setObjectText(o->x44, D_800008D0);
-        setObjectText(o->x48, D_800008D0);
+        setObjectText(o->x44, textContinueCancelQuitGame);
+        setObjectText(o->x48, textContinueCancelQuitGame);
         o->x54->x2C = o->x28->x24;
         o->xEC->x2C = o->x28->x24;
         o->x60->x2C = o->x28->x24;
@@ -210,31 +210,31 @@ void func_80013094(Obj *o, Arg *a) {
         }
     }
     if (o->xAE != 0 && o->xAE < 0x18E) {
-        DRAW(func_800662CC, o->x9C);
-        DRAW(func_800662CC, o->xA0);
-        DRAW(func_800662CC, o->xA4[o->xF0]);
+        DRAW(addObjectDrawNode, o->x9C);
+        DRAW(addObjectDrawNode, o->xA0);
+        DRAW(addObjectDrawNode, o->xA4[o->xF0]);
     }
-    func_80003D94(o->xE8, a);
+    drawSpriteRecords(o->xE8, a);
     if (!(o->x4 & 0x3F)) {
         D_8007CAC4 = (D_8007CAC4 + 1) & 1;
     }
     DRAW(wrapAnimCounters, o->x40);
-    if (D_8007BA9A != 0) {
+    if (ballUpdatesPaused != 0) {
         DRAW(drawPackedText, D_800B1674);
-        func_80003D94(o->x18->x84C, a);
+        drawSpriteRecords(o->x18->x84C, a);
         if (D_8007BA9C != 0) {
             drawHudSegments();
-            func_80003D94(o->x18->x850, a);
+            drawSpriteRecords(o->x18->x850, a);
         }
-        if (D_8007BAA6 != 0) {
-            func_80003D94(o->x128, a);
+        if (pauseMenuOpen != 0) {
+            drawSpriteRecords(o->x128, a);
             DRAW(drawPackedText, o->x12C);
             DRAW(drawPackedText, o->x130);
-            func_80003D94(o->x124, a);
+            drawSpriteRecords(o->x124, a);
         }
     }
     for (i = 0; i < 2; i++) {
-        if (func_80062CA4(i + 1) == 0) {
+        if (getConnectedPadBits(i + 1) == 0) {
             D_800B1670->x28 = D_8007C928[i];
             D_800B1670->xA = 0;
             DRAW(drawPackedText, D_800B1670);

@@ -15,12 +15,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK destroyObject(void *);                      /* extern */
-M2C_UNK func_8003360C(s32);                         /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK detachAndDestroyObject(s32);                         /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
 
-void func_80015CB8(void *arg0) {
-    func_8003360C(M2C_FIELD(arg0, s32 *, 0x68));
-    func_8006750C(M2C_FIELD(arg0, s32 *, 0x64));
-    destroyObject(arg0);
+/**
+ * Rename arg0 to obj; add a comment on what it frees
+ */
+void func_80015CB8(void *obj) {
+    detachAndDestroyObject(M2C_FIELD(obj, s32 *, 0x68));
+    freeObjectChildList(M2C_FIELD(obj, s32 *, 0x64));
+    destroyObject(obj);
 }
 

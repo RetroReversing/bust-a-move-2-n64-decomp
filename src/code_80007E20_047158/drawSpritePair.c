@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void drawSpriteObject(void *, s32, s32);
-M2C_UNK func_80003D94();                 /* extern */
+M2C_UNK drawSpriteRecords();                 /* extern */
 
 /* Runs the update on the object's first sprite child, then draws both sprite children with the current graphic and index. */ /* Updates the layout of an object's two sprite children, then queues both for drawing with the current graphic and index. */ void drawSpritePair(void *obj, void *ctx) {
     s32 i;
@@ -28,8 +28,8 @@ M2C_UNK func_80003D94();                 /* extern */
 
     gfx = ((s32 *)((s8 *)ctx + 0x1C))[M2C_FIELD(ctx, s32 *, 0x2C)];
     idx = M2C_FIELD(ctx, s32 *, 0x2C);
-    func_80003D94(M2C_FIELD(obj, s32 *, 0x30));
-    func_80003D94(M2C_FIELD(obj, s32 *, 0x34), ctx);
+    drawSpriteRecords(M2C_FIELD(obj, s32 *, 0x30));
+    drawSpriteRecords(M2C_FIELD(obj, s32 *, 0x34), ctx);
     for (i = 0; i < 2; i++) {
         drawSpriteObject(((void **)((s8 *)obj + 0x38))[i], gfx, idx);
     }

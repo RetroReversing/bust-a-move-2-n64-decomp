@@ -5,12 +5,12 @@ typedef struct { s16 x; s16 y; } Vel;
 typedef struct { u8 pad0[0x44]; Part *part[11]; s32 v[10]; s16 state; } Task;
 extern Vel D_8007DDE4[];
 
-void func_80030B24(Task *arg0, s32 arg1, s32 arg2) {
-    arg0->part[arg2]->x += D_8007DDE4[arg2].y;
-    arg0->part[arg2]->y += arg0->v[arg2] / 4096;
-    arg0->v[arg2] += 0x800;
-    if (arg0->v[arg2] / 4096 > 0x28) {
-        arg0->state = 2;
+/* Moves one falling part by its table offset and fall speed, then accelerates the fall; the task switches to state 2 once the fall speed passes 40 pixels per frame. */ /* Moves one falling part: applies its x speed and accelerates its y speed by 0x800 per frame; the task switches to state 2 once the fall speed passes 40 pixels per frame. */ void func_80030B24(Task *task, s32 arg1, s32 partIndex) {
+    task->part[partIndex]->x += D_8007DDE4[partIndex].y;
+    task->part[partIndex]->y += task->v[partIndex] / 4096;
+    task->v[partIndex] += 0x800;
+    if (task->v[partIndex] / 4096 > 0x28) {
+        task->state = 2;
     }
 }
 

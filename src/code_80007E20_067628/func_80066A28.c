@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065BB0();                            /* extern */
+M2C_UNK clearObjectLinks();                            /* extern */
 extern M2C_UNK D_800B0280;
 
-void func_80066A28(M2C_UNK **arg0) {
-    func_80065BB0();
-    *arg0 = &D_800B0280;
+/* Clears the object link table and sets the object's first word to its table entry D_800B0280. */ void func_80066A28(M2C_UNK **object) {
+    clearObjectLinks();
+    *object = &D_800B0280;
 }
 

@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800055C0(void *, s32); /* matched callee */
+void initObjectHeader(void *, s32); /* matched callee */
 extern M2C_UNK D_8008021C;
 
-void func_80049428(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_800055C0(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_8008021C;
-    M2C_FIELD(arg0, s32 *, 0x30) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x34) = arg3;
-    M2C_FIELD(arg0, s16 *, 0x38) = (s16) arg4;
+/* Runs the common object header init, then sets the object's vtable and three extra fields. */ void func_80049428(void *obj, s32 headerParam, s32 unk30, s32 unk34, s32 unk38) {
+    initObjectHeader(obj, headerParam);
+    M2C_FIELD(obj, M2C_UNK **, 0) = &D_8008021C;
+    M2C_FIELD(obj, s32 *, 0x30) = unk30;
+    M2C_FIELD(obj, s32 *, 0x34) = unk34;
+    M2C_FIELD(obj, s16 *, 0x38) = (s16) unk38;
 }

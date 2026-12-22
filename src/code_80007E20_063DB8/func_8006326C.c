@@ -1,16 +1,16 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-extern u32 D_800004A8;
-extern u32 D_800004AC;
+extern u32 gSavedExceptionVectorWord0;
+extern u32 gSavedExceptionVectorWord1;
 
+/* Saves the two words at the general exception vector (0x80000180) and replaces them with a jump to 0x8000043C. */
 void func_8006326C(void) {
-    u32 *vec = (u32 *)0x80000180;
-    u32 w0 = vec[0];
-    u32 w1 = vec[1];
+    u32 *vector = (u32 *)0x80000180;
+    u32 oldWord0 = vector[0];
+    u32 oldWord1 = vector[1];
 
-    vec[0] = 0x0800010F;
-    vec[1] = 0;
-    D_800004A8 = w0;
-    D_800004AC = w1;
+    vector[0] = 0x0800010F;
+    vector[1] = 0;
+    gSavedExceptionVectorWord0 = oldWord0;
+    gSavedExceptionVectorWord1 = oldWord1;
 }
-

@@ -16,24 +16,24 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
-M2C_UNK func_80066798(s32);                         /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK freeObjectBlock(s32);                         /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
 
-void func_80035080(void *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+/* Frees the five part objects in the slot array at 0x34, then the child list, the block and the object itself. */ void func_80035080(void *obj) {
+    s32 part;
+    s32 i;
+    void *slot;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    i = 0;
+    slot = obj;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x34);
-        var_s0 += 4;
-        var_s1 += 1;
-        releaseObject(temp_a0);
-    } while (var_s1 < 5);
-    func_8006750C(M2C_FIELD(arg0, s32 *, 0x30));
-    func_80066798(M2C_FIELD(arg0, s32 *, 0x2C));
-    destroyLinkedObject(arg0);
+        part = M2C_FIELD(slot, s32 *, 0x34);
+        slot += 4;
+        i += 1;
+        releaseObject(part);
+    } while (i < 5);
+    freeObjectChildList(M2C_FIELD(obj, s32 *, 0x30));
+    freeObjectBlock(M2C_FIELD(obj, s32 *, 0x2C));
+    destroyLinkedObject(obj);
 }
 

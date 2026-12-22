@@ -3,10 +3,10 @@
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 void setSpriteAnimFrame(void *, s32, s32);
 extern s32 D_8007D660[];
-void func_8001C0F0(void *arg0, s32 arg1) {
-    if (arg1 == 0xA) {
-        arg1 = 0;
+/* Sets the sprite's frame from a 10-entry table, wrapping frame 10 back to frame 0. */ void func_8001C0F0(void *sprite, s32 frameIndex) {
+    if (frameIndex == 0xA) {
+        frameIndex = 0;
     }
-    setSpriteAnimFrame(arg0, arg1, D_8007D660[arg1]);
+    setSpriteAnimFrame(sprite, frameIndex, D_8007D660[frameIndex]);
 }
 

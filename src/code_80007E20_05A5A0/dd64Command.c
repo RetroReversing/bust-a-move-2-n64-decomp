@@ -35,7 +35,7 @@ extern f32 m2c_fbits;
 
 void piWriteWord(s32 *, s32); /* matched callee */
 s32 piReadRomWord(s32 *); /* matched callee */
-M2C_UNK func_80058E8C(M2C_UNK);                     /* extern */
+M2C_UNK spinDelay(M2C_UNK);                     /* extern */
 
 /* Issues a 64DD ASIC command: writes the three parameter words, then the command register to start it, polls until the drive is idle, and breaks into the debugger on an error flag. */ void dd64Command(s32 cmd, s32 param0, s32 param1, s32 param2) {
     piWriteWord((s32 *)0xB1FFFFE4, param0);
@@ -43,7 +43,7 @@ M2C_UNK func_80058E8C(M2C_UNK);                     /* extern */
     piWriteWord((s32 *)0xB1FFFFEC, param2);
     piWriteWord((s32 *)0xB1FFFFE0, cmd);
     do {
-        func_80058E8C(0x3E8);
+        spinDelay(0x3E8);
         if (piReadRomWord((s32 *)0xB1FFFFF0) != 0) {
             __builtin_mips_debug_break_1();
         }

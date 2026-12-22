@@ -13,7 +13,7 @@ extern Vec2s textOffsets[];
 extern u8 *D_8007F068[];
 extern s16 D_8007F0CE[];
 
-void func_80003D94(Spr *, Gfx *);
+void drawSpriteRecords(Spr *, Gfx *);
 void setSpriteAnimFrame(Spr *, s32, void *);
 void setObjectText(Spr *, u8 *);
 void drawNumber(Spr *, s32, s32);
@@ -25,7 +25,7 @@ void wrapAnimCounters(Spr *, s32, s32);
 #define MOVE(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))
 #define MOVET(p, dx, dy) ((p)->tx += (dx), (p)->y += (dy))
 #define ROWV(c) (((c) & ~0xF) << 1)
-void func_8003A584(Obj *arg0, Gfx *arg1) {
+/* Draws the ranking screen for one frame: five rows of stage, name, and score for the saved players, with icons and highlights on the current and selected rows. */ void func_8003A584(Obj *arg0, Gfx *arg1) {
     s32 gfx = arg1->unk1C[arg1->cur];
     s32 cur = arg1->cur;
     s32 i;
@@ -87,7 +87,7 @@ void func_8003A584(Obj *arg0, Gfx *arg1) {
                 if (stage >= 4) { setObjectText(arg0->unk50, "ALL"); drawLargeTextString(arg0->unk50, gfx, cur); setSpriteAnimFrame(arg0->unk60, arg0->save->unk8A[i] - 1, NULL); } else { arg0->unk3C->num = stage; drawCounterDigits(arg0->unk3C, gfx, cur); drawTextString(arg0->unk44, gfx, cur); setSpriteAnimFrame(arg0->unk60, D_8007F0CE[arg0->save->stage[i]], NULL); }
             } else { setObjectText(arg0->unk50, "ALL"); drawLargeTextString(arg0->unk50, gfx, cur); setSpriteAnimFrame(arg0->unk60, arg0->save->unk8A[i] - 1, NULL); }
         } else { arg0->unk3C->num = stage; drawCounterDigits(arg0->unk3C, gfx, cur); drawTextString(arg0->unk44, gfx, cur); setSpriteAnimFrame(arg0->unk60, D_8007F0CE[arg0->save->stage[i]], NULL); }
-        func_80003D94(arg0->unk60, arg1);
+        drawSpriteRecords(arg0->unk60, arg1);
         MOVET(arg0->unk3C, 0, 0x28);
         MOVET(arg0->unk50, 0, 0x28);
         MOVET(arg0->unk44, 0, 0x28);

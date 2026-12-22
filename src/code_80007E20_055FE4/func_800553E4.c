@@ -21,14 +21,14 @@ extern f32 m2c_fbits;
 M2C_UNK stepScreen(void *);                      /* extern */
 M2C_UNK stopAudioPlayer(s32);                         /* extern */
 
-s32 func_800553E4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 0x28) = 1;
-    stopAudioPlayer(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), s32 *, 0x84));
-    if (M2C_FIELD(arg0, s16 *, 0x28) != 0) {
+/* Starts a sprite pair object: clears its flag, marks it active, stops the audio player on its owner, then steps the screen until the object finishes. */ s32 func_800553E4(void *obj) {
+    M2C_FIELD(obj, s32 *, 4) = 0;
+    M2C_FIELD(obj, s16 *, 0x28) = 1;
+    stopAudioPlayer(M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x18), s32 *, 0x84));
+    if (M2C_FIELD(obj, s16 *, 0x28) != 0) {
         do {
-            stepScreen(arg0);
-        } while (M2C_FIELD(arg0, s16 *, 0x28) != 0);
+            stepScreen(obj);
+        } while (M2C_FIELD(obj, s16 *, 0x28) != 0);
     }
     return 0;
 }

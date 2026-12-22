@@ -4,8 +4,8 @@
 extern s32 gfxCursor;
 extern s32 gDispListBase;
 
-void func_800633C4(s32 arg0) {
-    gDispListBase = arg0;
-    gfxCursor = arg0;
+/* Points the display list base and the graphics write cursor at the same address, restarting the display list. */ void func_800633C4(s32 dispList) {
+    gDispListBase = dispList;
+    gfxCursor = dispList;
 }
 

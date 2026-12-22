@@ -7,12 +7,12 @@ s32 nextRandom(void);
 void initSpriteActor(Obj *, s32);
 void setSpriteAnimFrame(Obj *, s32, void *);
 
-void func_8004C258(Obj *arg0, s32 arg1) {
-    initSpriteActor(arg0, arg1);
-    arg0->vt = D_800809B8;
-    arg0->unk40 = (nextRandom() & 3) - 2 < 0 ? -1 : 1;
-    arg0->x = -0x128 - (nextRandom() & 0xF) * 8;
-    arg0->y = -0x17;
-    setSpriteAnimFrame(arg0, 4, D_800809B0);
+/* Initializes a sprite actor for a falling-object effect: picks a random horizontal direction and start x, puts it at a fixed height, and sets its animation to frame 4. */ void func_8004C258(Obj *actor, s32 arg1) {
+    initSpriteActor(actor, arg1);
+    actor->vt = D_800809B8;
+    actor->unk40 = (nextRandom() & 3) - 2 < 0 ? -1 : 1;
+    actor->x = -0x128 - (nextRandom() & 0xF) * 8;
+    actor->y = -0x17;
+    setSpriteAnimFrame(actor, 4, D_800809B0);
 }
 

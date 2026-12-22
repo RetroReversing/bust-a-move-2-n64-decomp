@@ -65,12 +65,12 @@ typedef struct {
     s16 x8C;
 } O;
 extern s16 D_8007BA98;
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern s16 D_8007BA9C;
 extern s16 D_8007BA9E;
 extern s16 D_8007BAA0;
 extern s16 D_8007BAA2;
-extern s16 D_8007BAA6;
+extern s16 pauseMenuOpen;
 extern s16 D_800F6F7C;
 extern s16 D_800B1630;
 extern s16 D_800EE24A;
@@ -78,7 +78,7 @@ extern s16 D_8007C440;
 extern s32 D_8007C434;
 extern s32 D_8007C438;
 extern u32 fireButtonMasks[];
-s32 func_80062CB4(void);
+s32 isUnconnectedPadReset(void);
 void updateCdRequest(s32);
 void stopAudioPlayer(s32);
 
@@ -86,13 +86,13 @@ void stopAudioPlayer(s32);
 #define TRIG(m) ((pad & (m)) && !(PREV & (m)))
 #define MOVE(p, dx, dy) ((p)->x14 += (dx), (p)->x16 += (dy))
 
-void func_8000770C(O *o, u32 pad) {
+/* Handles controller input for the pause menu: start toggles pause and the continue/quit menu, d-pad moves the menu cursor, and the fire buttons confirm the selected option. */ void func_8000770C(O *o, u32 pad) {
     u32 m;
     s32 v;
     Game *g;
 
     if (pad >> 16 != o->x18->x82) {
-        if (TRIG(0x1000) && o->x28->x28 == 0 && o->x28->xEE == 0 && o->x18->x58 != 0 && D_8007BA9A == 0 &&
+        if (TRIG(0x1000) && o->x28->x28 == 0 && o->x28->xEE == 0 && o->x18->x58 != 0 && ballUpdatesPaused == 0 &&
             D_800F6F7C == 0) {
             o->x18->vt->f8(o->x18, 0xB);
             o->x28->x2A = -0x8000;
@@ -100,7 +100,7 @@ void func_8000770C(O *o, u32 pad) {
             o->x18->x58--;
         }
     } else {
-        if ((pad & 0xFFFF) && D_8007BA9A != 0) {
+        if ((pad & 0xFFFF) && ballUpdatesPaused != 0) {
             if (o->x70 == 0) {
                 PREV = pad;
             }
@@ -111,13 +111,13 @@ void func_8000770C(O *o, u32 pad) {
         } else {
             D_8007BA9C = 0;
         }
-        if (D_8007BA9A == 0 && o->x18->x82 == D_800B1630 && func_80062CB4() != 0) {
+        if (ballUpdatesPaused == 0 && o->x18->x82 == D_800B1630 && isUnconnectedPadReset() != 0) {
             pad |= 0x1000;
         }
         if (TRIG(0x1000) && !(o->x28->x20->x48 & 0x20) && o->x28->x28 == 0 && o->x28->xEE == 0 && !(pad & 0x4000) &&
-            D_800F6F7C == 0 && D_8007BAA6 == 0) {
+            D_800F6F7C == 0 && pauseMenuOpen == 0) {
             updateCdRequest(o->x18->x84);
-            if (D_8007BA9A ^= 1) {
+            if (ballUpdatesPaused ^= 1) {
                 if (o->x18->x82 == 1) {
                     D_8007C434 = o->x18->x8->x8;
                     o->x18->x8->x8 = 0;
@@ -130,7 +130,7 @@ void func_8000770C(O *o, u32 pad) {
             } else {
                 o->x8C = 0;
                 o->x70 = o->x18->xAE;
-                D_8007BAA6 = 0;
+                pauseMenuOpen = 0;
                 if (o->x18->x82 == 1) {
                     o->x18->x8->vt->fC(o->x18->x8, o);
                     o->x18->x8->x8 = D_8007C434;
@@ -143,7 +143,7 @@ void func_8000770C(O *o, u32 pad) {
         if (TRIG(2)) {
             D_8007BA98 ^= 1;
         }
-        if (D_8007BA9A != 0) {
+        if (ballUpdatesPaused != 0) {
             if (pad & 0x2024) {
                 if (TRIG(0x800)) {
                     if (D_8007BA9E > 0x68) {
@@ -178,18 +178,18 @@ void func_8000770C(O *o, u32 pad) {
                 goto lx;
             }
         }
-        if ((pad & 0x5000) == 0x5000 && D_8007BA9A == 0) {
+        if ((pad & 0x5000) == 0x5000 && ballUpdatesPaused == 0) {
             if (++D_8007C440 > 0x78) {
                 o->x28->x2A = 0x4000;
             }
         } else {
             D_8007C440 = 0;
         }
-        if (TRIG(0x4000) && D_8007BA9A != 0 && D_8007BAA6 == 0) {
-            D_8007BAA6 = 1;
+        if (TRIG(0x4000) && ballUpdatesPaused != 0 && pauseMenuOpen == 0) {
+            pauseMenuOpen = 1;
             o->x18->vt->f8(o->x18, 3);
         }
-        if (D_8007BAA6 != 0) {
+        if (pauseMenuOpen != 0) {
             if (TRIG(0x800)) {
                 o->x18->vt->f8(o->x18, 3);
                 o->x8C = (o->x8C - 1) & 1;
@@ -199,15 +199,15 @@ void func_8000770C(O *o, u32 pad) {
             } else if ((pad & (m = fireButtonMasks[pad >> 16] | 0x1000)) && !(PREV & m)) {
                 switch (o->x8C) {
                     case 0:
-                        D_8007BAA6 = 0;
+                        pauseMenuOpen = 0;
                         o->x18->vt->f8(o->x18, 3);
                         break;
                     case 1:
                         o->x28->x2A = 0x4000;
                         o->x18->vt->f8(o->x18, 0xB);
                         stopAudioPlayer(o->x18->x84);
-                        D_8007BAA6 = 0;
-                        D_8007BA9A = 0;
+                        pauseMenuOpen = 0;
+                        ballUpdatesPaused = 0;
                         break;
                 }
             }

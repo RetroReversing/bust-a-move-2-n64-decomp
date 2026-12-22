@@ -19,13 +19,13 @@ s32 osDisableInt();                                /* extern */
 M2C_UNK osRestoreInt(s32);                         /* extern */
 s32 dd64Command(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-s32 diskRunStatusCommand(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+/* Runs the 64DD run-status command (0x101) with interrupts masked, and returns the drive's status word. */ s32 diskRunStatusCommand(void) {
+    s32 status;
+    s32 intState;
 
-    temp_s0_2 = osDisableInt();
-    temp_s0 = dd64Command(0x101, 0, 0, 0);
-    osRestoreInt(temp_s0_2);
-    return temp_s0;
+    intState = osDisableInt();
+    status = dd64Command(0x101, 0, 0, 0);
+    osRestoreInt(intState);
+    return status;
 }
 

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80072340(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg3;
+/* Initialises the common header of a new audio-library object: clears its link and flag fields and stores the caller's two values and the final value. */ void func_80072340(void *obj, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(obj, s32 *, 0) = 0;
+    M2C_FIELD(obj, s32 *, 4) = arg1;
+    M2C_FIELD(obj, s32 *, 8) = arg2;
+    M2C_FIELD(obj, s16 *, 0xC) = 0;
+    M2C_FIELD(obj, s16 *, 0xE) = 0;
+    M2C_FIELD(obj, s32 *, 0x10) = arg3;
 }
 

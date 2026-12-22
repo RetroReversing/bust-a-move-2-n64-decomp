@@ -21,7 +21,7 @@ typedef struct {
 } Quad;
 
 extern s16 backdropNeedsSetup;
-extern Gfx *backdropDl;
+extern Gfx *backdropDlCursor;
 extern u8 backdropDlBuf[];
 extern s32 backdropTexAddr;
 extern s32 backdropLastX;
@@ -65,30 +65,30 @@ void drawBackdropStrip(s32 layer, Quad *strip) {
     s32 tlut;
 
     if (backdropNeedsSetup != 0) {
-        backdropDl = (Gfx *)backdropDlBuf;
+        backdropDlCursor = (Gfx *)backdropDlBuf;
         backdropTexAddr = spriteSheetAddr((strip->tex & 0xF) << 6, (strip->tex & 0x10) << 4);
         tlut = spriteSheetAddr((strip->tlut & 0x3F) << 4, strip->tlut >> 6);
         backdropNeedsSetup = 0;
-        WORDS(backdropDl++, 0xFD100000, tlut);
-        WORDS(backdropDl++, 0xE8000000, 0);
-        WORDS(backdropDl++, 0xF5000100, 0x07000000);
-        WORDS(backdropDl++, 0xE6000000, 0);
-        WORDS(backdropDl++, 0xF0000000, 0x0703C000);
-        WORDS(backdropDl++, 0xE7000000, 0);
+        WORDS(backdropDlCursor++, 0xFD100000, tlut);
+        WORDS(backdropDlCursor++, 0xE8000000, 0);
+        WORDS(backdropDlCursor++, 0xF5000100, 0x07000000);
+        WORDS(backdropDlCursor++, 0xE6000000, 0);
+        WORDS(backdropDlCursor++, 0xF0000000, 0x0703C000);
+        WORDS(backdropDlCursor++, 0xE7000000, 0);
         addDrawNode(5, layer, NULL);
         backdropLastX = 0x140;
     }
     if (strip->x < backdropLastX) {
-        WORDS(backdropDl++, 0xFD4803FF, backdropTexAddr);
-        WORDS(backdropDl++, 0xF5481000, 0x0705C170);
-        WORDS(backdropDl++, 0xE6000000, 0);
-        WORDS(backdropDl++, 0xF4000000 | SHIFTL(0, 12, 12) | SHIFTL(strip->t << 2, 0, 12),
+        WORDS(backdropDlCursor++, 0xFD4803FF, backdropTexAddr);
+        WORDS(backdropDlCursor++, 0xF5481000, 0x0705C170);
+        WORDS(backdropDlCursor++, 0xE6000000, 0);
+        WORDS(backdropDlCursor++, 0xF4000000 | SHIFTL(0, 12, 12) | SHIFTL(strip->t << 2, 0, 12),
               0x07000000 | SHIFTL(0x80 << 1, 12, 12) | SHIFTL(strip->t2 << 2, 0, 12));
-        WORDS(backdropDl++, 0xE7000000, 0);
-        WORDS(backdropDl++, 0xF5401000, 0x0005C170);
-        WORDS(backdropDl++, 0xF2000000 | SHIFTL(0, 12, 12) | SHIFTL(strip->t << 2, 0, 12),
+        WORDS(backdropDlCursor++, 0xE7000000, 0);
+        WORDS(backdropDlCursor++, 0xF5401000, 0x0005C170);
+        WORDS(backdropDlCursor++, 0xF2000000 | SHIFTL(0, 12, 12) | SHIFTL(strip->t << 2, 0, 12),
               SHIFTL(0x80 << 2, 12, 12) | SHIFTL(strip->t2 << 2, 0, 12));
-        TEXRECT(backdropDl++, strip->x << 2, strip->y << 2, (strip->x + 0x160) << 2, strip->y2 << 2, 0, strip->s << 5,
+        TEXRECT(backdropDlCursor++, strip->x << 2, strip->y << 2, (strip->x + 0x160) << 2, strip->y2 << 2, 0, strip->s << 5,
                 strip->t << 5, 1 << 10, 1 << 10);
     }
     backdropLastX = strip->x;

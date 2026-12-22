@@ -1,25 +1,25 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* identical to __lookupVoice in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to findMidiVoice in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043510 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __lookupVoice in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-void *__lookupVoice(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *v;
+/* identical to findMidiVoice in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* Walks the player's voice list and returns the first active voice matching note and channel, or NULL. */ void *__lookupVoice(u8 *player, s32 note, s32 channel) {
+    u8 *voice;
 
-    v = *(u8 **)(arg0 + 0x64);
-    if (v == 0) {
+    voice = *(u8 **)(player + 0x64);
+    if (voice == 0) {
         return 0;
     }
-    arg1 &= 0xFF;
-    arg2 &= 0xFF;
+    note &= 0xFF;
+    channel &= 0xFF;
     while (1) {
-        if (v[0x32] == arg1 && v[0x31] == arg2) {
-            if (!((u32)(v[0x35] - 3) < 2)) {
-                return v;
+        if (voice[0x32] == note && voice[0x31] == channel) {
+            if (!((u32)(voice[0x35] - 3) < 2)) {
+                return voice;
             }
         }
-        v = *(u8 **)v;
-        if (v == 0) {
+        voice = *(u8 **)voice;
+        if (voice == 0) {
             return 0;
         }
     }

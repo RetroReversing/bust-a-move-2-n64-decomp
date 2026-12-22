@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK queueAnimatedSprite(s32, s32, s32);               /* extern */
 
-void func_8004DED8(void *arg0, void *arg1) {
-    s32 temp_s0;
-    s32 temp_s1;
+/* Queues an item's animated sprite and its animated text sprite, both using the index and slot value read from the table. */ void func_8004DED8(void *item, void *table) {
+    s32 index;
+    s32 slotValue;
 
-    temp_s0 = M2C_FIELD(arg1, s32 *, 0x2C);
-    temp_s1 = M2C_FIELD(((temp_s0 * 4) + arg1), s32 *, 0x1C);
-    queueAnimatedSprite(M2C_FIELD(arg0, s32 *, 0x2C), temp_s1, temp_s0);
-    queueAnimatedSprite(M2C_FIELD(arg0, s32 *, 0x30), temp_s1, temp_s0);
+    index = M2C_FIELD(table, s32 *, 0x2C);
+    slotValue = M2C_FIELD(((index * 4) + table), s32 *, 0x1C);
+    queueAnimatedSprite(M2C_FIELD(item, s32 *, 0x2C), slotValue, index);
+    queueAnimatedSprite(M2C_FIELD(item, s32 *, 0x30), slotValue, index);
 }
 

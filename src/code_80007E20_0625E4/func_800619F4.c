@@ -8,32 +8,32 @@ typedef struct Rec_func_800619F4_arg0 {
 } Rec_func_800619F4_arg0;
 extern Rec_func_800619F4_arg0 *spriteList;
 
-void func_800619F4(Rec_func_800619F4_arg0 *arg0) {
-    Rec_func_800619F4_arg0 *prev;
-    Rec_func_800619F4_arg0 *cur;
+/* Inserts a sprite into spriteList, keeping the list sorted by its m4 key in ascending order. */ void func_800619F4(Rec_func_800619F4_arg0 *sprite) {
+    Rec_func_800619F4_arg0 *prevSprite;
+    Rec_func_800619F4_arg0 *curSprite;
 
     if (spriteList == NULL) {
-        arg0->mC = NULL;
-        spriteList = arg0;
+        sprite->mC = NULL;
+        spriteList = sprite;
         return;
     }
-    prev = NULL;
-    cur = spriteList;
+    prevSprite = NULL;
+    curSprite = spriteList;
     do {
-        if (arg0->m4 < cur->m4) {
-            if (prev != NULL) {
-                prev->mC = arg0;
-                arg0->mC = cur;
+        if (sprite->m4 < curSprite->m4) {
+            if (prevSprite != NULL) {
+                prevSprite->mC = sprite;
+                sprite->mC = curSprite;
             } else {
-                arg0->mC = spriteList;
-                spriteList = arg0;
+                sprite->mC = spriteList;
+                spriteList = sprite;
             }
             return;
         }
-        prev = cur;
-        cur = cur->mC;
-    } while (cur != NULL);
-    arg0->mC = NULL;
-    prev->mC = arg0;
+        prevSprite = curSprite;
+        curSprite = curSprite->mC;
+    } while (curSprite != NULL);
+    sprite->mC = NULL;
+    prevSprite->mC = sprite;
 }
 

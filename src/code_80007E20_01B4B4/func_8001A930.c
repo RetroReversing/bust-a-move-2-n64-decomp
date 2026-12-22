@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeBall(void *);                      /* extern */
 s32 stepFallingBall();                                /* extern */
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 
-void func_8001A930(void *arg0) {
-    if ((D_8007BA9A == 0) && (M2C_FIELD(arg0, s32 *, 0x68) & 1) && (stepFallingBall() != 0)) {
-        freeBall(arg0);
+/* Unless ball updates are suspended, steps a flagged falling ball and frees it when the step reports it has finished. */ void func_8001A930(void *ball) {
+    if ((ballUpdatesPaused == 0) && (M2C_FIELD(ball, s32 *, 0x68) & 1) && (stepFallingBall() != 0)) {
+        freeBall(ball);
     }
 }
 

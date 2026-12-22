@@ -48,7 +48,7 @@ typedef struct { s16 v[3]; } Rec6;
 typedef Any *(*MakeFn)(B74 *, Rec6 *);
 typedef Any *(*SetupFn)(Ctx *, Pad *);
 
-extern Name D_80000744;
+extern Name textNoControllerPress;
 extern u16 D_8007BA9E[];
 extern u16 D_8007BAA2;
 extern SetupFn D_8007C5E0[];
@@ -63,42 +63,42 @@ extern s32 D_800EF348;
 extern s16 D_800F14AC;
 extern u8 D_800F3B00[];
 
-void func_80049760(s32);
+void releaseSceneBlock(s32);
 s32 nextRandom(void);
 void runSceneFrame(Any *, O *);
 Brd *createActor(O *, s32, s32, Game *);
 void func_80015ED0(Brd *, O *);
 void destroyObjectTree(Brd *);
-Brd *func_800169F0(O *, s32, s32, Game *);
+Brd *createMenuIcon(O *, s32, s32, Game *);
 void func_80016BBC(Brd *, O *);
 void destroySubObject(Brd *);
 void resetBoardState(Game *);
 void setupBoard(Game *);
-s32 func_80031B40(u8 *);
-s32 func_80034F00(Ctx *);
-void func_80035080(s32);
+s32 allocCdStreamObject(u8 *);
+s32 createStreamedObjectPair(Ctx *);
+void destroyObjectWithParts(s32);
 void playStageIntro(s32, s16, s16);
-s32 func_800496C0(Ctx *, s16);
+s32 createTypedObject(Ctx *, s16);
 void runStreamedScene(s32);
-s32 func_80051EF0(Ctx *);
-void func_80051FD8(s32);
-void func_80052114(s32);
-void func_80052CE4(s32);
+s32 allocSpriteLoader(Ctx *);
+void destroyObjectFreeingBlock(s32);
+void runScreenUntilDone(s32);
+void releaseHandleStub(s32);
 void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
 void func_80065B80(Any *);
-void func_80065E00(s32);
+void freeGameBlockWithPayload(s32);
 s32 cdStreamTick(s32, u8 *);
 s32 cdStreamOpen(u8 *);
 void cdStreamApply(s32);
-void func_80066084(s32, s32);
-void func_80066A7C(Any *, O *);
-void func_80066B7C(Any *, O *);
+void loadStreamTableEntry(s32, s32);
+void dispatchControllerInput(Any *, O *);
+void drawLinkedObjects(Any *, O *);
 
 #define DONE(o, m) ((*(s32 *)&(o)->x28->x28 & (m)) || ((s16)(o)->x28->x2A & 0x8000) || \
                     ((o)->x2C->x2A & 0x4000) || ((s16)(o)->x2C->x2A & 0x8000))
 
-s16 func_8000BF54(O *o) {
+/* Runs a two-player session: sets up both boards and their stage intros, plays rounds until the session is done, then frees the stage data and returns the first board's result. */ s16 func_8000BF54(O *o) {
     s32 sel;
     Any *m;
     Any *s;
@@ -107,27 +107,27 @@ s16 func_8000BF54(O *o) {
     Node *node;
     Name name;
 
-    sel = func_80034F00(o->x18);
+    sel = createStreamedObjectPair(o->x18);
     if (o->x18->x82 == 1) {
         o->x28->x20 = o->x30 = createActor(o, 0, 1, o->x28);
         o->vt->f8(o, o->x30);
     } else {
-        o->x2C->x20 = o->x34 = func_800169F0(o, 1, 2, o->x2C);
+        o->x2C->x20 = o->x34 = createMenuIcon(o, 1, 2, o->x2C);
         o->vt->f8(o, o->x34);
     }
     if (o->x18->x9E == 0 && D_800F14AC == 0) {
         o->x6C = 0xD;
     }
-    o->x68 = func_80031B40(D_800F3B00);
+    o->x68 = allocCdStreamObject(D_800F3B00);
     while (cdStreamTick(o->x68, D_800F3B00) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     while (!DONE(o, 0x4001)) {
         if (o->x18->x82 == 1) {
             o->x18->x8->vt->f8(o->x18->x8, o->x30);
             o->x18->x8->vt->f8(o->x18->x8, o->x38);
             o->x18->x8->vt->f8(o->x18->x8, o->x28);
-            o->x2C->x20 = o->x34 = func_800169F0(o, o->x6C + 2, 2, o->x2C);
+            o->x2C->x20 = o->x34 = createMenuIcon(o, o->x6C + 2, 2, o->x2C);
             o->vt->f8(o, o->x34);
             m = D_8007C83C[o->x6C][o->x18->x9E](o->x34->x74, &D_8007C71C[o->x6C][o->x18->x9E]);
             m->vt->f8(m, o->x34);
@@ -156,17 +156,17 @@ s16 func_8000BF54(O *o) {
         }
 
         if (o->x6C != 0xB || D_800EE2C0 != 0) {
-            name = D_80000744;
+            name = textNoControllerPress;
             h = cdStreamOpen(D_8007C69C[o->x6C]);
             while (cdStreamTick(h, D_8007C69C[o->x6C]) != 0) {
-                func_80052CE4(D_800EF348);
+                releaseHandleStub(D_800EF348);
             }
             cdStreamApply(h);
             while (cdStreamTick(h, D_8007C6DC[o->x6C]) != 0) {
-                func_80052CE4(D_800EF348);
+                releaseHandleStub(D_800EF348);
             }
             if (D_800EE2C0 == 0) {
-                func_80066084(h, 0);
+                loadStreamTableEntry(h, 0);
                 s = 0;
                 if (D_8007C5E0[o->x6C] != 0) {
                     s = D_8007C5E0[o->x6C](o->x18, o->x40);
@@ -188,8 +188,8 @@ s16 func_8000BF54(O *o) {
                     s->vt->f4(s);
                 }
             }
-            func_80066084(h, 1);
-            func_80065E00(h);
+            loadStreamTableEntry(h, 1);
+            freeGameBlockWithPayload(h);
             func_8005AF48(&name, 0, 0x1EE);
             func_8005CDC4(0);
         }
@@ -225,8 +225,8 @@ s16 func_8000BF54(O *o) {
         o->x28->x20->x78 = o->x2C->x20->x78 = nextRandom();
         o->x28->x94 = o->x2C->x94 = nextRandom();
         while (!DONE(o, 0x4005)) {
-            func_80066A7C(o->x18->x8, o);
-            func_80066B7C(o->x18->xC, o);
+            dispatchControllerInput(o->x18->x8, o);
+            drawLinkedObjects(o->x18->xC, o);
             node = o->x8;
             while (node != 0) {
                 Any *obj = node->obj;
@@ -259,27 +259,27 @@ s16 func_8000BF54(O *o) {
         o->x40->x16 = 0;
         if (o->x28->x2A & 4) {
             if (o->x6C == 0x10) {
-                r = func_80051EF0(o->x18);
-                func_80052114(r);
-                func_80051FD8(r);
+                r = allocSpriteLoader(o->x18);
+                runScreenUntilDone(r);
+                destroyObjectFreeingBlock(r);
                 o->x28->x2A = 1;
                 o->x18->xA8[o->x18->x82 - 1] = 0x12;
             } else if (o->x6C == 0xC) {
-                r = func_800496C0(o->x18, o->x18->x9E);
+                r = createTypedObject(o->x18, o->x18->x9E);
                 runStreamedScene(r);
-                func_80049760(r);
+                releaseSceneBlock(r);
                 o->x28->x2A = 1;
                 o->x18->xA8[o->x18->x82 - 1] = 0xD;
             }
         }
     }
-    func_80065E00(o->x68);
+    freeGameBlockWithPayload(o->x68);
     if (o->x18->x82 == 1) {
         destroyObjectTree(o->x30);
     } else {
         destroySubObject(o->x34);
     }
-    func_80035080(sel);
+    destroyObjectWithParts(sel);
     return o->x28->x26;
 }
 

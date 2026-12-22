@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065E40();                            /* extern */
+M2C_UNK resetCdStreamObject();                            /* extern */
 extern M2C_UNK D_8007DED0;
 
-void func_80031B88(void *arg0) {
-    func_80065E40();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_8007DED0;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
+/* Resets the CD stream engine, then points the stream's first word at its method table and clears its +0xC field. */ void func_80031B88(void *stream) {
+    resetCdStreamObject();
+    M2C_FIELD(stream, M2C_UNK **, 0) = &D_8007DED0;
+    M2C_FIELD(stream, s16 *, 0xC) = 0;
 }
 

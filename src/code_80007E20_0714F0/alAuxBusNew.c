@@ -19,14 +19,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80072340();
+s32 initAudioObject();
 extern s32 alAuxBusPull;
-extern s32 func_800715DC;
+extern s32 alAuxBusParam;
 
-void alAuxBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_80072340(arg0, &alAuxBusPull, &func_800715DC, 6);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initializes an aux bus: sets the filter handler, clears the source count, and stores the source array and its capacity. */ void alAuxBusNew(void *bus, s32 sources, s32 maxSources) {
+    initAudioObject(bus, &alAuxBusPull, &alAuxBusParam, 6);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = maxSources;
+    M2C_FIELD(bus, s32 *, 0x1C) = sources;
 }
 

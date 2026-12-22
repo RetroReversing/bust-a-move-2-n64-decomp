@@ -75,7 +75,7 @@ s32 func_8005ACE8(void);
 s32 nextRandom(void);
 Sp *createSpriteFromDesc(Spr *);
 
-void func_80028C5C(Obj *o, s32 arg1, s16 arg2) {
+/* Builds the results screen object: the panel and button sprites, the congratulations or try-again icon, the per-round name text and round and time number objects. Sibling of initStageResultObject. */ void func_80028C5C(Obj *o, s32 arg1, s16 arg2) {
     Spr spr;
     Names names = D_80000BAC;
     s32 i;

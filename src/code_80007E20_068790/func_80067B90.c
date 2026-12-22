@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 M2C_UNK initSoundChannel(s32, s16);                    /* extern */
 
-s32 func_80067B90(s16 arg0) {
-    s32 temp_v0;
+/* Allocates a sound channel object, attaches it to channelNum, and returns it. */ s32 func_80067B90(s16 channelNum) {
+    s32 chan;
 
-    temp_v0 = allocGameMemory(0x14);
-    initSoundChannel(temp_v0, arg0);
-    return temp_v0;
+    chan = allocGameMemory(0x14);
+    initSoundChannel(chan, channelNum);
+    return chan;
 }
 

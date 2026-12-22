@@ -53,7 +53,7 @@ extern u8 *D_8007C20C[];
 extern u8 *D_8007C214[][27];
 extern u8 *D_8007C2EC[][27];
 extern u8 *D_8007C3BC[];
-extern Blk70 D_800EE1C0;
+extern Blk70 savedStageBlock;
 extern u16 D_800EE24A[];
 extern s16 D_800EE2C0;
 extern s32 D_800EF348;
@@ -65,30 +65,30 @@ void runSceneFrame(Any *, O *);
 Brd *createActor(O *, s32, s32, Game *);
 void func_80015ED0(Brd *, O *);
 void destroyObjectTree(Brd *);
-Brd *func_800169F0(O *, s32, s32, Game *);
+Brd *createMenuIcon(O *, s32, s32, Game *);
 void func_80016BBC(Brd *, O *);
 void destroySubObject(Brd *);
 void initBoardLayout(Game *);
-s32 func_80031B40(u8 *);
-Sel *func_800424D0(Ctx *);
+s32 allocCdStreamObject(u8 *);
+Sel *createStageScreen(Ctx *);
 void freeStageDisplay(Sel *);
 s16 startStageIntro(Sel *, s16, s16);
-s32 func_800493B0(Ctx *, Blk70 *, s32, s16);
-void func_8004948C(s32);
+s32 allocObject(Ctx *, Blk70 *, s32, s16);
+void freeBallLinkedBlock(s32);
 void playCdSequence(s32, s16);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 void copyTileRect(Rect4 *, u8 *);
 void func_8005CDC4(s32);
-void func_80065E00(s32);
+void freeGameBlockWithPayload(s32);
 s32 cdStreamTick(s32, u8 *);
 s32 cdStreamOpen(u8 *);
 void cdStreamApply(s32);
-void func_80066A7C(Any *, O *);
-void func_80066B7C(Any *, O *);
+void dispatchControllerInput(Any *, O *);
+void drawLinkedObjects(Any *, O *);
 
 #define DONE(g, m) ((*(s32 *)&(g)->x28 & (m)) || ((s16)(g)->x2A & 0x8000))
 
-s16 func_80006448(O *o) {
+/* Runs one stage session: sets up the stage screen and board, streams its data in, then plays frames until the board is done, and returns the session's result. */ s16 func_80006448(O *o) {
     s16 n = 0;
     Sel *sel;
     Any *c;
@@ -100,7 +100,7 @@ s16 func_80006448(O *o) {
     Game *g;
     Rect4 rc;
 
-    sel = func_800424D0(o->x18);
+    sel = createStageScreen(o->x18);
     if (o->x6C == 0) {
         c = (o->x18->x82 == 1) ? o->x18->x8 : o->x18->xC;
         c->vt->f8(c, sel);
@@ -112,7 +112,7 @@ s16 func_80006448(O *o) {
         lvl = sel->x6C->x4E;
     } else {
         lvl = o->x18->x82 - 1;
-        sel->x78 = D_800EE1C0;
+        sel->x78 = savedStageBlock;
     }
     if (o->x18->x82 == 1) {
         o->x30 = createActor(o, D_8007C1E0[lvl], 0, o->x28);
@@ -120,22 +120,22 @@ s16 func_80006448(O *o) {
         o->x28->x20 = o->x30;
     } else {
         o->x30 = 0;
-        o->x34 = func_800169F0(o, D_8007C1E0[lvl], 0, o->x28);
+        o->x34 = createMenuIcon(o, D_8007C1E0[lvl], 0, o->x28);
         o->x28->x20 = o->x34;
     }
-    o->x68 = func_80031B40(D_8007C20C[o->x18->x838]);
+    o->x68 = allocCdStreamObject(D_8007C20C[o->x18->x838]);
     while (cdStreamTick(o->x68, D_8007C20C[o->x18->x838]) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     while (!DONE(o->x28, 0x4801)) {
         if (n != 0) {
             if (D_8007C1E0[lvl] >= 2) {
                 h = cdStreamOpen(D_800F1AA8);
                 while (cdStreamTick(h, D_800F1AA8) != 0) {
-                    func_80052CE4(D_800EF348);
+                    releaseHandleStub(D_800EF348);
                 }
                 cdStreamApply(h);
-                func_80065E00(h);
+                freeGameBlockWithPayload(h);
             }
             if (o->x18->x82 == 1) {
                 o->x18->x8->vt->f8(o->x18->x8, sel);
@@ -147,10 +147,10 @@ s16 func_80006448(O *o) {
             o->x18->xC->vt->fC(o->x18->xC, sel);
             h = cdStreamOpen(D_8007C3BC[D_8007C1E0[lvl]]);
             while (cdStreamTick(h, D_8007C3BC[D_8007C1E0[lvl]]) != 0) {
-                func_80052CE4(D_800EF348);
+                releaseHandleStub(D_800EF348);
             }
             cdStreamApply(h);
-            func_80065E00(h);
+            freeGameBlockWithPayload(h);
         } else {
             if (D_800EE2C0 == 0) {
                 ((o->x18->x82 == 1) ? o->x30 : o->x34)->x74->x54 = 1;
@@ -173,11 +173,11 @@ s16 func_80006448(O *o) {
         o->x18->xC->vt->f8(o->x18->xC, o);
         h = cdStreamOpen(D_8007C214[o->x18->x838][o->x6C - 1]);
         while (cdStreamTick(h, D_8007C214[o->x18->x838][o->x6C - 1]) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
         cdStreamApply(h);
         while (cdStreamTick(h, D_8007C2EC[o->x18->x838][o->x6C - 1]) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
         o->x28->x240 = h;
         rc.a = 0;
@@ -216,8 +216,8 @@ s16 func_80006448(O *o) {
         o->x20 = o->x24 = 0xFFFF;
         D_800EE24A[0] = D_8007BA9E[0];
         while (!DONE(o->x28, 0x4805)) {
-            func_80066A7C(o->x18->x8, o);
-            func_80066B7C(o->x18->xC, o);
+            dispatchControllerInput(o->x18->x8, o);
+            drawLinkedObjects(o->x18->xC, o);
             node = o->x8;
             while (node != 0) {
                 Any *obj = node->obj;
@@ -241,18 +241,18 @@ s16 func_80006448(O *o) {
             c = o->x18->xC;
         }
         c->vt->fC(c, o->x28);
-        func_80065E00(h);
+        freeGameBlockWithPayload(h);
         o->x20 = o->x24 = 0xFFFF;
         D_800EE24A[0] = 0x78;
     }
     c = (o->x18->x82 == 1) ? o->x18->x8 : o->x18->xC;
     c->vt->fC(c, sel);
-    func_80065E00(o->x68);
+    freeGameBlockWithPayload(o->x68);
     if (o->x28->x2A & 0x800) {
         b = o->x28->x20;
-        r = func_800493B0(o->x18, &sel->x78, o->x18->xA0[b->x7A], b->x7A + 1);
+        r = allocObject(o->x18, &sel->x78, o->x18->xA0[b->x7A], b->x7A + 1);
         playCdSequence(r, o->x6C - 0x15);
-        func_8004948C(r);
+        freeBallLinkedBlock(r);
     }
     if (o->x30 != 0) {
         destroyObjectTree(o->x30);
@@ -260,7 +260,7 @@ s16 func_80006448(O *o) {
     if (o->x34 != 0) {
         destroySubObject(o->x34);
     }
-    D_800EE1C0 = sel->x78;
+    savedStageBlock = sel->x78;
     freeStageDisplay(sel);
     return o->x28->x26;
 }

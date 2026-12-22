@@ -98,159 +98,159 @@ extern s16 D_8007CDA6[];
 extern Piece *droppedBalls[];
 s16 countConnectedBalls(Piece *, Board *);
 Piece *findAdjacentSpecialBall(Piece *, Board *, s32);
-void func_8001F3A4(Board *);
-void func_8001F410(Board *, Piece *);
+void resetBoardBallState(Board *);
+void clearBoardCell(Board *, Piece *);
 void *allocBall(s32, Vec *, s16);
 s32 lookupSinTable(s32);
 s32 lookupCosTable(s32);
 
-void settleBallOnBoard(Piece *a, Scene *sc) {
-    Vec at;
-    Vec pt;
-    Piece *p;
-    s32 i;
-    s16 cnt;
-    s16 r;
-    s16 s;
+/* Settles a ball once it reaches its target cell: pops adjacent special balls, drops matching clusters of three or more, or otherwise lands the ball on the board. Also steps the ball along its swing arc. */ void settleBallOnBoard(Piece *ball, Scene *scene) {
+    Vec cellPos;
+    Vec dropPos;
+    Piece *special;
+    s32 idx;
+    s16 specialCount;
+    s16 connected;
+    s16 cellIdx;
     s32 v;
-    s32 d;
-    s32 t;
+    s32 swingSteps;
+    s32 angle;
 
-    cnt = 0;
-    if (*(s32 *)&a->pos == *(s32 *)&a->tgt) {
-        Board *b = a->x7C;
+    specialCount = 0;
+    if (*(s32 *)&ball->pos == *(s32 *)&ball->tgt) {
+        Board *board = ball->x7C;
 
-        if (b->x2C == 1 && (b->x2E & 1)) {
-            a->pos.x += D_8007CD9E[b->x2E & 3];
-        } else if (b->x2C == 2 && (b->x2E & 1)) {
-            a->pos.x += D_8007CDA6[b->x2E & 0xF];
+        if (board->x2C == 1 && (board->x2E & 1)) {
+            ball->pos.x += D_8007CD9E[board->x2E & 3];
+        } else if (board->x2C == 2 && (board->x2E & 1)) {
+            ball->pos.x += D_8007CDA6[board->x2E & 0xF];
         }
-        a->x46 = 0;
-        a->x7C->x30 = 1;
-        a->x7C->x20->x40 = 1;
-        for (i = 0; i < 6; i++) {
-            p = findAdjacentSpecialBall(a, a->x7C, i);
-            if (p != NULL) {
-                func_8001F410(a->x7C, p);
-                p->vt->f24(p, 9);
-                cnt++;
-                p->pos.x -= 0x20;
-                p->pos.y -= 0x20;
-                p->x68 |= 0x1000;
-                sc->vt->f8(sc, p);
+        ball->x46 = 0;
+        ball->x7C->x30 = 1;
+        ball->x7C->x20->x40 = 1;
+        for (idx = 0; idx < 6; idx++) {
+            special = findAdjacentSpecialBall(ball, ball->x7C, idx);
+            if (special != NULL) {
+                clearBoardCell(ball->x7C, special);
+                special->vt->f24(special, 9);
+                specialCount++;
+                special->pos.x -= 0x20;
+                special->pos.y -= 0x20;
+                special->x68 |= 0x1000;
+                scene->vt->f8(scene, special);
             }
         }
-        if (cnt != 0) {
-            a->x7C->vt->f40(a->x7C, sc, a->x60);
-            a->x7C->vt->f2C(a->x7C);
-            a->x7C->vt->f30(a->x7C);
-            a->x7C->x34 = -1;
-            a->x7C->vt->f34(a->x7C, sc, 1);
-            a->x7C->x34 = 3;
-            a->x7C->vt->f38(a->x7C);
-            sc->x18->vt->f8(sc->x18, 0x17);
-            a->x7C->vt->f44(a->x7C);
-            a->x7C->x2A |= 0x400;
+        if (specialCount != 0) {
+            ball->x7C->vt->f40(ball->x7C, scene, ball->x60);
+            ball->x7C->vt->f2C(ball->x7C);
+            ball->x7C->vt->f30(ball->x7C);
+            ball->x7C->x34 = -1;
+            ball->x7C->vt->f34(ball->x7C, scene, 1);
+            ball->x7C->x34 = 3;
+            ball->x7C->vt->f38(ball->x7C);
+            scene->x18->vt->f8(scene->x18, 0x17);
+            ball->x7C->vt->f44(ball->x7C);
+            ball->x7C->x2A |= 0x400;
             return;
         }
-        a->x7C->x34 = r = countConnectedBalls(a, a->x7C);
-        if (r >= 3) {
-            r = a->x7C->x34;
-            a->x7C->vt->f28(a->x7C, sc);
-            a->x7C->vt->f2C(a->x7C);
-            a->x7C->vt->f30(a->x7C);
-            a->x7C->vt->f34(a->x7C, sc, 1);
-            a->x7C->vt->f38(a->x7C);
-            a->x7C->x2A |= 0x400;
-            if (r == 3 && a->x7C->xC4 != 0 && (u16)(sc->x18->x9C - 1) < 2) {
-                for (i = 0; i < 3; i++) {
-                    pt.x = droppedBalls[i]->pos.x + 0x10;
-                    pt.y = droppedBalls[i]->pos.y + 0x10;
-                    sc->vt->f8(sc, allocBall(a->x7C->x250, &pt, a->x7C->x1DC - 1));
+        ball->x7C->x34 = connected = countConnectedBalls(ball, ball->x7C);
+        if (connected >= 3) {
+            connected = ball->x7C->x34;
+            ball->x7C->vt->f28(ball->x7C, scene);
+            ball->x7C->vt->f2C(ball->x7C);
+            ball->x7C->vt->f30(ball->x7C);
+            ball->x7C->vt->f34(ball->x7C, scene, 1);
+            ball->x7C->vt->f38(ball->x7C);
+            ball->x7C->x2A |= 0x400;
+            if (connected == 3 && ball->x7C->xC4 != 0 && (u16)(scene->x18->x9C - 1) < 2) {
+                for (idx = 0; idx < 3; idx++) {
+                    dropPos.x = droppedBalls[idx]->pos.x + 0x10;
+                    dropPos.y = droppedBalls[idx]->pos.y + 0x10;
+                    scene->vt->f8(scene, allocBall(ball->x7C->x250, &dropPos, ball->x7C->x1DC - 1));
                 }
             }
         } else {
-            if (a->x60 == 9) {
-                a->vt->f24(a, 8);
-                a->pos.x -= 0x20;
-                a->pos.y -= 0x20;
-                at = a->x7C->x90;
-                if (at.x != -1) {
-                    s = a->x7C->vt->f3C(a->x7C, sc, &at);
+            if (ball->x60 == 9) {
+                ball->vt->f24(ball, 8);
+                ball->pos.x -= 0x20;
+                ball->pos.y -= 0x20;
+                cellPos = ball->x7C->x90;
+                if (cellPos.x != -1) {
+                    cellIdx = ball->x7C->vt->f3C(ball->x7C, scene, &cellPos);
                 } else {
-                    s = -1;
+                    cellIdx = -1;
                 }
-                func_8001F410(a->x7C, a);
-                sc->vt->f8(sc, a);
-                a->x7C->vt->f40(a->x7C, sc, s);
-                a->x7C->vt->f2C(a->x7C);
-                a->x7C->vt->f30(a->x7C);
-                a->x7C->vt->f34(a->x7C, sc, 1);
-                a->x7C->vt->f38(a->x7C);
-                sc->x18->vt->f8(sc->x18, 0x17);
-                a->x68 = 0x1000;
-            } else if (a->x60 == 0xE) {
-                a->vt->f24(a, 8);
-                a->pos.x -= 0x20;
-                a->pos.y -= 0x20;
-                a->x7C->vt->f2C(a->x7C);
-                a->x7C->vt->f30(a->x7C);
-                a->x7C->vt->f34(a->x7C, sc, 1);
-                a->x7C->vt->f38(a->x7C);
-                sc->x18->vt->f8(sc->x18, 0x17);
-                a->x68 = 0x1000;
+                clearBoardCell(ball->x7C, ball);
+                scene->vt->f8(scene, ball);
+                ball->x7C->vt->f40(ball->x7C, scene, cellIdx);
+                ball->x7C->vt->f2C(ball->x7C);
+                ball->x7C->vt->f30(ball->x7C);
+                ball->x7C->vt->f34(ball->x7C, scene, 1);
+                ball->x7C->vt->f38(ball->x7C);
+                scene->x18->vt->f8(scene->x18, 0x17);
+                ball->x68 = 0x1000;
+            } else if (ball->x60 == 0xE) {
+                ball->vt->f24(ball, 8);
+                ball->pos.x -= 0x20;
+                ball->pos.y -= 0x20;
+                ball->x7C->vt->f2C(ball->x7C);
+                ball->x7C->vt->f30(ball->x7C);
+                ball->x7C->vt->f34(ball->x7C, scene, 1);
+                ball->x7C->vt->f38(ball->x7C);
+                scene->x18->vt->f8(scene->x18, 0x17);
+                ball->x68 = 0x1000;
             } else {
-                a->x7C->xCC[0]->x8 = a->pos.x;
-                a->x7C->xCC[0]->xA = a->pos.y;
-                a->x7C->xCC[1]->x8 = a->pos.x;
-                a->x7C->xCC[1]->xA = a->pos.y;
-                a->x7C->xCC[2]->x8 = a->pos.x;
-                a->x7C->xCC[2]->xA = a->pos.y;
-                a->x7C->xCC[3]->x8 = a->pos.x;
-                a->x7C->xCC[3]->xA = a->pos.y;
-                a->x7C->xCC[4]->x8 = a->pos.x;
-                a->x7C->xCC[4]->xA = a->pos.y;
-                a->x7C->xCC[5]->x8 = a->pos.x;
-                a->x7C->xCC[5]->xA = a->pos.y;
-                a->x7C->xE4 = 1;
-                a->x68 = 0x100;
+                ball->x7C->xCC[0]->x8 = ball->pos.x;
+                ball->x7C->xCC[0]->xA = ball->pos.y;
+                ball->x7C->xCC[1]->x8 = ball->pos.x;
+                ball->x7C->xCC[1]->xA = ball->pos.y;
+                ball->x7C->xCC[2]->x8 = ball->pos.x;
+                ball->x7C->xCC[2]->xA = ball->pos.y;
+                ball->x7C->xCC[3]->x8 = ball->pos.x;
+                ball->x7C->xCC[3]->xA = ball->pos.y;
+                ball->x7C->xCC[4]->x8 = ball->pos.x;
+                ball->x7C->xCC[4]->xA = ball->pos.y;
+                ball->x7C->xCC[5]->x8 = ball->pos.x;
+                ball->x7C->xCC[5]->xA = ball->pos.y;
+                ball->x7C->xE4 = 1;
+                ball->x68 = 0x100;
             }
-            func_8001F3A4(a->x7C);
-            a->x7C->x2A |= 0x400;
+            resetBoardBallState(ball->x7C);
+            ball->x7C->x2A |= 0x400;
         }
-        a->x7C->vt->f44(a->x7C);
-    } else if (a->x46 == 2) {
-        if (a->pos.x < a->tgt.x) {
-            a->pos.x++;
-        } else if (a->pos.x > a->tgt.x) {
-            a->pos.x--;
+        ball->x7C->vt->f44(ball->x7C);
+    } else if (ball->x46 == 2) {
+        if (ball->pos.x < ball->tgt.x) {
+            ball->pos.x++;
+        } else if (ball->pos.x > ball->tgt.x) {
+            ball->pos.x--;
         }
-        if (a->pos.y < a->tgt.y) {
-            a->pos.y++;
-        } else if (a->pos.y > a->tgt.y) {
-            a->pos.y--;
+        if (ball->pos.y < ball->tgt.y) {
+            ball->pos.y++;
+        } else if (ball->pos.y > ball->tgt.y) {
+            ball->pos.y--;
         }
-    } else if ((d = a->x8C) != 0) {
-        t = a->x8A;
-        if (d < 0) {
-            t--;
+    } else if ((swingSteps = ball->x8C) != 0) {
+        angle = ball->x8A;
+        if (swingSteps < 0) {
+            angle--;
         } else {
-            t++;
+            angle++;
         }
-        a->x8A = t;
-        if (d < 0) {
-            d++;
+        ball->x8A = angle;
+        if (swingSteps < 0) {
+            swingSteps++;
         } else {
-            d--;
+            swingSteps--;
         }
-        a->x8C = d;
-        a->pos.x = a->x8E;
-        a->pos.y = a->x90;
-        a->pos.x += lookupCosTable(a->x8A << 4) >> 8;
-        a->pos.y += lookupSinTable(a->x8A << 4) >> 8;
+        ball->x8C = swingSteps;
+        ball->pos.x = ball->x8E;
+        ball->pos.y = ball->x90;
+        ball->pos.x += lookupCosTable(ball->x8A << 4) >> 8;
+        ball->pos.y += lookupSinTable(ball->x8A << 4) >> 8;
     } else {
-        a->pos.x = a->tgt.x;
-        a->pos.y = a->tgt.y;
+        ball->pos.x = ball->tgt.x;
+        ball->pos.y = ball->tgt.y;
     }
 }
 

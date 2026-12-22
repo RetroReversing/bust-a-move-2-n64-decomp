@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_800AF1B8;
+extern u8 renderStateActive;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -38,11 +38,11 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #endif
 extern Gfx *gfxCursor;
 
-void func_800600C0(void) {
+/* Re-emits the pipe sync, render mode and combiner commands when render state is active. */ void func_800600C0(void) {
     void *temp_a1;
     void *temp_v0;
 
-    if (D_800AF1B8 != 0) {
+    if (renderStateActive != 0) {
         gDPPipeSync(gfxCursor++);
         gRawWords(gfxCursor++, 0xB900031D, 0x0F0A4000);
         gDPSetCombine(gfxCursor++, 0xffffff, 0xFFFCF279);

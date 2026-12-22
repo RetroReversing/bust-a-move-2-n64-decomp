@@ -65,7 +65,7 @@ extern u32 nameConfirmMasks[];
 extern Lv42 stageOffsets[];
 extern s32 stageIntroResult;
 void updateNameEntry(Obj42 *, u32);
-void func_800554D4(Spr42 *, s32);
+void setSpriteAnimFrameWithDataC(Spr42 *, s32);
 void copyTileRectData(Str42 *, u16 *);
 void unlinkObjects(Obj42 *, Ctl42 *);
 
@@ -117,7 +117,7 @@ void unlinkObjects(Obj42 *, Ctl42 *);
         if (--o->x10A == 0) {
             o->x64->x18->x4 ^= 0x800000;
             if (o->x28 != 2) {
-                func_800554D4(o->x64, o->x10C * 3);
+                setSpriteAnimFrameWithDataC(o->x64, o->x10C * 3);
             }
         }
     }

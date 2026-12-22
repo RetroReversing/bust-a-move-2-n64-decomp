@@ -2,7 +2,7 @@
 #line 1 "func.c"
 /* identical to __osLeoResume in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_800E6CCE[];
-extern char D_800B0428[];
+extern char __osRunQueue[];
 
 typedef struct Ring {
     s32 *wakeFlag;
@@ -30,7 +30,7 @@ void __osEnqueueThread(void *, s32);
             ring->items[slot] = *(s32 *)(D_800E6CCE + 0x763E);
             ring->count++;
             if (*ring->wakeFlag != 0) {
-                __osEnqueueThread(D_800B0428, __osPopThread(ring, ring));
+                __osEnqueueThread(__osRunQueue, __osPopThread(ring, ring));
             }
         }
     }

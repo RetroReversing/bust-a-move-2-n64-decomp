@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void _memset(s8 *, s8, s32); /* matched callee */
+void fillMemory(s8 *, s8, s32); /* matched callee */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 M2C_UNK freeGameMemory(s32);                         /* extern */
 M2C_UNK copyTileRectData(s16 *, s32);                  /* extern */
@@ -42,7 +42,7 @@ extern s8 transitionBg;
     rect[2] = 0x140;
     rect[3] = 0x78;
     copyTileRectData(rect, buf);
-    _memset(&transitionBg, 0, 0x24);
+    fillMemory(&transitionBg, 0, 0x24);
     freeGameMemory(buf);
     M2C_FIELD(&transitionBg, s32 *, 0) = 0x02000000;
     M2C_FIELD(&transitionBg, s16 *, 8) = 0x140;

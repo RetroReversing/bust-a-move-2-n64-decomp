@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005ACA8(s32);                         /* extern */
+M2C_UNK noopValueStub(s32);                         /* extern */
 extern s32 D_800B0388[];
 
-void func_8006806C(void *arg0) {
-    func_8005ACA8(D_800B0388[M2C_FIELD(arg0, s16 *, 0x10) >> 4]);
+/* Reads the index in the entry's halfword at 0x10 (shifted right 4) and passes the table value at that index to noopValueStub. */ void func_8006806C(void *entry) {
+    noopValueStub(D_800B0388[M2C_FIELD(entry, s16 *, 0x10) >> 4]);
 }
 

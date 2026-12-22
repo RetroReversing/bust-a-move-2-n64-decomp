@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK __resetPerfChanState(void *, s32);                 /* extern */
-M2C_UNK __setInstChanState(void *, s32, s32);            /* extern */
+M2C_UNK setInstChanState(void *, s32, s32);            /* extern */
 
 /* Initialises a player's channels from a bank: finds the first nonzero entry in the bank table, resets and assigns every channel to it, then does the same for the bank's extra entry at +8. */ void __initFromBank(void *player, void *bank) {
 int __repair_literal;
@@ -38,13 +38,13 @@ __repair_literal = 0;
     if ((s32) M2C_FIELD(player, u8 *, 0x34) > __repair_literal) {
         do {
             __resetPerfChanState(player, chan);
-            __setInstChanState(player, firstEntry, chan);
+            setInstChanState(player, firstEntry, chan);
             chan += 1;
         } while (chan < (s32) M2C_FIELD(player, u8 *, 0x34));
     }
     if (M2C_FIELD(bank, s32 *, 8) != 0) {
         __resetPerfChanState(player, chan);
-        __setInstChanState(player, M2C_FIELD(bank, s32 *, 8), 9);
+        setInstChanState(player, M2C_FIELD(bank, s32 *, 8), 9);
     }
 }
 

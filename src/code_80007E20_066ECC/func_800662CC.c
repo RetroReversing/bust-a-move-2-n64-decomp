@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005D020(s32, s32, s32); /* matched callee */
-void func_800662CC(void *arg0, s32 arg1) {
-    func_8005D020((s32) (arg0 + 4), arg1, (s32) M2C_FIELD(arg0, u16 *, 0x28));
+void addPayloadDrawNode(s32, s32, s32); /* matched callee */
+/* Adds a kind-1 draw node for obj's payload at obj+4, using the u16 priority at obj+0x28; reserved is unused. */ void func_800662CC(void *obj, s32 reserved) {
+    addPayloadDrawNode((s32) (obj + 4), reserved, (s32) M2C_FIELD(obj, u16 *, 0x28));
 }

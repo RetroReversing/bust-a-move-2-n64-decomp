@@ -86,7 +86,7 @@ typedef struct {
     s16 u256;
 } Obj20994;
 
-void func_8001ABA8(Obj20994 *obj);
+void initBoardDefaults(Obj20994 *obj);
 void freeBoardGridCopy(Obj20994 *obj);
 void getFieldSize(Field20994 *field, u8 *size);
 void *allocGameMemory(s32 size);
@@ -102,7 +102,7 @@ extern s16 D_8007DA74[];
 /* Resets a board for a new round: clears the old grid, sizes the field, spawns the balls and sets the scroll and HUD. */ void setupBoard(Obj20994 *obj) {
     s32 i;
 
-    func_8001ABA8(obj);
+    initBoardDefaults(obj);
     for (i = 0; i < 7; i++) {
         obj->u1E0[i].x = 0;
     }

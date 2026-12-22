@@ -17,16 +17,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80069FF0(s32);                             /* extern */
+s32 alIntrSetMask(s32);                             /* extern */
 M2C_UNK alLink(void *, void *);              /* extern */
 M2C_UNK alUnlink(void *);                      /* extern */
 
-/* Moves every event of the given type out of the queue's event list and relinks it after the queue head, folding each removed event's delta into the next event so timing is kept; wraps the work in a func_80069FF0 save/restore pair. */ /* Moves every event of the given type out of the queue's event list and relinks it after the queue head, folding each removed event's delta into the next event so timing is kept; interrupts stay off meanwhile. */ void _removeEvents(void *queue, s32 eventType) {
+/* Moves every event of the given type out of the queue's event list and relinks it after the queue head, folding each removed event's delta into the next event so timing is kept; wraps the work in a alIntrSetMask save/restore pair. */ /* Moves every event of the given type out of the queue's event list and relinks it after the queue head, folding each removed event's delta into the next event so timing is kept; interrupts stay off meanwhile. */ void _removeEvents(void *queue, s32 eventType) {
     s32 prevIntState;
     void *next;
     void *event;
 
-    prevIntState = func_80069FF0(1);
+    prevIntState = alIntrSetMask(1);
     event = M2C_FIELD(queue, void **, 8);
     if (event != NULL) {
         do {
@@ -41,6 +41,6 @@ M2C_UNK alUnlink(void *);                      /* extern */
             event = next;
         } while (event != NULL);
     }
-    func_80069FF0(prevIntState);
+    alIntrSetMask(prevIntState);
 }
 

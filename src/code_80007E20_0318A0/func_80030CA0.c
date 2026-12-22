@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSpriteSet(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80030CA0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_v0;
+/* Allocates a 0xB0-byte sprite set and initialises it with the three slot values. */ s32 func_80030CA0(s32 slotA, M2C_UNK slotB, M2C_UNK slotC) {
+    s32 set;
 
-    temp_v0 = allocGameMemory(0xB0);
-    initSpriteSet(temp_v0, arg0, arg1, arg2);
-    return temp_v0;
+    set = allocGameMemory(0xB0);
+    initSpriteSet(set, slotA, slotB, slotC);
+    return set;
 }
 

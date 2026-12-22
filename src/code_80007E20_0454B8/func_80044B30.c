@@ -1,13 +1,15 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 allocGameMemory(s32);
-void func_80044B78(s32, s32);
+void initFixedStreamedObject(void **, s32);
 
-s32 func_80044B30(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x48-byte streamed object and initializes it from the fixed stream data. Returns the object. */
+s32 func_80044B30(s32 slot) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x48);
-    func_80044B78(temp_v0, arg0);
-    return temp_v0;
+    obj = allocGameMemory(0x48);
+    initFixedStreamedObject(obj, slot);
+    return obj;
 }
 

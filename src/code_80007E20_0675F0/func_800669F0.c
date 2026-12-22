@@ -20,13 +20,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 allocGameMemory(M2C_UNK);                         /* extern */
-M2C_UNK func_80066A28(s32);                         /* extern */
+M2C_UNK initLinkedObject(s32);                         /* extern */
 
-s32 func_800669F0(void) {
-    s32 temp_v0;
+/* Allocates a 0x18-byte linked object, initialises it and returns it. */ s32 func_800669F0(void) {
+    s32 object;
 
-    temp_v0 = allocGameMemory(0x18);
-    func_80066A28(temp_v0);
-    return temp_v0;
+    object = allocGameMemory(0x18);
+    initLinkedObject(object);
+    return object;
 }
 

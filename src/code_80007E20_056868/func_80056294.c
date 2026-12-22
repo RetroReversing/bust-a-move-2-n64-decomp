@@ -14,24 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80066C4C(s32, s32, s32);               /* extern */
+M2C_UNK fillObjRow(s32, s32, s32);               /* extern */
 
-void func_80056294(void *arg0, void *arg1) {
-    s32 temp_a0;
-    s32 temp_a2;
-    s32 temp_v0;
-    s32 var_s0;
-    s16 var_s1;
+/* Fills the 64 rows of 0x20 bytes at obj+0xB8, each from the layer's row table entry picked by its index at 0x2C. */
+void func_80056294(void *obj, void *layer) {
+    s16 count;
+    s32 *rowDst;
+    s32 rowPtr;
+    s32 idx;
 
-    var_s1 = 0x40;
-    var_s0 = M2C_FIELD(arg0, s32 *, 0xB8);
-    __repair_rows: {
-        temp_a2 = M2C_FIELD(arg1, s32 *, 0x2C);
-        temp_a0 = var_s0;
-        var_s0 += 0x20;
-        func_80066C4C(temp_a0, M2C_FIELD(((temp_a2 * 4) + arg1), s32 *, 0x1C), temp_a2);
-        var_s1 -= 1;
-    }
-if (var_s1 > 0) goto __repair_rows;
+    count = 0x40;
+    rowDst = M2C_FIELD(obj, s32 *, 0xB8);
+    do {
+        rowPtr = (s32)rowDst;
+        rowDst = (s32 *)((s8 *)rowDst + 0x20);
+        idx = M2C_FIELD(layer, s32 *, 0x2C);
+        fillObjRow(rowPtr, M2C_FIELD(((idx * 4) + layer), s32 *, 0x1C), idx);
+        count -= 1;
+    } while (count > 0);
 }
 

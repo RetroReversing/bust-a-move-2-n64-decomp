@@ -81,7 +81,7 @@ typedef struct {
 extern Pair1C D_8007D79C[];
 extern Pair1C D_8007D7A4[];
 extern s16 D_8007D798[];
-extern s16 D_8007BAA4;
+extern s16 frameTimerPaused;
 extern s16 D_8007D738[];
 extern s16 D_8007D7AC[];
 extern s16 D_8007D7B0[];
@@ -89,12 +89,12 @@ extern s16 D_8007D700[];
 extern s16 D_8007D71C[];
 extern s16 D_8007D7B4[];
 
-void func_8001ABA8(Obj1C *);
+void initBoardDefaults(Obj1C *);
 void freeBoardGrid(Obj1C *);
 void getFieldSize(Spr1C *, u8 *);
 void *allocGameMemory(s32);
 void spawnLevelBalls(Obj1C *);
-void func_80066084(void *, s32);
+void loadStreamTableEntry(void *, s32);
 void copyTileRectData(Rect1C *, u16 *);
 void func_8005CDC4(s32);
 void refreshColorSet(Obj1C *);
@@ -103,7 +103,7 @@ void refreshColorSet(Obj1C *);
     Rect1C clipRect;
     s32 i;
 
-    func_8001ABA8(board);
+    initBoardDefaults(board);
     if (board->grid != NULL) {
         freeBoardGrid(board);
     }
@@ -119,8 +119,8 @@ void refreshColorSet(Obj1C *);
     }
     board->x20->x74->x48 = (8 - D_8007D798[board->w / 17] / 2) << 12;
     board->x20->x74->x4C = (D_8007D798[board->w / 17] / 2 - 8) << 12;
-    if (D_8007BAA4 == 0) {
-        func_80066084(board->x240, board->w / 17);
+    if (frameTimerPaused == 0) {
+        loadStreamTableEntry(board->x240, board->w / 17);
     }
     clipRect.x0 = 0;
     clipRect.x2 = 0x1EE;

@@ -19,14 +19,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80072340();
+s32 initAudioObject();
 extern s32 alMainBusPull;
 extern s32 alFxAddParam;
 
-void alMainBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_80072340(arg0, &alMainBusPull, &alFxAddParam, 7);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initializes an audio main bus with the bus pull and FX add-param callbacks, and stores its parameters. */ void alMainBusNew(void *bus, s32 busParams, s32 busId) {
+    initAudioObject(bus, &alMainBusPull, &alFxAddParam, 7);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = busId;
+    M2C_FIELD(bus, s32 *, 0x1C) = busParams;
 }
 

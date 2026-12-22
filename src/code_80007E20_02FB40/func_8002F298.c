@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002F298(void *arg0, void *arg1) {
-    void *temp_v1;
+/* Clears the grid cell at the ball's column and row: drops its ball pointer and resets its unk4 and unk6 fields. */ void func_8002F298(void *obj, void *ball) {
+    void *cell;
 
-    *(s32 *)((M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0))) = 0;
-    temp_v1 = (M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0));
-    M2C_FIELD(temp_v1, s16 *, 6) = 0;
-    M2C_FIELD(temp_v1, s16 *, 4) = 0;
+    *(s32 *)((M2C_FIELD(ball, s16 *, 0x66) * M2C_FIELD(obj, u8 *, 0xF4) * 8) + ((M2C_FIELD(ball, s16 *, 0x64) * 8) + M2C_FIELD(obj, s32 *, 0xC0))) = 0;
+    cell = (M2C_FIELD(ball, s16 *, 0x66) * M2C_FIELD(obj, u8 *, 0xF4) * 8) + ((M2C_FIELD(ball, s16 *, 0x64) * 8) + M2C_FIELD(obj, s32 *, 0xC0));
+    M2C_FIELD(cell, s16 *, 6) = 0;
+    M2C_FIELD(cell, s16 *, 4) = 0;
 }
 

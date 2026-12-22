@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initHudPanel(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80015490(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x64-byte HUD panel object, initializes it with the given parameter, and returns it. */ s32 func_80015490(s32 param) {
+    s32 panel;
 
-    temp_v0 = allocGameMemory(0x64);
-    initHudPanel(temp_v0, arg0);
-    return temp_v0;
+    panel = allocGameMemory(0x64);
+    initHudPanel(panel, param);
+    return panel;
 }
 

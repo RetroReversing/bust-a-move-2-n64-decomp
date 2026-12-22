@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80036D70 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in destroyLinkedStreamObject (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,9 +19,12 @@ M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK freeSpriteObject(s32);                         /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
 
-void func_8004A550(void *arg0) {
-    freeSpriteObject(M2C_FIELD(arg0, s32 *, 0x30));
-    freeGameBlock(M2C_FIELD(arg0, s32 *, 0x2C));
-    destroyLinkedObject(arg0);
+/**
+ * Rename arg0 to obj; note it is a vtable entry
+ */
+void func_8004A550(void *obj) {
+    freeSpriteObject(M2C_FIELD(obj, s32 *, 0x30));
+    freeGameBlock(M2C_FIELD(obj, s32 *, 0x2C));
+    destroyLinkedObject(obj);
 }
 

@@ -11,7 +11,7 @@ extern s16 frameBufferIndex;
 extern s32 frameBuffers[];
 extern MesgQ retraceMsgQueue;
 extern s32 frameTicks;
-s32 readCpuCount(void);
+s32 osGetCount(void);
 void osViBlack(s32);
 void osViSwapBuffer(void *);
 void osRecvMesg(void *, s32, s32);
@@ -22,7 +22,7 @@ void osRecvMesg(void *, s32, s32);
     s16 *bufIndex;
 
     bufIndex = &frameBufferIndex;
-    startTicks = readCpuCount();
+    startTicks = osGetCount();
     osViBlack(0);
     osViSwapBuffer((void *) frameBuffers[*bufIndex]);
     queue = &retraceMsgQueue;
@@ -31,6 +31,6 @@ void osRecvMesg(void *, s32, s32);
     }
     osRecvMesg(queue, 0, 1);
     *bufIndex = (u16) *bufIndex ^ 1;
-    frameTicks = readCpuCount() - startTicks;
+    frameTicks = osGetCount() - startTicks;
 }
 

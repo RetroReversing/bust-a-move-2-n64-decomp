@@ -6,11 +6,11 @@ typedef struct T { u8 pad0[0x40]; s16 f40; u8 pad42[6]; s16 f48; u8 pad4A[0x46];
 typedef struct G { u8 pad0[0x18]; V *v; u8 pad1C[0x14]; T *a; T *b; u8 pad38[6]; s16 f3E; } G;
 typedef struct O { u8 pad0[0x9C]; s16 startFrames; u8 pad9E[6]; G *chan; } O;
 
-s32 func_80030B24(void *, void *, s32);
-s32 func_80062CE4();
+s32 updateFallingPart(void *, void *, s32);
+s32 requestPadReset();
 
 /* Startup sequence for an object, variant of runObjectStartup: the two channel sub-objects are
-   reset with a zero argument, and from frame 9 on each of the five slots is stepped via func_80030B24. */
+   reset with a zero argument, and from frame 9 on each of the five slots is stepped via updateFallingPart. */
 void runObjectStartupAlt(O *obj, G *ctx) {
     T *child;
     V *sub;
@@ -18,7 +18,7 @@ void runObjectStartupAlt(O *obj, G *ctx) {
     s32 i;
 
     if (obj->startFrames == 0) {
-        func_80062CE4();
+        requestPadReset();
         sub = ctx->v;
         sub->vt->f8(sub, 0x15);
         child = obj->chan->a;
@@ -50,7 +50,7 @@ void runObjectStartupAlt(O *obj, G *ctx) {
     i = 0;
     do {
         if (obj->startFrames >= 9) {
-            func_80030B24(obj, ctx, i);
+            updateFallingPart(obj, ctx, i);
         }
         i += 1;
     } while (i < 5);

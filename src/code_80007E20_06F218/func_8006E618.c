@@ -28,14 +28,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006E618(void *arg0, s32 arg1) {
-    s32 temp_v1;
-    s32 var_v0;
+/* Returns ticks left on a voice's timer after elapsed ticks, or 1000 once the timer has run out. */ s32 func_8006E618(void *arg0, s32 arg1) {
+    s32 remaining;
+    s32 result;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x24) - arg1;
-    var_v0 = temp_v1;
-    if (temp_v1 >= 0) {
-        return var_v0;
+    remaining = M2C_FIELD(arg0, s32 *, 0x24) - arg1;
+    result = remaining;
+    if (remaining >= 0) {
+        return result;
     }
     return 0x3E8;
 }

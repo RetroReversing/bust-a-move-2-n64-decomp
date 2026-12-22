@@ -14,12 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800055C0();
-extern char D_80080250[];
+s32 initObjectHeader();
+extern char sTypedObjectVtable[];
 
-void func_8004971C(void *arg0, s32 arg1, s16 arg2) {
-    func_800055C0();
-    M2C_FIELD(arg0, s32 **, 0) = D_80080250;
-    M2C_FIELD(arg0, s16 *, 0x34) = arg2;
+/* Initializes the object header, sets the typed object vtable, and stores the object's type id at 0x34. */
+void func_8004971C(void *obj, s32 unused, s16 typeId) {
+    initObjectHeader();
+    M2C_FIELD(obj, s32 **, 0) = sTypedObjectVtable;
+    M2C_FIELD(obj, s16 *, 0x34) = typeId;
 }
 

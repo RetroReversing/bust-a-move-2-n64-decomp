@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,13 +16,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK drawSpriteString(s32, s32, s32);               /* extern */
 M2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */
 
-void func_80049B94(void *arg0, void *arg1) {
-    s32 temp_s0;
-    s32 temp_s1;
+/* Draws one entry of an indexed sprite menu: its object and its label, using the entry value that table[index] holds. */
+void func_80049B94(void *entry, void *table) {
+    s32 index;
+    s32 value;
 
-    temp_s0 = M2C_FIELD(arg1, s32 *, 0x2C);
-    temp_s1 = M2C_FIELD(((temp_s0 * 4) + arg1), s32 *, 0x1C);
-    drawSpriteObject(M2C_FIELD(arg0, s32 *, 0x2C), temp_s1, temp_s0);
-    drawSpriteString(M2C_FIELD(arg0, s32 *, 0x30), temp_s1, temp_s0);
+    index = M2C_FIELD(table, s32 *, 0x2C);
+    value = M2C_FIELD(((index * 4) + table), s32 *, 0x1C);
+    drawSpriteObject(M2C_FIELD(entry, s32 *, 0x2C), value, index);
+    drawSpriteString(M2C_FIELD(entry, s32 *, 0x30), value, index);
 }
 

@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK destroyObject(s32);                         /* extern */
-M2C_UNK func_80015CB8(void *);                      /* extern */
-M2C_UNK func_800177F0(s32);                         /* extern */
+M2C_UNK destroyObjectParts(void *);                      /* extern */
+M2C_UNK freeObjectBlocksAndDestroy(s32);                         /* extern */
 
 /* Destroys an object and its attached sub-objects: calls each one's destructor (vtable slot 1), then frees the rest. */
 void func_80016240(void *obj) {
@@ -39,6 +39,6 @@ void func_80016240(void *obj) {
     if (optChildB != NULL) {
         M2C_FIELD(*optChildB, M2C_UNK (**)(void **), 4)(optChildB);
     }
-    func_800177F0(M2C_FIELD(obj, s32 *, 0x80));
-    func_80015CB8(obj);
+    freeObjectBlocksAndDestroy(M2C_FIELD(obj, s32 *, 0x80));
+    destroyObjectParts(obj);
 }

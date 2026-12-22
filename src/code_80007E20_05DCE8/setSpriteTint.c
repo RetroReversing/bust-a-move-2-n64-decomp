@@ -5,7 +5,7 @@ typedef struct {
     u32 w1;
 } Gfx;
 
-extern u8 D_800AF1AB;
+extern u8 tintDirty;
 extern Gfx *gfxCursor;
 extern s16 sTintActive;
 extern u8 D_800B52B0;
@@ -23,7 +23,7 @@ void setSpriteTint(s32 r, s32 g, s32 b) {
 
     sTintActive = 0;
     if (r == 0x80 && g == 0x80 && b == 0x80) {
-        if (D_800AF1AB != 0) {
+        if (tintDirty != 0) {
             sTintActive = 1;
             cmd1 = gfxCursor++;
             cmd1->w0 = 0xB900031D;
@@ -49,7 +49,7 @@ void setSpriteTint(s32 r, s32 g, s32 b) {
     if (b > 0xFF) {
         b = 0xFF;
     }
-    if (D_800AF1AB != 0) {
+    if (tintDirty != 0) {
         a = D_800B52B0;
         cmd4 = gfxCursor++;
         cmd4->w0 = 0xB900031D;

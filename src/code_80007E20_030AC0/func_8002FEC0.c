@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initHudSprites(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8002FEC0(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0xA8-byte HUD sprite object, initializes it with the given parameter, and returns it. */ s32 func_8002FEC0(s32 param) {
+    s32 sprites;
 
-    temp_v0 = allocGameMemory(0xA8);
-    initHudSprites(temp_v0, arg0);
-    return temp_v0;
+    sprites = allocGameMemory(0xA8);
+    initHudSprites(sprites, param);
+    return sprites;
 }
 

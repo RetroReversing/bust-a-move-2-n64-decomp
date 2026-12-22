@@ -5,8 +5,8 @@ s32 initStreamedObject();
 extern char D_8007FE80[];
 extern char D_800F33C8[];
 
-void func_800454A8(s32 **arg0, s32 arg1) {
-    initStreamedObject(arg0, arg1, D_800F33C8, D_800F33C8 - 0x918);
-    *arg0 = D_8007FE80;
+/* Initializes a streamed object with the second fixed stream data block, then sets its handle vtable in the first word. */ void func_800454A8(s32 **obj, s32 initParam) {
+    initStreamedObject(obj, initParam, D_800F33C8, D_800F33C8 - 0x918);
+    *obj = D_8007FE80;
 }
 

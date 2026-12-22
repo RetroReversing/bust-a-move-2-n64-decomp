@@ -5,11 +5,11 @@ s32 addDrawNode();
 s32 insertSpriteNode();
 extern u8 D_800AF1AA;
 
-void queueSprite(s32 arg0, s32 arg1, s32 arg2) {
+/* Queues one sprite at the given priority: as a kind-2 draw node when D_800AF1AA is 0, otherwise as a sorted sprite node. */ void queueSprite(s32 src, s32 arg1, s32 priority) {
     if (D_800AF1AA == 0) {
-        addDrawNode(2, arg2 & 0xFFFF, arg0);
+        addDrawNode(2, priority & 0xFFFF, src);
         return;
     }
-    insertSpriteNode(arg0, arg2 & 0xFFFF);
+    insertSpriteNode(src, priority & 0xFFFF);
 }
 

@@ -14,7 +14,7 @@ struct SpriteNode {
     s16 mode;
 };
 
-s32 func_80003D94();
+s32 drawSpriteRecords();
 
 // Draws a sprite node's head, three parts and four child slots, then the node
 // itself when it is visible or its mode is active (not 0 and not 10).
@@ -23,24 +23,24 @@ void drawSpriteTree(SpriteNode *node, s32 ctx) {
     s32 i;
 
     if (node->head->visible != 0) {
-        func_80003D94(node->head);
+        drawSpriteRecords(node->head);
     }
     if (node->part1->visible != 0) {
-        func_80003D94(node->part1, ctx);
+        drawSpriteRecords(node->part1, ctx);
     }
     if (node->part2->visible != 0) {
-        func_80003D94(node->part2, ctx);
+        drawSpriteRecords(node->part2, ctx);
     }
     if (node->part3->visible != 0) {
-        func_80003D94(node->part3, ctx);
+        drawSpriteRecords(node->part3, ctx);
     }
     for (i = 0; i < 4; i++) {
         if (node->children[i]->visible != 0) {
-            func_80003D94(node->children[i], ctx);
+            drawSpriteRecords(node->children[i], ctx);
         }
     }
     mode = node->mode;
     if (((mode > 0) && (mode != 0xA)) || (node->visible != 0)) {
-        func_80003D94(node, ctx);
+        drawSpriteRecords(node, ctx);
     }
 }

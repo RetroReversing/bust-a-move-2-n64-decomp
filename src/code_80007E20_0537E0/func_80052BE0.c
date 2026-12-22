@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80052C28(s32, s32);                    /* extern */
+M2C_UNK initLinkedSpriteObject(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80052BE0(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x30-byte object, initializes it linked to the given parent, and returns it. */ s32 func_80052BE0(s32 parent) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x30);
-    func_80052C28(temp_v0, arg0);
-    return temp_v0;
+    obj = allocGameMemory(0x30);
+    initLinkedSpriteObject(obj, parent);
+    return obj;
 }
 

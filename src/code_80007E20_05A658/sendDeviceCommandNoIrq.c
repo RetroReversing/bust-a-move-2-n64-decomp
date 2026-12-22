@@ -19,13 +19,13 @@ s32 osDisableInt();                                /* extern */
 M2C_UNK osRestoreInt(s32);                         /* extern */
 s32 dd64Command(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
 
-s32 sendDeviceCommandNoIrq(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+/* Runs 64DD command 0x707 with three parameter words while interrupts are disabled, and returns the result. */ s32 sendDeviceCommandNoIrq(s32 param0, M2C_UNK param1, M2C_UNK param2) {
+    s32 result;
+    s32 savedInt;
 
-    temp_s0_2 = osDisableInt();
-    temp_s0 = dd64Command(0x707, arg0, arg1, arg2);
-    osRestoreInt(temp_s0_2);
-    return temp_s0;
+    savedInt = osDisableInt();
+    result = dd64Command(0x707, param0, param1, param2);
+    osRestoreInt(savedInt);
+    return result;
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8002C628(void *arg0, s32 arg1, void *arg2) {
-    return M2C_FIELD(*(s32 *)((M2C_FIELD(arg2, s16 *, 2) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg2, s16 *, 0) * 8) + M2C_FIELD(arg0, s32 *, 0xC0))), s16 *, 0x60);
+/* Looks up the cell at cellPos (x, y) in the board's row-major grid and returns the s16 at +0x60 of its record. */ s16 func_8002C628(void *board, s32 unused, void *cellPos) {
+    return M2C_FIELD(*(s32 *)((M2C_FIELD(cellPos, s16 *, 2) * M2C_FIELD(board, u8 *, 0xF4) * 8) + ((M2C_FIELD(cellPos, s16 *, 0) * 8) + M2C_FIELD(board, s32 *, 0xC0))), s16 *, 0x60);
 }
 

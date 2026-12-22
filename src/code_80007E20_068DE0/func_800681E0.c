@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK freeGameMemory(s32);                         /* extern */
-M2C_UNK func_80065E00(void *);                      /* extern */
+M2C_UNK freeGameBlockWithPayload(void *);                      /* extern */
 
-void func_800681E0(void *arg0) {
-    freeGameMemory(M2C_FIELD(arg0, s32 *, 0xC));
-    func_80065E00(arg0);
+/* Frees the memory block at offset 0xC of a game state object, then destroys the object. */ void func_800681E0(void *object) {
+    freeGameMemory(M2C_FIELD(object, s32 *, 0xC));
+    freeGameBlockWithPayload(object);
 }
 

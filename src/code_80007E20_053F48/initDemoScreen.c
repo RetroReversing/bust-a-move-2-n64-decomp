@@ -64,19 +64,19 @@ typedef struct {
     void *u40;
 } Obj53348;
 
-void func_8003CF50(Obj53348 *obj, Arg53348 *arg1);
-void *func_80031B40(u8 *arg0);
+void initSelfLinkedObject(Obj53348 *obj, Arg53348 *arg1);
+void *allocCdStreamObject(u8 *arg0);
 s32 cdStreamTick(void *arg0, u8 *arg1);
-void func_80052CE4(s32 arg0);
-Game53348 *func_8001C130(Arg53348 *arg0, s32 arg1);
+void releaseHandleStub(s32 arg0);
+Game53348 *createScreenObject(Arg53348 *arg0, s32 arg1);
 void copyTileRect(Rect53348 *arg0, u8 *arg1);
 void func_8005CDC4(s32 arg0);
 Board53348 *createActor(Obj53348 *arg0, s32 arg1, s32 arg2, Game53348 *arg3);
 void initBoardLayout(Game53348 *arg0);
 void func_80015ED0(Board53348 *arg0, Obj53348 *arg1);
-void *func_800484A0(Sub53348 *arg0, u8 *arg1);
+void *createAiObject(Sub53348 *arg0, u8 *arg1);
 void linkObjects(void *arg0, Board53348 *arg1);
-Font53348 *func_80066670(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+Font53348 *createTileMap(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 updateSpriteStreamLoad(Font53348 *arg0, u8 *arg1);
 void *createTextObj(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4);
 void enableSpriteDraw(void);
@@ -91,15 +91,15 @@ extern u8 D_80002CE0[];
 void initDemoScreen(Obj53348 *obj, Arg53348 *scene) {
     Rect53348 rect;
 
-    func_8003CF50(obj, scene);
+    initSelfLinkedObject(obj, scene);
     obj->vt = D_800ADFC8;
     scene->u14 = scene->u94;
     scene->u9C = 0;
-    obj->u30 = func_80031B40(D_800F2FA8 + 0xB40);
+    obj->u30 = allocCdStreamObject(D_800F2FA8 + 0xB40);
     while (cdStreamTick(obj->u30, D_800F2FA8 + 0xB40) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
-    obj->u2C = func_8001C130(scene, 0);
+    obj->u2C = createScreenObject(scene, 0);
     obj->u2C->uF0 = obj->u30;
     rect.a = 0x30;
     rect.b = 0x1EE;
@@ -117,11 +117,11 @@ void initDemoScreen(Obj53348 *obj, Arg53348 *scene) {
     func_80015ED0(obj->u34, obj);
     obj->u34->u40 = 0;
     obj->u34->u48 = 0;
-    obj->u38 = func_800484A0(obj->u34->u74, D_800ADFC0);
+    obj->u38 = createAiObject(obj->u34->u74, D_800ADFC0);
     linkObjects(obj->u38, obj->u34);
-    obj->u3C = func_80066670(D_800F2FA8, 0, 0, 6);
+    obj->u3C = createTileMap(D_800F2FA8, 0, 0, 6);
     while (updateSpriteStreamLoad(obj->u3C, D_800F2FA8) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     obj->u3C->u14 = 0;
     obj->u3C->u16 = 10;

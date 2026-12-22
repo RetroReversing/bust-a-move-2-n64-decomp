@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
 void enableSpriteDraw(void);
-void func_80065AF0(void);
+void clearSfxMuteRequest(void);
 void updateBallsFromX(s32, void *, s32);
 void updateBallsFromColumn(s32, void *, s32);
 typedef struct { struct VT *vt; } V;
@@ -18,7 +18,7 @@ void updateStateSlots(O *obj, G *ctx) {
     s32 i;
 
     if (obj->st[0] == 0) {
-        func_80065AF0();
+        clearSfxMuteRequest();
         ctx->v->vt->f8(ctx->v, 0x14);
         enableSpriteDraw();
     }

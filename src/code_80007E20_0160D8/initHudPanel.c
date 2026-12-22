@@ -15,12 +15,12 @@ typedef struct {
     s32 x44, x48, x4C;
     s16 x50, x52, x54, x56, x58, x5A, x5C, x5E, x60;
 } Obj;
-void func_80005DB8(Obj *);
-void func_80052CE4(s32);
+void initObjectState(Obj *);
+void releaseHandleStub(s32);
 s32 func_8005ACE8(void);
 s32 createSpriteFromDesc(SprDef *);
 s32 updateSpriteStreamLoad(u8 *, u8 *);
-u8 *func_80066670(u8 *, s32, s32, s32);
+u8 *createTileMap(u8 *, s32, s32, s32);
 extern u8 D_8007CAF0[];
 extern s32 D_800EF348;
 extern u8 D_800F2F90[];
@@ -29,11 +29,11 @@ extern u8 D_800F2F90[];
 void initHudPanel(Obj *obj, s32 unusedParam) {
     SprDef desc;
 
-    func_80005DB8(obj);
+    initObjectState(obj);
     obj->vt = D_8007CAF0;
-    obj->x40 = func_80066670(D_800F2F90, 0, 0, 5);
+    obj->x40 = createTileMap(D_800F2F90, 0, 0, 5);
     while (updateSpriteStreamLoad(obj->x40, D_800F2F90) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     *(s16 *)(obj->x40 + 0x14) = 0;
     *(s16 *)(obj->x40 + 0x16) = 0;

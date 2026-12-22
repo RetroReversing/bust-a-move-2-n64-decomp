@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80017290(void *arg0, M2C_UNK arg1) {
-    void **temp_a0;
-    void **temp_a0_2;
+/* Runs the board's first layer hook with no arguments, then its second layer hook with the draw context. */ void func_80017290(void *board, M2C_UNK drawCtx) {
+    void **layerA;
+    void **layerB;
 
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x80);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 0x1C)(temp_a0);
-    temp_a0_2 = M2C_FIELD(arg0, void ***, 0x90);
-    M2C_FIELD(*temp_a0_2, M2C_UNK (**)(void **, M2C_UNK), 0x1C)(temp_a0_2, arg1);
+    layerA = M2C_FIELD(board, void ***, 0x80);
+    M2C_FIELD(*layerA, M2C_UNK (**)(void **), 0x1C)(layerA);
+    layerB = M2C_FIELD(board, void ***, 0x90);
+    M2C_FIELD(*layerB, M2C_UNK (**)(void **, M2C_UNK), 0x1C)(layerB, drawCtx);
 }
 

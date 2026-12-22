@@ -29,10 +29,10 @@ extern void *approachLabelId;
 extern Vec2 D_8007FA60[];
 extern Off stageOffsets[];
 void drawPackedText(void *, s32, s32);
-void func_80003D94(void *, Ctx *);
+void drawSpriteRecords(void *, Ctx *);
 void drawSpriteObject(Spr *, s32, s32);
 void queueAnimatedSprite(Spr *, s32, s32);
-void func_800662CC(Spr *, s32, s32);
+void addObjectDrawNode(Spr *, s32, s32);
 
 /* Draws the stage map: in state 5 only the two label sprites; otherwise the side sprites, the two marker sprites and, for each of the 28 stages that is on, its marker (plus flagged extras), offset by stageOffsets. */ void drawStageMap(O *screen, Ctx *drawCtx) {
     s32 i;
@@ -47,8 +47,8 @@ void func_800662CC(Spr *, s32, s32);
         return;
     }
     if (screen->x28 == 4) {
-        func_80003D94(screen->x70, drawCtx);
-        func_80003D94(screen->x74, drawCtx);
+        drawSpriteRecords(screen->x70, drawCtx);
+        drawSpriteRecords(screen->x74, drawCtx);
     }
     for (i = 0; i < 6; i++) {
         screen->x34[i]->x8 = screen->x102 + D_8007FA60[i].x;
@@ -62,7 +62,7 @@ void func_800662CC(Spr *, s32, s32);
     screen->x30->xE = screen->x104 - 0x88;
     queueAnimatedSprite(screen->x30, gfx, idx);
     for (i = 0; i < 2; i++) {
-        func_800662CC(screen->x4C[i], gfx, idx);
+        addObjectDrawNode(screen->x4C[i], gfx, idx);
     }
     drawSpriteObject(screen->x54, gfx, idx);
     for (i = 0; i < 28; i++) {

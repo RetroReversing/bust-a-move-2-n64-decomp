@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocGameMemory(M2C_UNK);                         /* extern */
-M2C_UNK func_800674D8(s32, s32);                    /* extern */
+M2C_UNK initSpriteStreamObject(s32, s32);                    /* extern */
 
-s32 func_80067490(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x10-byte sprite stream object, initializes it for the given owner, and returns it. */ s32 func_80067490(s32 owner) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x10);
-    func_800674D8(temp_v0, arg0);
-    return temp_v0;
+    obj = allocGameMemory(0x10);
+    initSpriteStreamObject(obj, owner);
+    return obj;
 }
 

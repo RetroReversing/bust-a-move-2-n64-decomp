@@ -7,21 +7,21 @@ typedef u64 OSTime;
 typedef struct OSTimer_s OSTimer;
 extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
-extern u32 readCpuCount(void);
-extern void func_800748F0(u32);
-extern u32 D_800EE250;
+extern u32 osGetCount(void);
+extern void osSetCompare(u32);
+extern u32 __osCurrentTime;
 
 /* Schedules the next timer interrupt: the compare value is the current count plus tim.
  * Interrupts are masked while the compare register is written. */
-void __osSetTimerIntr(OSTime tim)
+/* Schedules the next timer interrupt: the compare value is the current count plus interval. Interrupts are masked while the compare register is written. */ void __osSetTimerIntr(OSTime interval)
 {
-    OSTime newCompare;
-    u32 savedMask;
+    OSTime compare;
+    u32 savedInt;
 
-    savedMask = __osDisableInt();
-    D_800EE250 = readCpuCount();
-    newCompare = D_800EE250 + tim;
-    func_800748F0(newCompare);
-    __osRestoreInt(savedMask);
+    savedInt = __osDisableInt();
+    __osCurrentTime = osGetCount();
+    compare = __osCurrentTime + interval;
+    osSetCompare(compare);
+    __osRestoreInt(savedInt);
 }
 

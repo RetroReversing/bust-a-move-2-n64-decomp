@@ -49,19 +49,19 @@ extern s32 D_800EF348;
 extern s16 D_800EE24A[];
 s32 cdStreamOpen(u8 *);
 s32 cdStreamTick(s32, u8 *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 void cdStreamApply(s32);
-void func_80065E00(s32);
-void func_80066084(s32, s32);
+void freeGameBlockWithPayload(s32);
+void loadStreamTableEntry(s32, s32);
 void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
-s32 func_80031B40(u8 *);
+s32 allocCdStreamObject(u8 *);
 Brd *createActor(O *, s32, s32, Game *);
-Brd *func_800169F0(O *, s32, s32, Game *);
-s32 func_80052180(Ctx *, s32);
+Brd *createMenuIcon(O *, s32, s32, Game *);
+s32 createGameOverScreen(Ctx *, s32);
 void runSceneTransition(s32, s32);
 void destroySceneResources(s32);
-s32 func_8003B100(Ctx *, s32);
+s32 createPointsScreen(Ctx *, s32);
 void runCursorScreen(s32);
 void destroyTwoRowObject(s32);
 s32 nextRandom(void);
@@ -69,8 +69,8 @@ void initGameState(Game *);
 void initPlayfield(Game *);
 void func_80015ED0(Brd *, O *);
 void func_80016BBC(Brd *, O *);
-void func_80066A7C(Any *, O *);
-void func_80066B7C(Any *, O *);
+void dispatchControllerInput(Any *, O *);
+void drawLinkedObjects(Any *, O *);
 void runSceneFrame(Any *, O *);
 void destroyObjectTree(Brd *);
 void destroySubObject(Brd *);
@@ -78,54 +78,54 @@ void destroySubObject(Brd *);
 #define DONE(o) (((s16)o->x28->x2A & 1) || ((s16)o->x2C->x2A & 1) || ((s16)o->x28->x2A & 0x4000) || (((Game **)o)[10]->x2A & 0x8000) || \
                  ((s16)o->x2C->x2A & 0x4000) || (((Game **)o)[11]->x2A & 0x8000))
 
-s16 func_80012988(O *o) {
-    s16 n = 0;
+/* Runs a play session: loads the stream assets, creates the actors and menu icons, then plays rounds until a player finishes, showing the game-over and points screens once. Returns the first player's x26 field. */ /* Runs a play session: loads the stream assets, creates the actors and menu icons, then plays rounds until a player finishes, showing the game-over and points screens once. Returns the winner's result value. */ s16 func_80012988(O *o) {
+    s16 gameOverShown = 0;
     Name name = D_800008F0;
-    s32 h;
-    s32 s;
+    s32 stream;
+    s32 screen;
     s16 v;
     Node *node;
 
-    h = cdStreamOpen(D_800F1A30);
-    while (cdStreamTick(h, D_800F1A30) != 0) {
-        func_80052CE4(D_800EF348);
+    stream = cdStreamOpen(D_800F1A30);
+    while (cdStreamTick(stream, D_800F1A30) != 0) {
+        releaseHandleStub(D_800EF348);
     }
-    cdStreamApply(h);
-    func_80065E00(h);
+    cdStreamApply(stream);
+    freeGameBlockWithPayload(stream);
     o->x28->x20 = o->x30 = createActor(o, 0, 1, o->x28);
     o->vt->f8(o, o->x30);
-    o->x2C->x20 = o->x34 = func_800169F0(o, 1, 2, o->x2C);
+    o->x2C->x20 = o->x34 = createMenuIcon(o, 1, 2, o->x2C);
     o->vt->f8(o, o->x34);
     while (!DONE(o)) {
         o->vt->f8(o, o);
-        h = cdStreamOpen(D_8007CA38);
-        while (cdStreamTick(h, D_8007CA38) != 0) {
-            func_80052CE4(D_800EF348);
+        stream = cdStreamOpen(D_8007CA38);
+        while (cdStreamTick(stream, D_8007CA38) != 0) {
+            releaseHandleStub(D_800EF348);
         }
-        cdStreamApply(h);
-        while (cdStreamTick(h, D_8007CA68) != 0) {
-            func_80052CE4(D_800EF348);
+        cdStreamApply(stream);
+        while (cdStreamTick(stream, D_8007CA68) != 0) {
+            releaseHandleStub(D_800EF348);
         }
-        func_80066084(h, 1);
+        loadStreamTableEntry(stream, 1);
         func_8005AF48(&name, 0, 0x1EE);
-        func_80065E00(h);
+        freeGameBlockWithPayload(stream);
         func_8005CDC4(0);
-        o->x68 = func_80031B40(D_800F3B30);
+        o->x68 = allocCdStreamObject(D_800F3B30);
         while (cdStreamTick(o->x68, D_800F3B30) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
-        if (n == 0) {
-            n++;
-            s = func_80052180(o->x18, o->x40);
-            o->x18->x8->vt->f8(o->x18->x8, s);
-            o->x18->xC->vt->f8(o->x18->xC, s);
-            runSceneTransition(s, 3);
-            destroySceneResources(s);
-            s = func_8003B100(o->x18, o->x40);
-            o->x18->x8->vt->f8(o->x18->x8, s);
-            o->x18->xC->vt->f8(o->x18->xC, s);
-            runCursorScreen(s);
-            destroyTwoRowObject(s);
+        if (gameOverShown == 0) {
+            gameOverShown++;
+            screen = createGameOverScreen(o->x18, o->x40);
+            o->x18->x8->vt->f8(o->x18->x8, screen);
+            o->x18->xC->vt->f8(o->x18->xC, screen);
+            runSceneTransition(screen, 3);
+            destroySceneResources(screen);
+            screen = createPointsScreen(o->x18, o->x40);
+            o->x18->x8->vt->f8(o->x18->x8, screen);
+            o->x18->xC->vt->f8(o->x18->xC, screen);
+            runCursorScreen(screen);
+            destroyTwoRowObject(screen);
         }
         o->x18->x8->vt->f8(o->x18->x8, o->x30);
         o->x18->x8->vt->f8(o->x18->x8, o->x38);
@@ -153,8 +153,8 @@ s16 func_80012988(O *o) {
         o->x2C->x2A |= 8;
         o->x20 = o->x24 = 0xFFFF;
         while (!DONE(o)) {
-            func_80066A7C(o->x18->x8, o);
-            func_80066B7C(o->x18->xC, o);
+            dispatchControllerInput(o->x18->x8, o);
+            drawLinkedObjects(o->x18->xC, o);
             node = o->x8;
             while (node != 0) {
                 Any *obj = node->obj;
@@ -173,7 +173,7 @@ s16 func_80012988(O *o) {
         o->x18->xC->vt->fC(o->x18->xC, o);
         o->vt->fC(o, o->x38);
         o->vt->fC(o, o);
-        func_80065E00(o->x68);
+        freeGameBlockWithPayload(o->x68);
     }
     o->x18->x8->vt->fC(o->x18->x8, o);
     destroyObjectTree(o->x30);

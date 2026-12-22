@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800055C0();                            /* extern */
+M2C_UNK initObjectHeader();                            /* extern */
 extern M2C_UNK D_8007C170;
 
-void func_80005658(M2C_UNK **arg0) {
-    func_800055C0();
-    *arg0 = &D_8007C170;
+/* Initialises the object header, then sets the object's first word to the vtable entry D_8007C170. */ void func_80005658(M2C_UNK **object) {
+    initObjectHeader();
+    *object = &D_8007C170;
 }
 

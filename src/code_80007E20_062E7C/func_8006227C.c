@@ -9,7 +9,7 @@ typedef struct {
 } Unk800EE0F0;
 extern Unk800EE0F0 transitionBg;
 
-void func_8006227C(void) {
+/* Moves the transition background to its far-off state (-0x78, 0xF0, 0) for the next fade. */ void func_8006227C(void) {
     transitionBg.unk6 = -0x78;
     transitionBg.unkA = 0xF0;
     transitionBg.unkC = 0;

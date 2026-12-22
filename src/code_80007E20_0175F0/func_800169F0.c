@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initMenuIcon(s32, s32, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_800169F0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
-    s32 temp_v0;
+/* Allocates a 0x94-byte menu icon object and initialises it under the given parent. */ s32 func_800169F0(s32 parent, M2C_UNK kind, M2C_UNK side, s32 index) {
+    s32 icon;
 
-    temp_v0 = allocGameMemory(0x94);
-    initMenuIcon(temp_v0, arg0, arg1, arg2, arg3);
-    return temp_v0;
+    icon = allocGameMemory(0x94);
+    initMenuIcon(icon, parent, kind, side, index);
+    return icon;
 }
 

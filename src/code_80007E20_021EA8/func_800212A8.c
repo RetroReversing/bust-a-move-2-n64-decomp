@@ -91,8 +91,8 @@ typedef struct { Ball *(*create)(s32, Pl *); } Ent;
 
 #define CELL(b, x, y) ((b)->xC0 + (x))[(y) * (b)->xF4]
 
-extern s16 D_8007BA9A;
-extern s16 D_8007BAA4;
+extern s16 ballUpdatesPaused;
+extern s16 frameTimerPaused;
 extern Ent sSpriteFactories[];
 extern u16 D_8007D8DC[];
 extern u16 D_8007D8E4[];
@@ -110,17 +110,17 @@ void updateDangerIndicatorAlt(Pl *, Arg *);
 void spawnSlotSprite(Pl *, Arg *, s16);
 s32 updateFallingBalls(Pl *, Arg *);
 
-void func_800212A8(Pl *p, Arg *arg1) {
-    s16 cnt = 0;
+/* Per-frame update for one board in versus mode: runs the game-over, garbage and dropping-row state machines, moves balls, spawns new rows and sends garbage sprites to the opponent. */ void func_800212A8(Pl *p, Arg *game) {
+    s16 movingBalls = 0;
     s32 i;
     s32 j;
-    s16 lim;
+    s16 limit;
     s32 x;
     Cell *c;
     s16 k;
     s32 kk;
 
-    if (D_8007BA9A != 0) {
+    if (ballUpdatesPaused != 0) {
         return;
     }
     p->x4++;
@@ -139,7 +139,7 @@ void func_800212A8(Pl *p, Arg *arg1) {
         break;
     case 3:
         p->xEC = 0;
-        p->x1D0->x2C = (s16)(arg1->x3E / 60);
+        p->x1D0->x2C = (s16)(game->x3E / 60);
         p->x28 = 4;
         break;
     case 4:
@@ -147,42 +147,42 @@ void func_800212A8(Pl *p, Arg *arg1) {
         break;
     case 5:
         if (p->xEC == 0 && p->x18->x9C == 1) {
-            if (arg1->x3E < 360) {
+            if (game->x3E < 360) {
                 p->x1D8 = 0;
                 p->x1CC->x2C = 500000;
-                if (arg1->xF0 == 1) {
+                if (game->xF0 == 1) {
                     p->x18->xA4 += 500000;
                 } else {
                     p->x18->xA0 += 500000;
                 }
-            } else if (arg1->x3E >= 2800) {
+            } else if (game->x3E >= 2800) {
                 p->x1D8 = 1;
             } else {
                 p->x1D8 = 2;
-                p->x1CC->x2C = 500000 - (arg1->x3E - 300) * 200;
-                if (arg1->xF0 == 1) {
-                    p->x18->xA4 += 500000 - (arg1->x3E - 300) * 200;
+                p->x1CC->x2C = 500000 - (game->x3E - 300) * 200;
+                if (game->xF0 == 1) {
+                    p->x18->xA4 += 500000 - (game->x3E - 300) * 200;
                 } else {
-                    p->x18->xA0 += 500000 - (arg1->x3E - 300) * 200;
+                    p->x18->xA0 += 500000 - (game->x3E - 300) * 200;
                 }
             }
-            p->x1D0->x2C = (s16)(arg1->x3E / 60);
+            p->x1D0->x2C = (s16)(game->x3E / 60);
         }
         p->xEC++;
         if (p->x18->x9C == 1) {
-            lim = 120;
+            limit = 120;
             if (p->x18->x9E == 0) {
                 if (p->x1BC == 2) {
-                    lim = 1200;
+                    limit = 1200;
                 }
             } else {
                 if (p->x1BC == 11) {
-                    lim = 1200;
+                    limit = 1200;
                 }
             }
         }
-        else lim = 120;
-        if (p->xEC == lim) {
+        else limit = 120;
+        if (p->xEC == limit) {
             p->xEC = 0;
             p->x28 = 10;
         }
@@ -194,7 +194,7 @@ void func_800212A8(Pl *p, Arg *arg1) {
     case 7:
         p->x1AE = nextRandom() % 16;
         resetBoardState(p);
-        func_80015ED0(p->x20, arg1);
+        func_80015ED0(p->x20, game);
         p->xEE = 0;
         p->x2A |= 8;
         p->x20->x48 |= 0x20;
@@ -240,16 +240,16 @@ void func_800212A8(Pl *p, Arg *arg1) {
         break;
     case 3:
         if (++p->xEC >= 31) {
-            if (arg1->x3E < 360) {
+            if (game->x3E < 360) {
                 p->x1D8 = 0;
                 p->x1CC->x2C = 500000;
-            } else if (arg1->x3E >= 2800) {
+            } else if (game->x3E >= 2800) {
                 p->x1D8 = 1;
             } else {
                 p->x1D8 = 2;
-                p->x1CC->x2C = 500000 - (arg1->x3E - 300) * 200;
+                p->x1CC->x2C = 500000 - (game->x3E - 300) * 200;
             }
-            p->x1D0->x2C = (s16)(arg1->x3E / 60);
+            p->x1D0->x2C = (s16)(game->x3E / 60);
             p->x18->vt->f[2](p->x18, 0x1A);
             p->xEE = 4;
             p->xEC = 0;
@@ -268,7 +268,7 @@ void func_800212A8(Pl *p, Arg *arg1) {
                 p->x20->x48 |= 0x20;
             } else {
                 resetBoardState(p);
-                func_80015ED0(p->x20, arg1);
+                func_80015ED0(p->x20, game);
                 p->xEE = 0;
                 p->x2A |= 8;
                 p->x20->x48 |= 0x20;
@@ -277,22 +277,22 @@ void func_800212A8(Pl *p, Arg *arg1) {
         break;
     }
     if (p->x2A & 0x80) {
-        sweepBallGrid(p, arg1);
+        sweepBallGrid(p, game);
     }
     for (i = 0; i < p->xF4; i++) {
         for (j = 0; j < 13; j++) {
             if (CELL(p, i, j).ball != 0) {
-                CELL(p, i, j).ball->vt->f[5](CELL(p, i, j).ball, arg1);
+                CELL(p, i, j).ball->vt->f[5](CELL(p, i, j).ball, game);
                 if (CELL(p, i, j).ball != 0 && CELL(p, i, j).ball->x46 != 0) {
-                    cnt++;
+                    movingBalls++;
                 }
             }
         }
     }
-    if (p->x28 == 0 && !(p->x2A & 0x10) && cnt == 0 && !(p->x20->x48 & 0x20)) {
-        updateDangerIndicatorAlt(p, arg1);
+    if (p->x28 == 0 && !(p->x2A & 0x10) && movingBalls == 0 && !(p->x20->x48 & 0x20)) {
+        updateDangerIndicatorAlt(p, game);
     }
-    if (p->x28 == 0 && p->xEE == 0 && cnt == 0 && !(p->x20->x48 & 0x20) && !(p->x2A & 8)) {
+    if (p->x28 == 0 && p->xEE == 0 && movingBalls == 0 && !(p->x20->x48 & 0x20) && !(p->x2A & 8)) {
         if (p->x30 != 0 && (p->x2C >= 3 || (p->x2E & 0xF) == 0)) {
             if (--p->x2C == 1) {
                 p->x18->vt->f[2](p->x18, 7);
@@ -370,8 +370,8 @@ void func_800212A8(Pl *p, Arg *arg1) {
         }
     }
     p->x2E++;
-    if (D_8007BAA4 == 0 && p->x18->x82 == 1) {
-        arg1->x3E++;
+    if (frameTimerPaused == 0 && p->x18->x82 == 1) {
+        game->x3E++;
     }
     if (p->x3A < 7 && p->x38 != 0 && p->x28 == 0 && (p->x2A & 0x2400) == 0x400) {
         if (p->x3A == 0) {
@@ -394,11 +394,11 @@ void func_800212A8(Pl *p, Arg *arg1) {
             if (p->x1E0[kk].x0 == 0) break;
             k = k < 6 ? k + 1 : 0;
         }
-        spawnSlotSprite(p, arg1, kk);
+        spawnSlotSprite(p, game, kk);
         p->x3A++;
         p->x38--;
     }
-    if ((p->x2A & 0x400) && updateFallingBalls(p, arg1)) {
+    if ((p->x2A & 0x400) && updateFallingBalls(p, game)) {
         p->x3A = 0;
         p->x2A &= ~0x1000;
         p->x20->x48 &= ~0x20;

@@ -22,11 +22,11 @@ extern f32 m2c_fbits;
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 M2C_UNK initSceneRender(s32);                         /* extern */
 
-s32 func_800051E0(void) {
-    s32 temp_v0;
+/* Allocates a 0x34-byte scene object, sets up its render state with initSceneRender, and returns it. */ s32 func_800051E0(void) {
+    s32 scene;
 
-    temp_v0 = allocGameMemory(0x34);
-    initSceneRender(temp_v0);
-    return temp_v0;
+    scene = allocGameMemory(0x34);
+    initSceneRender(scene);
+    return scene;
 }
 

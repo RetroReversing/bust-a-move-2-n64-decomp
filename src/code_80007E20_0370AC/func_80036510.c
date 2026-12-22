@@ -2,9 +2,9 @@
 #line 1 "func.c"
 s32 allocGameMemory(s32);
 void loadActorStreamedAlt4(s32, s32, s32);
-s32 func_80036510(s32 arg0, s32 arg1) {
-    s32 t = allocGameMemory(0x48);
-    loadActorStreamedAlt4(t, arg0, arg1);
-    return t;
+/* Allocates a 0x48-byte actor, streams in the given type, and returns it. */ /* Allocates a 0x48-byte actor, streams in the given type, and returns it. */ s32 func_80036510(s32 typeIndex, s32 applyFlags) {
+    s32 actor = allocGameMemory(0x48);
+    loadActorStreamedAlt4(actor, typeIndex, applyFlags);
+    return actor;
 }
 

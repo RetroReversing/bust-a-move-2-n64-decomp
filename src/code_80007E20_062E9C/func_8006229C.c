@@ -8,9 +8,9 @@ typedef struct {
 } Unk800EE0F0;
 extern Unk800EE0F0 transitionBg;
 
-void func_8006229C(u8 arg0) {
-    transitionBg.unk16 = arg0;
-    transitionBg.unk15 = arg0;
-    transitionBg.unk14 = arg0;
+/* Sets the three colour bytes of the transition background to the same shade value. */ void func_8006229C(u8 shade) {
+    transitionBg.unk16 = shade;
+    transitionBg.unk15 = shade;
+    transitionBg.unk14 = shade;
 }
 

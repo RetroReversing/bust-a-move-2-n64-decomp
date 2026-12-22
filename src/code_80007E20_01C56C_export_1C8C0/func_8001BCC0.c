@@ -3,11 +3,11 @@
 extern s32 initStreamedActor(s32, s32, s32);
 extern s32 allocGameMemory(s32);
 
-s32 func_8001BCC0(s32 arg0, s32 arg1) {
-    s32 r;
+/* Allocates a 0x48-byte streamed actor and initializes it with the given animation index and reset flag. */ s32 func_8001BCC0(s32 animIndex, s32 resetFlags) {
+    s32 actor;
 
-    r = allocGameMemory(0x48);
-    initStreamedActor(r, arg0, arg1);
-    return r;
+    actor = allocGameMemory(0x48);
+    initStreamedActor(actor, animIndex, resetFlags);
+    return actor;
 }
 

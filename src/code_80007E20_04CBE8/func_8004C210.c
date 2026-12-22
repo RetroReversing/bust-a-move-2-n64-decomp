@@ -1,13 +1,13 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
 s32 allocGameMemory(s32);
-void func_8004C258(s32, s32);
+void initRandomSpriteActor(s32, s32);
 
-s32 func_8004C210(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x44-byte actor and initializes it as a falling-object sprite actor; returns it. */ s32 func_8004C210(s32 spriteSet) {
+    s32 actor;
 
-    temp_v0 = allocGameMemory(0x44);
-    func_8004C258(temp_v0, arg0);
-    return temp_v0;
+    actor = allocGameMemory(0x44);
+    initRandomSpriteActor(actor, spriteSet);
+    return actor;
 }
 

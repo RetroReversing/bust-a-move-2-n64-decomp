@@ -2,7 +2,7 @@
 #line 1 "func.c"
 typedef struct { char p[0x1C]; s32 gfx[4]; s32 layer; } DrawCtx;
 typedef struct { char p[0x28]; s16 mode; s32 unk2C; s32 topObj; s32 extraObj; s32 spriteA; s32 spriteB; s32 unk40; s32 effectObj; } Panel;
-void func_80003D94();
+void drawSpriteRecords();
 void drawSpriteObject(s32, s32, s32);
 void wrapAnimCounters(s32, s32, s32);
 
@@ -15,9 +15,9 @@ void drawScreenPanels(Panel *panel, DrawCtx *ctx) {
     n = ctx->layer;
     v = ctx->gfx[n];
     m = panel->extraObj;
-    func_80003D94(panel->topObj);
+    drawSpriteRecords(panel->topObj);
     if (panel->mode == 2) {
-        func_80003D94(m, ctx);
+        drawSpriteRecords(m, ctx);
     }
     drawSpriteObject(panel->spriteA, v, n);
     drawSpriteObject(panel->spriteB, v, n);

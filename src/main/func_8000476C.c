@@ -16,18 +16,18 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK freeGameBlock(void *);                      /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
-M2C_UNK func_80067834(s32);                         /* extern */
-M2C_UNK func_800681E0(s32);                         /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
+M2C_UNK freeStreamObject(s32);                         /* extern */
+M2C_UNK destroyGameStateObject(s32);                         /* extern */
 
-void func_8000476C(void *arg0) {
-    func_800681E0(M2C_FIELD(arg0, s32 *, 0x84));
-    releaseObject(M2C_FIELD(arg0, s32 *, 0x84C));
-    releaseObject(M2C_FIELD(arg0, s32 *, 0x850));
-    func_8006750C(M2C_FIELD(arg0, s32 *, 0x848));
-    func_8006750C(M2C_FIELD(arg0, s32 *, 0x94));
-    func_8006750C(M2C_FIELD(arg0, s32 *, 0x98));
-    func_80067834(M2C_FIELD(arg0, s32 *, 0x10));
-    freeGameBlock(arg0);
+/* Frees everything the game state owns: its child objects and memory blocks, then the state block itself. */ void func_8000476C(void *state) {
+    destroyGameStateObject(M2C_FIELD(state, s32 *, 0x84));
+    releaseObject(M2C_FIELD(state, s32 *, 0x84C));
+    releaseObject(M2C_FIELD(state, s32 *, 0x850));
+    freeObjectChildList(M2C_FIELD(state, s32 *, 0x848));
+    freeObjectChildList(M2C_FIELD(state, s32 *, 0x94));
+    freeObjectChildList(M2C_FIELD(state, s32 *, 0x98));
+    freeStreamObject(M2C_FIELD(state, s32 *, 0x10));
+    freeGameBlock(state);
 }
 

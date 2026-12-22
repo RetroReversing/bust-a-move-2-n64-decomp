@@ -3,9 +3,9 @@
 extern u16 D_800E8710;
 extern u32 D_800EDC68, D_800EDC48;
 extern u64 D_800EDCE8;
-void *func_80074A10(void);
+void *getViMgr(void);
 void __osViSwapContext(void);
-u32 readCpuCount(void);
+u32 osGetCount(void);
 void __osTimerInterrupt(void);
 void osRecvMesg(s32, void *, s32);
 void osSendMesg(s32, s32, s32);
@@ -19,7 +19,7 @@ void viMgrMain(void *viMgr) {
     void *mq;
 
     ctx = viMgr;
-    D_800E8710 = F(func_80074A10(), u16, 2);
+    D_800E8710 = F(getViMgr(), u16, 2);
     if (!D_800E8710) {
         D_800E8710 = 1;
     }
@@ -31,7 +31,7 @@ void viMgrMain(void *viMgr) {
         case 13:
             __osViSwapContext();
             if (--D_800E8710 == 0) {
-                ctx = func_80074A10();
+                ctx = getViMgr();
                 if (F(ctx, s32, 16)) {
                     osSendMesg(F(ctx, s32, 16), F(ctx, s32, 20), 0);
                 }
@@ -40,11 +40,11 @@ void viMgrMain(void *viMgr) {
             D_800EDC68++;
             if (first) {
                 first = 0;
-                count = readCpuCount();
+                count = osGetCount();
                 D_800EDCE8 = count;
             }
             count = D_800EDC48;
-            D_800EDC48 = readCpuCount();
+            D_800EDC48 = osGetCount();
             count = D_800EDC48 - count;
             D_800EDCE8 += count;
             break;

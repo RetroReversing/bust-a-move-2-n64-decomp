@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK startControllerRead();                            /* extern */
 M2C_UNK beginFrameDisplayList();                            /* extern */
-s32 readCpuCount();                           /* extern */
+s32 osGetCount();                           /* extern */
 extern s16 D_800EE25C;
 extern M2C_UNK *drawDataCursor;
 extern M2C_UNK *drawNodeCursor;
@@ -32,8 +32,8 @@ extern M2C_UNK D_802CD000;
 
 /* Starts a new frame: measures the time since the last frame, resets the display list cursors and frame state, and starts the controller read. */
 void beginFrame(void) {
-    frameTimeDelta = readCpuCount() - lastFrameTime;
-    lastFrameTime = readCpuCount();
+    frameTimeDelta = osGetCount() - lastFrameTime;
+    lastFrameTime = osGetCount();
     beginFrameDisplayList();
     drawNodeCursor = &D_802CB000;
     drawDataCursor = &D_802CD000;

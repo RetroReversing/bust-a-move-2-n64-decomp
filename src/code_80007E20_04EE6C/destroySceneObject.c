@@ -20,7 +20,7 @@ M2C_UNK destroySlotObject(s32);                         /* extern */
 M2C_UNK destroySlotObjects(s32);                         /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
 M2C_UNK freeGameBlockObject(s32);                         /* extern */
-M2C_UNK func_80066798(s32);                         /* extern */
+M2C_UNK freeObjectBlock(s32);                         /* extern */
 
 /* Destroys a scene object: frees its slot lists, game block and sprite, destroys the four child slots at +0x38, frees the two blocks at +0x34/+0x30 and the object at +0x2C, then the object itself. */ void destroySceneObject(void *obj) {
     s32 child;
@@ -40,7 +40,7 @@ M2C_UNK func_80066798(s32);                         /* extern */
     } while (i < 4);
     freeGameBlockObject(M2C_FIELD(obj, s32 *, 0x34));
     freeGameBlockObject(M2C_FIELD(obj, s32 *, 0x30));
-    func_80066798(M2C_FIELD(obj, s32 *, 0x2C));
+    freeObjectBlock(M2C_FIELD(obj, s32 *, 0x2C));
     destroyLinkedObject(obj);
 }
 

@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065E40();                            /* extern */
-extern M2C_UNK D_800B0250;
+M2C_UNK resetCdStreamObject();                            /* extern */
+extern M2C_UNK spriteDrawDefaults;
 
-void func_80066638(M2C_UNK **arg0) {
-    func_80065E40();
-    *arg0 = &D_800B0250;
+/* Resets the draw-info block, then points its data pointer at spriteDrawDefaults. */ void func_80066638(M2C_UNK **info) {
+    resetCdStreamObject();
+    *info = &spriteDrawDefaults;
 }
 

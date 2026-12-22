@@ -30,14 +30,14 @@ extern s32 D_80081264[];
 void setMenuElementFrame(Game *, s32);
 void stopAudioPlayer(s32);
 void playAudioCue(s32, s32, s32);
-void func_80064C8C(s32);
-void func_80068404(s32, s32, s32);
+void sfxQueueAdd(s32);
+void applyMusicVolume(s32, s32, s32);
 void setMenuScale(s32, s16, s16, s32);
 void func_800659F0(void);
 void func_800659F8(void);
 
 #define EC(i) (*(s16 *)((s32)o + ((i) << 1) + 0xEC))
-void func_8004F63C(O *o, s32 k) {
+/* Handles one player's button input on the settings menu: moves the cursor, changes the highlighted option values, and reapplies music volume and menu scale. */ void func_8004F63C(O *o, s32 k) {
     s32 s = (k >> 16) - 1;
     s32 flag = 0;
     s32 c;
@@ -151,7 +151,7 @@ void func_8004F63C(O *o, s32 k) {
                                     playAudioCue(o->x18->x84, o->xDA[6] + 2, 2);
                                     break;
                                 case 7:
-                                    func_80064C8C(o->xDA[7]);
+                                    sfxQueueAdd(o->xDA[7]);
                                     break;
                             }
                         } else {
@@ -184,7 +184,7 @@ void func_8004F63C(O *o, s32 k) {
     if (o->xF0[0] >= 0) {
         o->x18->x83C = (o->xDA[1] + 1) * 3;
     }
-    func_80068404(o->x18->x84, o->xDA[3] * 100 / 6 + 0x1B, o->xDA[3] * 100 / 6 + 0x1B);
+    applyMusicVolume(o->x18->x84, o->xDA[3] * 100 / 6 + 0x1B, o->xDA[3] * 100 / 6 + 0x1B);
     setMenuScale(o->x18->x10, o->xDA[4] * 18 + 0x14, o->xDA[4] * 18 + 0x14, -1);
     if (flag) {
         if (o->xDA[5] == 0) {

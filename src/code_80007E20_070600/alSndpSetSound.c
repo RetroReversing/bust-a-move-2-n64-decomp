@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alSndpSetSound(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) arg1;
+/* Stores the sound to play in the player's sound slot at offset 0x3C. */ void alSndpSetSound(void *player, s16 soundId) {
+    M2C_FIELD(player, s32 *, 0x3C) = (s32) soundId;
 }
 

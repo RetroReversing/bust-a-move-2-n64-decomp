@@ -13,7 +13,7 @@ typedef struct CSPNode
 void __CSPRepostEvent(void *, void *);
 void alLink(void *, void *);
 void alUnlink(void *);
-void __n_setUsptFromTempo(void *, f32);
+void setUsptFromTempo(void *, f32);
 /* Handles a meta event in a CSP sequence: on a set-tempo (0x51) event it updates the tempo and rescales the delta times of queued events to the new tempo before reposting them. */ void __CSPHandleMetaMsg(void *seqp, void *event)
 {
   char *base = seqp;
@@ -31,7 +31,7 @@ void __n_setUsptFromTempo(void *, f32);
   if ((meta[8] == 0xFF) && (meta[9] == 0x51))
   {
     division = *((s32 *) (seqp + 0x24));
-    __n_setUsptFromTempo(seqp, (f32) (((meta[0xB] << 16) | (meta[0xC] << 8)) | meta[0xD]));
+    setUsptFromTempo(seqp, (f32) (((meta[0xB] << 16) | (meta[0xC] << 8)) | meta[0xD]));
     cur = *((CSPNode **) (seqp + 0x50));
     if (cur != NULL)
     {

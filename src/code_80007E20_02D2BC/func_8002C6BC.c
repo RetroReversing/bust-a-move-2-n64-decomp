@@ -56,13 +56,13 @@ typedef struct Obj {
 } Obj;
 
 extern Names D_80000C8C;
-extern u8 D_80000CC0[];
-extern u8 D_80000CD0[];
-extern u8 D_80000CDC[];
-extern u8 D_80000CEC[];
-extern u8 D_80000CFC[];
-extern u8 D_80000D08[];
-extern u8 D_80000D10[];
+extern u8 textCongratulations[];
+extern u8 textTryAgain[];
+extern u8 textTryNextStage[];
+extern u8 textPleaseWait[];
+extern u8 textTryAgainSec[];
+extern u8 textSecRound[];
+extern u8 textRound[];
 extern s16 D_8007DC80[];
 extern u16 D_8007DC9C[];
 extern u8 D_8007DD7C[];
@@ -75,7 +75,7 @@ s32 func_8005ACE8(void);
 s32 nextRandom(void);
 Sp *createSpriteFromDesc(Spr *);
 
-void func_8002C6BC(Obj *o, s32 arg1, s16 arg2) {
+/* Builds the stage result screen: the panel and button sprites, the congratulations or try-again icon, the per-stage name text and round and time number objects. */ void func_8002C6BC(Obj *o, s32 arg1, s16 arg2) {
     Spr spr;
     Names names = D_80000C8C;
     s32 i;
@@ -461,7 +461,7 @@ void func_8002C6BC(Obj *o, s32 arg1, s16 arg2) {
         spr.g = 4;
         o->x1E0[i] = createSpriteFromDesc(&spr);
     }
-    o->x23C = createIndexedIconObj(-0x78, -0x38, 0, D_80000CC0, 4);
+    o->x23C = createIndexedIconObj(-0x78, -0x38, 0, textCongratulations, 4);
     o->x1AE = 0;
     o->xC0 = 0;
     o->x1B0 = -0x40;
@@ -474,11 +474,11 @@ void func_8002C6BC(Obj *o, s32 arg1, s16 arg2) {
         o->x17A[i].a = D_8007DC80[i] * 1024;
         o->x17A[i].b = 0x800;
     }
-    o->x244 = createIndexedIconObj(-0x70, -0x51, 0, D_80000CD0, 4);
-    o->x248 = createIndexedIconObj(-0x70, -0x51, 0, D_80000CDC, 4);
-    o->x1D4 = createTextObj(0x1C, 6, 1, D_80000CEC, 0);
-    o->x1C0 = createTextObj(-0x24, -0x1E, 1, D_80000CFC, 0);
-    o->x1C4 = createTextObj(4, 6, 1, D_80000D08, 0);
+    o->x244 = createIndexedIconObj(-0x70, -0x51, 0, textTryAgain, 4);
+    o->x248 = createIndexedIconObj(-0x70, -0x51, 0, textTryNextStage, 4);
+    o->x1D4 = createTextObj(0x1C, 6, 1, textPleaseWait, 0);
+    o->x1C0 = createTextObj(-0x24, -0x1E, 1, textTryAgainSec, 0);
+    o->x1C4 = createTextObj(4, 6, 1, textSecRound, 0);
     spr.x = 0x1C;
     spr.y = 6;
     spr.w = 0x10;
@@ -497,7 +497,7 @@ void func_8002C6BC(Obj *o, s32 arg1, s16 arg2) {
     o->x1C8 = createSpriteFromDesc(&spr);
     o->x1CC = createNumberObj(0x14, 6, 1, 0, 0);
     o->x1D0 = createNumberObj(-0xC, 6, 1, 0, 0);
-    o->x1B4 = createTextObj(-0x1C, -0x6E, 0, D_80000D10, 0);
+    o->x1B4 = createTextObj(-0x1C, -0x6E, 0, textRound, 0);
     o->x1B8 = createNumberObj(0x19, -0x6E, 0, 2, 0);
     o->x1BC = 0;
     o->x240 = 0;

@@ -4,14 +4,14 @@ typedef struct { char pad0[0x62]; s16 unk62; } GridItem;
 typedef struct { GridItem *obj; s16 unk4; s16 unk6; } GridCell;
 typedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;
 
-void func_80023778(GridOwner *arg0) {
+/* Clears the flag at 0x62 on every ball on the board; same body as resetBoardBallState, called through a function table. */ void func_80023778(GridOwner *board) {
     GridItem *item;
     s32 row;
     s32 col;
 
     for (row = 0; row < 13; row++) {
-        for (col = 0; col < arg0->columns; col++) {
-            item = (arg0->cells + col)[row * arg0->columns].obj;
+        for (col = 0; col < board->columns; col++) {
+            item = (board->cells + col)[row * board->columns].obj;
             if (item != NULL) {
                 item->unk62 = 0;
             }

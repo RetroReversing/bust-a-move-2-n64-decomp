@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK releaseObject(s32);                         /* extern */
-M2C_UNK func_80067834(s32);                         /* extern */
+M2C_UNK freeStreamObject(s32);                         /* extern */
 
 /* Releases the four handles in the slot array at 0x54 and four more at 0x44-0x50, frees the handle at 0x40, then destroys the object. */ /* Releases the four slot handles and the three resource handles held by a sprite object, frees the object at 0x40, then destroys the object itself. */ void destroySpriteObject(void *obj) {
     s32 handle;
@@ -35,7 +35,7 @@ M2C_UNK func_80067834(s32);                         /* extern */
     releaseObject(M2C_FIELD(obj, s32 *, 0x48));
     releaseObject(M2C_FIELD(obj, s32 *, 0x4C));
     releaseObject(M2C_FIELD(obj, s32 *, 0x44));
-    func_80067834(M2C_FIELD(obj, s32 *, 0x40));
+    freeStreamObject(M2C_FIELD(obj, s32 *, 0x40));
     destroyObject(obj);
 }
 

@@ -9,13 +9,13 @@ typedef struct StateObj {
 } StateObj;
 s32 updateStateSlots(void *);
 s32 runObjectStartup(void *);
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 
-/* Advances an object's state machine by one tick, unless the global D_8007BA9A is set. */
+/* Advances an object's state machine by one tick, unless the global ballUpdatesPaused is set. */
 void stepObjectState(StateObj *obj) {
     s16 state;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         state = obj->state;
         switch (state) {
         case 3:

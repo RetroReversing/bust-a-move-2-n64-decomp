@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 seqReadByte(void *arg0) {
-    u8 *temp_v1;
+/* Returns the next byte of a sequence's data and advances its read cursor (stored at offset 8). */ u8 seqReadByte(void *seq) {
+    u8 *cursor;
 
-    temp_v1 = M2C_FIELD(arg0, u8 **, 8);
-    M2C_FIELD(arg0, u8 **, 8) = (u8 *) (temp_v1 + 1);
-    return *temp_v1;
+    cursor = M2C_FIELD(seq, u8 **, 8);
+    M2C_FIELD(seq, u8 **, 8) = (u8 *) (cursor + 1);
+    return *cursor;
 }
 

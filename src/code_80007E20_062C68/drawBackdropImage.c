@@ -22,7 +22,7 @@ typedef struct {
     s32 x20;
 } Img5D;
 extern s16 D_800AF1B0;
-void _memset(s8 *, s8, s32);
+void fillMemory(s8 *, s8, s32);
 s32 allocGameMemory(s32);
 void freeGameMemory(s32);
 void copyTileRectData(Rect *, s32);
@@ -53,7 +53,7 @@ void drawBackdropImage(void) {
         D_800AF1B0 = 0;
         return;
     }
-    _memset((s8 *)&img, 0, 0x24);
+    fillMemory((s8 *)&img, 0, 0x24);
     img.w = 0x11E;
     img.h = 0x6B;
     img.palY = 0x80;

@@ -20,15 +20,15 @@ extern f32 m2c_fbits;
 
 M2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */
 
-void func_8005536C(void *arg0, void *arg1) {
+/* Draws the object's two sprites with the current drawInfo entry and index. */ void func_8005536C(void *obj, void *drawInfo) {
     s32 i;
-    s32 val;
-    s32 idx;
+    s32 entry;
+    s32 index;
 
-    val = ((s32 *)((s8 *)arg1 + 0x1C))[M2C_FIELD(arg1, s32 *, 0x2C)];
-    idx = M2C_FIELD(arg1, s32 *, 0x2C);
+    entry = ((s32 *)((s8 *)drawInfo + 0x1C))[M2C_FIELD(drawInfo, s32 *, 0x2C)];
+    index = M2C_FIELD(drawInfo, s32 *, 0x2C);
     for (i = 0; i < 2; i++) {
-        drawSpriteObject(((s32 *)((s8 *)arg0 + 0x2C))[i], val, idx);
+        drawSpriteObject(((s32 *)((s8 *)obj + 0x2C))[i], entry, index);
     }
 }
 

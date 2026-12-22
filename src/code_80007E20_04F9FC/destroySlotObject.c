@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK destroyObject();                            /* extern */
 
-void destroySlotObject(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+/* Clears the link at +0x1C of the slot object, then destroys it. */ void destroySlotObject(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x1C) = 0;
     destroyObject();
 }
 

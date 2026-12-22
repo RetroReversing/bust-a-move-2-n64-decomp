@@ -15,12 +15,12 @@ typedef struct {
     s32 velY;
     s16 unk54;
 } Ball;
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 void advanceSpriteAnim(Ball *);
 void clearBallLinks(Ball *);
 /* Drops a ball one frame under gravity; when it falls past the bottom of the play area it is deactivated and unlinked. */
 void func_80043B40(Ball *ball) {
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         advanceSpriteAnim(ball);
         ball->posX += ball->velX;
         ball->posY += ball->velY;

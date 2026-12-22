@@ -5,15 +5,16 @@ extern s32 D_8007EB78[];
 extern s16 D_8007EBD0[];
 extern s32 *D_8007EBA0[];
 
-void func_800374C8(void *arg0, s32 arg1) {
+/* Sets a sprite's animation for a state (10 selects the default frames) and records the state at +0x46. */
+void func_800374C8(void *sprite, s32 state) {
     s32 index;
 
-    if (arg1 == 10) {
-        setSpriteAnimFrame(arg0, 0, D_8007EB78);
+    if (state == 10) {
+        setSpriteAnimFrame(sprite, 0, D_8007EB78);
     } else {
-        index = D_8007EBD0[arg1];
-        setSpriteAnimFrame(arg0, index, D_8007EBA0[index]);
+        index = D_8007EBD0[state];
+        setSpriteAnimFrame(sprite, index, D_8007EBA0[index]);
     }
-    *(s16 *) ((u8 *) arg0 + 0x46) = arg1;
+    *(s16 *) ((u8 *) sprite + 0x46) = state;
 }
 

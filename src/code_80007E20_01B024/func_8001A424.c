@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80018300();
-s32 func_8001A4C0();
-s32 func_80031F60();
-s32 func_80043A00();
+s32 initObjectBase();
+s32 setSpriteAnimFromSixthTable();
+s32 allocSprite();
+s32 allocSpriteObject();
 extern char D_8007D328[];
 extern char D_8007D340[];
 
-void func_8001A424(void *arg0, s32 arg1, s32 arg2) {
-    func_80018300(arg0, D_8007D328, arg1, arg2);
-    M2C_FIELD(arg0, s32 **, 0) = D_8007D340;
-    M2C_FIELD(arg0, s16 *, 0x60) = 7;
-    M2C_FIELD(arg0, s32 *, 0x78) = func_80043A00(7, arg1);
-    M2C_FIELD(arg0, s32 *, 0x74) = func_80031F60();
-    func_8001A4C0(arg0, 0xA);
+/* Same as initSpriteObjectAndSprite, but with sprite object kind 7 and animation frame 10 from the sixth table. */ void func_8001A424(void *obj, s32 param, s32 flags) {
+    initObjectBase(obj, D_8007D328, param, flags);
+    M2C_FIELD(obj, s32 **, 0) = D_8007D340;
+    M2C_FIELD(obj, s16 *, 0x60) = 7;
+    M2C_FIELD(obj, s32 *, 0x78) = allocSpriteObject(7, param);
+    M2C_FIELD(obj, s32 *, 0x74) = allocSprite();
+    setSpriteAnimFromSixthTable(obj, 0xA);
 }
 

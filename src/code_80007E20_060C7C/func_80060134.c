@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_800AF1B8;
+extern s8 renderStateActive;
 typedef struct { u32 w0; u32 w1; } GfxCmd;
 #define CMD(pkt, a, b) { GfxCmd *_g = (GfxCmd *)(pkt); _g->w0 = (a); _g->w1 = (b); }
 extern GfxCmd *gfxCursor;
 
-void func_80060134(void) {
+/* Sets renderStateActive and appends four display list commands at gfxCursor: an RDP pipe sync, render mode, env colour and colour combiner setup. */ void func_80060134(void) {
     void *temp_a0;
     void *temp_a2;
     void *temp_v1;
 
-    D_800AF1B8 = 1;
+    renderStateActive = 1;
     CMD(gfxCursor++, 0xE7000000, 0);
     CMD(gfxCursor++, 0xB900031D, 0x504240);
     CMD(gfxCursor++, 0xFB000000, 0x80);

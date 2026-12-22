@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000F698(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x5C) = 0xA;
-    M2C_FIELD(arg0, s16 *, 0x6E) = 0;
-    M2C_FIELD(arg0, s16 *, 0x5E) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s16 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x120) = 0;
-    M2C_FIELD(arg0, s16 *, 0xB6) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
-    M2C_FIELD(arg0, s16 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s16 *, 0xB4) = 0;
-    M2C_FIELD(arg0, s16 *, 0xB2) = 0;
-    M2C_FIELD(arg0, s16 *, 0xB0) = 0;
-    M2C_FIELD(arg0, s16 *, 0xAE) = 0;
-    M2C_FIELD(arg0, s16 *, 0xAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0xFFFF;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0xFFFF;
+/* Resets the icon object's state fields to their idle values (-1 in two slots, 10 in one counter, zero elsewhere). */ void func_8000F698(void *state) {
+    M2C_FIELD(state, s16 *, 0x5C) = 0xA;
+    M2C_FIELD(state, s16 *, 0x6E) = 0;
+    M2C_FIELD(state, s16 *, 0x5E) = 0;
+    M2C_FIELD(state, s32 *, 0x58) = 0;
+    M2C_FIELD(state, s16 *, 0x6C) = 0;
+    M2C_FIELD(state, s16 *, 0x120) = 0;
+    M2C_FIELD(state, s16 *, 0xB6) = 0;
+    M2C_FIELD(state, s32 *, 0xF4) = 0;
+    M2C_FIELD(state, s16 *, 0xF0) = 0;
+    M2C_FIELD(state, s16 *, 0xB4) = 0;
+    M2C_FIELD(state, s16 *, 0xB2) = 0;
+    M2C_FIELD(state, s16 *, 0xB0) = 0;
+    M2C_FIELD(state, s16 *, 0xAE) = 0;
+    M2C_FIELD(state, s16 *, 0xAC) = 0;
+    M2C_FIELD(state, s32 *, 0x24) = 0xFFFF;
+    M2C_FIELD(state, s32 *, 0x20) = 0xFFFF;
 }
 

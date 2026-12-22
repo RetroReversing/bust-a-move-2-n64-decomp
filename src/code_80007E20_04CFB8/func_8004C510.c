@@ -3,10 +3,10 @@
 void initLaunchedActorWide(s32, s32);
 s32 allocGameMemory(s32);
 
-s32 func_8004C510(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x44-byte actor and initializes it as a wide launched actor; returns it. */ s32 func_8004C510(s32 spriteSet) {
+    s32 actor;
 
-    temp_v0 = allocGameMemory(0x44);
-    initLaunchedActorWide(temp_v0, arg0);
-    return temp_v0;
+    actor = allocGameMemory(0x44);
+    initLaunchedActorWide(actor, spriteSet);
+    return actor;
 }

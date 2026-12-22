@@ -18,10 +18,11 @@ M2C_UNK freeSpriteObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
 
-void func_8004AC24(void *arg0) {
-    freeSpriteObject(M2C_FIELD(arg0, s32 *, 0x34));
-    freeGameBlock(M2C_FIELD(arg0, s32 *, 0x30));
-    freeGameBlock(M2C_FIELD(arg0, s32 *, 0x2C));
-    destroyLinkedObject(arg0);
+/* Same as destroySpriteObject: frees the object's sprite and its two game blocks, then destroys the object itself. */
+void func_8004AC24(void *obj) {
+    freeSpriteObject(M2C_FIELD(obj, s32 *, 0x34));
+    freeGameBlock(M2C_FIELD(obj, s32 *, 0x30));
+    freeGameBlock(M2C_FIELD(obj, s32 *, 0x2C));
+    destroyLinkedObject(obj);
 }
 

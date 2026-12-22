@@ -2,7 +2,7 @@
 #line 1 "func.c"
 typedef struct { char pad0[0x18]; s32 unk18; char pad1C[0x24]; s32 unk40[2]; s16 unk48; s16 unk4A; u16 unk4C; s16 unk4E; s16 unk50[2]; } Obj;
 void setMenuElementFrame(s32, s32);
-void func_80065A74(void);
+void stopMusicAndMuteSfx(void);
 extern s32 nameConfirmMasks[];
 extern s16 D_8007F498;
 extern s32 D_8007F218[];
@@ -17,7 +17,7 @@ extern s32 D_8007F218[];
             }
             setMenuElementFrame(menu->unk18, 0xC);
             if (menu->unk48 == 1) {
-                func_80065A74();
+                stopMusicAndMuteSfx();
             }
             menu->unk48 = 3;
         }

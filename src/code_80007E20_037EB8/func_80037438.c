@@ -17,13 +17,22 @@ typedef s32 M2C_UNK32;
 M2C_UNK advanceSpriteAnim();                            /* extern */
 M2C_UNK setSpriteAnimFrame(void *, s32, M2C_UNK);        /* extern */
 s32 nextRandom();                                /* extern */
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 
-void func_80037438(void *arg0) {
-    if (D_8007BA9A == 0) {
+typedef struct {
+    u8 pad0[0x34];
+    s16 animTimer;
+    u8 pad36[0x10];
+    s16 animState;
+} BallSprite;
+
+/* Per-frame ball sprite update: advances the animation, and when the timer is idle in state 1 picks a random frame 0-3.
+   Does nothing while ballUpdatesPaused is set. */
+void func_80037438(BallSprite *sprite) {
+    if (ballUpdatesPaused == 0) {
         advanceSpriteAnim();
-        if ((M2C_FIELD(arg0, s16 *, 0x34) == 0) && (M2C_FIELD(arg0, s16 *, 0x46) == 1)) {
-            setSpriteAnimFrame(arg0, nextRandom() & 3, 0);
+        if ((sprite->animTimer == 0) && (sprite->animState == 1)) {
+            setSpriteAnimFrame(sprite, nextRandom() & 3, 0);
         }
     }
 }

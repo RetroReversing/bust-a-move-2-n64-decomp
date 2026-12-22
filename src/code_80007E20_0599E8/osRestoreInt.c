@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80059FA4();                                /* extern */
-M2C_UNK func_80059FB0(s32);                         /* extern */
+s32 __osGetSR();                                /* extern */
+M2C_UNK __osSetSR(s32);                         /* extern */
 
-void osRestoreInt(s32 arg0) {
-    func_80059FB0(func_80059FA4() | arg0);
+/* Restores interrupt-enable bits by ORing mask into the CPU status register. */ void osRestoreInt(s32 mask) {
+    __osSetSR(__osGetSR() | mask);
 }
 

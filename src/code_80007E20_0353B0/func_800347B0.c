@@ -20,14 +20,14 @@ extern f32 m2c_fbits;
 
 s32 nextRandom(void); /* matched callee */
 M2C_UNK updateBall(void *, M2C_UNK);             /* extern */
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 
-void func_800347B0(void *arg0, M2C_UNK arg1) {
-    if (D_8007BA9A == 0) {
-        if ((M2C_FIELD(arg0, s32 *, 0x68) & 0x100) && !(nextRandom() & 0xFF)) {
-            M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_UNK (**)(void *, M2C_UNK), 0x24)(arg0, 0);
+/* Updates a ball object while ballUpdatesPaused is zero; if flag 0x100 is set, it sometimes (1 in 256) calls the object's vtable slot 9 first. */ /* Updates a ball object unless the global pause flag is set; with flag 0x100 set, it occasionally calls the object's vtable slot 9 (1 in 256 chance per frame). */ void func_800347B0(void *obj, M2C_UNK param) {
+    if (ballUpdatesPaused == 0) {
+        if ((M2C_FIELD(obj, s32 *, 0x68) & 0x100) && !(nextRandom() & 0xFF)) {
+            M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0), M2C_UNK (**)(void *, M2C_UNK), 0x24)(obj, 0);
         }
-        updateBall(arg0, arg1);
+        updateBall(obj, param);
     }
 }
 

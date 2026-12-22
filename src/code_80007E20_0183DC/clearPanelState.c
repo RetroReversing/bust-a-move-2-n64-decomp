@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void clearPanelState(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+/* Resets the four state fields (offsets 0x70 to 0x7C) of a menu panel to zero. */ void clearPanelState(void *panel) {
+    M2C_FIELD(panel, s16 *, 0x7C) = 0;
+    M2C_FIELD(panel, s32 *, 0x78) = 0;
+    M2C_FIELD(panel, s32 *, 0x74) = 0;
+    M2C_FIELD(panel, s32 *, 0x70) = 0;
 }
 

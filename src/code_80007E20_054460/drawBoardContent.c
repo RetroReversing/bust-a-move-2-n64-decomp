@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003D94(s32, void *);                 /* extern */
-M2C_UNK func_80016594(s32, void *);                 /* extern */
-M2C_UNK func_80017290(s32, void *);                 /* extern */
+M2C_UNK drawSpriteRecords(s32, void *);                 /* extern */
+M2C_UNK drawSceneLayers(s32, void *);                 /* extern */
+M2C_UNK drawBoardLayers(s32, void *);                 /* extern */
 M2C_UNK drawLeftBoardObjects(s32);                         /* extern */
 M2C_UNK drawBoardObjects(s32, void *);                 /* extern */
 M2C_UNK drawTextString(s32, s32, s32);               /* extern */
@@ -34,14 +34,14 @@ M2C_UNK wrapAnimCounters(s32, s32, s32);               /* extern */
     slotValue = M2C_FIELD(((idx * 4) + ctx), s32 *, 0x1C);
     drawLeftBoardObjects(M2C_FIELD(board, s32 *, 0x2C));
     drawBoardObjects(M2C_FIELD(board, s32 *, 0x30), ctx);
-    func_80016594(M2C_FIELD(board, s32 *, 0x38), ctx);
-    func_80017290(M2C_FIELD(board, s32 *, 0x3C), ctx);
+    drawSceneLayers(M2C_FIELD(board, s32 *, 0x38), ctx);
+    drawBoardLayers(M2C_FIELD(board, s32 *, 0x3C), ctx);
     wrapAnimCounters(M2C_FIELD(board, s32 *, 0x48), slotValue, idx);
     if (M2C_FIELD(board, s32 *, 4) & 0x20) {
         drawTextString(M2C_FIELD(board, s32 *, 0x4C), slotValue, idx);
     }
-    func_80003D94(M2C_FIELD(board, s32 *, 0x54), ctx);
-    func_80003D94(M2C_FIELD(board, s32 *, 0x5C), ctx);
-    func_80003D94(M2C_FIELD(board, s32 *, 0x60), ctx);
+    drawSpriteRecords(M2C_FIELD(board, s32 *, 0x54), ctx);
+    drawSpriteRecords(M2C_FIELD(board, s32 *, 0x5C), ctx);
+    drawSpriteRecords(M2C_FIELD(board, s32 *, 0x60), ctx);
 }
 

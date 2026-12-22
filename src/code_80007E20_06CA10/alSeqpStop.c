@@ -7,11 +7,11 @@
 /* identical to alSeqpStop in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 s32 alEvtqPostEvent(s32, s16 *, s32);
 
-void alSeqpStop(s32 arg0)
+/* Posts a stop event (type 17) to the sequence player seqp's event queue. */ void alSeqpStop(s32 seqp)
 {
-  s16 sp10;
-  sp10 = 17;
-  alEvtqPostEvent(arg0 + 0x48, &sp10, 0);
+  s16 stopEvent;
+  stopEvent = 17;
+  alEvtqPostEvent(seqp + 0x48, &stopEvent, 0);
   if (1)
   {
     char __repair_stack_padding[8];

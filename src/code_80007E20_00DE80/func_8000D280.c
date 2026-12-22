@@ -99,16 +99,16 @@ typedef struct {
     s32 x11C[4];
 } G;
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern s16 D_8007C654[];
 
 void advanceSpriteAnim();
 void setSpriteAnimFrame(Spr *, s32, s32);
 s32 nextRandom(void);
-void func_80034518(TE8 *, s32);
-void func_800344EC(TE8 *, s32);
-void func_800346CC(void *, s32);
-void func_800346F8(void *, s32);
+void setSpriteAnimFrameWithData(TE8 *, s32);
+void tickSpriteAnim(TE8 *, s32);
+void advanceSpriteAnimUnlessSuspended(void *, s32);
+void setSpriteAnimFrameWithAltData(void *, s32);
 void applySpriteAnimFrame(T68 *);
 void stopAudioPlayer(s32);
 void playAudioCue(s32, s32, s32);
@@ -117,300 +117,300 @@ void setupBoard(Pl *);
 void func_80015ED0(Ctl *, s32);
 void func_80016BBC(Ctl *, s32);
 void tickWheelCountdown(G *);
-void func_8000E9E0();
-s32 func_80054B80(Sys *, s32, s32);
-void func_800551A4(s32);
-void func_80054DF0(s32);
+void transferPendingCountFromCaller();
+s32 createStarfieldObj(Sys *, s32, s32);
+void runScreen(s32);
+void freeScreen(s32);
 
-void func_8000D280(G *g, s32 arg1) {
+/* Per-frame update for the two-player versus battle: animates the portraits, resolves each board's garbage and game-over events, ticks the wheel countdown, and shows the end-of-match starfield. */ void func_8000D280(G *versus, s32 frame) {
     s32 i;
     s32 j;
     s32 k;
-    s32 s;
-    s16 t;
+    s32 starfield;
+    s16 endFlag;
 
-    if (D_8007BA9A == 0) {
-        advanceSpriteAnim(g->xFC);
-        advanceSpriteAnim(g->x100, arg1);
-        if (g->x28->x254 == 0x10) {
-            setSpriteAnimFrame(g->xFC, 2, 0);
+    if (ballUpdatesPaused == 0) {
+        advanceSpriteAnim(versus->xFC);
+        advanceSpriteAnim(versus->x100, frame);
+        if (versus->x28->x254 == 0x10) {
+            setSpriteAnimFrame(versus->xFC, 2, 0);
         }
-        if (g->x2C->x254 == 0x10) {
-            setSpriteAnimFrame(g->x100, 2, 0);
-            g->x100->x28 = -0x50;
-            g->x100->x2A = -0x70;
-            g->x100->x18->x4 = 0x800040;
+        if (versus->x2C->x254 == 0x10) {
+            setSpriteAnimFrame(versus->x100, 2, 0);
+            versus->x100->x28 = -0x50;
+            versus->x100->x2A = -0x70;
+            versus->x100->x18->x4 = 0x800040;
         }
-        if (g->x28->x254 == 0) {
-            setSpriteAnimFrame(g->xFC, 0, 0);
+        if (versus->x28->x254 == 0) {
+            setSpriteAnimFrame(versus->xFC, 0, 0);
         } else {
-            g->x28->x254--;
+            versus->x28->x254--;
         }
-        if (g->x2C->x254 == 0) {
-            setSpriteAnimFrame(g->x100, 1, 0);
-            g->x100->x28 = -0xB0;
-            g->x100->x2A = -0x70;
-            g->x100->x18->x4 = 0x40;
+        if (versus->x2C->x254 == 0) {
+            setSpriteAnimFrame(versus->x100, 1, 0);
+            versus->x100->x28 = -0xB0;
+            versus->x100->x2A = -0x70;
+            versus->x100->x18->x4 = 0x40;
         } else {
-            g->x2C->x254--;
+            versus->x2C->x254--;
         }
-        g->x4++;
-        if (g->xE8->x34 == 0) {
-            func_80034518(g->xE8, nextRandom() % 6);
+        versus->x4++;
+        if (versus->xE8->x34 == 0) {
+            setSpriteAnimFrameWithData(versus->xE8, nextRandom() % 6);
         }
-        func_800344EC(g->xE8, arg1);
+        tickSpriteAnim(versus->xE8, frame);
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 3; j++) {
-                func_800346CC(g->xB8[i][j], arg1);
+                advanceSpriteAnimUnlessSuspended(versus->xB8[i][j], frame);
             }
         }
     }
-    g->x28->vt->f[5](g->x28, arg1);
-    if ((g->x2C->x2A & 0x10) || !(g->x28->x2A & 0x20)) {
-        g->x2C->vt->f[5](g->x2C, arg1);
+    versus->x28->vt->f[5](versus->x28, frame);
+    if ((versus->x2C->x2A & 0x10) || !(versus->x28->x2A & 0x20)) {
+        versus->x2C->vt->f[5](versus->x2C, frame);
     }
-    if (D_8007BA9A == 0) {
-        if ((g->x28->x2A & 0x20) && g->x2C->x28 == 0 && !(g->x2C->x2A & 0x30)) {
-            g->x28->x20->x68->x46 = 2;
-            applySpriteAnimFrame(g->x28->x20->x68);
-            g->x2C->x20->x68->x46 = 2;
-            applySpriteAnimFrame(g->x2C->x20->x68);
-            g->x28->x20->x48 |= 0x20;
-            g->x2C->x20->x48 |= 0x24;
-            g->x30->x74->x54 = 0;
-            g->x34->x74->x54 = 0;
-            stopAudioPlayer(g->x18->x84);
-            g->x34->x90->vt->f[10](g->x34->x90, 3);
-            g->x2C->x2A |= 0x10;
-            g->x30->x48 |= 0x20;
-            g->x30->x90->vt->f[9](g->x30->x90, 9);
-            g->x34->x48 |= 0x20;
-            g->x34->x90->vt->f[9](g->x34->x90, 8);
-            g->xD6++;
-            g->xE0->x2C = ++g->xDA;
-            for (i = 0; i < g->xD6; i++) {
-                func_800346F8(g->xB8[1][i], 1);
+    if (ballUpdatesPaused == 0) {
+        if ((versus->x28->x2A & 0x20) && versus->x2C->x28 == 0 && !(versus->x2C->x2A & 0x30)) {
+            versus->x28->x20->x68->x46 = 2;
+            applySpriteAnimFrame(versus->x28->x20->x68);
+            versus->x2C->x20->x68->x46 = 2;
+            applySpriteAnimFrame(versus->x2C->x20->x68);
+            versus->x28->x20->x48 |= 0x20;
+            versus->x2C->x20->x48 |= 0x24;
+            versus->x30->x74->x54 = 0;
+            versus->x34->x74->x54 = 0;
+            stopAudioPlayer(versus->x18->x84);
+            versus->x34->x90->vt->f[10](versus->x34->x90, 3);
+            versus->x2C->x2A |= 0x10;
+            versus->x30->x48 |= 0x20;
+            versus->x30->x90->vt->f[9](versus->x30->x90, 9);
+            versus->x34->x48 |= 0x20;
+            versus->x34->x90->vt->f[9](versus->x34->x90, 8);
+            versus->xD6++;
+            versus->xE0->x2C = ++versus->xDA;
+            for (i = 0; i < versus->xD6; i++) {
+                setSpriteAnimFrameWithAltData(versus->xB8[1][i], 1);
             }
-            func_80034518(g->xE8, 7);
-            g->xF0 = 1;
+            setSpriteAnimFrameWithData(versus->xE8, 7);
+            versus->xF0 = 1;
         }
-        if ((g->x2C->x2A & 0x20) && g->x28->x28 == 0 && !(g->x28->x2A & 0x30)) {
-            g->x28->x20->x68->x46 = 2;
-            applySpriteAnimFrame(g->x28->x20->x68);
-            g->x2C->x20->x68->x46 = 2;
-            applySpriteAnimFrame(g->x2C->x20->x68);
-            g->x28->x20->x48 |= 0x24;
-            g->x2C->x20->x48 |= 0x20;
-            g->x30->x74->x54 = 0;
-            g->x34->x74->x54 = 0;
-            stopAudioPlayer(g->x18->x84);
-            g->x30->x90->vt->f[10](g->x30->x90, 3);
-            g->x28->x2A |= 0x10;
-            g->x30->x48 |= 0x20;
-            g->x30->x90->vt->f[9](g->x30->x90, 8);
-            g->x34->x48 |= 0x20;
-            g->x34->x90->vt->f[9](g->x34->x90, 9);
-            g->xD4++;
-            g->xDC->x2C = ++g->xD8;
-            for (i = 0; i < g->xD4; i++) {
-                func_800346F8(g->xB8[0][i], 1);
+        if ((versus->x2C->x2A & 0x20) && versus->x28->x28 == 0 && !(versus->x28->x2A & 0x30)) {
+            versus->x28->x20->x68->x46 = 2;
+            applySpriteAnimFrame(versus->x28->x20->x68);
+            versus->x2C->x20->x68->x46 = 2;
+            applySpriteAnimFrame(versus->x2C->x20->x68);
+            versus->x28->x20->x48 |= 0x24;
+            versus->x2C->x20->x48 |= 0x20;
+            versus->x30->x74->x54 = 0;
+            versus->x34->x74->x54 = 0;
+            stopAudioPlayer(versus->x18->x84);
+            versus->x30->x90->vt->f[10](versus->x30->x90, 3);
+            versus->x28->x2A |= 0x10;
+            versus->x30->x48 |= 0x20;
+            versus->x30->x90->vt->f[9](versus->x30->x90, 8);
+            versus->x34->x48 |= 0x20;
+            versus->x34->x90->vt->f[9](versus->x34->x90, 9);
+            versus->xD4++;
+            versus->xDC->x2C = ++versus->xD8;
+            for (i = 0; i < versus->xD4; i++) {
+                setSpriteAnimFrameWithAltData(versus->xB8[0][i], 1);
             }
-            func_80034518(g->xE8, 6);
-            g->xF0 = 0;
-        } else if ((g->x28->x2A & 0x40) && !(g->x2C->x2A & 0x80)) {
-            g->x2C->x2A |= 0x80;
-            g->x28->x20->x48 |= 0x20;
-            g->x2C->x20->x48 |= 0x20;
-        } else if ((g->x2C->x2A & 0x40) && !(g->x28->x2A & 0x80)) {
-            g->x28->x2A |= 0x80;
-            g->x28->x20->x48 |= 0x20;
-            g->x2C->x20->x48 |= 0x20;
-        } else if ((t = g->x28->x2A & 0x100) || (g->x2C->x2A & 0x100)) {
-            if (g->x18->x82 == 1) {
-                if (t) {
-                    if (g->x6C == 0xC || g->x6C == 0x10) {
-                        playAudioCue(g->x18->x84, 0xA, 2);
-                        g->xAC = 0x258;
+            setSpriteAnimFrameWithData(versus->xE8, 6);
+            versus->xF0 = 0;
+        } else if ((versus->x28->x2A & 0x40) && !(versus->x2C->x2A & 0x80)) {
+            versus->x2C->x2A |= 0x80;
+            versus->x28->x20->x48 |= 0x20;
+            versus->x2C->x20->x48 |= 0x20;
+        } else if ((versus->x2C->x2A & 0x40) && !(versus->x28->x2A & 0x80)) {
+            versus->x28->x2A |= 0x80;
+            versus->x28->x20->x48 |= 0x20;
+            versus->x2C->x20->x48 |= 0x20;
+        } else if ((endFlag = versus->x28->x2A & 0x100) || (versus->x2C->x2A & 0x100)) {
+            if (versus->x18->x82 == 1) {
+                if (endFlag) {
+                    if (versus->x6C == 0xC || versus->x6C == 0x10) {
+                        playAudioCue(versus->x18->x84, 0xA, 2);
+                        versus->xAC = 0x258;
                         for (i = 0; i < 4; i++) {
-                            g->x104[i] = i * 5;
-                            g->x11C[i] = 0xFFF00000;
-                            g->x10C[i] = 0x30000;
+                            versus->x104[i] = i * 5;
+                            versus->x11C[i] = 0xFFF00000;
+                            versus->x10C[i] = 0x30000;
                         }
                     } else {
-                        g->x18->vt->f[2](g->x18, 0x1A);
+                        versus->x18->vt->f[2](versus->x18, 0x1A);
                     }
-                    g->x28->x28 = 3;
+                    versus->x28->x28 = 3;
                 } else {
-                    g->x18->vt->f[2](g->x18, 0x16);
-                    g->x28->x2A = 0;
-                    g->x28->x28 = 10;
+                    versus->x18->vt->f[2](versus->x18, 0x16);
+                    versus->x28->x2A = 0;
+                    versus->x28->x28 = 10;
                 }
-                g->x2C->x2A = 0;
-                g->x28->x2A = 0;
+                versus->x2C->x2A = 0;
+                versus->x28->x2A = 0;
             } else {
-                if (g->x2C->x2A & 0x100) {
-                    if (g->x6C == 0xC || g->x6C == 0x10) {
-                        playAudioCue(g->x18->x84, 0xA, 2);
-                        g->xAC = 0x258;
+                if (versus->x2C->x2A & 0x100) {
+                    if (versus->x6C == 0xC || versus->x6C == 0x10) {
+                        playAudioCue(versus->x18->x84, 0xA, 2);
+                        versus->xAC = 0x258;
                         for (i = 0; i < 4; i++) {
-                            g->x104[i] = i * 5;
-                            g->x11C[i] = 0xFFF00000;
-                            g->x10C[i] = 0x30000;
+                            versus->x104[i] = i * 5;
+                            versus->x11C[i] = 0xFFF00000;
+                            versus->x10C[i] = 0x30000;
                         }
                     } else {
-                        g->x18->vt->f[2](g->x18, 0x1A);
+                        versus->x18->vt->f[2](versus->x18, 0x1A);
                     }
-                    g->x28->x28 = 3;
+                    versus->x28->x28 = 3;
                 } else {
-                    g->x18->vt->f[2](g->x18, 0x16);
-                    g->x2C->x2A = 0;
-                    g->x28->x28 = 10;
+                    versus->x18->vt->f[2](versus->x18, 0x16);
+                    versus->x2C->x2A = 0;
+                    versus->x28->x28 = 10;
                 }
-                g->x28->x2A = 0;
-                g->x2C->x2A = 0;
+                versus->x28->x2A = 0;
+                versus->x2C->x2A = 0;
             }
-            g->x28->x20->x48 |= 0x20;
-            g->x2C->x20->x48 |= 0x20;
+            versus->x28->x20->x48 |= 0x20;
+            versus->x2C->x20->x48 |= 0x20;
         }
-        if (g->x28->x2A & 0x200) {
-            g->x28->x20->x48 |= 0x20;
-            g->x2C->x20->x48 |= 0x20;
-            if (g->xB6 != 0) {
-                if (g->x18->x82 == 1) {
-                    if (g->xD4 < g->xD6) {
-                        if (g->x18->x58 != 0) {
-                            playAudioCue(g->x18->x84, 0xC, 1);
-                            g->x28->x28 = g->x2C->x28 = 8;
-                            g->x28->x2A = 0;
-                            g->x2C->x2A = 0;
+        if (versus->x28->x2A & 0x200) {
+            versus->x28->x20->x48 |= 0x20;
+            versus->x2C->x20->x48 |= 0x20;
+            if (versus->xB6 != 0) {
+                if (versus->x18->x82 == 1) {
+                    if (versus->xD4 < versus->xD6) {
+                        if (versus->x18->x58 != 0) {
+                            playAudioCue(versus->x18->x84, 0xC, 1);
+                            versus->x28->x28 = versus->x2C->x28 = 8;
+                            versus->x28->x2A = 0;
+                            versus->x2C->x2A = 0;
                         } else {
-                            g->x28->x28 = g->x2C->x28 = 9;
-                            g->x28->x26 = g->x2C->x26 = 0;
-                            g->x28->x2A |= 1;
-                            g->x2C->x2A |= 1;
+                            versus->x28->x28 = versus->x2C->x28 = 9;
+                            versus->x28->x26 = versus->x2C->x26 = 0;
+                            versus->x28->x2A |= 1;
+                            versus->x2C->x2A |= 1;
                         }
                     } else {
-                        g->x28->x2A = 4;
-                        g->x2C->x2A = 4;
+                        versus->x28->x2A = 4;
+                        versus->x2C->x2A = 4;
                         return;
                     }
                 } else {
-                    if (g->xD4 > g->xD6) {
-                        if (g->x18->x58 != 0) {
-                            playAudioCue(g->x18->x84, 0xC, 1);
-                            g->x28->x28 = g->x2C->x28 = 8;
-                            g->x28->x2A = 0;
-                            g->x2C->x2A = 0;
+                    if (versus->xD4 > versus->xD6) {
+                        if (versus->x18->x58 != 0) {
+                            playAudioCue(versus->x18->x84, 0xC, 1);
+                            versus->x28->x28 = versus->x2C->x28 = 8;
+                            versus->x28->x2A = 0;
+                            versus->x2C->x2A = 0;
                         } else {
-                            g->x28->x28 = g->x2C->x28 = 9;
-                            g->x28->x26 = g->x2C->x26 = 0;
-                            g->x28->x2A |= 1;
-                            g->x2C->x2A |= 1;
+                            versus->x28->x28 = versus->x2C->x28 = 9;
+                            versus->x28->x26 = versus->x2C->x26 = 0;
+                            versus->x28->x2A |= 1;
+                            versus->x2C->x2A |= 1;
                         }
                     } else {
-                        g->x28->x2A = 4;
-                        g->x2C->x2A = 4;
+                        versus->x28->x2A = 4;
+                        versus->x2C->x2A = 4;
                         return;
                     }
                 }
             }
-        } else if (g->x2C->x2A & 0x200) {
-            if (g->xB6 != 0 && g->x18->x82 == 2) {
-                if (g->x2C->x2A & 0x20) {
-                    playAudioCue(g->x18->x84, 0xC, 1);
-                    g->x28->x28 = g->x2C->x28 = 8;
-                    g->x28->x2A = 0;
-                    g->x2C->x2A = 0;
+        } else if (versus->x2C->x2A & 0x200) {
+            if (versus->xB6 != 0 && versus->x18->x82 == 2) {
+                if (versus->x2C->x2A & 0x20) {
+                    playAudioCue(versus->x18->x84, 0xC, 1);
+                    versus->x28->x28 = versus->x2C->x28 = 8;
+                    versus->x28->x2A = 0;
+                    versus->x2C->x2A = 0;
                 } else {
-                    g->x2C->x2A = 4;
+                    versus->x2C->x2A = 4;
                 }
             }
-        } else if ((g->x28->x2A & 2) || (g->x2C->x2A & 2)) {
-            g->xD4 = g->xD6 = 0;
-            if (g->x18->x82 == 1) {
-                g->x18->xA0 = 0;
+        } else if ((versus->x28->x2A & 2) || (versus->x2C->x2A & 2)) {
+            versus->xD4 = versus->xD6 = 0;
+            if (versus->x18->x82 == 1) {
+                versus->x18->xA0 = 0;
             } else {
-                g->x18->xA4 = 0;
+                versus->x18->xA4 = 0;
             }
             for (i = 0; i < 2; i++) {
                 for (j = 0; j < 3; j++) {
-                    func_800346F8(g->xB8[i][j], 0);
+                    setSpriteAnimFrameWithAltData(versus->xB8[i][j], 0);
                 }
             }
-            g->x28->x20->x78 = g->x2C->x20->x78 = nextRandom();
-            g->x28->x94 = g->x2C->x94 = nextRandom();
-            g->x18->vt->f[2](g->x18, 0xB);
-            resetBoardState(g->x28);
-            func_80015ED0(g->x28->x20, arg1);
-            g->x28->xEE = 0;
-            g->x28->x2A |= 8;
-            g->x28->x20->x90->vt->f[9](g->x28->x20->x90, 0);
-            setupBoard(g->x2C);
-            func_80016BBC(g->x2C->x20, arg1);
-            g->x2C->xEE = 0;
-            g->x2C->x2A |= 8;
-            g->x2C->x20->x90->vt->f[9](g->x2C->x20->x90, 0);
-        } else if (g->x28->x2A & 1) {
-            g->x2C->x2A |= 1;
-            g->x2C->x28 = 9;
-            g->x2C->x26 = 0;
-            g->x2C->x2A |= 1;
+            versus->x28->x20->x78 = versus->x2C->x20->x78 = nextRandom();
+            versus->x28->x94 = versus->x2C->x94 = nextRandom();
+            versus->x18->vt->f[2](versus->x18, 0xB);
+            resetBoardState(versus->x28);
+            func_80015ED0(versus->x28->x20, frame);
+            versus->x28->xEE = 0;
+            versus->x28->x2A |= 8;
+            versus->x28->x20->x90->vt->f[9](versus->x28->x20->x90, 0);
+            setupBoard(versus->x2C);
+            func_80016BBC(versus->x2C->x20, frame);
+            versus->x2C->xEE = 0;
+            versus->x2C->x2A |= 8;
+            versus->x2C->x20->x90->vt->f[9](versus->x2C->x20->x90, 0);
+        } else if (versus->x28->x2A & 1) {
+            versus->x2C->x2A |= 1;
+            versus->x2C->x28 = 9;
+            versus->x2C->x26 = 0;
+            versus->x2C->x2A |= 1;
         }
-        if ((g->x28->x2A & 8) || (g->x2C->x2A & 8)) {
-            g->x5C = 10;
-            g->x6E = 0;
-            g->x5E = 0;
-            g->x58 = 0;
-            g->xB6 = 0;
-            g->xF0 = 0;
-            g->xAC = g->xAE = g->xB0 = g->xB2 = g->xB4 = 0;
-            g->xD4 = g->xD6 = g->xD8 = g->xDA = 0;
-            g->x20 = g->x24 = 0xFFFF;
+        if ((versus->x28->x2A & 8) || (versus->x2C->x2A & 8)) {
+            versus->x5C = 10;
+            versus->x6E = 0;
+            versus->x5E = 0;
+            versus->x58 = 0;
+            versus->xB6 = 0;
+            versus->xF0 = 0;
+            versus->xAC = versus->xAE = versus->xB0 = versus->xB2 = versus->xB4 = 0;
+            versus->xD4 = versus->xD6 = versus->xD8 = versus->xDA = 0;
+            versus->x20 = versus->x24 = 0xFFFF;
             for (k = 0; k < 4; k++) {
-                g->x104[k] = k * 5;
-                g->x11C[k] = 0xFFF00000;
-                g->x10C[k] = 0x30000;
+                versus->x104[k] = k * 5;
+                versus->x11C[k] = 0xFFF00000;
+                versus->x10C[k] = 0x30000;
             }
-            g->x28->x20->x78 = g->x2C->x20->x78 = nextRandom();
-            g->x28->x94 = g->x2C->x94 = nextRandom();
-            func_80034518(g->xE8, 0);
-            if (g->x18->x9E == 0) {
-                if (g->x18->x82 == 1) {
-                    g->x30->x74->x54 = 1;
+            versus->x28->x20->x78 = versus->x2C->x20->x78 = nextRandom();
+            versus->x28->x94 = versus->x2C->x94 = nextRandom();
+            setSpriteAnimFrameWithData(versus->xE8, 0);
+            if (versus->x18->x9E == 0) {
+                if (versus->x18->x82 == 1) {
+                    versus->x30->x74->x54 = 1;
                 } else {
-                    g->x34->x74->x54 = 1;
+                    versus->x34->x74->x54 = 1;
                 }
             }
-            playAudioCue(g->x18->x84, D_8007C654[g->x6C], 1);
-            g->x38->vt->f[8](g->x38);
-            g->x28->x2A = 0;
-            g->x2C->x2A = 0;
-            g->x30->x48 |= 0x20;
-            g->x30->x90->vt->f[9](g->x30->x90, 0);
-            g->x34->x48 |= 0x20;
-            g->x34->x90->vt->f[9](g->x34->x90, 0);
+            playAudioCue(versus->x18->x84, D_8007C654[versus->x6C], 1);
+            versus->x38->vt->f[8](versus->x38);
+            versus->x28->x2A = 0;
+            versus->x2C->x2A = 0;
+            versus->x30->x48 |= 0x20;
+            versus->x30->x90->vt->f[9](versus->x30->x90, 0);
+            versus->x34->x48 |= 0x20;
+            versus->x34->x90->vt->f[9](versus->x34->x90, 0);
         }
-        if ((g->x28->x28 >= 4 && g->x28->x28 <= 6) || (g->x2C->x28 >= 4 && g->x2C->x28 <= 6)
-            || g->x28->x28 == 10 || g->x2C->x28 == 10) {
-            tickWheelCountdown(g);
-            g->x28->x20->x48 |= 0x20;
-            g->x2C->x20->x48 |= 0x20;
+        if ((versus->x28->x28 >= 4 && versus->x28->x28 <= 6) || (versus->x2C->x28 >= 4 && versus->x2C->x28 <= 6)
+            || versus->x28->x28 == 10 || versus->x2C->x28 == 10) {
+            tickWheelCountdown(versus);
+            versus->x28->x20->x48 |= 0x20;
+            versus->x2C->x20->x48 |= 0x20;
         }
-        if (g->x28->xEE != 0 || g->x2C->xEE != 0 || g->x28->x28 != 0 || g->x2C->x28 != 0) {
-            g->x28->x20->x48 |= 0x20;
-            g->x2C->x20->x48 |= 0x20;
+        if (versus->x28->xEE != 0 || versus->x2C->xEE != 0 || versus->x28->x28 != 0 || versus->x2C->x28 != 0) {
+            versus->x28->x20->x48 |= 0x20;
+            versus->x2C->x20->x48 |= 0x20;
         }
-        g->x38->vt->f[5](g->x38, arg1);
-        func_8000E9E0(g, arg1);
-        if (g->x4 % 6 == 0) {
-            g->x40->x14 += 1;
-            g->x40->x16 += 0;
+        versus->x38->vt->f[5](versus->x38, frame);
+        transferPendingCountFromCaller(versus, frame);
+        if (versus->x4 % 6 == 0) {
+            versus->x40->x14 += 1;
+            versus->x40->x16 += 0;
         }
-    } else if (g->x18->xAC != -1) {
-        if (--g->xF2 == 0) {
-            s = func_80054B80(g->x18, g->x30->x90->x1C, g->x34->x90->x1C);
-            func_800551A4(s);
-            func_80054DF0(s);
+    } else if (versus->x18->xAC != -1) {
+        if (--versus->xF2 == 0) {
+            starfield = createStarfieldObj(versus->x18, versus->x30->x90->x1C, versus->x34->x90->x1C);
+            runScreen(starfield);
+            freeScreen(starfield);
         }
     }
 }

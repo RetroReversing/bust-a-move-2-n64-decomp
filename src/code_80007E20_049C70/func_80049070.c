@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80065BB0(void *); /* matched callee */
-void func_80049070(void *arg0, s32 arg1) {
-    func_80065BB0(arg0);
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+void clearObjectLinks(void *); /* matched callee */
+/* Clears the object's links, then stores its type at offset 0x18. */ void func_80049070(void *obj, s32 objType) {
+    clearObjectLinks(obj);
+    M2C_FIELD(obj, s32 *, 0x18) = objType;
 }
 

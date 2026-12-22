@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initPlacedSpriteObject(s32, s32, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80034550(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
-    s32 temp_v0;
+/* Allocates a 0x50-byte sprite object and places it on a table-driven position in the given row and column. */ s32 func_80034550(s32 frame, M2C_UNK param, M2C_UNK row, s32 col) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x50);
-    initPlacedSpriteObject(temp_v0, arg0, arg1, arg2, arg3);
-    return temp_v0;
+    obj = allocGameMemory(0x50);
+    initPlacedSpriteObject(obj, frame, param, row, col);
+    return obj;
 }
 

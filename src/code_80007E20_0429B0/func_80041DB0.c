@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK spawnAngledSprite(s32, s32, s16, s16, s32);     /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80041DB0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    s32 temp_v0;
+/* Allocates a sprite object, spawns it at a spawn point moving at an angle and speed, and returns it. */ s32 func_80041DB0(s32 spawnId, s16 angle, s16 speed, s16 initId) {
+    s32 sprite;
 
-    temp_v0 = allocGameMemory(0x54);
-    spawnAngledSprite(temp_v0, arg0, arg1, arg2, (s32) arg3);
-    return temp_v0;
+    sprite = allocGameMemory(0x54);
+    spawnAngledSprite(sprite, spawnId, angle, speed, (s32) initId);
+    return sprite;
 }
 

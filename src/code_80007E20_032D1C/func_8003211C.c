@@ -6,5 +6,5 @@ typedef struct Rec { char p0[0x18]; Obj *o; char p1[0x44-0x1C]; } Rec;
 void freeGameMemory(void *);
 extern Rec *spriteArray;
 extern s32 spriteArrayCount;
-void func_8003211C(void) { s32 i; Rec *p; p = spriteArray; for (i = 0; i < spriteArrayCount; i++, p++) { p->o->vt->f4(p->o); } freeGameMemory(spriteArray); }
+/* Destroys every sprite in spriteArray through its vtable, then frees the array. */ void func_8003211C(void) { s32 index; Rec *rec; rec = spriteArray; for (index = 0; index < spriteArrayCount; index++, rec++) { rec->o->vt->f4(rec->o); } freeGameMemory(spriteArray); }
 

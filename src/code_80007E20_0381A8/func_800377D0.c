@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80064C8C(s32);                         /* extern */
+M2C_UNK sfxQueueAdd(s32);                         /* extern */
 
-void func_800377D0(void *arg0, s32 arg1) {
-    if (arg1 < 2) {
-        func_80064C8C(arg1 + 0x38);
-        M2C_FIELD(arg0, s16 *, 0x46) = (s16) (arg1 + 1);
-        M2C_FIELD(arg0, s32 *, 4) = 0;
+/* For stages 0 and 1, queues sound effect 0x38 + stage, advances obj's stage counter at +0x46, and clears obj's word at +4. */ void func_800377D0(void *obj, s32 stage) {
+    if (stage < 2) {
+        sfxQueueAdd(stage + 0x38);
+        M2C_FIELD(obj, s16 *, 0x46) = (s16) (stage + 1);
+        M2C_FIELD(obj, s32 *, 4) = 0;
     }
 }
 

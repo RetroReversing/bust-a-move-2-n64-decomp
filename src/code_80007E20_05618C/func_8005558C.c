@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void **func_800557A0(s32);                          /* extern */
+void **createObjectWithChildren(s32);                          /* extern */
 
-void func_8005558C(void *arg0) {
-    void **temp_v0;
+/* Creates a child object from the field at +0x18, then calls two of its vtable methods (+0x24, +4). */ void func_8005558C(void *obj) {
+    void **child;
 
-    temp_v0 = func_800557A0(M2C_FIELD(arg0, s32 *, 0x18));
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 0x24)(temp_v0);
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 4)(temp_v0);
+    child = createObjectWithChildren(M2C_FIELD(obj, s32 *, 0x18));
+    M2C_FIELD(*child, M2C_UNK (**)(void **), 0x24)(child);
+    M2C_FIELD(*child, M2C_UNK (**)(void **), 4)(child);
 }
 

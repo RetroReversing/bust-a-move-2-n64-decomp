@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80015B44(s32 arg0, s32 arg1) {
-    s32 var_v1;
-    void *temp_a2;
-    void *temp_v0;
+/* Advances one task's frame counter and copies its timing into its slot; the counter wraps at 51 frames and then sets the task state to 4. */ void func_80015B44(s32 taskBase, s32 index) {
+    s32 delta;
+    void *task;
+    void *slot;
 
-    temp_a2 = (arg1 * 2) + arg0;
-    var_v1 = M2C_FIELD(temp_a2, s16 *, 0x5C);
-    if (var_v1 < 0) {
-        var_v1 += 3;
+    task = (index * 2) + taskBase;
+    delta = M2C_FIELD(task, s16 *, 0x5C);
+    if (delta < 0) {
+        delta += 3;
     }
-    M2C_FIELD(temp_a2, u16 *, 0x54) = (u16) (M2C_FIELD(temp_a2, u16 *, 0x54) + (var_v1 >> 2));
-    M2C_FIELD(temp_a2, u16 *, 0x50) = (u16) (M2C_FIELD(temp_a2, u16 *, 0x50) + 1);
-    temp_v0 = (arg1 * 4) + arg0;
-    M2C_FIELD(temp_a2, s16 *, 0x5C) = (s16) ((u16) M2C_FIELD(temp_a2, s16 *, 0x5C) + 1);
-    M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0x48), u16 *, 8) = (u16) M2C_FIELD(temp_a2, u16 *, 0x50);
-    M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0x48), u16 *, 0xA) = (u16) M2C_FIELD(temp_a2, u16 *, 0x54);
-    if (M2C_FIELD(temp_a2, s16 *, 0x5C) >= 0x33) {
-        M2C_FIELD(temp_a2, s16 *, 0x5C) = 0;
-        M2C_FIELD(temp_a2, s16 *, 0x58) = 4;
+    M2C_FIELD(task, u16 *, 0x54) = (u16) (M2C_FIELD(task, u16 *, 0x54) + (delta >> 2));
+    M2C_FIELD(task, u16 *, 0x50) = (u16) (M2C_FIELD(task, u16 *, 0x50) + 1);
+    slot = (index * 4) + taskBase;
+    M2C_FIELD(task, s16 *, 0x5C) = (s16) ((u16) M2C_FIELD(task, s16 *, 0x5C) + 1);
+    M2C_FIELD(M2C_FIELD(slot, M2C_UNK **, 0x48), u16 *, 8) = (u16) M2C_FIELD(task, u16 *, 0x50);
+    M2C_FIELD(M2C_FIELD(slot, M2C_UNK **, 0x48), u16 *, 0xA) = (u16) M2C_FIELD(task, u16 *, 0x54);
+    if (M2C_FIELD(task, s16 *, 0x5C) >= 0x33) {
+        M2C_FIELD(task, s16 *, 0x5C) = 0;
+        M2C_FIELD(task, s16 *, 0x58) = 4;
     }
 }

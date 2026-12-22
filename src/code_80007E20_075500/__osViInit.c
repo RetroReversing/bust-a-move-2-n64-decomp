@@ -12,7 +12,7 @@ extern s32 D_800B0744;
 extern s16 D_800B0772;
 extern s32 D_800B0774;
 extern V *viModeTable;
-extern u8 *D_800B07A0;
+extern u8 *viMgrPtr;
 extern V *__osViCurr;
 extern u8 D_800B1550[];
 extern u8 D_800B15A0[];
@@ -22,7 +22,7 @@ extern void bzero(void *, s32);
 
 /* Sets up the VI context pair, picks the mode table for the console's TV type, then resets the VI controller. */ /* Zeroes the VI context buffer, picks the per-TV-type context table, and resets the VI controller. */ void __osViInit(void) {
     bzero(viContexts, 0x60);
-    D_800B07A0 = viContexts;
+    viMgrPtr = viContexts;
     __osViCurr = (V *)(viContexts + 0x30);
     D_800B0772 = 1;
     D_800B0742 = 1;

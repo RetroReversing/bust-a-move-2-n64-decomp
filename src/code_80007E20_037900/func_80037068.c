@@ -14,12 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003D94();                /* extern */
+M2C_UNK drawSpriteRecords();                /* extern */
 
-void func_80037068(void *arg0, M2C_UNK arg1) {
-    func_80003D94();
-    if (M2C_FIELD(arg0, s16 *, 0x4C) == 0x63) {
-        func_80003D94(M2C_FIELD(arg0, s32 *, 0x44), arg1);
+/* Draws the object's sprite records; object kind 0x63 also draws its record list with the given parameter. */
+void func_80037068(void *obj, M2C_UNK param) {
+    drawSpriteRecords();
+    if (M2C_FIELD(obj, s16 *, 0x4C) == 0x63) {
+        drawSpriteRecords(M2C_FIELD(obj, s32 *, 0x44), param);
     }
 }
 

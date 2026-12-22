@@ -16,17 +16,18 @@ typedef s32 M2C_UNK32;
 
 extern s32 fireButtonMasks[];
 
-void func_80046508(void *arg0, u32 arg1) {
-    s16 temp_a2;
-    s32 temp_v1;
+/* For the player whose id is in the high half of input, stores the new button state and resets the fire timer on a fresh fire press. */
+void func_80046508(void *obj, u32 input) {
+    s16 playerId;
+    s32 fireMask;
 
-    temp_a2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s16 *, 0x82);
-    if (temp_a2 == (arg1 >> 0x10)) {
-        temp_v1 = fireButtonMasks[temp_a2] | 0x1000;
-        if (!(M2C_FIELD(arg0, u32 *, 0x40) & temp_v1) && (arg1 & temp_v1)) {
-            M2C_FIELD(arg0, s16 *, 0x28) = 0;
+    playerId = M2C_FIELD(M2C_FIELD(obj, void **, 0x18), s16 *, 0x82);
+    if (playerId == (input >> 0x10)) {
+        fireMask = fireButtonMasks[playerId] | 0x1000;
+        if (!(M2C_FIELD(obj, u32 *, 0x40) & fireMask) && (input & fireMask)) {
+            M2C_FIELD(obj, s16 *, 0x28) = 0;
         }
-        M2C_FIELD(arg0, u32 *, 0x40) = arg1;
+        M2C_FIELD(obj, u32 *, 0x40) = input;
     }
 }
 

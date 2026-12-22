@@ -3,14 +3,14 @@
 /* identical to __setUsptFromTempo in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043C00 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __setUsptFromTempo in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-void __setUsptFromTempo(void *arg0, f32 arg1) {
-    void *temp_v0;
+/* Sets the player's microseconds-per-tick from tempo and the sequence's tick scale, or a default if there is no sequence. */ void __setUsptFromTempo(void *player, f32 tempo) {
+    void *seq;
 
-    temp_v0 = *(void **)((s8 *)arg0 + 0x18);
-    if (temp_v0 != NULL) {
-        *(s32 *)((s8 *)arg0 + 0x24) = (s32)(arg1 * *(f32 *)((s8 *)temp_v0 + 0x14));
+    seq = *(void **)((s8 *)player + 0x18);
+    if (seq != NULL) {
+        *(s32 *)((s8 *)player + 0x24) = (s32)(tempo * *(f32 *)((s8 *)seq + 0x14));
     } else {
-        *(s32 *)((s8 *)arg0 + 0x24) = 0x1E8;
+        *(s32 *)((s8 *)player + 0x24) = 0x1E8;
     }
 }
 

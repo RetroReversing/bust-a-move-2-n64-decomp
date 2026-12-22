@@ -3,15 +3,15 @@
 typedef struct { char unk0[0x18]; } Rec;
 typedef struct Spr { void *unk0; char pad4[0x14]; struct { s32 unk0, unk4; } *unk18; s32 unk1C; char pad20[0x20]; void *unk40; struct Spr *unk44, *unk48, *unk4C, *unk50, *unk54[4]; s16 unk64; } Obj;
 void initSpriteObject(Obj *, s16, s16, s32, void *);
-void *func_80067770(Rec *, Rec *);
+void *allocMenuScaleObject(Rec *, Rec *);
 s32 cdStreamUpdate(void *, Rec *, Rec *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 Obj *createSpriteChild(s32);
 void resetStageObjectSprites(Obj *);
 void *cdStreamOpen(void *);
 s32 cdStreamTick(void *, void *);
 void cdStreamApply(void *);
-void func_80065E00(void *);
+void freeGameBlockWithPayload(void *);
 extern Rec D_800F35D8[];
 extern s32 D_8007EDB0[];
 extern s32 D_800EF348;
@@ -22,9 +22,9 @@ extern s32 D_800F2C30[];
 
     initSpriteObject(obj, 0, 0, 0, D_800F35D8);
     obj->unk0 = D_8007EDB0;
-    obj->unk40 = func_80067770(&D_800F35D8[39], &D_800F35D8[52]);
+    obj->unk40 = allocMenuScaleObject(&D_800F35D8[39], &D_800F35D8[52]);
     while (cdStreamUpdate(obj->unk40, &D_800F35D8[39], &D_800F35D8[52]) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     obj->unk64 = objIndex;
     obj->unk44 = createSpriteChild(obj->unk1C);
@@ -42,9 +42,9 @@ extern s32 D_800F2C30[];
     resetStageObjectSprites(obj);
     stream = cdStreamOpen(D_800F2C30);
     while (cdStreamTick(stream, D_800F2C30) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(stream);
-    func_80065E00(stream);
+    freeGameBlockWithPayload(stream);
 }
 

@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeGameBlock(void *);                      /* extern */
 
-void func_80051C3C(void *arg0) {
-    freeGameBlock(M2C_FIELD(arg0, void **, 4));
-    freeGameBlock(arg0);
+/* Frees the block referenced at offset 4 of the given block, then frees the block itself. */ void func_80051C3C(void *block) {
+    freeGameBlock(M2C_FIELD(block, void **, 4));
+    freeGameBlock(block);
 }
 

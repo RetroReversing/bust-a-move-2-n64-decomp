@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initPointsScreen(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8003B100(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a 0x80-byte points screen object and initializes it. */ s32 func_8003B100(s32 unused, M2C_UNK mode) {
+    s32 screen;
 
-    temp_v0 = allocGameMemory(0x80);
-    initPointsScreen(temp_v0, arg0, arg1);
-    return temp_v0;
+    screen = allocGameMemory(0x80);
+    initPointsScreen(screen, unused, mode);
+    return screen;
 }
 

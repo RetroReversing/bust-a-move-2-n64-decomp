@@ -31,8 +31,8 @@ typedef struct {
 extern s32 fireButtonMasks[];
 extern s32 D_8007BA8C[];
 extern u16 connectedPadCount;
-s32 func_80062C8C(void);
-void func_80042480(Spr *, s32);
+s32 getCombinedPadButtons(void);
+void setSpriteFrameFromTable(Spr *, s32);
 void setMenuElementFrame(Snd *, s32);
 
 #define MOVE(p, dx, dy) ((p)->xC += (dx), (p)->xE += (dy))
@@ -45,11 +45,11 @@ void setMenuElementFrame(Snd *, s32);
     s32 j;
     s32 scrollDir = 4;
 
-    padInput |= func_80062C8C();
+    padInput |= getCombinedPadButtons();
     switch (menu->state) {
         case 1:
             if (!(menu->xB4 & 0x200) && (padInput & 0x200)) {
-                func_80042480(menu->xA0[menu->xB8], 0);
+                setSpriteFrameFromTable(menu->xA0[menu->xB8], 0);
                 if (menu->xB8 > 0) {
                     menu->xB8--;
                     MOVE(menu->x7C->x40, -0x60, 0);
@@ -59,9 +59,9 @@ void setMenuElementFrame(Snd *, s32);
                     menu->xB8 = 2;
                     MOVE(menu->x7C->x40, 0xC0, 0);
                 }
-                func_80042480(menu->xA0[menu->xB8], 1);
+                setSpriteFrameFromTable(menu->xA0[menu->xB8], 1);
             } else if (!(menu->xB4 & 0x100) && (padInput & 0x100)) {
-                func_80042480(menu->xA0[menu->xB8], 0);
+                setSpriteFrameFromTable(menu->xA0[menu->xB8], 0);
                 if (menu->xB8 < 2) {
                     if (menu->xB8 == 1 && connectedPadCount != 2) {
                         setMenuElementFrame(menu->x18, 8);
@@ -73,7 +73,7 @@ void setMenuElementFrame(Snd *, s32);
                     menu->xB8 = 0;
                     MOVE(menu->x7C->x40, -0xC0, 0);
                 }
-                func_80042480(menu->xA0[menu->xB8], 1);
+                setSpriteFrameFromTable(menu->xA0[menu->xB8], 1);
             }
             if (!(menu->xB4 & (buttonMask = fireButtonMasks[padInput >> 16] | 0x1000)) && (padInput & buttonMask)) {
                 if (menu->xB8 != 0) {

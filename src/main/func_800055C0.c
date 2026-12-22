@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065BB0();                            /* extern */
+M2C_UNK clearObjectLinks();                            /* extern */
 
-void func_800055C0(void *arg0, s32 arg1) {
-    func_80065BB0();
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0xFFFF;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0xFFFF;
+/* Clears an object's links, stores its kind at +0x18, zeroes the +0x1C field, and sets the two +0x20/+0x24 fields to 0xFFFF. */ void func_800055C0(void *obj, s32 kind) {
+    clearObjectLinks();
+    M2C_FIELD(obj, s32 *, 0x18) = kind;
+    M2C_FIELD(obj, s16 *, 0x1C) = 0;
+    M2C_FIELD(obj, s32 *, 0x24) = 0xFFFF;
+    M2C_FIELD(obj, s32 *, 0x20) = 0xFFFF;
 }
 

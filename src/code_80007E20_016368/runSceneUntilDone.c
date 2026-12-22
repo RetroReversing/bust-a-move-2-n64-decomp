@@ -4,8 +4,8 @@
 typedef void (*Fn)(void *, void *);
 typedef void (*FnI)(void *, s32);
 void runSceneFrame(void *, void *);
-void func_80065AF0(void);
-void func_80066A7C(void *, void *);
+void clearSfxMuteRequest(void);
+void dispatchControllerInput(void *, void *);
 
 /* Plays a scene one frame at a time until its active flag (offset 0x60) clears: runs the renderer's start and update hooks, then updates every object in the scene's list and draws the frame. Returns 1 when done. */
 s32 runSceneUntilDone(void *scene) {
@@ -14,9 +14,9 @@ s32 runSceneUntilDone(void *scene) {
     F(Fn, F(void *, scene, 0), 8)(scene, scene);
     renderer = F(void *, scene, 0x18);
     F(FnI, F(void *, renderer, 0), 8)(renderer, 0x1B);
-    func_80065AF0();
+    clearSfxMuteRequest();
     while (F(s16, scene, 0x60) != 0) {
-        func_80066A7C(F(void *, F(void *, scene, 0x18), 8), scene);
+        dispatchControllerInput(F(void *, F(void *, scene, 0x18), 8), scene);
         entry = F(void *, scene, 8);
         while (entry != NULL) {
             void *obj = F(void *, entry, 4);

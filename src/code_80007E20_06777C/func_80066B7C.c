@@ -2,21 +2,22 @@
 #line 1 "func.c"
 u32 func_80062764(s32);
 
-void func_80066B7C(char *arg0) {
+/* Calls the slot 0x18 hook of every linked object in the list at +0x8, passing a flags word built from the current input state. */
+void func_80066B7C(char *obj) {
     void **node;
     s32 flags;
-    void **obj;
+    void **owner;
     void (*fn)(void **, s32);
 
-    node = (void **)arg0;
+    node = (void **)obj;
     flags = (func_80062764(1) >> 0x10) | 0x20000;
     node = *(void ***)((char *)node + 8);
     if (node != NULL) {
         do {
-            obj = *(void ***)((char *)node + 4);
-            fn = *(void (**)(void **, s32))((char *)*obj + 0x18);
+            owner = *(void ***)((char *)node + 4);
+            fn = *(void (**)(void **, s32))((char *)*owner + 0x18);
             node = *(void ***)node;
-            fn(obj, flags);
+            fn(owner, flags);
         } while (node != NULL);
     }
 }

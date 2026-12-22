@@ -21,13 +21,13 @@ extern f32 m2c_fbits;
 s32 drawMenuElementFrame();
 extern char D_8007D688[];
 
-void func_8001C0A8(void *arg0, s32 arg1) {
-    s32 var_a1;
+/* Draws the frame for a menu element's kind, mapping kind 3 to kind 1 and using the 12-byte frame table entry for that kind. */ void func_8001C0A8(void *element, s32 kind) {
+    s32 frameKind;
 
-    var_a1 = arg1;
-    if (var_a1 == 3) {
-        var_a1 = 1;
+    frameKind = kind;
+    if (frameKind == 3) {
+        frameKind = 1;
     }
-    drawMenuElementFrame(M2C_FIELD(arg0, s32 *, 0x40), (var_a1 * 0xC) + D_8007D688, -1);
+    drawMenuElementFrame(M2C_FIELD(element, s32 *, 0x40), (frameKind * 0xC) + D_8007D688, -1);
 }
 

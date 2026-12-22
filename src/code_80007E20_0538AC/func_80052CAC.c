@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK releaseObject(s32);                         /* extern */
-M2C_UNK unlinkTwoNextNodes(void *);                      /* extern */
+M2C_UNK clearBallLinksAndFree(void *);                      /* extern */
 
-void func_80052CAC(void *arg0) {
-    releaseObject(M2C_FIELD(arg0, s32 *, 0x2C));
-    unlinkTwoNextNodes(arg0);
+/* Releases the ball's attached object at offset 0x2C, then clears its links and frees it. */ void func_80052CAC(void *ball) {
+    releaseObject(M2C_FIELD(ball, s32 *, 0x2C));
+    clearBallLinksAndFree(ball);
 }
 

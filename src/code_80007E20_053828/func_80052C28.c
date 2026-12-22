@@ -15,25 +15,25 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setSpriteAnimFrame(void *, M2C_UNK, M2C_UNK *);  /* extern */
-M2C_UNK func_800055C0();                            /* extern */
+M2C_UNK initObjectHeader();                            /* extern */
 void *createSpriteChild(s32);                           /* extern */
 M2C_UNK linkObjects(void *, void *);              /* extern */
 extern M2C_UNK D_800ADF30;
 extern M2C_UNK D_800ADF38;
 
-void func_80052C28(void *arg0, void *arg1) {
-    s32 temp_a0;
-    void *temp_v0;
+/* Initializes an object with its own sprite child at a fixed offset, sets the child's animation frame, and links the object to that child. */ /* Initializes an object with its own sprite child at a fixed offset, sets its animation frame, and links it to the object's parent. */ void func_80052C28(void *obj, void *parent) {
+    s32 spriteType;
+    void *child;
 
-    func_800055C0();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_800ADF38;
-    temp_a0 = M2C_FIELD(arg1, s32 *, 0x848);
-    M2C_FIELD(arg0, s32 *, 0x28) = temp_a0;
-    temp_v0 = createSpriteChild(temp_a0);
-    M2C_FIELD(arg0, void **, 0x2C) = temp_v0;
-    M2C_FIELD(temp_v0, s16 *, 0x28) = -0xA0;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s16 *, 0x2A) = -0x80;
-    setSpriteAnimFrame(M2C_FIELD(arg0, void **, 0x2C), 2, &D_800ADF30);
-    linkObjects(arg0, M2C_FIELD(arg0, void **, 0x2C));
+    initObjectHeader();
+    M2C_FIELD(obj, M2C_UNK **, 0) = &D_800ADF38;
+    spriteType = M2C_FIELD(parent, s32 *, 0x848);
+    M2C_FIELD(obj, s32 *, 0x28) = spriteType;
+    child = createSpriteChild(spriteType);
+    M2C_FIELD(obj, void **, 0x2C) = child;
+    M2C_FIELD(child, s16 *, 0x28) = -0xA0;
+    M2C_FIELD(M2C_FIELD(obj, void **, 0x2C), s16 *, 0x2A) = -0x80;
+    setSpriteAnimFrame(M2C_FIELD(obj, void **, 0x2C), 2, &D_800ADF30);
+    linkObjects(obj, M2C_FIELD(obj, void **, 0x2C));
 }
 

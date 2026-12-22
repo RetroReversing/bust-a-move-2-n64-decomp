@@ -18,19 +18,19 @@ typedef struct {
 } O;
 extern void *stringBlockOffsets[];
 extern s16 stringBlockSizes[];
-extern s16 D_800AF1C6;
+extern s16 pakRepairStatus;
 extern s16 pakFormatPending;
 extern s32 saveSlots[];
 extern s32 D_800EE0F4[];
 void setMenuElementFrame(void *, s32);
-void func_80062A00(s32);
+void repairPakSlot(s32);
 void renderStringBlock(void *, void *, s32);
 s32 initSaveSlotPak(s32, s32);
-s16 func_8006806C(s32);
+s16 sendIndexedEntry(s32);
 
 #define TRIG(m) (!(o->x34[p] & (m)) && (pad & (m)))
 
-void func_80050B60(O *o, s32 pad) {
+/* Per-frame update for the controller pak menu: moves the cursor, runs the pak save, repair and format steps, and advances the menu state from the pad input. */ void func_80050B60(O *o, s32 pad) {
     s32 p = (pad >> 16) - 1;
     s32 i;
     s32 r;
@@ -56,7 +56,7 @@ void func_80050B60(O *o, s32 pad) {
                 setMenuElementFrame(o->x18, 3);
                 o->x28 = 2;
                 o->x40 = 1;
-                D_800AF1C6 = 0;
+                pakRepairStatus = 0;
             }
             break;
         case 16:
@@ -84,7 +84,7 @@ void func_80050B60(O *o, s32 pad) {
                 o->x28 = 2;
                 o->x40 = 1;
                 if (o->x42 == 1) {
-                    func_80062A00(p);
+                    repairPakSlot(p);
                 }
                 if (o->x42 == 2) {
                     o->x40 = 0;
@@ -185,7 +185,7 @@ void func_80050B60(O *o, s32 pad) {
         case 99:
         case 100:
             if (o->x4 > 0x30) {
-                if ((o->x40 = func_8006806C(D_800EE0F4[o->x3E])) != 0) {
+                if ((o->x40 = sendIndexedEntry(D_800EE0F4[o->x3E])) != 0) {
                     o->x28 = 2;
                     o->x4 = 0;
                     o->x3E = -1;

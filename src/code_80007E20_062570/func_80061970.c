@@ -17,15 +17,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800EDCDC;
-extern M2C_UNK D_800EE118;
+extern M2C_UNK audioMesgBuffer;
+extern M2C_UNK audioMesgQueue;
 extern M2C_UNK heapSize;
-extern M2C_UNK D_800F6B50;
+extern M2C_UNK audioThread;
 extern M2C_UNK audioThreadMain;
 
-void func_80061970(void) {
-    osCreateMesgQueue(&D_800EE118, &D_800EDCDC, 1);
-    osCreateThread(&D_800F6B50, 0, &audioThreadMain, 0, &heapSize, 0xB);
-    osStartThread(&D_800F6B50);
+/* Creates the audio message queue and starts the audio thread (priority 0xB) running audioThreadMain. */ void func_80061970(void) {
+    osCreateMesgQueue(&audioMesgQueue, &audioMesgBuffer, 1);
+    osCreateThread(&audioThread, 0, &audioThreadMain, 0, &heapSize, 0xB);
+    osStartThread(&audioThread);
 }
 

@@ -6,10 +6,10 @@ void freeGameBlock(void *);
 void freeSpriteObject(void *);
 void releaseObject(void *);
 void destroyObjectWithBlocks(void *);
-void func_80066798(void *);
-void func_800344CC(void *);
-void func_8006750C(void *);
-void func_80005DF8(void *);
+void freeObjectBlock(void *);
+void destroyObjectNoChildren(void *);
+void freeObjectChildList(void *);
+void destroyObjectLinks(void *);
 /* Alt of freeScreenState: frees the same child objects and lists in the same order. */
 void freeScreenStateAlt(ScreenState *state) {
     s32 i;
@@ -19,8 +19,8 @@ void freeScreenStateAlt(ScreenState *state) {
     state->unk28->vt->unk4(state->unk28);
     freeGameBlock(state->uDC);
     freeGameBlock(state->uE0);
-    func_800344CC(state->uE8);
-    func_8006750C(state->uE4);
+    destroyObjectNoChildren(state->uE8);
+    freeObjectChildList(state->uE4);
     for (i = 0; i < 4; i++) {
         freeGameBlock(state->unk7C[i]);
     }
@@ -59,6 +59,6 @@ void freeScreenStateAlt(ScreenState *state) {
     freeGameBlock(state->u108);
     freeGameBlock(state->u10C);
     freeGameBlock(state->u110);
-    func_80066798(state->u40);
-    func_80005DF8(state);
+    freeObjectBlock(state->u40);
+    destroyObjectLinks(state);
 }

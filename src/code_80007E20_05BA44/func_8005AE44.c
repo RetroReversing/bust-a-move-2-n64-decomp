@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK loadStreamedBlock(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_80065A74();                            /* extern */
+M2C_UNK stopMusicAndMuteSfx();                            /* extern */
 extern s32 D_800F62D0;
 
-void func_8005AE44(s32 arg0, M2C_UNK arg1) {
-    func_80065A74();
-    loadStreamedBlock(D_800F62D0, arg1, arg0 << 0xB);
+/* Stops music and mutes sound effects, then loads the streamed block for the given bank into dst. */ void func_8005AE44(s32 bank, M2C_UNK dst) {
+    stopMusicAndMuteSfx();
+    loadStreamedBlock(D_800F62D0, dst, bank << 0xB);
 }
 

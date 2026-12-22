@@ -5,15 +5,15 @@ extern s32 D_8007E5A8[];
 extern s16 D_8007E600[];
 extern s32 *D_8007E5D8[];
 
-void func_80035A44(void *arg0, s32 arg1) {
-    s32 index;
+/* Stores the actor's state and switches it to that state's animation. State 10 uses the fixed first animation. */ void func_80035A44(void *actor, s32 state) {
+    s32 frameSet;
 
-    if (arg1 == 10) {
-        setSpriteAnimFrame(arg0, 0, D_8007E5A8);
+    if (state == 10) {
+        setSpriteAnimFrame(actor, 0, D_8007E5A8);
     } else {
-        index = D_8007E600[arg1];
-        setSpriteAnimFrame(arg0, index, D_8007E5D8[index]);
+        frameSet = D_8007E600[state];
+        setSpriteAnimFrame(actor, frameSet, D_8007E5D8[frameSet]);
     }
-    *(s16 *) ((u8 *) arg0 + 0x46) = arg1;
+    *(s16 *) ((u8 *) actor + 0x46) = state;
 }
 

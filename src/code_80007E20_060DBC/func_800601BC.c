@@ -43,11 +43,11 @@ typedef struct {
 extern Gfx *gfxCursor;
 extern s16 spriteDrawEnabled;
 extern s16 D_800AF1AE;
-extern u8 D_800AF1AB;
-extern u8 D_800AF1B8;
+extern u8 tintDirty;
+extern u8 renderStateActive;
 extern s16 sTintActive;
-extern s32 D_800F6AE4;
-extern s32 D_800F6AE8;
+extern s32 viewOffsetX;
+extern s32 viewOffsetY;
 
 s32 spriteSheetAddr(s32 arg0, s32 arg1);
 void setSpriteTint(s32 r, s32 g, s32 b);
@@ -82,13 +82,13 @@ void drawBackdropImage(Layer *arg0);
                   0, 16)));                                                                           \
     WORDS(pkt, 0xB3000000, (SHIFTL((dsdx), 16, 16) | SHIFTL((dtdy), 0, 16)))
 
-void func_800601BC(Layer *arg0, s32 arg1) {
+/* Draws one sprite layer (a tile map of 8x8 or larger cells) as N64 RDP texture rectangles, adding a palette/texture state change only when the next cell needs a different one. */ void func_800601BC(Layer *arg0, s32 arg1) {
     Map *m;
     Entry *table;
     u16 *cells;
-    Entry *e;
+    Entry *entry;
     s32 row;
-    s32 clip;
+    s32 clipToScreen;
     s32 x0;
     s32 lastTex;
     s32 lastIdx;
@@ -110,7 +110,7 @@ void func_800601BC(Layer *arg0, s32 arg1) {
     s32 ds;
     s32 dt;
 
-    clip = 0;
+    clipToScreen = 0;
     lastTlut = -1;
     lastIdx = -1;
     lastTex = -1;
@@ -127,18 +127,18 @@ void func_800601BC(Layer *arg0, s32 arg1) {
     }
     cells = m->cells;
     if (arg0->xC == 0 && arg0->xE == 0) {
-        clip = 1;
+        clipToScreen = 1;
     }
     setSpriteTint(arg0->r, arg0->g, arg0->b);
     if (arg1 != 0 && (arg0->flags & 0x8000000)) {
-        x0 = arg0->x4 - arg0->xC + D_800F6AE4;
-        y = arg0->x6 - arg0->xE + D_800F6AE8;
+        x0 = arg0->x4 - arg0->xC + viewOffsetX;
+        y = arg0->x6 - arg0->xE + viewOffsetY;
     } else if (arg1 == 0 && arg0->x8 == 320 && arg0->map->cols != 20) {
         x0 = arg0->x4 - arg0->xC;
         y = arg0->x6 - arg0->xE;
     } else {
-        x0 = arg0->x4 - arg0->xC + D_800F6AE4 - arg0->x18;
-        y = arg0->x6 - arg0->xE + D_800F6AE8 - arg0->x1A;
+        x0 = arg0->x4 - arg0->xC + viewOffsetX - arg0->x18;
+        y = arg0->x6 - arg0->xE + viewOffsetY - arg0->x1A;
     }
     if (spriteDrawEnabled != 0) {
         m->cols = 0;
@@ -146,7 +146,7 @@ void func_800601BC(Layer *arg0, s32 arg1) {
         return;
     }
     for (row = 0; row < m->rows; row++, y += m->h) {
-        if (clip) {
+        if (clipToScreen) {
             if (y > 240) {
                 continue;
             }
@@ -156,7 +156,7 @@ void func_800601BC(Layer *arg0, s32 arg1) {
             }
         }
         if (arg0->flags & 0x40000000) {
-            D_800AF1B8 = 1;
+            renderStateActive = 1;
             WORDS(gfxCursor++, 0xE7000000, 0);
             WORDS(gfxCursor++, 0xB900031D, 0x504240);
             WORDS(gfxCursor++, 0xFB000000, 0x80);
@@ -170,13 +170,13 @@ void func_800601BC(Layer *arg0, s32 arg1) {
             }
             if (idx != lastIdx) {
                 lastIdx = idx;
-                e = (Entry *)(idx * 8 + (s32)table);
-                s = e->s;
-                t = e->t;
-                tlut = spriteSheetAddr((e->tlut & 0x3F) << 4, e->tlut >> 6);
-                tex = spriteSheetAddr((e->tex & 0xF) << 6, (e->tex & 0x10) << 4);
-                flipX = e->flags & 2;
-                flipY = e->flags & 1;
+                entry = (Entry *)(idx * 8 + (s32)table);
+                s = entry->s;
+                t = entry->t;
+                tlut = spriteSheetAddr((entry->tlut & 0x3F) << 4, entry->tlut >> 6);
+                tex = spriteSheetAddr((entry->tex & 0xF) << 6, (entry->tex & 0x10) << 4);
+                flipX = entry->flags & 2;
+                flipY = entry->flags & 1;
                 if (lastTlut != tlut) {
                     if (arg0->flags & 0x1000000) {
                         WORDS(gfxCursor++, 0xFD100000, tlut);
@@ -240,7 +240,7 @@ void func_800601BC(Layer *arg0, s32 arg1) {
                 TEXRECT(gfxCursor++, x << 2, y << 2, (x + m->w) << 2, (y + m->h) << 2, 0, us << 5, ut << 5,
                         ds << 10, dt << 10);
             }
-            if (clip) {
+            if (clipToScreen) {
                 continue;
             }
             if (arg0->x8 >= 320 && x + arg0->x8 < 320) {
@@ -262,12 +262,12 @@ void func_800601BC(Layer *arg0, s32 arg1) {
         }
     }
     if (sTintActive != 0) {
-        D_800AF1AB = 0;
+        tintDirty = 0;
         WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);
         WORDS(gfxCursor++, 0xB900031D, 0x0F0A4000);
         WORDS(gfxCursor++, 0xE7000000, 0);
     }
-    if (D_800AF1B8 != 0) {
+    if (renderStateActive != 0) {
         WORDS(gfxCursor++, 0xE7000000, 0);
         WORDS(gfxCursor++, 0xB900031D, 0x0F0A4000);
         WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);

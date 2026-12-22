@@ -20,6 +20,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK initControllerPak(s16);                         /* extern */
 
-void initSaveSlotPak(void *arg0) {
-    initControllerPak(M2C_FIELD(arg0, s16 *, 0x10));
+/* Initializes the controller pak for a save slot; the controller number is at offset 0x10 of the slot. */ void initSaveSlotPak(void *slot) {
+    initControllerPak(M2C_FIELD(slot, s16 *, 0x10));
 }

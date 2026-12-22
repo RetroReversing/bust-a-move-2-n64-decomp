@@ -27,15 +27,16 @@ extern u8 gRspUcodeData[];
 extern u8 gOutputBuf[];
 extern u8 gDispListBuf[];
 
+/* Points the RSP task at the boot and main microcode, the ucode data, the output buffer (64-byte aligned) and the display list. */
 void func_80062F70(void) {
-    Task *t = gSpTask;
+    Task *task = gSpTask;
 
-    t->ucode_boot = (u64 *)gRspBootUcode;
-    t->ucode_boot_size = D_80056bc0 - gRspBootUcode;
-    t->ucode = (u64 *)gRspUcode;
-    t->ucode_data = (u64 *)gRspUcodeData;
-    t->output_buff = (u64 *)((u32)gOutputBuf & ~0x3F);
-    t->output_buff_size = (u64 *)(gOutputBuf + 0xFC0);
-    t->data_ptr = (u64 *)gDispListBuf;
+    task->ucode_boot = (u64 *)gRspBootUcode;
+    task->ucode_boot_size = D_80056bc0 - gRspBootUcode;
+    task->ucode = (u64 *)gRspUcode;
+    task->ucode_data = (u64 *)gRspUcodeData;
+    task->output_buff = (u64 *)((u32)gOutputBuf & ~0x3F);
+    task->output_buff_size = (u64 *)(gOutputBuf + 0xFC0);
+    task->data_ptr = (u64 *)gDispListBuf;
 }
 

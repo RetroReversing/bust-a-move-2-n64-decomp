@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void handleSweptBall(void *arg0, void *arg1) {
-    void *temp_v1;
+/* Clears one 8-byte board cell at grid position pos for a ball swept through the grid; same body as clearBoardCell. */ void handleSweptBall(void *board, void *pos) {
+    void *cell;
 
-    *(s32 *)((M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0))) = 0;
-    temp_v1 = (M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0));
-    M2C_FIELD(temp_v1, s16 *, 6) = 0;
-    M2C_FIELD(temp_v1, s16 *, 4) = 0;
+    *(s32 *)((M2C_FIELD(pos, s16 *, 0x66) * M2C_FIELD(board, u8 *, 0xF4) * 8) + ((M2C_FIELD(pos, s16 *, 0x64) * 8) + M2C_FIELD(board, s32 *, 0xC0))) = 0;
+    cell = (M2C_FIELD(pos, s16 *, 0x66) * M2C_FIELD(board, u8 *, 0xF4) * 8) + ((M2C_FIELD(pos, s16 *, 0x64) * 8) + M2C_FIELD(board, s32 *, 0xC0));
+    M2C_FIELD(cell, s16 *, 6) = 0;
+    M2C_FIELD(cell, s16 *, 4) = 0;
 }
 

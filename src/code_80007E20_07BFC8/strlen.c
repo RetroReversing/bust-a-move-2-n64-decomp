@@ -7,13 +7,13 @@
 /* identical to str_len in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strlen in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Returns length of a null‑terminated string */
-s32 strlen(u8 *str) {
-    u8 *p = str;
+/* Returns the length of a null-terminated string, scanning from the first byte to the terminator. */ s32 strlen(u8 *str) {
+    u8 *end = str;
     if (*str != 0) {
         do {
-            p += 1;
-        } while (*p != 0);
+            end += 1;
+        } while (*end != 0);
     }
-    return p - str;
+    return end - str;
 }
 

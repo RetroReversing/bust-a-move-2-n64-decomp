@@ -3,11 +3,11 @@
 s32 allocGameMemory(s32);
 void spawnDriftingSprite(s32, s32);
 
-s32 func_8004D200(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x50-byte object and spawns it as a drifting sprite; returns it. */ s32 func_8004D200(s32 spriteSet) {
+    s32 sprite;
 
-    temp_v0 = allocGameMemory(0x50);
-    spawnDriftingSprite(temp_v0, arg0);
-    return temp_v0;
+    sprite = allocGameMemory(0x50);
+    spawnDriftingSprite(sprite, spriteSet);
+    return sprite;
 }
 

@@ -8,7 +8,7 @@
 /* identical to loadCartBlockToRam in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 void piWriteWord(s32 *arg0, s32 arg1);
 s32 piReadRomWord(s32);
-void func_80058E8C(s32);
+void spinDelay(s32);
 
 /* Copies a block from the cart into RAM: reads the source address and size from the mailbox, waits for the cart to be ready, copies it word by word, then clears the mailbox. */ /* Copies a block from the cart into RAM: reads the source address and size from the mailbox, waits for the cart to be ready, copies it word by word, then clears the mailbox. */ void loadCartBlockToRam(void) {
     u32 romAddr;
@@ -19,12 +19,12 @@ void func_80058E8C(s32);
     byteCount = piReadRomWord(0xB1FFFFF8) & 0x01FFFFFC;
     piWriteWord((s32 *)0xB1FFFFFC, 0);
     while (piReadRomWord(0xB0000010) == 0) {
-        func_80058E8C(0x1F4);
+        spinDelay(0x1F4);
     }
     for (wordIndex = 0; wordIndex < byteCount >> 2; wordIndex++) {
         piWriteWord((s32 *)((romAddr & 0xB07FFFFF) + wordIndex * 4), piReadRomWord(romAddr + wordIndex * 4));
     }
-    func_80058E8C(0x7D0);
+    spinDelay(0x7D0);
     piWriteWord((s32 *)0xB1FFFFF4, 0);
 }
 

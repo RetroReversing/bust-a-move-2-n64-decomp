@@ -35,11 +35,11 @@ extern u8 transitionLoadBuf[];
 extern s16 transitionDone;
 void setMenuElementFrame(void *, s32);
 void updateSaveMenu(void *, s32);
-void func_8006229C(s32);
-void func_8006227C(void);
-void func_80062258(void);
+void setTransitionBgShade(s32);
+void setTransitionBgOffscreen(void);
+void resetTransitionBg(void);
 void loadTransitionBackground(void);
-Col3D3 *func_80066880(void *, s32, s32, s32);
+Col3D3 *createSpriteObjectWithData(void *, s32, s32, s32);
 s32 updateSpriteStreamLoad(Col3D3 *, void *);
 Spr3D3 *createSpriteChild(s32);
 void setSpriteAnimFrame(Spr3D3 *, s32, s32);
@@ -92,7 +92,7 @@ void updateTransitionState(Obj3D3 *trans) {
     case 5:
         timer = trans->x4;
         level = (timer * 2 > 0x80) ? 0x80 : timer * 2;
-        func_8006229C(level);
+        setTransitionBgShade(level);
         if (timer >= 0x40) {
             trans->x4 = 0;
             trans->x28 = 6;
@@ -101,7 +101,7 @@ void updateTransitionState(Obj3D3 *trans) {
     case 14:
         timer = trans->x4;
         level = (timer * 2 > 0x80) ? 0x80 : timer * 2;
-        func_8006229C(level);
+        setTransitionBgShade(level);
         if (timer >= 0x40) {
             trans->x4 = 0;
             trans->x28 = 15;
@@ -127,11 +127,11 @@ void updateTransitionState(Obj3D3 *trans) {
         if (level < 0) {
             level = 0;
         }
-        func_8006229C(level);
+        setTransitionBgShade(level);
         if (timer >= 0x40) {
             trans->x4 = 0;
             trans->x28 = 14;
-            func_8006227C();
+            setTransitionBgOffscreen();
         }
         break;
     case 16:
@@ -140,7 +140,7 @@ void updateTransitionState(Obj3D3 *trans) {
         if (level < 0) {
             level = 0;
         }
-        func_8006229C(level);
+        setTransitionBgShade(level);
         if (timer >= 0x40) {
             trans->x4 = 0;
             trans->x28 = 2;
@@ -164,7 +164,7 @@ void updateTransitionState(Obj3D3 *trans) {
         timer = trans->x4;
         if (timer >= 0x100) {
             game = transitionGame;
-            trans->x2C = func_80066880(transitionLoadBuf, 0, 0, 1);
+            trans->x2C = createSpriteObjectWithData(transitionLoadBuf, 0, 0, 1);
             while (updateSpriteStreamLoad(trans->x2C, transitionLoadBuf) != 0) {
             }
             trans->x2C->r = 0;
@@ -197,7 +197,7 @@ void updateTransitionState(Obj3D3 *trans) {
         if (timer >= 0x40) {
             trans->x4 = 0;
             trans->x28 = 5;
-            func_80062258();
+            resetTransitionBg();
         }
         break;
     case 12:

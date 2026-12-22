@@ -10,7 +10,7 @@ s32 nextRandom(void);
 void advanceSpriteAnim(void *, Spr *);
 void setSpriteAnimFrame(void *, s32, void *);
 void setMenuElementFrame(s32, s32);
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern u8 D_8007ED28[];
 extern u8 D_8007ED30[];
 #define ABS(v) ((v) < 0 ? -(v) : (v))
@@ -23,7 +23,7 @@ static inline void GetPos(Obj *o, s16 *x, s16 *y) { *x = o->x; *y = o->y; }
     s32 t;
     s16 px, py;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         advanceSpriteAnim(obj, ctx);
         if (obj->unk44->unk34 != 0) advanceSpriteAnim(obj->unk44, ctx);
         if (obj->unk48->unk34 != 0) advanceSpriteAnim(obj->unk48, ctx);

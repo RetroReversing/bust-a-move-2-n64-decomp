@@ -4,9 +4,9 @@
 void *createTextObj(s16, s16, s16, void *, s32);
 void *createIndexedIconObj(s16, s16, s16, void *, s32);
 SpriteObj *createSpriteFromDesc(SpriteDesc *);
-void func_8003CF50(GameOverScreen *);
+void initSelfLinkedObject(GameOverScreen *);
 void enableSpriteDraw(void);
-void func_80065AF0(void);
+void clearSfxMuteRequest(void);
 extern s32 D_800ADEFC[];
 extern SpriteDesc D_800ADED0[];
 extern SpriteDesc D_8007FF40[];
@@ -16,10 +16,10 @@ extern u8 strNameEntry[], strGameOver[], emptyName[];
 void setupGameOverScreen(GameOverScreen *screen, s32 unused, s32 mode) {
     s32 i;
 
-    func_8003CF50(screen);
+    initSelfLinkedObject(screen);
     screen->unk0 = D_800ADEFC;
     enableSpriteDraw();
-    func_80065AF0();
+    clearSfxMuteRequest();
     for (i = 0; i < 2; i++) {
         screen->unk2C[i] = createSpriteFromDesc(&D_800ADED0[i]);
         screen->unk2C[i]->unk4 = 0;

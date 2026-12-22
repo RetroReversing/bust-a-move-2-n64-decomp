@@ -37,29 +37,29 @@ extern u8 D_800F2EA0[];
 extern u8 D_800F2EB8[];
 
 void *createTextObject(s32, s32, s32, void *);
-void func_8003CF50(Obj *, s32);
-void func_80052CE4(s32);
+void initSelfLinkedObject(Obj *, s32);
+void releaseHandleStub(s32);
 Thing *createSpriteFromDesc(void *);
-Layer *func_80066300(void *, s32, s32, s32);
+Layer *allocPositionedSprite(void *, s32, s32, s32);
 s32 updateSpriteStreamLoad(Layer *, void *);
-Layer *func_80066880(void *, s32, s32, s32);
+Layer *createSpriteObjectWithData(void *, s32, s32, s32);
 
 /* Sets up the title menu screen object: runs the base init, waits for the title sprites to stream in, builds the four-sprite row, and adds the three text lines. */
 void initTitleMenuScreen(Obj *obj, s32 initArg) {
     s32 i;
     Thing *t;
 
-    func_8003CF50(obj, initArg);
+    initSelfLinkedObject(obj, initArg);
     obj->vtbl = D_8007F698;
     D_800AF1B0 = 1;
-    obj->x2C = func_80066880(D_800F2EB8, 0, -0x2C, 1);
+    obj->x2C = createSpriteObjectWithData(D_800F2EB8, 0, -0x2C, 1);
     while (updateSpriteStreamLoad(obj->x2C, D_800F2EB8) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     for (i = 0; i < 4; i++) {
-        obj->x30[i] = func_80066300(D_800F2EA0, 0, D_8007F690[i], 2);
+        obj->x30[i] = allocPositionedSprite(D_800F2EA0, 0, D_8007F690[i], 2);
         while (updateSpriteStreamLoad(obj->x30[i], D_800F2EA0) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
         obj->x30[i]->x24 = 0x1000;
         obj->x30[i]->x26 = 0xFF0;

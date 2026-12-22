@@ -22,11 +22,11 @@ extern f32 m2c_fbits;
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 M2C_UNK initSpriteCluster(s32);                         /* extern */
 
-s32 func_80041690(void) {
-    s32 temp_v0;
+/* Allocates a 0x68-byte sprite cluster, initialises it and returns it. */ s32 func_80041690(void) {
+    s32 cluster;
 
-    temp_v0 = allocGameMemory(0x68);
-    initSpriteCluster(temp_v0);
-    return temp_v0;
+    cluster = allocGameMemory(0x68);
+    initSpriteCluster(cluster);
+    return cluster;
 }
 

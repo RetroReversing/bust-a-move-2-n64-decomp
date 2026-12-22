@@ -27,7 +27,7 @@ typedef struct {
     u8 xF4;
 } P;
 typedef struct { u8 p0[0x30]; Ch *x30; } Q;
-extern s16 D_8007BAA4;
+extern s16 frameTimerPaused;
 
 /* Checks the bottom and danger rows for balls: a ball in the bottom row ends the round, a ball in row 8 turns on the warning state, otherwise the warning is cleared. */ void checkBoardDanger(P *board, Q *ctx) {
     s32 i;
@@ -60,7 +60,7 @@ extern s16 D_8007BAA4;
         }
     }
     board->x20->x48 &= 0xFFFE;
-    if (D_8007BAA4 == 0 && (board->x32 != 0 || (ctx->x30->x48 & 1))) {
+    if (frameTimerPaused == 0 && (board->x32 != 0 || (ctx->x30->x48 & 1))) {
         if (board->xEE == 0 && !(board->x20->x48 & 0x54)) {
             board->x20->x48 |= 0x40;
             board->x20->x48 &= 0xFEFF;

@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSpriteGridObject(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8004DAF0(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x94-byte sprite grid object under parent and initializes it. */ s32 func_8004DAF0(s32 parent) {
+    s32 grid;
 
-    temp_v0 = allocGameMemory(0x94);
-    initSpriteGridObject(temp_v0, arg0);
-    return temp_v0;
+    grid = allocGameMemory(0x94);
+    initSpriteGridObject(grid, parent);
+    return grid;
 }
 

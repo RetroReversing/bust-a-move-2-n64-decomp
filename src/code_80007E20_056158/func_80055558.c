@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,11 +13,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800055C0();                            /* extern */
+void initObjectHeader(void *obj, s32 kind);                /* extern */
 extern M2C_UNK D_800AE2A0;
 
-void func_80055558(M2C_UNK **arg0) {
-    func_800055C0();
-    *arg0 = &D_800AE2A0;
+/* Sets up a freshly allocated object's header and points its first word at the vtable. */
+void func_80055558(M2C_UNK **obj, s32 kind) {
+    initObjectHeader(obj, kind);
+    *obj = &D_800AE2A0;
 }
-

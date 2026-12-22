@@ -5,15 +5,15 @@ extern s32 D_8007EEB8[];
 extern s16 D_8007EF0C[];
 extern s32 *D_8007EEE0[];
 
-void setActorAnimIndexAlt(void *arg0, s32 arg1) {
-    s32 index;
+/* Alternate of setSpriteAnimForState: picks the animation for a sprite state and stores the state at +0x46. */ void setActorAnimIndexAlt(void *sprite, s32 state) {
+    s32 animIndex;
 
-    if (arg1 == 10) {
-        setSpriteAnimFrame(arg0, 0, D_8007EEB8);
+    if (state == 10) {
+        setSpriteAnimFrame(sprite, 0, D_8007EEB8);
     } else {
-        index = D_8007EF0C[arg1];
-        setSpriteAnimFrame(arg0, index, D_8007EEE0[index]);
+        animIndex = D_8007EF0C[state];
+        setSpriteAnimFrame(sprite, animIndex, D_8007EEE0[animIndex]);
     }
-    *(s16 *) ((u8 *) arg0 + 0x46) = arg1;
+    *(s16 *) ((u8 *) sprite + 0x46) = state;
 }
 

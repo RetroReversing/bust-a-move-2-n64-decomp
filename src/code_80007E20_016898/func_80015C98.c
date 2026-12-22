@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80015C98(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x40) = 1;
-    M2C_FIELD(arg0, s16 *, 0x48) = 0x20;
-    M2C_FIELD(arg0, s16 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x50) = 0;
-    M2C_FIELD(arg0, s16 *, 0x4A) = 0;
+/* Resets the per-object state fields (flag at 0x40, value 0x20 at 0x48, and zeroed counters at 0x4A, 0x50 and 0x6C) for a freshly pooled object. */ void func_80015C98(void *obj) {
+    M2C_FIELD(obj, s16 *, 0x40) = 1;
+    M2C_FIELD(obj, s16 *, 0x48) = 0x20;
+    M2C_FIELD(obj, s16 *, 0x6C) = 0;
+    M2C_FIELD(obj, s16 *, 0x50) = 0;
+    M2C_FIELD(obj, s16 *, 0x4A) = 0;
 }
 

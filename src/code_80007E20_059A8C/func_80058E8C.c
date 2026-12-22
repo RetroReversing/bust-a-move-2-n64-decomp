@@ -6,14 +6,14 @@
 /* identical to func_8000870C in ROAD RASH 64 (matched), with its names changed by decompdecomp */
 /* identical to func_8000695C in NUCLEARSTRIKE64 (matched), with its names changed by decompdecomp */
 /* identical to func_8003045C in NHL_BREAKAWAY_98 (matched), with its names changed by decompdecomp */
-/* identical to func_80058E8C in Milos_Astro_Lanes (matched), with its names changed by decompdecomp */
+/* identical to spinDelay in Milos_Astro_Lanes (matched), with its names changed by decompdecomp */
 /* identical to func_8001029C in Wetrix (matched), with its names changed by decompdecomp */
 /* identical to func_800751AC in extremeg (matched), with its names changed by decompdecomp */
 /* identical to func_80043AFC_program_80000400 in Madden NFL 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_80013AEC in W.G. 3DHOCKEY98 (matched), with its names changed by decompdecomp */
 /* identical to func_80074F7C in Extreme G 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006F2EC in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_80058E8C in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in spinDelay in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,12 +28,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern volatile s32 D_800B1730;
+extern volatile s32 spinDelayCounter;
 
-/* Busy-waits by counting D_800B1730 up to count, used to pause between PI mailbox polls. */ void func_80058E8C(s32 count) {
-    D_800B1730 = 0;
-    while (D_800B1730 < count) {
-        ++D_800B1730;
+/* Busy-waits by counting spinDelayCounter up to count, used to pause between PI mailbox polls. */ /* Busy-waits by counting spinDelayCounter up to count, used to pause between PI mailbox polls. */ void func_80058E8C(s32 count) {
+    spinDelayCounter = 0;
+    while (spinDelayCounter < count) {
+        ++spinDelayCounter;
     }
 }
 

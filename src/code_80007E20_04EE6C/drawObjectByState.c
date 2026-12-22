@@ -43,7 +43,7 @@ typedef struct {
 
 extern EntList D_80080F48[];
 
-void func_80003D94(void *, Ctx *);
+void drawSpriteRecords(void *, Ctx *);
 void setObjectText(Spr *, s32);
 void drawSpriteString(Spr *, s32, s32);
 void drawSpriteObject(Spr *, s32, s32);
@@ -67,13 +67,13 @@ void queueAnimatedSprite(Spr *, s32, s32);
             drawSpriteString(obj->x48, v, idx);
         }
         for (i = 0; i < obj->x58; i++) {
-            func_80003D94(obj->x38[i], ctx);
+            drawSpriteRecords(obj->x38[i], ctx);
         }
         break;
     case 3:
     case 4:
         if (obj->x5A == 2) {
-            func_80003D94(obj->x38[0], ctx);
+            drawSpriteRecords(obj->x38[0], ctx);
         }
         queueAnimatedSprite(obj->x30, v, idx);
         queueAnimatedSprite(obj->x34, v, idx);

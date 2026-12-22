@@ -19,13 +19,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80072340();
+typedef struct AlSave {
+    u8 pad0[0x14];
+    s32 unk14;
+    s32 unk18;
+} AlSave;
+
+s32 initAudioObject();
 extern s32 alSaveParam;
 extern s32 alSavePull;
 
-void alSaveNew(void *arg0) {
-    func_80072340(arg0, &alSavePull, &alSaveParam, 3);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
+/* Initializes a new audio save object with the default pull and param tables. */
+void alSaveNew(AlSave *save) {
+    initAudioObject(save, &alSavePull, &alSaveParam, 3);
+    save->unk14 = 0;
+    save->unk18 = 1;
 }
 

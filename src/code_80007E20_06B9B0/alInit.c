@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alSynNew();                            /* extern */
-extern s32 D_800B0440;
+extern s32 sAlInitParam;
 
-void alInit(s32 arg0) {
-    if (D_800B0440 == 0) {
-        D_800B0440 = arg0;
+/* Initialises the audio synth on the first call, saving its config; later calls do nothing. */ void alInit(s32 synthConfig) {
+    if (sAlInitParam == 0) {
+        sAlInitParam = synthConfig;
         alSynNew();
     }
 }

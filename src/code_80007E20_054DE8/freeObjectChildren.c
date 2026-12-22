@@ -32,9 +32,9 @@ M2C_UNK freeSpriteObject(s32);
 M2C_UNK releaseObject(s32);
 M2C_UNK destroyLinkedObject(void *);
 M2C_UNK freeGameBlock(s32);
-M2C_UNK func_80065E00(s32);
-M2C_UNK func_80066798(s32);
-M2C_UNK func_8006750C(s32);
+M2C_UNK freeGameBlockWithPayload(s32);
+M2C_UNK freeObjectBlock(s32);
+M2C_UNK freeObjectChildList(s32);
 
 /* Frees everything an object owns: its sprite, two game blocks, the 8 object slots, its board and linked objects, then the object itself. */
 void freeObjectChildren(ObjChildren *obj) {
@@ -43,14 +43,14 @@ void freeObjectChildren(ObjChildren *obj) {
     freeSpriteObject(obj->unk68);
     freeGameBlock(obj->unk64);
     freeGameBlock(obj->unk60);
-    func_80066798(obj->unk5C);
+    freeObjectBlock(obj->unk5C);
     for (i = 0; i < 8; i++) {
         releaseObject(obj->objects[i]);
     }
-    func_8006750C(obj->unk38);
+    freeObjectChildList(obj->unk38);
     destroyObjectTree(obj->unk34);
     freeBoard(obj->board);
-    func_80065E00(obj->unk30);
+    freeGameBlockWithPayload(obj->unk30);
     destroyLinkedObject(obj);
 }
 

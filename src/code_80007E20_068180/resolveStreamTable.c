@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 
 s32 *allocGameMemory();
 s32 cdStreamTick();
-s32 func_80067630();
+s32 createRecordIndex();
 
 /* Resolves the table of stream entries: when the stream is idle, allocates an array of pointers and fills it with each entry's address, computed from the table base and the entry's offset. */
 s32 resolveStreamTable(void *stream) {
@@ -40,7 +40,7 @@ s32 resolveStreamTable(void *stream) {
                 offset = M2C_FIELD(entry, s32 *, 8);
                 entry += 4;
                 idx += 1;
-                *(s32 *)cursor = func_80067630(table + offset);
+                *(s32 *)cursor = createRecordIndex(table + offset);
                 cursor += 4;
             } while (idx < M2C_FIELD(table, s32 *, 4));
         }

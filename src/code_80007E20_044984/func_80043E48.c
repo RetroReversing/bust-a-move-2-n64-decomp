@@ -1,18 +1,18 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-extern s16 D_8007BA9A;
-extern s16 D_8007FC40;
+extern s16 ballUpdatesPaused;
+extern s16 ballRestAnimFrame;
 void setSpriteAnimFrame(u8 *, s16, s32);
-void func_800347B0(void *, s32);
+void updateBallObject(void *, s32);
 
-void func_80043E48(u8 *arg0, s32 arg1) {
-    if (D_8007BA9A == 0) {
-        if (*(s32 *)(arg0 + 0x68) & 0x100) {
-            if (*(s16 *)(arg0 + 0x34) == 0) {
-                setSpriteAnimFrame(arg0, D_8007FC40, 0);
+/* Runs the per-frame ball update unless updates are suspended; sets the rest animation frame first when the ball is flagged and at rest. */ void func_80043E48(u8 *ball, s32 step) {
+    if (ballUpdatesPaused == 0) {
+        if (*(s32 *)(ball + 0x68) & 0x100) {
+            if (*(s16 *)(ball + 0x34) == 0) {
+                setSpriteAnimFrame(ball, ballRestAnimFrame, 0);
             }
         }
-        func_800347B0(arg0, arg1);
+        updateBallObject(ball, step);
     }
 }
 

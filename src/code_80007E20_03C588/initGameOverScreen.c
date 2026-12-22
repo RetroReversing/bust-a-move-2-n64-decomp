@@ -1,13 +1,13 @@
 #include "decompdecomp_sync_9c3602adcc579bfc82cb.h"
 #line 1 "func.c"
-void func_8003CF50(ScreenObj *, s32);
+void initSelfLinkedObject(ScreenObj *, s32);
 void enableSpriteDraw(void);
-void func_80065AF0(void);
+void clearSfxMuteRequest(void);
 SpriteInfo *createSpriteFromDesc(SpriteDesc *);
 void *createTextObj(s16, s16, s16, void *, s32);
 void *createNumberObj(s16, s16, s16, void *, s32);
 void *createPositionedSprite(s16, s16, s16, void *, s32);
-void *func_80067490(void *);
+void *allocSpriteStreamObject(void *);
 s32 resolveStreamTable(void *, void *);
 SpriteObj *createSpriteChild(void *);
 void setSpriteAnimFrame(SpriteObj *, s32, s32);
@@ -20,10 +20,10 @@ extern s32 D_800F3260[];
 void initGameOverScreen(ScreenObj *screen, s32 initParam, s32 roundIndex, s32 savedValue) {
     s32 i;
 
-    func_8003CF50(screen, initParam);
+    initSelfLinkedObject(screen, initParam);
     screen->unk0 = D_8007F15C;
     enableSpriteDraw();
-    func_80065AF0();
+    clearSfxMuteRequest();
     for (i = 0; i < 2; i++) {
         screen->x30[i] = createSpriteFromDesc(&D_800ADED0[i]);
         screen->x30[i]->unk4 = 0;
@@ -38,7 +38,7 @@ void initGameOverScreen(ScreenObj *screen, s32 initParam, s32 roundIndex, s32 sa
     screen->x6C = createTextObj(0, 0, 0, D_80000E48, 2);
     screen->x70 = createPositionedSprite(0, 0, 0, 0, 4);
     screen->x74 = createTextObj(0, 0x10, 0, D_80000E70, 4);
-    screen->x78 = func_80067490(D_800F3260);
+    screen->x78 = allocSpriteStreamObject(D_800F3260);
     while (resolveStreamTable(screen->x78, D_800F3260) != 0) {
     }
     screen->x7C = createSpriteChild(screen->x78);

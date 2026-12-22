@@ -42,9 +42,9 @@ extern u8 D_80002ED8[];
 extern void *D_800AE104[];
 extern Range D_800AE174[];
 
-void func_80003D94(Child *, Ctx *);
+void drawSpriteRecords(Child *, Ctx *);
 void drawPlayField(void *, Ctx *);
-void func_80016594(void *, Ctx *);
+void drawSceneLayers(void *, Ctx *);
 void wrapAnimCounters(Spr *, s32, s32);
 void drawSpriteObject(Spr *, s32, s32);
 void setObjectText(Spr *, void *);
@@ -65,11 +65,11 @@ void drawTitleMenu(Obj *menu, Ctx *ctx) {
     index = ctx->idx;
     for (i = 0; i < 8; i++) {
         if (menu->x3C[i]->x34 != 0) {
-            func_80003D94(menu->x3C[i], ctx);
+            drawSpriteRecords(menu->x3C[i], ctx);
         }
     }
     drawPlayField(menu->x2C, ctx);
-    func_80016594(menu->x34, ctx);
+    drawSceneLayers(menu->x34, ctx);
     wrapAnimCounters(menu->x5C, value, index);
     drawSpriteObject(menu->x60, value, index);
     drawSpriteObject(menu->x64, value, index);

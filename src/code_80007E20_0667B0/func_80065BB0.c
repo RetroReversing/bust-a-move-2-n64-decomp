@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80065BB0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+/* Zeroes the three link pointers (+0x04, +0x08, +0x10) of an object so it starts unlinked. */ void func_80065BB0(void *obj) {
+    M2C_FIELD(obj, s32 *, 4) = 0;
+    M2C_FIELD(obj, s32 *, 0x10) = 0;
+    M2C_FIELD(obj, s32 *, 8) = 0;
 }
 

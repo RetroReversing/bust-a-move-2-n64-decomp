@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getNeighborLeft(void *arg0, void *arg1) {
-    s16 temp_a2;
-    s32 var_v0;
+/* Returns the cell one column left of coord on the board, or 0 when coord is in column 0. */ s32 getNeighborLeft(void *board, void *coord) {
+    s16 col;
+    s32 neighbour;
 
-    temp_a2 = M2C_FIELD(arg1, s16 *, 0);
-    var_v0 = 0;
-    if (temp_a2 != 0) {
-        var_v0 = M2C_FIELD(((M2C_FIELD(arg1, s16 *, 2) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((temp_a2 * 8) + M2C_FIELD(arg0, s32 *, 0xC0))), s32 *, -8);
+    col = M2C_FIELD(coord, s16 *, 0);
+    neighbour = 0;
+    if (col != 0) {
+        neighbour = M2C_FIELD(((M2C_FIELD(coord, s16 *, 2) * M2C_FIELD(board, u8 *, 0xF4) * 8) + ((col * 8) + M2C_FIELD(board, s32 *, 0xC0))), s32 *, -8);
     }
-    return var_v0;
+    return neighbour;
 }
 

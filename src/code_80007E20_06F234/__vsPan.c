@@ -3,12 +3,15 @@
 /* identical to __vsPan in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800436C4 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __vsPan in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-s32 __vsPan(void *arg0, void *arg1) {
-    s32 idx;
+/**
+ * Name voice/ctx params and the pan index; describe the result
+ */
+s32 __vsPan(void *voice, void *ctx) {
+    s32 panIdx;
     s32 pan;
 
-    idx = (*(u8 *)((u8 *)arg0 + 0x31) << 4) + *(s32 *)((u8 *)arg1 + 0x60);
-    pan = (*(u8 *)((u8 *)idx + 7) - 0x40) + *(u8 *)(*(s32 *)((u8 *)arg0 + 0x20) + 0xC);
+    panIdx = (*(u8 *)((u8 *)voice + 0x31) << 4) + *(s32 *)((u8 *)ctx + 0x60);
+    pan = (*(u8 *)((u8 *)panIdx + 7) - 0x40) + *(u8 *)(*(s32 *)((u8 *)voice + 0x20) + 0xC);
     pan = pan & ((s32)~pan >> 0x1F);
     if (pan >= 0x80) {
         pan = 0x7F;

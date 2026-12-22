@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initEndingObject(s32, s32, s16);               /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8004E060(s32 arg0, s16 arg1) {
-    s32 temp_v0;
+/* Allocates a 0x5C-byte ending sequence object and initializes it from the scene data. */ s32 func_8004E060(s32 sceneData, s16 delay) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x5C);
-    initEndingObject(temp_v0, arg0, arg1);
-    return temp_v0;
+    obj = allocGameMemory(0x5C);
+    initEndingObject(obj, sceneData, delay);
+    return obj;
 }
 

@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 M2C_UNK initTileMap(s32, s32, s16, s16, s32);     /* extern */
 
-s32 func_80066670(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    s32 temp_v0;
+/* Allocates a tile map object and initialises it at the given position and depth; returns the new map. */ s32 func_80066670(s32 flags, s16 posX, s16 posY, s16 depth) {
+    s32 map;
 
-    temp_v0 = allocGameMemory(0x44);
-    initTileMap(temp_v0, arg0, arg1, arg2, (s32) arg3);
-    return temp_v0;
+    map = allocGameMemory(0x44);
+    initTileMap(map, flags, posX, posY, (s32) depth);
+    return map;
 }
 

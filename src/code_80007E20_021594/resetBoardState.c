@@ -86,7 +86,7 @@ typedef struct {
     s16 u256;
 } Obj20994;
 
-void func_8001ABA8(Obj20994 *obj);
+void initBoardDefaults(Obj20994 *obj);
 void freeBallGrid(Obj20994 *obj);
 void getFieldSize(Field20994 *field, u8 *size);
 void *allocGameMemory(s32 size);
@@ -102,7 +102,7 @@ extern s16 D_8007D8E4[];
 /* Resets the board for a new level: clears the grid and the per-column state, lays out the ball grid, and sets the aim and drop values from the level data. */ void resetBoardState(Obj20994 *obj) {
     s32 i;
 
-    func_8001ABA8(obj);
+    initBoardDefaults(obj);
     for (i = 0; i < 7; i++) {
         obj->u1E0[i].x = 0;
     }

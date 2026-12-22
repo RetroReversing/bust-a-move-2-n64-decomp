@@ -31,7 +31,7 @@ extern s32 D_800AE3A0;
 
 void initSpriteObject(void *, s32, s32, s32, s32);
 void *allocGameMemory(s32);
-void func_80066148(Item *, void *);
+void initSpriteDescObject(Item *, void *);
 
 /* Sets up an object with its vtable and default state, then allocates and initialises
  * a pool of 64 items and makes the first one the current item. */
@@ -45,7 +45,7 @@ void initItemPoolObj(Obj *obj) {
     obj->x88 = 0;
     obj->items = allocGameMemory(0xB00);
     for (i = 0; i < 0x40; i++) {
-        func_80066148(&obj->items[i], &D_800AE3A0);
+        initSpriteDescObject(&obj->items[i], &D_800AE3A0);
     }
     obj->x94 = 0;
     obj->cur = obj->items;

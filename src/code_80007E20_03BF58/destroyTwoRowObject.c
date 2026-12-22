@@ -18,7 +18,7 @@ M2C_UNK freeSpriteObject(s32);                         /* extern */
 M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
 
 /* Frees the object's sprite, release and blocks, then for each of its two rows frees the row's sprite and blocks, and finally destroys the linked object. */ void destroyTwoRowObject(void *obj) {
     s32 rowBlock;
@@ -27,7 +27,7 @@ M2C_UNK func_8006750C(s32);                         /* extern */
 
     freeSpriteObject(M2C_FIELD(obj, s32 *, 0x6C));
     releaseObject(M2C_FIELD(obj, s32 *, 0x68));
-    func_8006750C(M2C_FIELD(obj, s32 *, 0x64));
+    freeObjectChildList(M2C_FIELD(obj, s32 *, 0x64));
     freeGameBlock(M2C_FIELD(obj, s32 *, 0x60));
     row = 0;
     rowSlot = obj;

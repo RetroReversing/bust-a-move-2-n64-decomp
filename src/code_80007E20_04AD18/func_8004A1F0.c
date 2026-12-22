@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80036D70 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,13 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK destroyLinkedObject(void *);                      /* extern */
-M2C_UNK freeSpriteObject(s32);                         /* extern */
-M2C_UNK freeGameBlock(s32);                         /* extern */
+M2C_UNK destroyLinkedObject(void *);
+M2C_UNK freeSpriteObject(s32);
+M2C_UNK freeGameBlock(s32);
 
-void func_8004A1F0(void *arg0) {
-    freeSpriteObject(M2C_FIELD(arg0, s32 *, 0x30));
-    freeGameBlock(M2C_FIELD(arg0, s32 *, 0x2C));
-    destroyLinkedObject(arg0);
+/* Frees the sprite object and the game block linked to this one, then destroys this object. */
+void func_8004A1F0(void *obj) {
+    freeSpriteObject(M2C_FIELD(obj, s32 *, 0x30));
+    freeGameBlock(M2C_FIELD(obj, s32 *, 0x2C));
+    destroyLinkedObject(obj);
 }
 

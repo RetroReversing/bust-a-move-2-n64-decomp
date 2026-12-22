@@ -18,21 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void unlinkTwoNextNodes(s32); /* matched callee */
-void func_80055618(void *arg0) {
-    void **temp_a0;
-    void *var_s0;
+void clearBallLinksAndFree(s32); /* matched callee */
 
-    var_s0 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    if (var_s0 != NULL) {
+/* Calls the destroy function of every linked owner except the object itself, then clears ball links and frees the block. */
+void func_80055618(void *obj) {
+    void **owner;
+    void *link;
+
+    link = M2C_FIELD(obj, M2C_UNK **, 8);
+    if (link != NULL) {
         do {
-            temp_a0 = M2C_FIELD(var_s0, void ***, 4);
-            var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
-            if (temp_a0 != arg0) {
-                M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 4)(temp_a0);
+            owner = M2C_FIELD(link, void ***, 4);
+            link = M2C_FIELD(link, M2C_UNK **, 0);
+            if (owner != obj) {
+                M2C_FIELD(*owner, M2C_UNK (**)(void **), 4)(owner);
             }
-        } while (var_s0 != NULL);
+        } while (link != NULL);
     }
-    unlinkTwoNextNodes((s32) arg0);
+    clearBallLinksAndFree((s32) obj);
 }
 

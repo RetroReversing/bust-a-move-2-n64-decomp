@@ -20,12 +20,12 @@ s32 nextRandom();                                /* extern */
 extern M2C_UNK D_80080B60;
 extern M2C_UNK D_80080B68;
 
-void func_8004D4F8(void *arg0, s32 arg1) {
-    initSpriteActor(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_80080B68;
-    M2C_FIELD(arg0, s16 *, 0x44) = 0;
-    M2C_FIELD(arg0, s16 *, 0x28) = (s16) (-0x128 - ((nextRandom() & 7) * 8));
-    M2C_FIELD(arg0, s16 *, 0x2A) = (s16) ((nextRandom() & 0x7F) - 0xC0);
-    setSpriteAnimFrame(arg0, 3, &D_80080B60);
+/* Initializes the sprite actor, sets random values at 0x28 and 0x2A, and sets animation frame 3. */ void func_8004D4F8(void *actor, s32 param) {
+    initSpriteActor(actor, param);
+    M2C_FIELD(actor, M2C_UNK **, 0) = &D_80080B68;
+    M2C_FIELD(actor, s16 *, 0x44) = 0;
+    M2C_FIELD(actor, s16 *, 0x28) = (s16) (-0x128 - ((nextRandom() & 7) * 8));
+    M2C_FIELD(actor, s16 *, 0x2A) = (s16) ((nextRandom() & 0x7F) - 0xC0);
+    setSpriteAnimFrame(actor, 3, &D_80080B60);
 }
 

@@ -29,10 +29,10 @@ extern s16 D_800B01CA;
 void updateMusicPlayer(void);
 void playSoundEffect(s32 idx);
 u32 osVirtualToPhysical(void *addr);
-s32 readCpuCount(void);
+s32 osGetCount(void);
 Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
 void updateSfxVoices(void);
-void func_80065AFC(void);
+void clearSoundBuffers(void);
 
 /* Per-frame audio update: flushes queued sounds, builds the next audio command buffer, and tracks how long the audio frame took. */ void updateAudioFrame(void) {
     updateMusicPlayer();
@@ -51,19 +51,19 @@ void func_80065AFC(void);
     if (D_800B01C0[D_800E8690] < D_800E869C) {
         D_800B01C0[D_800E8690] = D_800E869C;
     }
-    D_800F13E4 = readCpuCount();
+    D_800F13E4 = osGetCount();
     if (D_800B01C0[D_800E8690] > 0x300) {
         D_800B01C0[D_800E8690] = 0x300;
     }
     D_800E867C = alAudioFrame(D_800E867C, &D_800E8688, (s16 *)D_800E86A0, D_800B01C0[D_800E8690]);
-    D_800F13E4 = readCpuCount() - D_800F13E4;
+    D_800F13E4 = osGetCount() - D_800F13E4;
     if (D_800F13E4 > D_800B019C) {
         D_800B019C = D_800F13E4;
     }
     D_800B01A0 += (f32)D_800F13E4;
     updateSfxVoices();
     if (D_800B01CA != 0) {
-        func_80065AFC();
+        clearSoundBuffers();
         D_800B01CA--;
     }
 }

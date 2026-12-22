@@ -42,10 +42,10 @@ typedef struct {
 
 extern u8 D_8007C154[];
 
-void func_80065BB0(Obj *);
+void clearObjectLinks(Obj *);
 void *allocGameMemory(s32);
-void func_8005AC60(void);
-void func_8005AC58(s32);
+void emptySceneInitStep(void);
+void emptySceneHook(s32);
 void func_8006275C(s32);
 void func_80061314(s32, s32, s32, s32, s32);
 void func_8006131C(s32, s32, s32, s32);
@@ -57,21 +57,21 @@ void func_80061334(s32, s32, s32);
 void func_8006133C(s32);
 void func_80061344(void);
 void func_8006134C(void);
-void *func_800321A0(s32, s32, s32, s32);
+void *createSpriteObject(s32, s32, s32, s32);
 
 /* Sets up the scene's render state: two small buffers, a 320x240 viewport, three lights, fog, and the background sprite. */ void initSceneRender(Obj *scene) {
     Light l;
     Fog f;
     Rect r;
 
-    func_80065BB0(scene);
+    clearObjectLinks(scene);
     scene->vtbl = D_8007C154;
     scene->x1C = allocGameMemory(0x14);
     scene->x20 = allocGameMemory(0x14);
     scene->x24 = allocGameMemory(0x17700);
     scene->x28 = allocGameMemory(0x17700);
-    func_8005AC60();
-    func_8005AC58(0);
+    emptySceneInitStep();
+    emptySceneHook(0);
     func_8006275C(0);
     func_80061314(0x140, 0xF0, 0, 0, 0);
     func_8006131C(0, 0, 0, 0xF0);
@@ -117,6 +117,6 @@ void *func_800321A0(s32, s32, s32, s32);
     func_8006133C(1);
     func_80061344();
     func_8006134C();
-    scene->x30 = func_800321A0(0x91, -0x69, 0, 0);
+    scene->x30 = createSpriteObject(0x91, -0x69, 0, 0);
 }
 

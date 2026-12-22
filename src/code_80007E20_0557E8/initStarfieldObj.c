@@ -48,7 +48,7 @@ typedef struct {
 extern u8 D_800AE1C0[];
 extern Desc D_8007F95C[];
 
-void func_8003CF50(Obj *, s32);
+void initSelfLinkedObject(Obj *, s32);
 s32 nextRandom(void);
 Spr *createSpriteFromDesc(Desc *);
 Child *createSpriteChild(s32);
@@ -64,7 +64,7 @@ static inline void setX(Spr *s, s16 x) {
     s32 spriteX;
     s32 spriteXStep;
 
-    func_8003CF50(obj, arg1);
+    initSelfLinkedObject(obj, arg1);
     obj->vtbl = D_800AE1C0;
     spriteXStep = 0x28000;
     spriteX = 0;

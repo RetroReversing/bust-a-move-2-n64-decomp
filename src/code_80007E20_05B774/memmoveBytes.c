@@ -1,44 +1,44 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-void memmoveBytes(u8 *arg0, u8 *arg1, s32 arg2)
+/* Copies size bytes from src to dest, handling overlap by copying backwards when dest is above src. */ void memmoveBytes(u8 *dest, u8 *src, s32 size)
 {
-  s32 n;
-  if (arg0 == arg1)
+  s32 offset;
+  if (dest == src)
   {
     return;
   }
-  if (arg0 < arg1)
+  if (dest < src)
   {
-    if (arg2 == 0)
+    if (size == 0)
     {
       return;
     }
     do
     {
-      arg2--;
+      size--;
       do
       {
-        *(arg0++) = *(arg1++);
+        *(dest++) = *(src++);
       }
       while (0);
     }
-    while (arg2 != 0);
+    while (size != 0);
   }
   else
   {
-    n = arg2 - 1;
-    arg0 += n;
-    arg1 += n;
-    if (n < 0)
+    offset = size - 1;
+    dest += offset;
+    src += offset;
+    if (offset < 0)
     {
       return;
     }
     do
     {
-      n--;
- do { *(arg0--) = *(arg1--); } while (0);
+      offset--;
+ do { *(dest--) = *(src--); } while (0);
     }
-    while (n >= 0);
+    while (offset >= 0);
   }
 }
 

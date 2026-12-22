@@ -7,8 +7,8 @@ typedef struct ListNode { struct ListNode *next; GameObj *obj; } ListNode;
 typedef struct SceneParts { void *unk0; void *frame; GameObj *partA; GameObj *partB; } SceneParts;
 typedef struct Scene { ObjVT *vt; char pad4[4]; ListNode *list; char pad0C[0xC]; SceneParts *parts; char pad1C[0xC]; s32 done; } Scene;
 void runSceneFrame(void *, void *);
-void func_80066A7C(void *, void *);
-void func_80066B7C(void *, void *);
+void dispatchControllerInput(void *, void *);
+void drawLinkedObjects(void *, void *);
 
 /* Runs a scene until its done flag is set: initializes the scene and its two parts, then each frame updates both parts, every listed object, and the scene's frame. */
 void runSceneLoop(Scene *scene) {
@@ -20,8 +20,8 @@ void runSceneLoop(Scene *scene) {
     partA->vt->init(partA, scene);
     partB->vt->init(partB, scene);
     while (scene->done == 0) {
-        func_80066A7C(partA, scene);
-        func_80066B7C(partB, scene);
+        dispatchControllerInput(partA, scene);
+        drawLinkedObjects(partB, scene);
         node = scene->list;
         while (node != NULL) {
             GameObj *obj = node->obj;

@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-s32 func_80072340(void *a0, void *fn2, void *fn3, s32 n4);
+s32 initAudioObject(void *a0, void *fn2, void *fn3, s32 n4);
 s32 alHeapDBAlloc(s32, s32, s32, s32, s32);
 extern void *alAdpcmPull;
 extern void *alLoadParam;
@@ -19,7 +19,7 @@ typedef struct {
 
 /* Initialises a sample loader for ADPCM or raw samples: two heap buffers sized by count, a value from paramInit, and cleared state fields. */
 void alLoadNew(AudioLoad *load, s32 (*paramInit)(void *), s32 count) {
-    func_80072340(load, &alAdpcmPull, &alLoadParam, 0);
+    initAudioObject(load, &alAdpcmPull, &alLoadParam, 0);
     load->bufA = alHeapDBAlloc(0, 0, count, 1, 0x20);
     load->bufB = alHeapDBAlloc(0, 0, count, 1, 0x20);
     load->paramResult = paramInit(load->paramBuf);

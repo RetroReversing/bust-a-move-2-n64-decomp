@@ -18,17 +18,17 @@ M2C_UNK stepScreen(void *);                      /* extern */
 M2C_UNK linkObjects(s32, void *);                 /* extern */
 M2C_UNK unlinkObjects(s32, void *);                 /* extern */
 
-s32 func_800551A4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    linkObjects(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 8), arg0);
-    linkObjects(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 0xC), arg0);
-    if (M2C_FIELD(arg0, s16 *, 0x28) != 0) {
+/* Runs a screen to completion: links its two panels, steps the screen each frame until its flag at 0x28 clears, then unlinks the panels. */ s32 func_800551A4(void *screen) {
+    M2C_FIELD(screen, s32 *, 4) = 0;
+    linkObjects(M2C_FIELD(M2C_FIELD(screen, void **, 0x18), s32 *, 8), screen);
+    linkObjects(M2C_FIELD(M2C_FIELD(screen, void **, 0x18), s32 *, 0xC), screen);
+    if (M2C_FIELD(screen, s16 *, 0x28) != 0) {
         do {
-            stepScreen(arg0);
-        } while (M2C_FIELD(arg0, s16 *, 0x28) != 0);
+            stepScreen(screen);
+        } while (M2C_FIELD(screen, s16 *, 0x28) != 0);
     }
-    unlinkObjects(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 8), arg0);
-    unlinkObjects(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 0xC), arg0);
+    unlinkObjects(M2C_FIELD(M2C_FIELD(screen, void **, 0x18), s32 *, 8), screen);
+    unlinkObjects(M2C_FIELD(M2C_FIELD(screen, void **, 0x18), s32 *, 0xC), screen);
     return 0;
 }
 

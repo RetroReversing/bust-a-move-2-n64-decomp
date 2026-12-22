@@ -15,24 +15,24 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
-M2C_UNK func_8004EC18(s32);                         /* extern */
+M2C_UNK releaseObjectSlot(s32);                         /* extern */
 M2C_UNK freeGameBlockObject(s32);                         /* extern */
 
-void func_8004DCD4(void *arg0) {
-    s32 temp_a0;
-    u32 var_s1;
-    void *var_s0;
+/* Releases the 16 object slots, the two blocks, and the linked object of a streamed object. */ void func_8004DCD4(void *obj) {
+    s32 slot;
+    u32 i;
+    void *slotPtr;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    i = 0;
+    slotPtr = obj;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x34);
-        var_s0 += 4;
-        var_s1 += 1;
-        func_8004EC18(temp_a0);
-    } while (var_s1 < 0x10U);
-    freeGameBlockObject(M2C_FIELD(arg0, s32 *, 0x30));
-    freeGameBlockObject(M2C_FIELD(arg0, s32 *, 0x2C));
-    destroyLinkedObject(arg0);
+        slot = M2C_FIELD(slotPtr, s32 *, 0x34);
+        slotPtr += 4;
+        i += 1;
+        releaseObjectSlot(slot);
+    } while (i < 0x10U);
+    freeGameBlockObject(M2C_FIELD(obj, s32 *, 0x30));
+    freeGameBlockObject(M2C_FIELD(obj, s32 *, 0x2C));
+    destroyLinkedObject(obj);
 }
 

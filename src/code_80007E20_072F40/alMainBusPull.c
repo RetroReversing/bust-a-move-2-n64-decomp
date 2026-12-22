@@ -3,7 +3,7 @@
 /* identical to func_8009FE00 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusPull in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusPull in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800473C0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to createTreasureEffect in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusPull in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusPull in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusPull in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -4182,10 +4182,10 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  

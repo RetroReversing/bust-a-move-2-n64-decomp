@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initSpriteFromDesc();                            /* extern */
-extern M2C_UNK D_800B0210;
+extern M2C_UNK spriteFallbackTexture;
 
-void func_80066148(M2C_UNK **arg0) {
+/* Initializes a sprite object from its descriptor, then points its texture at spriteFallbackTexture. */ /* Initializes a sprite object from its descriptor, then points its texture at spriteDefaultTexture. */ void func_80066148(M2C_UNK **sprite) {
     initSpriteFromDesc();
-    *arg0 = &D_800B0210;
+    *sprite = &spriteFallbackTexture;
 }
 

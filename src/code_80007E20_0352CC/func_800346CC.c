@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK advanceSpriteAnim();                            /* extern */
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 
-void func_800346CC(void) {
-    if (D_8007BA9A == 0) {
+/* Advances the sprite animation unless ballUpdatesPaused is set. */ void func_800346CC(void) {
+    if (ballUpdatesPaused == 0) {
         advanceSpriteAnim();
     }
 }

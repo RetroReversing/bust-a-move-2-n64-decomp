@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004C96C(s32, s32, s16);               /* extern */
+M2C_UNK initBounceSprite(s32, s32, s16);               /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8004C910(s32 arg0, s16 arg1) {
-    s32 temp_v0;
+/* Allocates a 0x44-byte bouncing sprite actor and initializes it with the given direction. The first argument is not used. */ s32 func_8004C910(s32 unused, s16 direction) {
+    s32 sprite;
 
-    temp_v0 = allocGameMemory(0x44);
-    func_8004C96C(temp_v0, arg0, arg1);
-    return temp_v0;
+    sprite = allocGameMemory(0x44);
+    initBounceSprite(sprite, unused, direction);
+    return sprite;
 }
 

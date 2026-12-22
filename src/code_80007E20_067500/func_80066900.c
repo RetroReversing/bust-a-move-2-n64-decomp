@@ -4,8 +4,8 @@
 s32 initSpriteObjectFields();
 extern char D_800B0270[];
 
-void func_80066900(s32 **arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
-    initSpriteObjectFields(arg0, arg1, arg2, arg3, (s32) arg4);
-    *arg0 = D_800B0270;
+/* Initializes a sprite object's fields at a position and frame, then stores the data pointer D_800B0270 in its first word. */ void func_80066900(s32 **objSlot, s32 drawParam, s16 x, s16 y, s16 frame) {
+    initSpriteObjectFields(objSlot, drawParam, x, y, (s32) frame);
+    *objSlot = D_800B0270;
 }
 

@@ -8,7 +8,7 @@ typedef struct { s32 unk0, unk4; char pad8[0x14]; s32 unk1C; char pad20[8]; Pos 
 void advanceSpriteAnim(Obj *);
 void clearBallLinks(Obj *);
 void setSpriteAnimFrame(Obj *, s32, void *);
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern Pos D_8007E2D8[];
 static inline void setv(Vec *p, s32 x, s32 y) { p->x = x; p->y = y; }
 
@@ -17,7 +17,7 @@ static inline void setv(Vec *p, s32 x, s32 y) { p->x = x; p->y = y; }
     s32 waypointDir;
     s16 x, y;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         advanceSpriteAnim(ball);
         switch (ball->unk34) {
         case 0:

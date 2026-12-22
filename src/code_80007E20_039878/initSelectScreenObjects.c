@@ -18,10 +18,10 @@ s32 createNumberObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 createTextObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 s32 createIndexedIconObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 s32 createIconSprite(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_8003CF50();                            /* extern */
+M2C_UNK initSelfLinkedObject();                            /* extern */
 s32 createSpriteFromDesc(M2C_UNK *);                       /* extern */
 s32 updateSpriteStreamLoad(s32, M2C_UNK *);                  /* extern */
-s32 func_80066670(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 createTileMap(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_80000DAC;
 extern M2C_UNK D_80000DB0;
 extern M2C_UNK D_80000DB8;
@@ -33,9 +33,9 @@ extern M2C_UNK D_8007F0A4;
 extern M2C_UNK D_800F3068;
 
 /* Fills a select screen object: stores its state table and creates the sprite, text and number objects it draws, using the offsets stored in the screen struct. */ void initSelectScreenObjects(void *screen) {
-    func_8003CF50();
+    initSelfLinkedObject();
     M2C_FIELD(screen, M2C_UNK **, 0) = &D_8007F0A4;
-    M2C_FIELD(screen, s32 *, 0x2C) = func_80066670(&D_800F3068, 0, 0, 1);
+    M2C_FIELD(screen, s32 *, 0x2C) = createTileMap(&D_800F3068, 0, 0, 1);
     do {
 
     } while (updateSpriteStreamLoad(M2C_FIELD(screen, s32 *, 0x2C), &D_800F3068) != 0);

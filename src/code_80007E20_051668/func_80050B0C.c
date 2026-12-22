@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80050B0C(void *arg0) {
-    s16 temp_v0;
-    s32 temp_v1;
+/* Advances the sprite's frame timer; when it passes the limit, resets it and switches the sprite to state 2 (an 11-frame hold). */ void func_80050B0C(void *sprite) {
+    s16 limit;
+    s32 timer;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) + 1;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
-    if (M2C_FIELD(arg0, s16 *, 0x28) == 2) {
-        if (temp_v1 >= 0xB) {
-            M2C_FIELD(arg0, s16 *, 0x28) = 0;
+    timer = M2C_FIELD(sprite, s32 *, 4) + 1;
+    M2C_FIELD(sprite, s32 *, 4) = timer;
+    if (M2C_FIELD(sprite, s16 *, 0x28) == 2) {
+        if (timer >= 0xB) {
+            M2C_FIELD(sprite, s16 *, 0x28) = 0;
             return;
         }
         return;
     }
-    temp_v0 = M2C_FIELD(arg0, s16 *, 0x3C);
-    if ((temp_v0 > 0) && (temp_v0 < temp_v1)) {
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s16 *, 0x28) = 2;
-        M2C_FIELD(arg0, s16 *, 0x3E) = -1;
+    limit = M2C_FIELD(sprite, s16 *, 0x3C);
+    if ((limit > 0) && (limit < timer)) {
+        M2C_FIELD(sprite, s32 *, 4) = 0;
+        M2C_FIELD(sprite, s16 *, 0x28) = 2;
+        M2C_FIELD(sprite, s16 *, 0x3E) = -1;
     }
 }
 

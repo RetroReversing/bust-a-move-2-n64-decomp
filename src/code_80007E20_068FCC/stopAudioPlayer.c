@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK cdControl(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
-void stopAudioPlayer(void *arg0) {
+/* Resets the music state through cdControl and clears the player's 0x14 field. */ void stopAudioPlayer(void *player) {
     cdControl(8, 0, 0);
-    M2C_FIELD(arg0, s16 *, 0x14) = 0;
+    M2C_FIELD(player, s16 *, 0x14) = 0;
 }
 

@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800423EC(s32, s16, M2C_UNK);           /* extern */
+M2C_UNK initDefaultSprite(s32, s16, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80042390(s16 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a 0x44-byte sprite object and initializes it with the default sprite setup. */ s32 func_80042390(s16 spriteType, M2C_UNK spriteParam) {
+    s32 sprite;
 
-    temp_v0 = allocGameMemory(0x44);
-    func_800423EC(temp_v0, arg0, arg1);
-    return temp_v0;
+    sprite = allocGameMemory(0x44);
+    initDefaultSprite(sprite, spriteType, spriteParam);
+    return sprite;
 }
 

@@ -5,15 +5,15 @@ extern s32 D_8007EC38[];
 extern s16 D_8007EC80[];
 extern s32 *D_8007EC60[];
 
-void func_8003781C(void *arg0, s32 arg1) {
-    s32 index;
+/* Stores the sprite's state and switches it to the matching animation; state 10 uses the default animation table. */ void func_8003781C(void *sprite, s32 state) {
+    s32 animIndex;
 
-    if (arg1 == 10) {
-        setSpriteAnimFrame(arg0, 0, D_8007EC38);
+    if (state == 10) {
+        setSpriteAnimFrame(sprite, 0, D_8007EC38);
     } else {
-        index = D_8007EC80[arg1];
-        setSpriteAnimFrame(arg0, index, D_8007EC60[index]);
+        animIndex = D_8007EC80[state];
+        setSpriteAnimFrame(sprite, animIndex, D_8007EC60[animIndex]);
     }
-    *(s16 *) ((u8 *) arg0 + 0x48) = arg1;
+    *(s16 *) ((u8 *) sprite + 0x48) = state;
 }
 

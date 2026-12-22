@@ -8,10 +8,10 @@ typedef struct { s32 x, y, z, w; } Vec;
 void initStreamedObject(Obj *, s32, Rec *, Rec *);
 void *createTextObject(s16, s16, s16, void *);
 s32 nextRandom(void);
-void *func_80048350(void *, Vec *);
+void *createDefaultSpriteObjectWithParams(void *, Vec *);
 void linkObjects(Obj *, void *);
 void *createSpriteChild(void *);
-Spr *allocSpriteFromDesc(void *);
+Spr *createDescSprite(void *);
 Spr *createSpriteFromDesc(void *);
 extern Rec D_800F3410[];
 extern u8 treasureFoundText[];
@@ -35,11 +35,11 @@ extern Rec2 D_800800B8[];
         if (i & 1) {
             velocity.x = -velocity.x;
         }
-        effect->unk4C[i] = func_80048350(particlePool, &velocity);
+        effect->unk4C[i] = createDefaultSpriteObjectWithParams(particlePool, &velocity);
         linkObjects(effect, effect->unk4C[i]);
     }
     effect->unkAC = createSpriteChild(particlePool);
-    effect->unkB0 = allocSpriteFromDesc(D_800800A0);
+    effect->unkB0 = createDescSprite(D_800800A0);
     effect->unkB0->unk4 = 0;
     effect->unkB4 = createSpriteChild(particlePool);
     effect->unkB8 = createSpriteFromDesc(&D_800800B8[0]);

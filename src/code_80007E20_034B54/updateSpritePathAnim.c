@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
 typedef struct { u16 x, y; } Pair;
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern Pair D_8007E118[];
 extern s16 D_8007E13C[];
 
@@ -21,11 +21,11 @@ typedef struct {
     s16 mode;
 } Obj;
 
-/* Moves the sprite along the offset path table: steps through it by frame in mode 0, otherwise cycles the 8-entry index table. Does nothing while D_8007BA9A is set. */
+/* Moves the sprite along the offset path table: steps through it by frame in mode 0, otherwise cycles the 8-entry index table. Does nothing while ballUpdatesPaused is set. */
 void updateSpritePathAnim(Obj *obj) {
     s32 step;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         step = ++obj->counter;
         if (obj->mode != 0 || obj->frame >= 8) {
             obj->spr->x = D_8007E118[D_8007E13C[step % 8]].x;

@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK controllerButtons;
 
-s32 func_80062764(void) {
+/* Packs the two 16-bit halves of controllerButtons into one 32-bit button word. */ s32 func_80062764(void) {
     return M2C_FIELD(&controllerButtons, u16 *, 0) | (M2C_FIELD(&controllerButtons, u16 *, 2) << 0x10);
 }
 

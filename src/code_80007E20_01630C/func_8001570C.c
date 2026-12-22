@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80005DF8(void *);                      /* extern */
+M2C_UNK destroyObjectLinks(void *);                      /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
-M2C_UNK func_80066798(s32);                         /* extern */
+M2C_UNK freeObjectBlock(s32);                         /* extern */
 
-void func_8001570C(void *arg0) {
-    freeGameBlock(M2C_FIELD(arg0, s32 *, 0x44));
-    freeGameBlock(M2C_FIELD(arg0, s32 *, 0x48));
-    freeGameBlock(M2C_FIELD(arg0, s32 *, 0x4C));
-    func_80066798(M2C_FIELD(arg0, s32 *, 0x40));
-    func_80005DF8(arg0);
+/* Frees the game blocks and the object block of an object, then destroys its links. */ void func_8001570C(void *obj) {
+    freeGameBlock(M2C_FIELD(obj, s32 *, 0x44));
+    freeGameBlock(M2C_FIELD(obj, s32 *, 0x48));
+    freeGameBlock(M2C_FIELD(obj, s32 *, 0x4C));
+    freeObjectBlock(M2C_FIELD(obj, s32 *, 0x40));
+    destroyObjectLinks(obj);
 }
 

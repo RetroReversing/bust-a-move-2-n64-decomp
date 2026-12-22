@@ -22,14 +22,14 @@ extern u8 sfxVoiceBusy[8];
 extern s16 sfxVoiceIds[8];
 extern s16 D_800E8670;
 extern ALBank *sfxBank;
-extern s16 D_800B01B4[];
+extern s16 menuScaleValue[];
 
 s16 alSndpAllocate(ALSndPlayer *sndp, ALSound *sound);
 void alSndpSetSound(ALSndPlayer *sndp, s16 id);
 void alSndpSetVol(ALSndPlayer *sndp, s16 vol);
 void alSndpPlay(ALSndPlayer *sndp);
 
-/* Plays sound effect soundIdx from sfxBank on the first free of 8 voices, at the volume in D_800B01B4[1]. */ void playSoundEffect(s32 soundIdx) {
+/* Plays sound effect soundIdx from sfxBank on the first free of 8 voices, at the volume in menuScaleValue[1]. */ void playSoundEffect(s32 soundIdx) {
     s32 voice;
     ALInstrument *instrument;
 
@@ -40,7 +40,7 @@ void alSndpPlay(ALSndPlayer *sndp);
                 sfxVoiceIds[voice] = alSndpAllocate(&sfxPlayer, instrument->soundArray[soundIdx]);
                 if (sfxVoiceIds[voice] >= 0) {
                     alSndpSetSound(&sfxPlayer, sfxVoiceIds[voice]);
-                    alSndpSetVol(&sfxPlayer, D_800B01B4[1]);
+                    alSndpSetVol(&sfxPlayer, menuScaleValue[1]);
                     alSndpPlay(&sfxPlayer);
                     sfxVoiceBusy[voice] = 1;
                     return;

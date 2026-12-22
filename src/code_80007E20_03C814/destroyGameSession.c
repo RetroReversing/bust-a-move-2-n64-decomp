@@ -32,14 +32,14 @@ M2C_UNK freeSpriteObject(s32);
 M2C_UNK releaseObject(s32);
 M2C_UNK destroyLinkedObject(void *);
 M2C_UNK freeGameBlock(s32);
-M2C_UNK func_8006750C(s32);
+M2C_UNK freeObjectChildList(s32);
 
 /* Frees everything a game session allocated (sprites, game blocks, and the linked object), in reverse order of allocation. */
 void destroyGameSession(GameSession *session) {
     s32 i;
 
     releaseObject(session->spriteG);
-    func_8006750C(session->spriteF);
+    freeObjectChildList(session->spriteF);
     freeSpriteObject(session->spriteE);
     freeGameBlock(session->gameBlockD);
     freeSpriteObject(session->spriteD);

@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setSpriteAnimFrame();
-s32 func_80018300();
+s32 initObjectBase();
 extern s16 D_8007FD00;
 extern char D_8007FD14[];
 extern char D_8007FD2C[];
 
-void func_800440A4(void *arg0, s32 arg1, s32 arg2) {
-    func_80018300(arg0, D_8007FD14, arg1, arg2);
-    M2C_FIELD(arg0, s32 **, 0) = D_8007FD2C;
-    M2C_FIELD(arg0, s16 *, 0x60) = 0xE;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0x100;
-    setSpriteAnimFrame(arg0, D_8007FD00, 0);
+/* Initialises a ball piece: base object setup, ball vtable, type 0xE, flag 0x100, and its default animation frame. */ void func_800440A4(void *ball, s32 param, s32 extraParam) {
+    initObjectBase(ball, D_8007FD14, param, extraParam);
+    M2C_FIELD(ball, s32 **, 0) = D_8007FD2C;
+    M2C_FIELD(ball, s16 *, 0x60) = 0xE;
+    M2C_FIELD(ball, s32 *, 0x68) = 0x100;
+    setSpriteAnimFrame(ball, D_8007FD00, 0);
 }
 

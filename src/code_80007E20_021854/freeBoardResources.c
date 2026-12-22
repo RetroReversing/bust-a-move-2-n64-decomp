@@ -59,16 +59,16 @@ typedef struct {
 
 void freeGameBlock(void *arg0);
 void freeSpriteObject(void *arg0);
-void func_8006750C(void *arg0);
+void freeObjectChildList(void *arg0);
 void freeBall(void *arg0);
 void freeGameMemory(void *arg0);
-void func_8001B208(Obj29BA0 *arg0);
+void freeObjectSlots(Obj29BA0 *arg0);
 
 /* Frees everything a board owns: its balls, the ball grid, and its sprite and effect lists, then the board itself. */ void freeBoardResources(Obj29BA0 *board) {
     s32 col;
     s32 row;
 
-    func_8006750C(board->u250);
+    freeObjectChildList(board->u250);
     freeSpriteObject(board->u1D4);
     freeSpriteObject(board->u1C0);
     freeSpriteObject(board->u1C4);
@@ -113,6 +113,6 @@ void func_8001B208(Obj29BA0 *arg0);
     if (board->grid != NULL) {
         freeGameMemory(board->grid);
     }
-    func_8001B208(board);
+    freeObjectSlots(board);
 }
 

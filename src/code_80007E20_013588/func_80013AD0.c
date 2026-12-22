@@ -105,14 +105,14 @@ typedef struct Obj {
     s32 x150[4];
 } Obj;
 
-extern s16 D_8007BA9A;
-extern s16 D_8007CA28[];
+extern s16 ballUpdatesPaused;
+extern s16 roundEndCueIds[];
 
-void func_800344EC(void *, s32);
-void func_80034518(void *, s32);
+void tickSpriteAnim(void *, s32);
+void setSpriteAnimFrameWithData(void *, s32);
 void destroyTwoRowObject(void *);
-void func_80054DF0(void *);
-s32 func_800551A4(void *);
+void freeScreen(void *);
+s32 runScreen(void *);
 s32 nextRandom(void);
 void insertHighScoreEntry(Obj *, s32);
 void updateWheelAnim(Obj *);
@@ -121,31 +121,31 @@ void func_80016BBC(Brd *, s32);
 void initGameState(Pl *);
 void initPlayfield(Pl *);
 void applySpriteAnimFrame(Sub68 *);
-void *func_8003B100(Sys *, W *);
+void *createPointsScreen(Sys *, W *);
 void runCursorScreen(void *);
-void *func_80054B80(Sys *, s32, s32);
+void *createStarfieldObj(Sys *, s32, s32);
 void playAudioCue(s32, s16, s32);
 
-void func_80013AD0(Obj *o, s32 arg1) {
+/* Per-frame update for a two-player session: advances both boards, handles round-end and game-over transitions, rolls the random seeds, and plays the round-end cue. */ void func_80013AD0(Obj *o, s32 arg1) {
     s32 i;
     s32 k;
     void *p;
     Pl *a;
     Pl *b;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         o->x4++;
         if ((!(o->x28->x20->x48 & 0x20) || !(o->x2C->x20->x48 & 0x20)) && o->x28->xEE == 0 && o->x2C->xEE == 0) {
             o->xF4 += o->xF4 <= 0x57E3E;
         }
         if (o->xE8->x34 == 0) {
-            func_80034518(o->xE8, nextRandom() % 6);
+            setSpriteAnimFrameWithData(o->xE8, nextRandom() % 6);
         }
-        func_800344EC(o->xE8, arg1);
+        tickSpriteAnim(o->xE8, arg1);
     }
     o->x28->vt->f[5](o->x28, arg1);
     o->x2C->vt->f[5](o->x2C, arg1);
-    if (D_8007BA9A == 0) {
+    if (ballUpdatesPaused == 0) {
         if ((o->x28->x2A & 0x2000) && (o->x2C->x2A & 0x2000)) {
             if (o->x28->xEC == 0xEF) {
                 o->x136++;
@@ -179,12 +179,12 @@ void func_80013AD0(Obj *o, s32 arg1) {
                 o->x30->x90->vt->f[9](o->x30->x90, 8);
                 o->x34->x90->vt->f[9](o->x34->x90, 9);
                 o->xD8++;
-                func_80034518(o->xE8, 6);
+                setSpriteAnimFrameWithData(o->xE8, 6);
                 o->xF0 = 0;
             } else {
                 o->x30->x90->vt->f[9](o->x30->x90, 9);
                 o->x34->x90->vt->f[9](o->x34->x90, 8);
-                func_80034518(o->xE8, 7);
+                setSpriteAnimFrameWithData(o->xE8, 7);
                 o->xF0 = 1;
             }
             o->xDC->x2C = o->xD8;
@@ -213,12 +213,12 @@ void func_80013AD0(Obj *o, s32 arg1) {
                 o->x30->x90->vt->f[9](o->x30->x90, 9);
                 o->x34->x90->vt->f[9](o->x34->x90, 8);
                 o->xDA++;
-                func_80034518(o->xE8, 7);
+                setSpriteAnimFrameWithData(o->xE8, 7);
                 o->xF0 = 1;
             } else {
                 o->x30->x90->vt->f[9](o->x30->x90, 8);
                 o->x34->x90->vt->f[9](o->x34->x90, 9);
-                func_80034518(o->xE8, 6);
+                setSpriteAnimFrameWithData(o->xE8, 6);
                 o->xF0 = 0;
             }
             o->xE0->x2C = o->xDA;
@@ -232,7 +232,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
         if (b->xEE == 7) {
             do { o->x28->x240 = b->x240 = 0;
             if (o->xD8 == o->x18->x858 || o->xDA == o->x18->x858) {
-                p = func_8003B100(o->x18, o->x40);
+                p = createPointsScreen(o->x18, o->x40);
                 o->x18->x8->vt->f[2](o->x18->x8, p);
                 o->x18->xC->vt->f[2](o->x18->xC, p);
                 runCursorScreen(p);
@@ -260,7 +260,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
             b->x240 = 0;
             a->x240 = 0;
             if (o->xD8 == o->x18->x858 || o->xDA == o->x18->x858) {
-                p = func_8003B100(o->x18, o->x40);
+                p = createPointsScreen(o->x18, o->x40);
                 o->x18->x8->vt->f[2](o->x18->x8, p);
                 o->x18->xC->vt->f[2](o->x18->xC, p);
                 runCursorScreen(p);
@@ -330,12 +330,12 @@ void func_80013AD0(Obj *o, s32 arg1) {
             }
             o->x28->x20->x78 = o->x2C->x20->x78 = nextRandom();
             o->x28->x94 = o->x2C->x94 = nextRandom();
-            func_80034518(o->xE8, 0);
+            setSpriteAnimFrameWithData(o->xE8, 0);
             if (o->x18->x9E == 0) {
                 o->x30->x74->x54 = 1;
                 o->x34->x74->x54 = 1;
             }
-            playAudioCue(o->x18->x84, D_8007CA28[nextRandom() % 5], 1);
+            playAudioCue(o->x18->x84, roundEndCueIds[nextRandom() % 5], 1);
             o->x38->vt->f[8](o->x38);
             o->x28->x2A = 0;
             o->x2C->x2A = 0;
@@ -354,9 +354,9 @@ void func_80013AD0(Obj *o, s32 arg1) {
         }
     } else if (o->x18->xAC != -1) {
         if (--o->xF2 == 0) {
-            p = func_80054B80(o->x18, ((A90 *)o->x30->x90)->x1C, ((A90 *)o->x34->x90)->x1C);
-            func_800551A4(p);
-            func_80054DF0(p);
+            p = createStarfieldObj(o->x18, ((A90 *)o->x30->x90)->x1C, ((A90 *)o->x34->x90)->x1C);
+            runScreen(p);
+            freeScreen(p);
         }
     }
 }

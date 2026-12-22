@@ -55,7 +55,7 @@ typedef struct {
 } Playfield;
 
 extern Ball *(*ballSpawners[])(s32, Playfield *);
-extern s16 D_8007BAA4;
+extern s16 frameTimerPaused;
 void fillBoardCells(TileMap *tiles, Cell *cells, s32 flip);
 
 /* Rebuilds the board for the current level: clears every cell, fills them from the level's
@@ -83,7 +83,7 @@ void spawnBoardBalls(Playfield *pf) {
                 (pf->cells + col)[row * pf->cols].ball->sprite->x28 = 4;
                 (pf->cells + col)[row * pf->cols].ball->posX = (s16)(((row + (pf->rowPhase & 1)) & 1) * 8 + 8) - (pf->cols / 17) * 72 + col * 16;
                 (pf->cells + col)[row * pf->cols].ball->posY = row * 14 - 0x58;
-                if (D_8007BAA4 == 0) {
+                if (frameTimerPaused == 0) {
                     (pf->cells + col)[row * pf->cols].ball->vt->f24((pf->cells + col)[row * pf->cols].ball, 6);
                 }
             }

@@ -10,7 +10,7 @@ typedef struct { s16 unk0, unk2; } Step;
 #define MOVE(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))
 extern Step sLauncherSteps[];
 extern s32 sLauncherSoundIds[];
-void func_8002A2D4(A *);
+void updatePlayfieldAlt(A *);
 void func_800162D8(B *, s32);
 void updateInputSprites(Obj *, s32);
 void updateLauncherInput(B *, s32);
@@ -20,7 +20,7 @@ void updateLauncherSequence(Obj *launcher, s32 inputState) {
     s32 eventFlags;
 
     launcher->unk4++;
-    func_8002A2D4(launcher->unk2C);
+    updatePlayfieldAlt(launcher->unk2C);
     launcher->unk2C->unk2C = 7;
     if (launcher->unk2C->unkEE == 1) {
         launcher->unk2C->unkEE = 0x63;

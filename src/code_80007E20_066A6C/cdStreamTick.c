@@ -8,7 +8,7 @@ s32 allocGameMemory(s32);
 void freeGameMemory(s32);
 void cdControl(s32, s32 *, s32);
 s32 func_8005AE3C(s32, s32);
-void func_8005AE44(u32, s32, s32);
+void stopMusicAndLoadBlock(u32, s32, s32);
 
 /* Advances a CD stream by one step: when idle, reads the 6-word file header from the request, allocates a buffer of whole 2 KB sectors for its size and starts the read; it goes idle again once the CD stops reporting data. */ void cdStreamTick(void *stream, void *request) {
     Blk6 header;
@@ -22,7 +22,7 @@ void func_8005AE44(u32, s32, s32);
         sectorCount = ((u32) (header.w[1] + 0x7FF)) >> 11;
         *(s32 *)((u8 *)stream + 4) = allocGameMemory(sectorCount << 11);
         cdControl(2, header.w, 0);
-        func_8005AE44(sectorCount, *(s32 *)((u8 *)stream + 4), 0x80);
+        stopMusicAndLoadBlock(sectorCount, *(s32 *)((u8 *)stream + 4), 0x80);
         *(s16 *)((u8 *)stream + 8) = 1;
     }
     if (func_8005AE3C(1, 0) <= 0) {

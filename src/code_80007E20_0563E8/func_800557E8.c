@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800555E0();                            /* extern */
-s32 func_800558A0();                                /* extern */
-s32 func_80055C30();                                /* extern */
+M2C_UNK initBaseObject();                            /* extern */
+s32 createItemPoolObject();                                /* extern */
+s32 createItemPool();                                /* extern */
 extern M2C_UNK D_800AE300;
 
-void func_800557E8(void *arg0) {
-    s32 temp_v0;
-    s32 temp_v0_2;
+/* Sets the object's vtable, allocates two child objects, and hands each to the vtable's attach slot. */ void func_800557E8(void *obj) {
+    s32 child;
+    s32 child2;
 
-    func_800555E0();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_800AE300;
-    temp_v0 = func_800558A0();
-    M2C_FIELD(arg0, s32 *, 0x2C) = temp_v0;
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_UNK (**)(void *, s32), 8)(arg0, temp_v0);
-    temp_v0_2 = func_80055C30();
-    M2C_FIELD(arg0, s32 *, 0x30) = temp_v0_2;
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_UNK (**)(void *, s32), 8)(arg0, temp_v0_2);
+    initBaseObject();
+    M2C_FIELD(obj, M2C_UNK **, 0) = &D_800AE300;
+    child = createItemPoolObject();
+    M2C_FIELD(obj, s32 *, 0x2C) = child;
+    M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0), M2C_UNK (**)(void *, s32), 8)(obj, child);
+    child2 = createItemPool();
+    M2C_FIELD(obj, s32 *, 0x30) = child2;
+    M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0), M2C_UNK (**)(void *, s32), 8)(obj, child2);
 }
 

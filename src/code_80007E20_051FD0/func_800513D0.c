@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSpriteGroup(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_800513D0(s32 arg0) {
+/* Allocates a 0x54-byte sprite group under parent and initializes it with two child sprites. */ s32 func_800513D0(s32 parent) {
     s32 temp_v0;
 
     temp_v0 = allocGameMemory(0x54);
-    initSpriteGroup(temp_v0, arg0);
+    initSpriteGroup(temp_v0, parent);
     return temp_v0;
 }
 

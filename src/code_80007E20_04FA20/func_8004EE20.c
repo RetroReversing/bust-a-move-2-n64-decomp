@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSpriteAnimState(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8004EE20(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x78-byte animated sprite object and initializes it for owner. */ s32 func_8004EE20(s32 owner) {
+    s32 sprite;
 
-    temp_v0 = allocGameMemory(0x78);
-    initSpriteAnimState(temp_v0, arg0);
-    return temp_v0;
+    sprite = allocGameMemory(0x78);
+    initSpriteAnimState(sprite, owner);
+    return sprite;
 }
 

@@ -33,14 +33,14 @@ extern s16 D_8007F7B0[2][3];
 extern Pos D_8007F7BC[];
 s32 cdStreamOpen(u8 *);
 s32 cdStreamTick(s32, u8 *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 void cdStreamApply(s32);
-void func_80065E00(s32);
-void func_8004236C(Win *, s32);
-void func_80042480(Spr *, s32);
+void freeGameBlockWithPayload(s32);
+void setSelectSpriteFrame(Win *, s32);
+void setSpriteFrameFromTable(Spr *, s32);
 void playAudioCue(s32, s32, s32);
 void cdControl(s32, s32, u8 *);
-void func_80065AF0(void);
+void clearSfxMuteRequest(void);
 void stepScreen(O *);
 void stopAudioPlayer(s32);
 
@@ -52,10 +52,10 @@ void stopAudioPlayer(s32);
 
     stream = cdStreamOpen(D_800F1A30);
     while (cdStreamTick(stream, D_800F1A30) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(stream);
-    func_80065E00(stream);
+    freeGameBlockWithPayload(stream);
     sel->x4 = 0;
     sel->state = 1;
     sel->x2C->x14 = 0;
@@ -72,7 +72,7 @@ void stopAudioPlayer(s32);
     sel->x7C->x40->xE = 0;
     sel->x7C->x44->xC = -0x10;
     sel->x7C->x44->xE = 0xF8;
-    func_8004236C(sel->x7C, 0);
+    setSelectSpriteFrame(sel->x7C, 0);
     sel->x7C->x54 = 0;
     for (row = 0; row < 3; row++) {
         for (col = 0; col < 3; col++) {
@@ -94,9 +94,9 @@ void stopAudioPlayer(s32);
     for (row = 0; row < 3; row++) {
         sel->xA0[row]->x28 = D_8007F7BC[row].x;
         sel->xA0[row]->x2A = D_8007F7BC[row].y;
-        func_80042480(sel->xA0[row], 0);
+        setSpriteFrameFromTable(sel->xA0[row], 0);
     }
-    func_80042480(sel->xA0[1], 1);
+    setSpriteFrameFromTable(sel->xA0[1], 1);
     sel->xB4 = 0xFFFF;
     sel->xB8 = sel->xBA = 1;
     sel->xBC = 0x30C;
@@ -104,7 +104,7 @@ void stopAudioPlayer(s32);
     do {
         cdControl(1, 0, status);
     } while (!(status[0] & 0x80));
-    func_80065AF0();
+    clearSfxMuteRequest();
     while (sel->state != 0) {
         stepScreen(sel);
     }

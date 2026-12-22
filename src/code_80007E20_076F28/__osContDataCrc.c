@@ -1,31 +1,21 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-/* identical to func_800A3DC8 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* Partial candidate from function #273520 in project #72; rechecked locally. */
-s32 __osContDataCrc(u8 *p)
-{
-  u8 ret = 0;
-  s32 i, j;
-  u8 mask;
-  for (i = 0; i < 33; i++)
-  {
-    for (j = 7; j >= 0; j--)
-    {
-      mask = (ret & 0x80) ? 0x85 : 0;
-      ret <<= 1;
-      if (i != 32)
-      {
-        ret |= (*p >> j) & 1;
-      }
-      ret ^= mask;
+/* CRC-8 (polynomial 0x85) over a 32-byte controller pak block plus its trailing CRC byte. Returns the CRC. */
+s32 __osContDataCrc(u8 *data) {
+    u8 crc = 0;
+    s32 byteIdx, bitIdx;
+    u8 mask;
+
+    for (byteIdx = 0; byteIdx < 33; byteIdx++) {
+        for (bitIdx = 7; bitIdx >= 0; bitIdx--) {
+            mask = (crc & 0x80) ? 0x85 : 0;
+            crc <<= 1;
+            if (byteIdx != 32) {
+                crc |= (*data >> bitIdx) & 1;
+            }
+            crc ^= mask;
+        }
+        data++;
     }
-    p++;
-  }
-  return ret & 0xFF;
+    return crc & 0xFF;
 }
-
-

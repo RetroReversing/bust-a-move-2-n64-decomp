@@ -17,12 +17,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80073490();                            /* extern */
-extern s32 D_800B0440;
+extern s32 sAlInitParam;
 
-void alClose(void) {
-    if (D_800B0440 != 0) {
+/* Shuts down the audio library if alInit set it up, then clears the init parameter. */ void alClose(void) {
+    if (sAlInitParam != 0) {
         func_80073490();
-        D_800B0440 = 0;
+        sAlInitParam = 0;
     }
 }
 

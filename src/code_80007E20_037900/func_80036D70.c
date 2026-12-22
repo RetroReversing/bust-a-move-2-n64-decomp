@@ -14,13 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK destroyObject(void *);                      /* extern */
-M2C_UNK releaseObject(s32);                         /* extern */
-M2C_UNK func_80067834(s32);                         /* extern */
+M2C_UNK destroyObject(void *);
+M2C_UNK releaseObject(s32);
+M2C_UNK freeStreamObject(s32);
 
-void func_80036D70(void *arg0) {
-    releaseObject(M2C_FIELD(arg0, s32 *, 0x44));
-    func_80067834(M2C_FIELD(arg0, s32 *, 0x40));
-    destroyObject(arg0);
+/* Frees the two objects linked to this one (the stream object and the released object), then destroys this object. */
+void func_80036D70(void *obj) {
+    releaseObject(M2C_FIELD(obj, s32 *, 0x44));
+    freeStreamObject(M2C_FIELD(obj, s32 *, 0x40));
+    destroyObject(obj);
 }
 

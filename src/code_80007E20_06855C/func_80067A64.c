@@ -21,11 +21,11 @@ extern f32 m2c_fbits;
 M2C_UNK func_8005AD58(s32);                   /* extern */
 M2C_UNK requestSfxMute(M2C_UNK);                /* extern */
 
-void func_80067A64(s32 arg0, s16 arg1) {
-    if (arg1 < 0) {
+/* Requests a sound effect by id; a negative id instead sets the sfx mute request flag. */ void func_80067A64(s32 unused, s16 sfxId) {
+    if (sfxId < 0) {
         requestSfxMute(0);
         return;
     }
-    func_8005AD58(arg1);
+    func_8005AD58(sfxId);
 }
 

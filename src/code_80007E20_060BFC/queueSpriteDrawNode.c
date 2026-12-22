@@ -3,7 +3,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 addDrawNode();
 
-void queueSpriteDrawNode(s32 arg0, s32 arg1, s32 arg2) {
-    addDrawNode(3, arg2 & 0xFFFF, arg0);
+/* Queues a kind-3 draw node for a sprite's position, prioritised by its low 16 draw flags. */ void queueSpriteDrawNode(s32 spritePos, s32 unusedArg, s32 drawFlags) {
+    addDrawNode(3, drawFlags & 0xFFFF, spritePos);
 }
 

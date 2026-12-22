@@ -26,9 +26,9 @@ extern f32 m2c_fbits;
 
     freeSpriteObject(M2C_FIELD(screen, s32 *, 0xAC));
     for (index = 0; index < 3; index++) {
-        func_80042460(((s32 *)((s8 *)screen + 0xA0))[index]);
+        detachAndDestroyObjectB(((s32 *)((s8 *)screen + 0xA0))[index]);
     }
-    func_8006750C(M2C_FIELD(screen, s32 *, 0xB0));
+    freeObjectChildList(M2C_FIELD(screen, s32 *, 0xB0));
     freeSpriteObject(M2C_FIELD(screen, s32 *, 0x9C));
     freeSpriteObject(M2C_FIELD(screen, s32 *, 0x98));
     freeSpriteObject(M2C_FIELD(screen, s32 *, 0x94));
@@ -36,7 +36,7 @@ extern f32 m2c_fbits;
     for (index = 0; index < 4; index++) {
         freeGameBlock(((s32 *)((s8 *)screen + 0x80))[index]);
     }
-    func_800420E0(M2C_FIELD(screen, s32 *, 0x7C));
+    destroyScreenObject(M2C_FIELD(screen, s32 *, 0x7C));
     freeGameBlock(M2C_FIELD(screen, s32 *, 0x78));
     freeGameBlock(M2C_FIELD(screen, s32 *, 0x74));
     for (index = 0, cursor = screen; index < 2; index++, cursor += 0xC) {
@@ -53,7 +53,7 @@ extern f32 m2c_fbits;
     }
     freeGameBlockObject(M2C_FIELD(screen, s32 *, 0x34));
     freeGameBlockObject(M2C_FIELD(screen, s32 *, 0x30));
-    func_80066798(M2C_FIELD(screen, s32 *, 0x2C));
+    freeObjectBlock(M2C_FIELD(screen, s32 *, 0x2C));
     destroyLinkedObject(screen);
 }
 

@@ -12,10 +12,10 @@ extern s16 messageLineChars[];
 extern s16 messageSeenCount;
 void setObjectText(Spr *, u8 *);
 void drawPackedText(Spr *, s32, s32);
-void func_8005AAD4(u8 *, u8 *, s32);
+void copyStringLimited(u8 *, u8 *, s32);
 void setMenuElementFrame(s32, s32);
-void func_800662CC(Spr *, s32, s32);
-void func_80003D94(Spr *, Gfx *);
+void addObjectDrawNode(Spr *, s32, s32);
+void drawSpriteRecords(Spr *, Gfx *);
 void wrapAnimCounters(Spr *, s32, s32);
 void drawSpriteObject(Spr *, s32, s32);
 void drawSpritePair(Obj *, Gfx *);
@@ -53,7 +53,7 @@ void updateMessageBox(Obj *box, Gfx *gfxState) {
             box->text->r = messageLines[i].r;
             box->text->g = messageLines[i].g;
             box->text->b = messageLines[i].b;
-            func_8005AAD4(text, messageLines[i].str, box->unkC2);
+            copyStringLimited(text, messageLines[i].str, box->unkC2);
             text[box->unkC2] = 0;
             setObjectText(box->text, text);
             drawPackedText(box->text, gfxId, cur);
@@ -93,10 +93,10 @@ void updateMessageBox(Obj *box, Gfx *gfxState) {
             }
             break;
         }
-        func_800662CC(box->unkB0, gfxId, cur);
+        addObjectDrawNode(box->unkB0, gfxId, cur);
     }
     if (time >= 0x23B) {
-        func_80003D94(box->unkAC, gfxState);
+        drawSpriteRecords(box->unkAC, gfxState);
     }
     wrapAnimCounters(box->unk44, gfxId, cur);
     drawSpriteObject(box->unkB8, gfxId, cur);

@@ -3,13 +3,14 @@
 typedef struct { void *obj; s16 unk4; s16 unk6; } GridCell;
 typedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;
 
-void func_8002F2F8(GridOwner *arg0) {
+/* Clears the unk6 field of every cell in a 13-row grid. */
+void func_8002F2F8(GridOwner *grid) {
     s32 row;
     s32 col;
 
     for (row = 0; row < 13; row++) {
-        for (col = 0; col < arg0->columns; col++) {
-            (arg0->cells + col)[row * arg0->columns].unk6 = 0;
+        for (col = 0; col < grid->columns; col++) {
+            (grid->cells + col)[row * grid->columns].unk6 = 0;
         }
     }
 }

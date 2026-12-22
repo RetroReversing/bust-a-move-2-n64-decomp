@@ -18,9 +18,9 @@ s32 initStreamedObject();
 extern char D_8007FEB0[];
 extern char D_800F33F8[];
 
-void func_80045828(void *arg0, s32 arg1, s32 arg2) {
-    initStreamedObject(arg0, arg1, D_800F33F8, D_800F33F8 - 0x918);
-    M2C_FIELD(arg0, s32 **, 0) = D_8007FEB0;
-    M2C_FIELD(arg0, s32 *, 0x44) = arg2;
+/* Sets the stream object's vtable and param, then initializes it from the fixed data bank. */ void func_80045828(void *obj, s32 streamId, s32 param) {
+    initStreamedObject(obj, streamId, D_800F33F8, D_800F33F8 - 0x918);
+    M2C_FIELD(obj, s32 **, 0) = D_8007FEB0;
+    M2C_FIELD(obj, s32 *, 0x44) = param;
 }
 

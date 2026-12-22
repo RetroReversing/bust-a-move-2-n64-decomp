@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK destroyObject();                            /* extern */
 
-void func_8003360C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+/* Clears the link at +0x1C of an object, then destroys it. */ void func_8003360C(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x1C) = 0;
     destroyObject();
 }
 

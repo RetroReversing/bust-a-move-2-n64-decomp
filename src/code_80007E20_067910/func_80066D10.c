@@ -22,19 +22,20 @@ s32 allocSpriteDrawInfo(M2C_UNK);                         /* extern */
 extern M2C_UNK D_800B02D0;
 
 typedef struct {
-    void *m0;
-    s32 m4;
+    void *vtable;
+    s32 drawInfo;
     char pad8[0x10];
-    s16 m18;
-    s16 m1A;
-    s16 m1C;
-} Rec_func_80066D10_arg0;
+    s16 unk18;
+    s16 unk1A;
+    s16 unk1C;
+} SpriteDrawObj;
 
-void func_80066D10(void *arg0, M2C_UNK arg1, s16 arg2, s16 arg3, s32 arg4) {
-    (((Rec_func_80066D10_arg0 *) arg0)->m0) = &D_800B02D0;
-    (((Rec_func_80066D10_arg0 *) arg0)->m4) = allocSpriteDrawInfo(arg1);
-    (((Rec_func_80066D10_arg0 *) arg0)->m18) = arg2;
-    (((Rec_func_80066D10_arg0 *) arg0)->m1A) = arg3;
-    (((Rec_func_80066D10_arg0 *) arg0)->m1C) = (s16) arg4;
+/* Sets up a sprite draw object: its vtable, a draw info handle from allocSpriteDrawInfo, and three s16 values. */
+void func_80066D10(SpriteDrawObj *obj, M2C_UNK drawId, s16 unk18, s16 unk1A, s32 unk1C) {
+    obj->vtable = &D_800B02D0;
+    obj->drawInfo = allocSpriteDrawInfo(drawId);
+    obj->unk18 = unk18;
+    obj->unk1A = unk1A;
+    obj->unk1C = (s16) unk1C;
 }
 

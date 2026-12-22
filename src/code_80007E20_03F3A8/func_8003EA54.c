@@ -16,13 +16,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK queueAnimatedSprite(s32, s32, s32);               /* extern */
 
-void func_8003EA54(void *arg0, void *arg1) {
-    s32 temp_a2;
-    s32 temp_a2_2;
+/* Queues the two animated sprites of a frame: each sprite pointer is paired with the frame-table entry for the current index. */
+void func_8003EA54(void *bg, void *scroll) {
+    s32 frame;
+    s32 frameAfter;
 
-    temp_a2 = M2C_FIELD(arg1, s32 *, 0x2C);
-    queueAnimatedSprite(M2C_FIELD(arg0, s32 *, 0x2C), M2C_FIELD(((temp_a2 * 4) + arg1), s32 *, 0x1C), temp_a2);
-    temp_a2_2 = M2C_FIELD(arg1, s32 *, 0x2C);
-    queueAnimatedSprite(M2C_FIELD(arg0, s32 *, 0x30), M2C_FIELD(((temp_a2_2 * 4) + arg1), s32 *, 0x1C), temp_a2_2);
+    frame = M2C_FIELD(scroll, s32 *, 0x2C);
+    queueAnimatedSprite(M2C_FIELD(bg, s32 *, 0x2C), M2C_FIELD(((frame * 4) + scroll), s32 *, 0x1C), frame);
+    frameAfter = M2C_FIELD(scroll, s32 *, 0x2C);
+    queueAnimatedSprite(M2C_FIELD(bg, s32 *, 0x30), M2C_FIELD(((frameAfter * 4) + scroll), s32 *, 0x1C), frameAfter);
 }
 

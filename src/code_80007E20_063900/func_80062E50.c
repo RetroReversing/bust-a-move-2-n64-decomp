@@ -18,13 +18,14 @@ M2C_UNK osViSetEvent(M2C_UNK *, s32, M2C_UNK);     /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK retraceMsgQueue;
 extern M2C_UNK sStreamDmaQueue;
-extern M2C_UNK D_800EF344;
-extern s32 D_800EF364;
-extern M2C_UNK D_800F14F0;
+extern M2C_UNK retraceMsgBuf;
+extern s32 sStreamDmaMsg;
+extern M2C_UNK streamDmaMsgBuf;
 
+/* Creates the stream DMA and retrace message queues, then routes the VI retrace event to the retrace queue. */
 void func_80062E50(void) {
-    osCreateMesgQueue(&sStreamDmaQueue, &D_800F14F0, 1);
-    osCreateMesgQueue(&retraceMsgQueue, &D_800EF344, 1);
-    osViSetEvent(&retraceMsgQueue, D_800EF364, 1);
+    osCreateMesgQueue(&sStreamDmaQueue, &streamDmaMsgBuf, 1);
+    osCreateMesgQueue(&retraceMsgQueue, &retraceMsgBuf, 1);
+    osViSetEvent(&retraceMsgQueue, sStreamDmaMsg, 1);
 }
 

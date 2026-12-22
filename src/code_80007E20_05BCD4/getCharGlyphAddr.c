@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_2a49258a489d7ec127f8.h"
 #line 1 "func.c"
-extern u8 D_80300000[];
+extern u8 spriteSheetBase[];
 /* Returns the address of the glyph data for one character: digits, capital letters, a few punctuation marks and W-Z in the extra table. Returns NULL for space and unknown characters. */
 s32 *getCharGlyphAddr(s32 ch) {
     u8 *workBuf;
@@ -11,7 +11,7 @@ s32 *getCharGlyphAddr(s32 ch) {
     s32 wzIdx;
 
     if (ch != ' ') {
-        workBuf = D_80300000;
+        workBuf = spriteSheetBase;
         p = workBuf + 0x380;
         base = workBuf + 0x6380;
         digitIdx = ch - '0';

@@ -17,11 +17,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK initGameSelectMenu(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8003FEE0(s32 arg0) {
-    s32 temp_v0;
+/**
+ * Name owner parameter and menu local; add comment.
+ */
+s32 func_8003FEE0(s32 owner) {
+    s32 menu;
 
-    temp_v0 = allocGameMemory(0xC0);
-    initGameSelectMenu(temp_v0, arg0);
-    return temp_v0;
+    menu = allocGameMemory(0xC0);
+    initGameSelectMenu(menu, owner);
+    return menu;
 }
 

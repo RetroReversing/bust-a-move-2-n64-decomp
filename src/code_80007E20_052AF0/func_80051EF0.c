@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK loadSpriteStreams(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_80051EF0(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x30-byte sprite loader, runs loadSpriteStreams on it, and returns it. */ s32 func_80051EF0(s32 owner) {
+    s32 loader;
 
-    temp_v0 = allocGameMemory(0x30);
-    loadSpriteStreams(temp_v0, arg0);
-    return temp_v0;
+    loader = allocGameMemory(0x30);
+    loadSpriteStreams(loader, owner);
+    return loader;
 }
 

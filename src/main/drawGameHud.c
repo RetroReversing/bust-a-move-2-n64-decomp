@@ -64,9 +64,9 @@ extern u8 D_800005B8[];
 extern u8 D_800005BC[];
 extern u8 D_800005F0[];
 extern s16 D_8007BA98;
-extern s16 D_8007BA9A;
+extern s16 ballUpdatesPaused;
 extern s16 D_8007BA9C;
-extern s16 D_8007BAA6;
+extern s16 pauseMenuOpen;
 extern s16 D_8007BAA0;
 extern s16 D_8007C19E[];
 extern s16 D_8007C1A2[];
@@ -83,12 +83,13 @@ void drawTextString(Spr *, s32, s32);
 void wrapAnimCounters(Spr *, s32, s32);
 void drawPackedText(void *, s32, s32);
 void drawSignedNumber(Spr *, s32, s32);
-void func_80003D94(void *, Ctx *);
+void drawSpriteRecords(void *, Ctx *);
 void drawHudSegments(void);
-s32 func_80062CA4(s32);
+s32 getConnectedPadBits(s32);
 #define GFX(c) (c)->x1C[(c)->x2C], (c)->x2C
 
-/* Draws the in-game HUD: score or continue/quit menu text by session state, the timer and panel sprites, and the game-over message. */ void drawGameHud(O *game, Ctx *c) {
+/* Draws the in-game HUD: score or continue/quit menu text by session state, the timer and panel sprites, and the game-over message. */
+void drawGameHud(O *game, Ctx *c) {
     s32 rightX;
     Spr *s;
 
@@ -165,21 +166,21 @@ s32 func_80062CA4(s32);
     if (D_8007C1AA[game->x28->x1BC] != 0 && game->x18->x838 == 0) {
         wrapAnimCounters(game->x40, GFX(c));
     }
-    if (D_8007BA9A != 0) {
+    if (ballUpdatesPaused != 0) {
         drawPackedText(D_800B1638, GFX(c));
-        func_80003D94(game->x18->x84C, c);
+        drawSpriteRecords(game->x18->x84C, c);
         if (D_8007BA9C != 0) {
             drawHudSegments();
-            func_80003D94(game->x18->x850, c);
+            drawSpriteRecords(game->x18->x850, c);
         }
-        if (D_8007BAA6 != 0) {
-            func_80003D94(game->x80, c);
+        if (pauseMenuOpen != 0) {
+            drawSpriteRecords(game->x80, c);
             drawPackedText(game->x84, GFX(c));
             drawPackedText(game->x88, GFX(c));
-            func_80003D94(game->x7C, c);
+            drawSpriteRecords(game->x7C, c);
         }
     }
-    if (func_80062CA4(D_800B1630) == 0) {
+    if (getConnectedPadBits(D_800B1630) == 0) {
         drawPackedText(D_800B1634, GFX(c));
     }
     game->x78->x2C = game->x18->x58;

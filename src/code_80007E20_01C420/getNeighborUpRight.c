@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getNeighborUpRight(void *arg0, void *arg1) {
-    s16 temp_a0;
-    s32 temp_a2;
-    s32 temp_v1;
-    u8 temp_a1;
+/* Returns the grid cell up-right of pos in the offset hex grid (row parity shifts the column), or 0 if it is off the grid. */ s32 getNeighborUpRight(void *grid, void *pos) {
+    s16 row;
+    s32 col;
+    s32 upRow;
+    u8 colCount;
 
-    temp_a0 = M2C_FIELD(arg1, s16 *, 2);
-    temp_a1 = M2C_FIELD(arg0, u8 *, 0xF4);
-    temp_a2 = M2C_FIELD(arg1, s16 *, 0) + ((temp_a0 + (M2C_FIELD(arg0, u16 *, 0x1C) & 1)) & 1);
-    temp_v1 = temp_a0 - 1;
-    if (((temp_a1 - 1) < temp_a2) || (temp_v1 < 0)) {
+    row = M2C_FIELD(pos, s16 *, 2);
+    colCount = M2C_FIELD(grid, u8 *, 0xF4);
+    col = M2C_FIELD(pos, s16 *, 0) + ((row + (M2C_FIELD(grid, u16 *, 0x1C) & 1)) & 1);
+    upRow = row - 1;
+    if (((colCount - 1) < col) || (upRow < 0)) {
         return 0;
     }
-    return *(s32 *)((temp_v1 * temp_a1 * 8) + ((temp_a2 * 8) + M2C_FIELD(arg0, s32 *, 0xC0)));
+    return *(s32 *)((upRow * colCount * 8) + ((col * 8) + M2C_FIELD(grid, s32 *, 0xC0)));
 }
 

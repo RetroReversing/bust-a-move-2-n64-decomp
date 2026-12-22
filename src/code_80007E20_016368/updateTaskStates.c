@@ -8,10 +8,10 @@ typedef struct {
     u8 pad5C[4];
     s16 timer;
 } Task;
-void func_800159C8(Task *, s32);
+void countdownTaskSlot(Task *, s32);
 void updateSlotDrop(Task *, s32);
 void tickTimerSlot(Task *, s32);
-void func_80015B44(Task *, s32);
+void updateTaskTimer(Task *, s32);
 
 /* Advances both slots of a task by one frame according to their state (0-3), then counts down the task timer. */ void updateTaskStates(Task *task) {
     s32 slot;
@@ -20,7 +20,7 @@ void func_80015B44(Task *, s32);
     for (slot = 0; slot < 2; slot++) {
         switch (task->state[slot]) {
         case 0:
-            func_800159C8(task, slot);
+            countdownTaskSlot(task, slot);
             break;
         case 1:
             updateSlotDrop(task, slot);
@@ -29,7 +29,7 @@ void func_80015B44(Task *, s32);
             tickTimerSlot(task, slot);
             break;
         case 3:
-            func_80015B44(task, slot);
+            updateTaskTimer(task, slot);
             break;
         }
     }

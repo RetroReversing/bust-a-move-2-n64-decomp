@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8007DEF8;
 
-void func_80031FE0(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_8007DEF8;
-    M2C_FIELD(arg0, s16 *, 0x40) = 0x19;
+/* Sets a newly allocated sprite's table pointer (at offset 0) and its type code 0x19 (at offset 0x40). */ void func_80031FE0(void *sprite) {
+    M2C_FIELD(sprite, M2C_UNK **, 0) = &D_8007DEF8;
+    M2C_FIELD(sprite, s16 *, 0x40) = 0x19;
 }
 

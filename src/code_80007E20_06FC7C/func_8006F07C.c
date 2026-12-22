@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006F07C(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, u16 *, 0x1A) = (u16) M2C_FIELD(arg1, u16 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 4);
+/* Copies three fields (two 32-bit values and one 16-bit value) from a source sequence event into the next-event slot. */ void func_8006F07C(void *dst, void *src) {
+    M2C_FIELD(dst, s32 *, 8) = (s32) M2C_FIELD(src, s32 *, 0);
+    M2C_FIELD(dst, u16 *, 0x1A) = (u16) M2C_FIELD(src, u16 *, 0xC);
+    M2C_FIELD(dst, s32 *, 0xC) = (s32) M2C_FIELD(src, s32 *, 4);
 }
 
