@@ -5,16 +5,17 @@
 /* identical to siWriteWordChecked in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in PENNY RACERS (matched), with its names changed by decompdecomp */
-void func_8006D160(char *, char *, s32);
+/* Writes one word to a serial interface (SI) device address through the uncached segment; returns -1 if the SI device is busy. */
+void osAssert(char *, char *, s32);
 s32 __osSiDeviceBusy(void);
 
-s32 siWriteWordChecked(s32 arg0, s32 arg1) {
-    if (arg0 & 3) {
-        func_8006D160("EX", "sirawwrite.c", 0x34);
+s32 siWriteWordChecked(s32 devAddr, s32 data) {
+    if (devAddr & 3) {
+        osAssert("EX", "sirawwrite.c", 0x34);
     }
     if (__osSiDeviceBusy() != 0) {
         return -1;
     }
-    *(vs32 *)(arg0 | 0xA0000000) = arg1;
+    *(vs32 *)(devAddr | 0xA0000000) = data;
     return 0;
 }

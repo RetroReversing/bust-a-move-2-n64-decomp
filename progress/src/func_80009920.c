@@ -94,7 +94,7 @@ typedef struct {
     Spr *x124;
 } G;
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern s16 D_800EE2C0;
 extern Name D_80000688;
 extern s32 D_8007C48C[];
@@ -119,15 +119,15 @@ s32 cdStreamOpen(s32);
 s32 cdStreamTick(s32, s32);
 void func_80052CE4(s32);
 void cdStreamApply(s32);
-void func_80066084(s32, s32);
+void loadStreamTableEntry(s32, s32);
 void func_80065E00(s32);
 void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
 s32 updateVersusRound(G *);
 void func_8000ADC8();
 s32 func_80054B80(Sys *, s32, s32);
-void func_800551A4(s32);
-void func_80054DF0(s32);
+void runScreen(s32);
+void freeScreen(s32);
 
 void func_80009920(G *g, s32 arg1) {
     Name sp10;
@@ -136,7 +136,7 @@ void func_80009920(G *g, s32 arg1) {
     s32 k;
     s32 s;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         advanceSpriteAnim(g->x120);
         advanceSpriteAnim(g->x124, arg1);
         if (g->x28->x254 == 0x10) {
@@ -176,7 +176,7 @@ void func_80009920(G *g, s32 arg1) {
     if ((g->x2C->x2A & 0x10) || !(g->x28->x2A & 0x20)) {
         g->x2C->vt->f[5](g->x2C, arg1);
     }
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         if ((g->x28->x2A & 0x20) && g->x2C->x28 == 0 && !(g->x2C->x2A & 0x30)) {
             D_800EE2C0 = 2;
             g->x28->x20->x68->x46 = 2;
@@ -297,7 +297,7 @@ void func_80009920(G *g, s32 arg1) {
             while (cdStreamTick(s, D_8007C4CC[g->x6C & 0xF]) != 0) {
                 func_80052CE4(D_800EF348);
             }
-            func_80066084(s, 1);
+            loadStreamTableEntry(s, 1);
             func_80065E00(s);
             func_8005AF48(&sp10, 0, 0x1EE);
             func_8005CDC4(0);
@@ -356,8 +356,8 @@ void func_80009920(G *g, s32 arg1) {
     } else if (g->x18->xAC != -1) {
         if (--g->xF2 == 0) {
             s = func_80054B80(g->x18, g->x30->x90->x1C, g->x34->x90->x1C);
-            func_800551A4(s);
-            func_80054DF0(s);
+            runScreen(s);
+            freeScreen(s);
         }
     }
 }

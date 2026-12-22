@@ -1,4 +1,4 @@
-s32 func_80003D94();
+s32 drawSpriteRecords();
 s32 drawSpriteObject(s32, s32, s32);
 
 /* Draws the object's sprite slots from a starting slot picked by its state (state 4 reads the slot from obj+0x64), using the current animation frame. */ void drawObjectSpriteSlots(char *obj, char *anim) {
@@ -7,7 +7,7 @@ s32 drawSpriteObject(s32, s32, s32);
     s32 frame;
     s16 state;
 
-    func_80003D94();
+    drawSpriteRecords();
     state = *(s16 *)(obj + 0x62);
     if (state > 0) {
         slot = 0;

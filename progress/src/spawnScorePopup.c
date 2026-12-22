@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800337BC(s32, s32, M2C_UNK, s16);      /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 spawnScorePopup(s32 arg0, M2C_UNK arg1, s16 arg2) {
-    s32 temp_v0;
+/* Allocates a 0x50-byte popup object and draws the score digits into the display list. */ s32 spawnScorePopup(s32 displayList, M2C_UNK score, s16 kind) {
+    s32 popup;
 
-    temp_v0 = allocGameMemory(0x50);
-    func_800337BC(temp_v0, arg0, arg1, arg2);
-    return temp_v0;
+    popup = allocGameMemory(0x50);
+    func_800337BC(popup, displayList, score, kind);
+    return popup;
 }

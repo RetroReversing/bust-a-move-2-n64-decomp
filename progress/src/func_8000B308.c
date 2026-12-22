@@ -90,25 +90,25 @@ extern s32 D_800F61A0[];
 
 void setSpriteAnimFrame(void *arg0, s32 arg1, void *arg2);
 void func_80005DB8(void *arg0);
-void func_8000BC58(Obj *p);
+void resetScreenObjState(Obj *p);
 s32 func_80020050(s32 arg0, s16 arg1);
 s32 func_800246D0(s32 arg0, s16 arg1);
-s32 func_80030CA0(s32, s32, s32);
-s32 func_800321A0(s32, s32, s32, s16);
+s32 allocSpriteSet(s32, s32, s32);
+s32 createSpriteObject(s32, s32, s32, s16);
 s32 createTextObject(s32, s32, s32, u8 *);
 s32 createNumberObj(s32, s32, s32, s32, s32);
 s32 createTextObj(s16, s16, s16, u8 *, s32);
-s32 func_80032FD0(s32, s32, s32, u8 *, s32);
-s32 func_80033280(s32, s32, s32, s32, s32);
-s32 func_80034390(s32, Par *, s32);
-Ch *func_80034550(s32, Par *, s32, s32);
+s32 createIndexedIconObj(s32, s32, s32, u8 *, s32);
+s32 createIndexedSpriteObj(s32, s32, s32, s32, s32);
+s32 createSpriteObjectRow(s32, Par *, s32);
+Ch *createPlacedSpriteObject(s32, Par *, s32, s32);
 Ch *createSpriteChild(s32);
 void func_80052CE4(s32);
 s32 func_8005ACE8(void);
 s32 createSpriteFromDesc(Spr *);
 Img *allocSpriteFromDesc(Spr *);
 s32 updateSpriteStreamLoad(Pos2 *, u8 *);
-Pos2 *func_80066670(u8 *, s32, s32, s32);
+Pos2 *createTileMap(u8 *, s32, s32, s32);
 s32 func_80067490(u8 *);
 s32 resolveStreamTable(s32, u8 *);
 
@@ -122,7 +122,7 @@ void func_8000B308(Obj *o, Par *p) {
     D_8007BA9C = 0;
     p->x14 = p->x98;
     o->vt = D_8007C8FC;
-    o->x40 = func_80066670(D_800F2FA8, 0, 0, 7);
+    o->x40 = createTileMap(D_800F2FA8, 0, 0, 7);
     while (updateSpriteStreamLoad(o->x40, D_800F2FA8) != 0) {
         func_80052CE4(D_800EF348);
     }
@@ -134,7 +134,7 @@ void func_8000B308(Obj *o, Par *p) {
     D_800B1654 = createTextObject(D_8007C926[pl], 0, 0, D_800006B0);
     D_800B1658 = createTextObject(-0x68, 0x5C, 0, D_800006C0);
     o->x12C = createTextObject(0x3D, 0x68, 0, D_800006DC);
-    o->x130 = func_800321A0(0x75, 0x68, 0, p->x58);
+    o->x130 = createSpriteObject(0x75, 0x68, 0, p->x58);
     stickScaleEnableMask = o->x18->x82;
     if (o->x18->x82 == 1) {
         o->x44 = createTextObj(-0x82, -0x6E, 0, D_800006E4, 0);
@@ -149,14 +149,14 @@ void func_8000B308(Obj *o, Par *p) {
     }
     o->x4C = createTextObj(0x36 - D_8007C626[o->x18->x82], -0x6E, 0, D_800006F8, 0);
     o->x50 = createTextObj(0x2E - D_8007C626[o->x18->x82], -0x6E, 0, D_80000708, 0);
-    o->x64 = func_80032FD0(-0x40, -8, 0, D_80000714, 3);
-    o->x60 = func_80033280(-0x10, 0x20, 0, 0xA, 0);
+    o->x64 = createIndexedIconObj(-0x40, -8, 0, D_80000714, 3);
+    o->x60 = createIndexedSpriteObj(-0x10, 0x20, 0, 0xA, 0);
     o->xDC = createNumberObj(-0x10, 0x68, 0, 0, 0);
     o->xE0 = createNumberObj(0x10, 0x68, 0, 0, 0);
     o->x68 = 0;
     o->x28 = func_80020050((s32)p, 1);
     o->x2C = func_800246D0((s32)p, 2);
-    o->x38 = func_80030CA0((s32)o, o->x28, o->x2C);
+    o->x38 = allocSpriteSet((s32)o, o->x28, o->x2C);
 
     for (i = 0; i < 4; i++) {
         spr.x = i * 0x28 - 0x50;
@@ -261,7 +261,7 @@ void func_8000B308(Obj *o, Par *p) {
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {
-            o->xB8[i][j] = func_80034550(o->xD0, p, i, j);
+            o->xB8[i][j] = createPlacedSpriteObject(o->xD0, p, i, j);
             o->xB8[i][j]->x18->x28 = 0;
         }
     }
@@ -269,13 +269,13 @@ void func_8000B308(Obj *o, Par *p) {
     while (resolveStreamTable(o->xE4, (u8 *)&D_800F32A8[19]) != 0) {
         func_80052CE4(D_800EF348);
     }
-    o->xE8 = func_80034390(o->xE4, p, 1);
+    o->xE8 = createSpriteObjectRow(o->xE4, p, 1);
     o->xDA = 0;
     o->xD8 = 0;
     o->xD6 = 0;
     o->xD4 = 0;
     o->x6C = D_800F14AC;
-    o->xF4 = func_80032FD0(-0x78, -0x38, 0, D_80000720, 4);
+    o->xF4 = createIndexedIconObj(-0x78, -0x38, 0, D_80000720, 4);
     p->xA0 = D_800F61A0[0];
     p->xA4 = D_800F61A0[1];
     o->xF8 = func_80067490((u8 *)D_800F32A8);
@@ -306,5 +306,5 @@ void func_8000B308(Obj *o, Par *p) {
     o->x140 = createTextObject(-0x1E, -0x20, 0, D_80000738);
     o->x144 = 0;
     o->xF2 = o->x18->xAE;
-    func_8000BC58(o);
+    resetScreenObjState(o);
 }

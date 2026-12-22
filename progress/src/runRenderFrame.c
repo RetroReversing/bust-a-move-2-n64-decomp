@@ -8,10 +8,10 @@ extern u8 spriteVtxBuf[];
 extern s16 backdropNeedsSetup;
 extern s32 D_800EE258;
 extern u16 D_800EE154;
-extern u8 D_800EE118[];
+extern u8 audioMesgQueue[];
 extern void *D_800EF364;
 extern s16 spriteDrawEnabled;
-s32 func_80069390(void);
+s32 readCpuCount(void);
 void dlAddFillRect(void *);
 void func_8005D668(void *, s32);
 void drawSpriteImage(void *, s32);
@@ -29,7 +29,7 @@ void osYieldThread(void);
 s32 osSendMesg(void *, void *, s32);
 
 /* Runs one render frame: skips the commands already done, dispatches the rest of the draw command list, writes back caches, waits for the GPU, then signals the frame is done. */ void runRenderFrame(void) {
-    s32 frameStart = func_80069390();
+    s32 frameStart = readCpuCount();
     s32 i;
 
     spriteOverlayEnabled = 0;
@@ -75,12 +75,12 @@ s32 osSendMesg(void *, void *, s32);
     if (backdropNeedsSetup == 0) {
         func_800617D0();
     }
-    D_800EE258 = func_80069390() - frameStart;
+    D_800EE258 = readCpuCount() - frameStart;
     while (D_800EE154 != 0) {
         osYieldThread();
     }
     presentFrame();
-    osSendMesg(D_800EE118, D_800EF364, 0);
+    osSendMesg(audioMesgQueue, D_800EF364, 0);
     spriteDrawEnabled = 0;
     readControllerPads();
 }

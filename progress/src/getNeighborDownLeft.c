@@ -1,8 +1,11 @@
-typedef struct { s32 a, b; } C; typedef struct { s16 x, y; } P;
-typedef struct { u8 p0[0x1C]; u16 f; u8 p1[0xA2]; C *cells; u8 p2[0x30]; u8 w; } G;
-s32 getNeighborDownLeft(G *g, P *p) {
-    s32 k = (g->f & 1) + 1; s32 x = p->x - ((p->y + k) & 1);
-    s32 y = p->y + 1;
-    if (x < 0 || y >= 13) return 0;
-    return (g->cells + x)[y * g->w].a;
+/* Returns the ball in the down-left neighbour cell of a grid position, or 0 if that cell is off the board. */
+s32 getNeighborDownLeft(BubbleBoard *board, GridPos *pos) {
+    s32 rowOffset = (board->flags & 1) + 1;
+    s32 x = pos->x - ((pos->y + rowOffset) & 1);
+    s32 y = pos->y + 1;
+
+    if (x < 0 || y >= 13) {
+        return 0;
+    }
+    return (board->grid + x)[y * board->width].ball;
 }

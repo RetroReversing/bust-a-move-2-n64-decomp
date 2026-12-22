@@ -5,9 +5,9 @@ typedef struct { u8 p0[0x18]; G *x18; u8 p1C[0xC]; s16 x28; S *x2C[84]; u8 p17C[
 void drawSpriteString(S *, s32, s32);
 void drawAsciiNumber(s32, s32, s32);
 void func_800662CC(s32, s32, s32);
-void func_8006694C(s32, s32, s32);
+void queueAnimatedSprite(s32, s32, s32);
 void drawSpriteObject(s32, s32, s32);
-void func_80003D94(s32, R *);
+void drawSpriteRecords(s32, R *);
 /* Draws the sprite groups for the object's current state (x28): the sprite list for states 2-4, the two side sprites for 5-6, and the main sprite (plus an optional second one) for 7-8. */ void drawStateSprites(Obj *obj, R *ctx) {
     s32 slotValue = ctx->x1C[ctx->x2C];
     s32 slotIndex = ctx->x2C;
@@ -22,8 +22,8 @@ void func_80003D94(s32, R *);
                 drawSpriteString(obj->x2C[i], slotValue, slotIndex);
             }
         }
-        func_8006694C(obj->x198[obj->x1FA], slotValue, slotIndex);
-        func_80003D94(obj->x1D8, ctx);
+        queueAnimatedSprite(obj->x198[obj->x1FA], slotValue, slotIndex);
+        drawSpriteRecords(obj->x1D8, ctx);
         break;
     case 5:
     case 6:
@@ -31,7 +31,7 @@ void func_80003D94(s32, R *);
         drawSpriteString((S *) obj->x1E4, slotValue, slotIndex);
         drawAsciiNumber(obj->x1E8, slotValue, slotIndex);
         func_800662CC(obj->x1EC, slotValue, slotIndex);
-        func_8006694C(obj->x1DC, slotValue, slotIndex);
+        queueAnimatedSprite(obj->x1DC, slotValue, slotIndex);
         break;
     case 7:
     case 8:

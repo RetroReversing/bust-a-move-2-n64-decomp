@@ -74,7 +74,7 @@ void initBoardLayout(Game53348 *arg0);
 void func_80015ED0(Board53348 *arg0, Obj53348 *arg1);
 void *func_800484A0(Sub53348 *arg0, u8 *arg1);
 void linkObjects(void *arg0, Board53348 *arg1);
-Font53348 *func_80066670(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+Font53348 *createTileMap(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 updateSpriteStreamLoad(Font53348 *arg0, u8 *arg1);
 void *createTextObj(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4);
 void enableSpriteDraw(void);
@@ -117,7 +117,7 @@ void initDemoScreen(Obj53348 *obj, Arg53348 *scene) {
     obj->u34->u48 = 0;
     obj->u38 = func_800484A0(obj->u34->u74, D_800ADFC0);
     linkObjects(obj->u38, obj->u34);
-    obj->u3C = func_80066670(D_800F2FA8, 0, 0, 6);
+    obj->u3C = createTileMap(D_800F2FA8, 0, 0, 6);
     while (updateSpriteStreamLoad(obj->u3C, D_800F2FA8) != 0) {
         func_80052CE4(D_800EF348);
     }

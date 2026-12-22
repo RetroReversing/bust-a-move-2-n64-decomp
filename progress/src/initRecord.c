@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 fillOffsetTable(s32 *); /* matched callee */
-void func_80065E40(void *, s32); /* matched callee */
+void resetCdStreamObject(void *, s32); /* matched callee */
 u8 * memcpy(u8 *, u8 *, s32); /* matched callee */
 s32 *allocGameMemory(s32);
 M2C_UNK func_8005AD60(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -42,7 +42,7 @@ void initRecord(Record *rec, s32 tableSize) {
     s32 count;
     s32 *newTable;
 
-    func_80065E40(rec, 0);
+    resetCdStreamObject(rec, 0);
     rec->base = &D_800B03A4;
     func_8005AD60(0, 0, 1);
     func_80065A34(0, 0x7F, 0x7F);

@@ -74,7 +74,7 @@ extern u8 D_800008C0[];
 extern u8 D_800008C8[];
 extern u8 D_800008D0[];
 extern s16 D_8007BA98;
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern s16 D_8007BA9C;
 extern u16 D_8007BAA0;
 extern s16 D_8007BAA6;
@@ -83,7 +83,7 @@ extern s32 D_8007CAC4;
 extern W *D_800B1670;
 extern W *D_800B1674;
 
-void func_80003D94(s32, Arg *);
+void drawSpriteRecords(s32, Arg *);
 void drawPackedText(W *, s32, s32);
 void setObjectText(W *, u8 *);
 void drawNumber(W *, s32, s32);
@@ -212,23 +212,23 @@ void func_80013094(Obj *o, Arg *a) {
         DRAW(func_800662CC, o->xA0);
         DRAW(func_800662CC, o->xA4[o->xF0]);
     }
-    func_80003D94(o->xE8, a);
+    drawSpriteRecords(o->xE8, a);
     if (!(o->x4 & 0x3F)) {
         D_8007CAC4 = (D_8007CAC4 + 1) & 1;
     }
     DRAW(wrapAnimCounters, o->x40);
-    if (D_8007BA9A != 0) {
+    if (ballUpdateSuspended != 0) {
         DRAW(drawPackedText, D_800B1674);
-        func_80003D94(o->x18->x84C, a);
+        drawSpriteRecords(o->x18->x84C, a);
         if (D_8007BA9C != 0) {
             drawHudSegments();
-            func_80003D94(o->x18->x850, a);
+            drawSpriteRecords(o->x18->x850, a);
         }
         if (D_8007BAA6 != 0) {
-            func_80003D94(o->x128, a);
+            drawSpriteRecords(o->x128, a);
             DRAW(drawPackedText, o->x12C);
             DRAW(drawPackedText, o->x130);
-            func_80003D94(o->x124, a);
+            drawSpriteRecords(o->x124, a);
         }
     }
     for (i = 0; i < 2; i++) {

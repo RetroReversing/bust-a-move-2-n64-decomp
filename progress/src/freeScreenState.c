@@ -1,15 +1,15 @@
 extern s16 stickScaleEnableMask;
 extern s32 D_800B1640;
 extern s32 D_800B1644;
-void func_80005DF8();
+void destroyObjectLinks();
 void destroyObjectWithBlocks();
 void freeSpriteObject();
 void func_800344CC();
 void func_800346AC();
 void releaseObject();
 void freeGameBlock();
-void func_80066798();
-void func_8006750C();
+void freeObjectBlock();
+void freeObjectChildList();
 /* Frees a ScreenState: its base objects, its child sprites and lists, and its shared handles. */
 void freeScreenState(ScreenState *state) {
     s32 i;
@@ -18,19 +18,19 @@ void freeScreenState(ScreenState *state) {
     stickScaleEnableMask = 0;
     state->unk2C->vt->unk4(state->unk2C);
     state->unk28->vt->unk4(state->unk28);
-    func_8006750C(state->u11C);
+    freeObjectChildList(state->u11C);
     releaseObject(state->u124);
     releaseObject(state->u120);
     freeGameBlock(state->uDC);
     freeGameBlock(state->uE0);
     func_800344CC(state->uE8);
-    func_8006750C(state->uE4);
+    freeObjectChildList(state->uE4);
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {
             func_800346AC(state->unkB8[i][j]);
         }
     }
-    func_8006750C(state->uD0);
+    freeObjectChildList(state->uD0);
     for (i = 0; i < 4; i++) {
         freeGameBlock(state->unk7C[i]);
     }
@@ -61,6 +61,6 @@ void freeScreenState(ScreenState *state) {
     freeSpriteObject(state->u50);
     freeSpriteObject(state->u128);
     freeGameBlock(state->u12C);
-    func_80066798(state->u40);
-    func_80005DF8(state);
+    freeObjectBlock(state->u40);
+    destroyObjectLinks(state);
 }

@@ -17,7 +17,7 @@ s32 func_80005610(void *);                          /* extern */
 M2C_UNK func_8000568C(s32);                         /* extern */
 M2C_UNK func_800056AC(s32, s16);                    /* extern */
 void *func_8003C3B0(void *);                        /* extern */
-M2C_UNK func_8003C4F8(void *, u16);                 /* extern */
+M2C_UNK freeCreditScreen(void *, u16);                 /* extern */
 s32 func_8003C834(void *);                          /* extern */
 s32 func_80050A20(void *);                          /* extern */
 s32 runStringScreen(s32, s16, M2C_UNK);               /* extern */
@@ -25,12 +25,12 @@ M2C_UNK func_80052CE4(s32);                         /* extern */
 M2C_UNK func_80062CF4();                            /* extern */
 s32 func_80067490(M2C_UNK *);                       /* extern */
 s32 resolveStreamTable(s32, M2C_UNK *);                  /* extern */
-s32 func_80067770(M2C_UNK *, void *);               /* extern */
+s32 allocMenuScaleObject(M2C_UNK *, void *);               /* extern */
 M2C_UNK cdStreamUpdate(s32, M2C_UNK *, void *);      /* extern */
 s32 createRecord(M2C_UNK);                         /* extern */
 extern s16 D_8007BAA4;
 extern s16 D_800AF1C6;
-extern s16 D_800AF1C8;
+extern s16 saveWriteDone;
 extern s16 pakFormatPending;
 extern s16 pakReady;
 extern s32 D_800EE134;
@@ -61,7 +61,7 @@ void func_800047EC(void *arg0) {
     void *temp_v0_3;
 
     temp_s1 = &D_800F3788 + 0x48;
-    temp_v0 = func_80067770(&D_800F3788, temp_s1);
+    temp_v0 = allocMenuScaleObject(&D_800F3788, temp_s1);
     M2C_FIELD(arg0, s32 *, 0x10) = temp_v0;
     cdStreamUpdate(temp_v0, &D_800F3788, temp_s1);
     temp_s1_2 = &D_800F3788 - 0x618;
@@ -85,7 +85,7 @@ loop_4:
     temp_v0_4 = func_8003C834(temp_v0_3) + 2;
     M2C_FIELD(arg0, u16 *, 0x838) = (u16) M2C_FIELD(temp_v0_3, u16 *, 0x4C);
     M2C_FIELD(arg0, u16 *, 0x82) = (u16) M2C_FIELD(temp_v0_3, u16 *, 0x4A);
-    func_8003C4F8(temp_v0_3, temp_a1);
+    freeCreditScreen(temp_v0_3, temp_a1);
     var_v1 = &D_800EE1C0;
     D_800F6F8A = 0;
     D_800F14AC = 0;
@@ -103,7 +103,7 @@ loop_4:
     temp_v0_5 = func_80005610(arg0);
     func_800056AC(temp_v0_5, (s16) (temp_a1 + temp_v0_4));
     func_8000568C(temp_v0_5);
-    D_800AF1C8 = 0;
+    saveWriteDone = 0;
     var_s1 = 0;
 loop_7:
     var_s0_2 = 0;
@@ -138,7 +138,7 @@ block_20:
             goto loop_7;
         }
     }
-    if ((D_800AF1C8 != 0) && (pakFormatPending != 0) && (pakReady != 0)) {
+    if ((saveWriteDone != 0) && (pakFormatPending != 0) && (pakReady != 0)) {
         runStringScreen(D_800EE134, 0x10, -1);
     }
     func_80062CF4();

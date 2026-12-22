@@ -103,14 +103,14 @@ typedef struct Obj {
     s32 x150[4];
 } Obj;
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern s16 D_8007CA28[];
 
 void func_800344EC(void *, s32);
 void func_80034518(void *, s32);
-void func_8003B358(void *);
-void func_80054DF0(void *);
-s32 func_800551A4(void *);
+void destroyTwoRowObject(void *);
+void freeScreen(void *);
+s32 runScreen(void *);
 s32 nextRandom(void);
 void insertHighScoreEntry(Obj *, s32);
 void updateWheelAnim(Obj *);
@@ -131,7 +131,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
     Pl *a;
     Pl *b;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         o->x4++;
         if ((!(o->x28->x20->x48 & 0x20) || !(o->x2C->x20->x48 & 0x20)) && o->x28->xEE == 0 && o->x2C->xEE == 0) {
             o->xF4 += o->xF4 <= 0x57E3E;
@@ -143,7 +143,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
     }
     o->x28->vt->f[5](o->x28, arg1);
     o->x2C->vt->f[5](o->x2C, arg1);
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         if ((o->x28->x2A & 0x2000) && (o->x2C->x2A & 0x2000)) {
             if (o->x28->xEC == 0xEF) {
                 o->x136++;
@@ -234,7 +234,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
                 o->x18->x8->vt->f[2](o->x18->x8, p);
                 o->x18->xC->vt->f[2](o->x18->xC, p);
                 runCursorScreen(p);
-                func_8003B358(p);
+                destroyTwoRowObject(p);
                 o->xDA = 0;
                 o->xD8 = 0;
                 o->xDC->x2C = 0;
@@ -262,7 +262,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
                 o->x18->x8->vt->f[2](o->x18->x8, p);
                 o->x18->xC->vt->f[2](o->x18->xC, p);
                 runCursorScreen(p);
-                func_8003B358(p);
+                destroyTwoRowObject(p);
                 o->xDA = 0;
                 o->xD8 = 0;
                 o->xDC->x2C = 0;
@@ -353,8 +353,8 @@ void func_80013AD0(Obj *o, s32 arg1) {
     } else if (o->x18->xAC != -1) {
         if (--o->xF2 == 0) {
             p = func_80054B80(o->x18, ((A90 *)o->x30->x90)->x1C, ((A90 *)o->x34->x90)->x1C);
-            func_800551A4(p);
-            func_80054DF0(p);
+            runScreen(p);
+            freeScreen(p);
         }
     }
 }

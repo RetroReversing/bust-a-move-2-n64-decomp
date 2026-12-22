@@ -1,6 +1,6 @@
 [
  {
-  "function": "func_800753F4",
+  "function": "waitForPiAccess",
   "text": "Autopilot matched from saved near miss",
   "by": "autopilot",
   "created_at": 1795284927.97708,
@@ -9,7 +9,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b868bb5e53ff83c971743fee6ba60d3ec0f7b9f1eae940641ae404434c2cd4bc"
  },
  {
-  "function": "func_8007AD24",
+  "function": "piAccessWait",
   "text": "Autopilot matched from saved near miss",
   "by": "autopilot",
   "created_at": 1795284929.119967,
@@ -762,7 +762,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:dbebf7e9b09fdbe1af545bd009ae0f160647ea22d688e99838eb4eddd69ec618"
  },
  {
-  "function": "__vsVol",
+  "function": "computeVoiceVolume",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 112-byte function fingerprint 903a85ed908079c3814473a2a93748142736a2e7; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795285036.89954,
@@ -1131,7 +1131,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:6ea90cc4eafb74181a1740ab704c6d32f828ed3cc8c5ada8156972cd1525e513"
  },
  {
-  "function": "_getVol",
+  "function": "scaleVolumeByRatio",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 132-byte function fingerprint f004092af8bd6562a5f22f90724f4d090677d541; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795291452.8506858,
@@ -1203,7 +1203,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:af4ad2c753b37fd1e8705ce387cd220134c480db59b3b14403993b7d9a2b621e"
  },
  {
-  "function": "_filterBuffer",
+  "function": "writeFilterBufferCmds",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 156-byte function fingerprint 411dcd4b64cb7f872285d52db9ca53a1f204fc2f; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795291496.800651,
@@ -1212,7 +1212,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:d076ec696dd75d3cfcfa014db310c55b6e2239be6f505714c46f1182c78545d6"
  },
  {
-  "function": "_doModFunc",
+  "function": "stepModulator",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 140-byte function fingerprint 8dbb37a75d9e0c81740a125128dda33e59a0c1b9; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795291499.587936,
@@ -1797,7 +1797,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:568d46459af94502eae82bc8840398833845c5b2d9f219b2a221f68434fe744e"
  },
  {
-  "function": "func_800600C0",
+  "function": "reapplyRenderState",
   "text": "Matched with func_8008FA14 in Bust A Move '99's C under its own profile, sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797743284.621459,
@@ -1806,7 +1806,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:376eab5750cb1422f41111998598dc9300a61d81aa950a6375ea9659b48ac5b0"
  },
  {
-  "function": "func_80060134",
+  "function": "appendRenderStateCmds",
   "text": "Matched with func_8008FA88 in Bust A Move '99's C under its own profile, sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797743286.197325,
@@ -1977,7 +1977,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:90ef7aef06d8c843b1e6d91672100bf0f55a856bc66dec18e074380adb747fdf"
  },
  {
-  "function": "func_80019550",
+  "function": "setSpriteAnimFromTable",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 980 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743628.398785,
@@ -1986,7 +1986,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:550e24d552c80f34fec246b050a0a0231da5e62b910f783598a3259f548f777a"
  },
  {
-  "function": "func_800197B0",
+  "function": "setSpriteAnimFromAltTable",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 980 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743629.627629,
@@ -2022,7 +2022,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:7632ba3be5ee8f88ac3877819b342971ba4d3c23fa25161b58d9950d008e86d1"
  },
  {
-  "function": "func_80019C70",
+  "function": "setSpriteAnimFromThirdTable",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 980 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743633.351596,
@@ -2049,7 +2049,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a12ad1ff9c1be22ab721bd23a4973005142b0477819a63bf676f00ab1a611dbe"
  },
  {
-  "function": "func_80019ED0",
+  "function": "setSpriteAnimFromFourthTable",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 980 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743634.310806,
@@ -2067,7 +2067,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:ee98016ea9914fabfb46645455613c8b100e1293867fe284d81cb00ab633af30"
  },
  {
-  "function": "func_8001A260",
+  "function": "setSpriteAnimFromFifthTable",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 980 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743634.572705,
@@ -2085,7 +2085,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:96dd51546ba1245b49d217a721fa592c4898657c61fe005a5028e3510207c5cd"
  },
  {
-  "function": "func_8001A4C0",
+  "function": "setSpriteAnimFromSixthTable",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 980 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743635.340341,
@@ -2427,7 +2427,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:dc12fc052956b6587d9d4a823769fa8c6b1d9e950161168e5b3e86d8a39ad401"
  },
  {
-  "function": "func_80066900",
+  "function": "initSpriteObjectWithData",
   "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743685.087148,
@@ -2625,7 +2625,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:00ee8ec3a27adfe9927fe531ef42e7ec67929c94435f4c1603441a417efc6351"
  },
  {
-  "function": "func_80035708",
+  "function": "initSpriteActor",
   "text": "Profile probe: this saved C scores 223 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 383 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743741.35727,
@@ -2634,7 +2634,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:9d965319fd1174db46165c218d1786935d10c7a01ff96d13ad8b03c37be8936c"
  },
  {
-  "function": "func_80049428",
+  "function": "initObjectFields",
   "text": "Profile probe: this saved C scores 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743741.401249,
@@ -2778,7 +2778,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:65a6f72345606eb2e230daa77c5bf4b67e2ab2b85cc4d71eb7cfbc6a635e0d7e"
  },
  {
-  "function": "func_80043F14",
+  "function": "initBallObjectAlt",
   "text": "Profile probe: this saved C scores 80 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743748.821096,
@@ -2787,7 +2787,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:39879dc585ec5ca043bd61c80b4a0b799d4131bd2a46c895aef437b6e7df90eb"
  },
  {
-  "function": "func_800440A4",
+  "function": "initBallPiece",
   "text": "Profile probe: this saved C scores 85 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743748.983079,
@@ -2796,7 +2796,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:266cd0cbc841211103502fe5e145be2df66631ab55e4a641f5c4bc6e55264104"
  },
  {
-  "function": "func_80043D84",
+  "function": "initBallObject",
   "text": "Profile probe: this saved C scores 85 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743748.997992,
@@ -2805,7 +2805,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a673e9c14691c59cd834c1c07861e2fc74132c92a4721cab10ce11dd87ba5735"
  },
  {
-  "function": "func_8004BE3C",
+  "function": "initSpriteActorMoving",
   "text": "Profile probe: this saved C scores 1075 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743749.2299461,
@@ -2814,7 +2814,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f89ae78359b673c1c93465af98fb2d8b35494bbbcb48bd37253f620c82dafedd"
  },
  {
-  "function": "func_8004C96C",
+  "function": "initBounceSprite",
   "text": "Profile probe: this saved C scores 1265 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743749.442988,
@@ -2823,7 +2823,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b94c0578d37e796c90df40ba1c8df5cfaf7b8100f6036b5e9fedc4d0f4032d25"
  },
  {
-  "function": "func_80056294",
+  "function": "fillObjRows",
   "text": "Profile probe: this saved C scores 65 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743749.500441,
@@ -2832,7 +2832,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:820f555d4bda30c2321eda014703aaf78e5cdeca4184cb9647307de0e539f697"
  },
  {
-  "function": "func_80066D10",
+  "function": "initSpriteDrawObject",
   "text": "Profile probe: this saved C scores 440 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743749.714145,
@@ -2841,7 +2841,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:7a4c7cb5683c25838db7a49dff71a642a7b3042aad5b2ddfdc4c80c27d247bf0"
  },
  {
-  "function": "func_80055BB8",
+  "function": "drawSlotSprites",
   "text": "Profile probe: this saved C scores 65 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743749.7513459,
@@ -2850,7 +2850,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b479d6c6d1ce331f223051e145c6e5385da0f1d6eaa7d4f2f545b4236ce54f53"
  },
  {
-  "function": "func_800677C8",
+  "function": "initMenuScaleObject",
   "text": "Profile probe: this saved C scores 370 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743750.031324,
@@ -2859,7 +2859,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:edfcbe32868356eaecffd47010e05fe2d4543469aea4af64eb98baa6d312e368"
  },
  {
-  "function": "func_8004D4F8",
+  "function": "initSpriteActorRandomOffset",
   "text": "Profile probe: this saved C scores 275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 435 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743751.852275,
@@ -2868,7 +2868,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:4b5de551858fcc73087d1d55c925c8cc740d51fbe668d292467187124a2a33a8"
  },
  {
-  "function": "func_80018300",
+  "function": "initObjectBase",
   "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743751.864397,
@@ -2877,7 +2877,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:65189fef7c3f06425463ef84d12eb08c3ad292666f7ffc649e772fd6f747dd1c"
  },
  {
-  "function": "func_8004AE30",
+  "function": "drawScoreItems",
   "text": "Profile probe: this saved C scores 630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743751.878773,
@@ -2886,7 +2886,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:62cabc0a2d2fc8f1b84124129979f260cdaf4d27cff46fbb453c4873db1ea638"
  },
  {
-  "function": "func_800557E8",
+  "function": "initObjectWithChildren",
   "text": "Profile probe: this saved C scores 130 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743752.3477829,
@@ -2895,7 +2895,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:983242e00984019154a3f6050d65e705ae85386d1529b2afccd42c11878989da"
  },
  {
-  "function": "func_800423EC",
+  "function": "initDefaultSprite",
   "text": "Profile probe: this saved C scores 448 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 608 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743752.3686972,
@@ -2904,7 +2904,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:1620f5c1d8a6b2a77920827cf5bb2a74f3b065b8d777d0bff5b365cd07c73f46"
  },
  {
-  "function": "func_80055278",
+  "function": "initSpritePairObject",
   "text": "Profile probe: this saved C scores 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743752.3790731,
@@ -2913,7 +2913,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:7210122b8f973d127ebeff604528408ff6a15659c050431cd11cf3f7b72339db"
  },
  {
-  "function": "func_80031EE0",
+  "function": "lookupEntryValue",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1650 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 1840 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743752.3923142,
@@ -2922,7 +2922,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:d2fabb93438a62c2e5991339c2c5804b396b3f4b59e24d2c5a1097b0cad72b45"
  },
  {
-  "function": "func_80061970",
+  "function": "startAudioThread",
   "text": "Profile probe: this saved C scores 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743752.465865,
@@ -2931,7 +2931,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c85596a515b53558469ae27e539f7dc59df66b1aa0e1e0fbec798be621c0a34d"
  },
  {
-  "function": "func_80066084",
+  "function": "loadStreamTableEntry",
   "text": "Profile probe: this saved C scores 80 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743752.478685,
@@ -2940,7 +2940,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:3a92baa8024fbc697b12e2ecb2b1823af650911501a4c939fd768c97139d2680"
  },
  {
-  "function": "func_8005536C",
+  "function": "drawObjectSpritePair",
   "text": "Profile probe: this saved C scores 155 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743754.360878,
@@ -2949,7 +2949,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2a2570c5b10a16a589a9044c17fd68479c0c103495509c6fcb347b1c1b8410dc"
  },
  {
-  "function": "func_8001786C",
+  "function": "pumpEventQueue",
   "text": "Profile probe: this saved C scores 6 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 166 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743754.392142,
@@ -2958,7 +2958,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:431f9d8bc4215686d4e18ff48be9ca66bfd53626c9c4325ddfcdde975c31f240"
  },
  {
-  "function": "func_80008774",
+  "function": "resetObjectDefaults",
   "text": "Profile probe: this saved C scores 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743754.445462,
@@ -2967,7 +2967,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:ad7c52660b0306f16f55e8f7cc6487f07b3f2ee8d6d13f0511a6c442badaaed9"
  },
  {
-  "function": "func_80061FF0",
+  "function": "copySpriteSheetColumn",
   "text": "Profile probe: this saved C scores 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743754.536124,
@@ -2976,7 +2976,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:903b0e2345646f14c25d0262f6f1f575107374e424a8bc4b064218ccd4535004"
  },
  {
-  "function": "func_80015B44",
+  "function": "updateTaskTimer",
   "text": "Profile probe: this saved C scores 1215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743754.778337,
@@ -2994,7 +2994,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:3ef69610ec4ab25ecf03011556a011c59c1b7f3b474a561c86fbbfd10d3715e6"
  },
  {
-  "function": "func_80019384",
+  "function": "initSpriteSlots",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743755.3158872,
@@ -3003,7 +3003,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:1ca782a3517c0cfa2ab2127fff62eb3bea0ea9355cecadbf969f2da950cacbea"
  },
  {
-  "function": "func_800195E4",
+  "function": "initObjectWithSprites",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743755.326163,
@@ -3012,7 +3012,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:344a1ab289032cf1498200c445aaaf496105a1a5eee2013b09be9c8b2224d90f"
  },
  {
-  "function": "func_800194B4",
+  "function": "initActorSprite",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743755.683393,
@@ -3021,7 +3021,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:fdc5d340758e368503254c4ae74e5b49cdf4a1dfadb240f00b250be9355875e0"
  },
  {
-  "function": "func_80019844",
+  "function": "initObjectWithSpritesAlt",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743756.205089,
@@ -3030,7 +3030,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:fd890e62d7df66f83507a3bd096378055509deef44640dff0a8041460c2c10e5"
  },
  {
-  "function": "func_80019714",
+  "function": "initSpriteObjectAndSprite",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743756.310532,
@@ -3039,7 +3039,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:d3a5b71ee161f93827aeee560a521e7b2de180439a7d490a38a4375c35142341"
  },
  {
-  "function": "func_80019AA4",
+  "function": "initObjectWithSpritesAlt3",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743756.506484,
@@ -3048,7 +3048,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:bf8fcd0a885931e48fc037cf551bdbca85ebefbdb164152e48241bfe968943d0"
  },
  {
-  "function": "func_8001A1C4",
+  "function": "initSpriteObjectAndSpriteKind5",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743756.7962298,
@@ -3057,7 +3057,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:1aaa4c3c834e008edcc87172614dddd31ea0114247a7ce536b87853d755f30e0"
  },
  {
-  "function": "func_80019BD4",
+  "function": "initSpriteObjectAndSpriteKind8",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743756.846369,
@@ -3066,7 +3066,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2610018dc002e0dcce9159b87f2e36a8200cf96776bd88f86101e620a4266348"
  },
  {
-  "function": "func_80019D04",
+  "function": "initObjectWithSpritesAlt4",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743756.907475,
@@ -3075,7 +3075,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:3972b0e9cf4eab42ebb4cf03dd3a823557f82c712057f93ff4eb6590328baf5d"
  },
  {
-  "function": "func_8001A094",
+  "function": "initObjectWithSpritesAlt6",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743756.919838,
@@ -3084,7 +3084,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:dc886a4732bf72d5d255545f60c3b50f3a30205bf9b00c0520854929ab4401a2"
  },
  {
-  "function": "func_80019E34",
+  "function": "initSpriteObjectAndSpriteKind2",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743756.954628,
@@ -3093,7 +3093,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:98fc2c2cb960370a38702862d16583d6805dd5ee23d64e5e580c778e9ea82109"
  },
  {
-  "function": "func_80019974",
+  "function": "initObjectWithSpritesAlt2",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743757.082806,
@@ -3102,7 +3102,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:129bbcf0074794705fcc303e454c2b6073348aa9f4f9f9866a41ef31d3e55c4b"
  },
  {
-  "function": "func_80019F64",
+  "function": "initObjectWithSpritesAlt5",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743757.088539,
@@ -3111,7 +3111,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:9fe4328f338993e223bb58e07ebf77f95671a93060123f9e3473f41f61679a86"
  },
  {
-  "function": "func_8001A424",
+  "function": "initSpriteObjectAndSpriteKind7",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743757.115005,
@@ -3120,7 +3120,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:cedede03b02857dd683e15ce922fdbb63c8bd16ea7632bb5e6e5c602c547094f"
  },
  {
-  "function": "func_8001A2F4",
+  "function": "initObjectWithSpritesAlt7",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743757.267211,
@@ -3129,7 +3129,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:be3f3dd7be7ddf345d44336a2999fd0c5bb8298036dae81d2ad1f614d04b6762"
  },
  {
-  "function": "func_8001A554",
+  "function": "initObjectWithSpritesAlt8",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743757.275923,
@@ -3138,7 +3138,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:d522488bb689be2e7bdfc5e4679e13201abba5132aa1eea9bde311178b7e4b3b"
  },
  {
-  "function": "func_80034E7C",
+  "function": "freeBallPool",
   "text": "Profile probe: this saved C scores 581 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743760.239496,
@@ -3147,7 +3147,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c113b6cc3fb3e38fee9d8c614311ce11956c40c9d44e583e40e371f691765f24"
  },
  {
-  "function": "func_80019244",
+  "function": "freeSpriteSlots",
   "text": "Profile probe: this saved C scores 581 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743760.560205,
@@ -3156,7 +3156,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:8c21e61d2c231711200de452eca03bcf757c8e8eb543a3b3f8b684b3558bc3de"
  },
  {
-  "function": "func_80031F60",
+  "function": "allocSprite",
   "text": "Profile probe: this saved C scores 930 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743760.624775,
@@ -3165,7 +3165,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:bc6d470ee5d6b059c3cf02e7c21fe5f8db2e0c4ffd2b9ee4790572a68a6cb670"
  },
  {
-  "function": "func_8003211C",
+  "function": "destroySpriteArray",
   "text": "Profile probe: this saved C scores 581 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743760.651416,
@@ -3174,7 +3174,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:4d91eb62c34c3f5c54a7775962cdd0ab4380e3a19c4426cad5fdb22903e863f0"
  },
  {
-  "function": "func_8003D800",
+  "function": "stepTransitionScreen",
   "text": "Profile probe: this saved C scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 310 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743761.123172,
@@ -3192,7 +3192,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:e9460ae5e1e1cfeba06011bbd766e63e7b9b93a310018bfb182fc221e77a7820"
  },
  {
-  "function": "func_8003C4F8",
+  "function": "freeCreditScreen",
   "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743762.755809,
@@ -3201,7 +3201,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:246a56fbf924985f2c1d6f95e2c42749c9861e136f7a026344c6bdf3dcd34f1b"
  },
  {
-  "function": "func_80043CB0",
+  "function": "destroySpriteObjectPool",
   "text": "Profile probe: this saved C scores 581 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743762.837972,
@@ -3210,7 +3210,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:e5161353043757e12b1b33acb247666855825e5930a5991e79c1dea5e82e652e"
  },
  {
-  "function": "func_8004EB98",
+  "function": "initOwnedSprite",
   "text": "Profile probe: this saved C scores 223 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 383 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743762.846775,
@@ -3219,7 +3219,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:881389ff8cdb279c2b9b1fb57131d368c4dd9c88332b7e68c85c638bc8f66c41"
  },
  {
-  "function": "func_8004C258",
+  "function": "initRandomSpriteActor",
   "text": "Profile probe: this saved C scores 785 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743763.0419798,
@@ -3228,7 +3228,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:3292b8cf586f580daeba6dacaf82401f44d5e71c05a7052d12d7fa13fed78a79"
  },
  {
-  "function": "func_8003D294",
+  "function": "destroyObjectSprites",
   "text": "Profile probe: this saved C scores 100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743763.0584269,
@@ -3237,7 +3237,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:13e53ec4bf73a137320d8a51cfb02d2df7254f5f20278dea06668466f039861f"
  },
  {
-  "function": "func_80041B38",
+  "function": "initDropSprite",
   "text": "Profile probe: this saved C scores 270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743763.255462,
@@ -3246,7 +3246,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:dabf125cdf106b9e37310033f48bf50002f875389d124f7f2059e577237f9701"
  },
  {
-  "function": "func_80052C28",
+  "function": "initLinkedSpriteObject",
   "text": "Profile probe: this saved C scores 485 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743763.362537,
@@ -3255,7 +3255,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:081309672a1702c4b704091412ce2cfdf77e6f00048d57aae62a6457f2dc83d1"
  },
  {
-  "function": "func_8004F5B8",
+  "function": "updateCountdownObject",
   "text": "Profile probe: this saved C scores 1240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743763.3901298,
@@ -3264,7 +3264,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:260c19365afa6da5ad3313a47e7981d792a65faa2256f0cea24c6f063c45488f"
  },
  {
-  "function": "func_80054DF0",
+  "function": "freeScreen",
   "text": "Profile probe: this saved C scores 80 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743763.589431,
@@ -3273,7 +3273,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a7fed5575e03bba26e2f22bf7f4fc9a3304ec16afa1f3f141050e6bf11dbabfc"
  },
  {
-  "function": "func_80043A88",
+  "function": "initLaunchedSprite",
   "text": "Profile probe: this saved C scores 685 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743765.340838,
@@ -3291,7 +3291,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b9ff49b09e27a27bdaa9b4a779dbbdb6506f8994f2f5e3b73a7710fd966e1461"
  },
  {
-  "function": "func_800633D8",
+  "function": "romDmaReadWait",
   "text": "Profile probe: this saved C scores 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743766.579205,
@@ -3300,7 +3300,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:d01973aec2a9bae2269ce4f4ecf7b2a0a8d71430f12489c165c63619578a9091"
  },
  {
-  "function": "func_80030678",
+  "function": "runReelSetState",
   "text": "Profile probe: this saved C scores 675 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743766.7964249,
@@ -3309,7 +3309,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:ba80a128e9ba3dde4b7a81b60a964645ac9b8592dad65212b4a85914be6fbead"
  },
  {
-  "function": "func_8000BC58",
+  "function": "resetScreenObjState",
   "text": "Profile probe: this saved C scores 270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743766.938306,
@@ -3318,7 +3318,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a5577c4083201c51f468a939963ef47f12f00bd440e64b31f95c3158c75a1f3a"
  },
  {
-  "function": "func_80012694",
+  "function": "resetObjectState",
   "text": "Profile probe: this saved C scores 265 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743767.113249,
@@ -3327,7 +3327,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:6341f84a280564913445e969760fe9a20dbc47a62763aa27bdcb0fa007b1294e"
  },
  {
-  "function": "func_80035230",
+  "function": "drawSpriteGroupItems",
   "text": "Profile probe: this saved C scores 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743767.13762,
@@ -3345,7 +3345,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:e6cb10061821b5d0574751feff32ffe8f9cdacfc12036723220039c97cb031d5"
  },
  {
-  "function": "func_80033EC8",
+  "function": "initDiagonalSprite",
   "text": "Profile probe: this saved C scores 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743767.213762,
@@ -3354,7 +3354,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:4883ba2503ef057af4d76d6d88998bb6c68e494a603eee56e621b0b034c77c82"
  },
  {
-  "function": "func_80046E98",
+  "function": "initObjectChildren",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 540 under its own settings (the saved C: 240); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743767.31175,
@@ -3363,7 +3363,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:4d9f74bf443139fca5e9e8c3087cdcb8ca3c422ca2f7f449c27dbf0eac6192de"
  },
  {
-  "function": "func_8000EA38",
+  "function": "tickWheelCountdown",
   "text": "Profile probe: this saved C scores 1025 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743767.596707,
@@ -3372,7 +3372,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:8156eef490cb318be576e11652d5ab8924ea45cf24fd080286bbde0601e0cb3c"
  },
  {
-  "function": "func_800159F8",
+  "function": "updateSlotDrop",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743767.833589,
@@ -3381,7 +3381,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:45c35e16c40368b92e26694c28ce4ca566b7b74d286f0a2d9a0d062df729b092"
  },
  {
-  "function": "func_80063890",
+  "function": "drawBlockCount",
   "text": "Profile probe: this saved C scores 945 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743768.208801,
@@ -3390,7 +3390,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:9f0e1942eae917a2c91d2c3af128031c7704a1b408fed7a390c4c8a733abe852"
  },
  {
-  "function": "func_8004A398",
+  "function": "stepScreenStateAlt",
   "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743769.656163,
@@ -3399,7 +3399,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:6f6df55325c1e2281275a88bf3526a37e144b8cb04bcbd8f1de11cc05dd82188"
  },
  {
-  "function": "func_80049BF8",
+  "function": "stepScreenState",
   "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743769.670625,
@@ -3408,7 +3408,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:1ec1fcd5df8946a3aa8fe95d9357369cdaffa6e249447c3e8da521d6dd2cfd4c"
  },
  {
-  "function": "func_80046648",
+  "function": "initSpriteGroupObject",
   "text": "Profile probe: this saved C scores 480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743769.68125,
@@ -3417,7 +3417,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:d7722e164f364bedfbccbf54943c57d0107ff573efae51c31e94f7efa2b6e157"
  },
  {
-  "function": "func_8004A6F8",
+  "function": "updateScreenPhase",
   "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743769.8634639,
@@ -3426,7 +3426,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f337058f315748d5ad2e5556aa9068015c8efbcfdd5f0df4afa7f536847a80f4"
  },
  {
-  "function": "func_8004CA88",
+  "function": "initBouncingSpriteAlt",
   "text": "Profile probe: this saved C scores 850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1010 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743770.129996,
@@ -3435,7 +3435,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:cd315b785e601943c01f6c5636334495271aeefdda625f5ce1dab7b84d632211"
  },
  {
-  "function": "func_8004AA58",
+  "function": "advanceScreenPhase",
   "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743770.203616,
@@ -3444,7 +3444,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f0647b5a846c9f3c32c49a4c1064d7a2a5bdc4e29e0dd8474849ad84a259ca47"
  },
  {
-  "function": "func_8004BFE8",
+  "function": "initLaunchedActor",
   "text": "Profile probe: this saved C scores 850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1010 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743770.258504,
@@ -3453,7 +3453,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:0a124f148c7bef067fe53b49a379338aa09db0da8d05c538a168e9fcd309e365"
  },
  {
-  "function": "func_8004C3B8",
+  "function": "initBouncingSprite",
   "text": "Profile probe: this saved C scores 845 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1005 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743770.282304,
@@ -3462,7 +3462,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:45b59c813f094e54f61423b30e082455ffc91becf9ae7d61ed2bd8d850dea960"
  },
  {
-  "function": "func_8004CD28",
+  "function": "initLaunchedActorAlt2",
   "text": "Profile probe: this saved C scores 850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1010 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743770.439358,
@@ -3471,7 +3471,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:d4823b5ec2370b994e42c922a517e8e89ef9a0fc378a5e6684bab0f80e49bd0f"
  },
  {
-  "function": "func_8004C558",
+  "function": "initLaunchedActorWide",
   "text": "Profile probe: this saved C scores 695 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743770.543643,
@@ -3480,7 +3480,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:1b397999bd8c34d13d9157d886215ecefc25364dda347ae9a1ddb0be24cd7080"
  },
  {
-  "function": "func_8004C6F8",
+  "function": "initLaunchedActorAlt",
   "text": "Profile probe: this saved C scores 850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1010 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743770.559246,
@@ -3489,7 +3489,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b978712d7b004cefeede5375d36a029ccb638e36bfc1d5f78a1649fab48b1c5d"
  },
  {
-  "function": "func_80052FA0",
+  "function": "destroyActorObject",
   "text": "Profile probe: this saved C scores 65 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743770.6252859,
@@ -3498,7 +3498,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:51fbbec0a422a781c1d79dae3e7835c9589ffd201631e80f943bd6845b9c3ba1"
  },
  {
-  "function": "func_8003F718",
+  "function": "destroyMultiPartObject",
   "text": "Profile probe: this saved C scores 100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743771.204075,
@@ -3507,7 +3507,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:301c66f65fe6deccac3dfa5b8a266ac72df38a42f8c1d85c98246314757564ad"
  },
  {
-  "function": "func_80046130",
+  "function": "drawSpriteChildren",
   "text": "Profile probe: this saved C scores 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743772.368785,
@@ -3516,7 +3516,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2e5e6f76fdb2c094bec855010f00c84e2a872461d1bb27ea66ad6d18bfaa350a"
  },
  {
-  "function": "func_8004C2DC",
+  "function": "bounceSpriteX",
   "text": "Profile probe: this saved C scores 1179 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1361 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743772.40327,
@@ -3525,7 +3525,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f2ca3dd0f3468a3be58a6004d27fdefb4f21a0324a46cec8cb44d897ecb101b2"
  },
  {
-  "function": "func_80046558",
+  "function": "drawSpritePair",
   "text": "Profile probe: this saved C scores 750 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743773.936137,
@@ -3534,7 +3534,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a3bd6c651e939c90cceb3fb94b83005ab07c198f48c6520e04e24b402d2d1f37"
  },
  {
-  "function": "func_8004D76C",
+  "function": "initDefaultSpriteObj",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1051 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1211 under its own settings (the saved C: 521); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743774.040905,
@@ -3543,7 +3543,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:9169cc766c5dbbe6c5197e1c5853a19eec7f7656582a56a6c945d05cbdb8177c"
  },
  {
-  "function": "func_80032084",
+  "function": "allocSpriteArray",
   "text": "Profile probe: this saved C scores 894 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1054 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743774.042502,
@@ -3552,7 +3552,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:0700628ee8ff4dea1af31467cf4a1be0ea81cae9c7d153bba985ca65d9b1c6cd"
  },
  {
-  "function": "func_80031498",
+  "function": "stepObjectState",
   "text": "Profile probe: this saved C scores 675 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743774.0432808,
@@ -3570,7 +3570,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:6b2288758198b7745768b98698b1ec91779c20d3372324c833ac337b690fd805"
  },
  {
-  "function": "func_80032B90",
+  "function": "createPositionedSprite",
   "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743774.382968,
@@ -3597,7 +3597,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:8e02a49fd3de2e29467dd8377af4df79a2f30d8a9ccd8566e77cc031b27118a1"
  },
  {
-  "function": "func_80032FD0",
+  "function": "createIndexedIconObj",
   "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743774.823633,
@@ -3606,7 +3606,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:cebf43fc75fcf4923fc97106e89ebf1641e4259f3730915ef0d95c74037e1064"
  },
  {
-  "function": "func_8003B358",
+  "function": "destroyTwoRowObject",
   "text": "Profile probe: this saved C scores 70 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743774.950015,
@@ -3615,7 +3615,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:0fc16efd223c143c491c74daf6007e28366bb90eb04202985e6c4451fee2fdd0"
  },
  {
-  "function": "func_80033280",
+  "function": "createIndexedSpriteObj",
   "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743775.030519,
@@ -3624,7 +3624,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:001bde0ecf9df44f2a90d0ae81b88f12c07dae7066c489724e9d39962b076c92"
  },
  {
-  "function": "func_80034830",
+  "function": "createIconSprite",
   "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743775.049526,
@@ -3633,7 +3633,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:99f277ed48539b8c919d00a170b60223048e6e9d24c7529d44fe442af96b254c"
  },
  {
-  "function": "func_8003C268",
+  "function": "initFixedSpriteObject",
   "text": "Profile probe: this saved C scores 225 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743775.915776,
@@ -3642,7 +3642,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:0648f053642489ad090c0ab5849dfc40b5f5f10bc704fe27fed7672a6b966960"
  },
  {
-  "function": "func_800483A8",
+  "function": "initDefaultSpriteObject",
   "text": "Profile probe: this saved C scores 913 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1073 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743775.9477088,
@@ -3651,7 +3651,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:27ba5503800fad7d4515341501406e508e940de9998cb2a91ba969b20f319f5a"
  },
  {
-  "function": "func_80041F24",
+  "function": "updateBouncingObject",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 860 under its own settings (the saved C: 580); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743775.98017,
@@ -3660,7 +3660,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2053dd6c6e90e174d0b0634f09a8032cf34bbed1c0b37c9bbced1f454c0ed412"
  },
  {
-  "function": "func_80051AF0",
+  "function": "createStringRenderer",
   "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743776.295679,
@@ -3669,7 +3669,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:0231b5dcdbf615b0f185ebe900acce6bfe6615ebad801c7d2052f7a75d9b457a"
  },
  {
-  "function": "func_8004D8E0",
+  "function": "createIndexedTextObj",
   "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743776.380936,
@@ -3678,7 +3678,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a2d55ea511af2a81b46970e2db2ae33073def8798b932f76e08ed20f8e53e8f4"
  },
  {
-  "function": "func_8006645C",
+  "function": "wrapSpriteAndQueue",
   "text": "Profile probe: this saved C scores 630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743776.387798,
@@ -3687,7 +3687,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:d8f317ece42b25266ecf3141bca4eeda29451242af12d2a190eca13e3f22737e"
  },
  {
-  "function": "func_8005237C",
+  "function": "destroySceneResources",
   "text": "Profile probe: this saved C scores 100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743776.4326148,
@@ -3696,7 +3696,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c8bd79a90f7cfbd3303a215258abe19d5a41a1961d6e5c825d955756833a9511"
  },
  {
-  "function": "func_8006694C",
+  "function": "queueAnimatedSprite",
   "text": "Profile probe: this saved C scores 630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743776.519917,
@@ -3714,7 +3714,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:568854f75c0cc5cc4d1e0dee258f8376b382347662a7247bc9115a52fc9bb3c0"
  },
  {
-  "function": "func_800191A4",
+  "function": "allocSpriteSlots",
   "text": "Profile probe: this saved C scores 1118 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 1278 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743777.1337411,
@@ -3723,7 +3723,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:5979cf19d371366c1bd545c1b7bf6f7c5abee35f4e192a3f95b6e69054184c96"
  },
  {
-  "function": "func_80043C10",
+  "function": "createSpriteObjectPool",
   "text": "Profile probe: this saved C scores 939 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1099 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743777.3416462,
@@ -3732,7 +3732,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:becb914429a9dc3f3ef006dba513746a63a7b18a419e750b9afc85818c793731"
  },
  {
-  "function": "func_80053684",
+  "function": "drawScreenFrame",
   "text": "Profile probe: this saved C scores 655 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743778.40675,
@@ -5325,7 +5325,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:37a2194a5cc6ab96fcbd9f693d949914381a376bd5ef379282fa7597874bcffe"
  },
  {
-  "function": "func_8001F3A4",
+  "function": "resetBoardBallState",
   "text": "Best: score 660 (revision 17bd8f6b91a0e1b21e3c): void func_8001F3A4(u8 *arg0) { for i<0xD { n=arg0[0xF4]; j=0; if (n) do { entry=*(void**)((i*n + j)*8 + *(s32*)(arg0+0xC0)); if (entry) *(s16*)((u8*)entry+0x62)=0; j++; } while (j < arg0[0xF4]); } }. Remaining diff: target does move $a3,$a0 and keeps arg0 in a3; target computes mflo(i*n) then sll 3 and adds base after (j*8+base). Tried: index as (i*n)*8 + (j*8+base) -> 755; prod temp -> 755; hoisted base pointer -> 925. Next step: keep 660 source and try register-level repairs (try_local_repairs) on the mult/mflo block; the operand ordering is right, only register assignment and the arg0 copy differ.",
   "by": "claude-haiku-128",
   "created_at": 1797875634.266196,
@@ -5352,7 +5352,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:161d00f4ff4b4d64d294ea81e6b63ed170b7be1924cf3d2040869e8bcfd255cc"
  },
  {
-  "function": "func_80035A44",
+  "function": "setActorAnimState",
   "text": "Best candidate: revision f519b1587bae82da6505, score 2011 (37% match). Source: extern char D_8007E5A8[], D_8007E5D8[], D_8007E600[]; s32 func_8000430C(); void f(void *arg0, s32 arg1) with s32 *var_a2 and s16 var_a1; if (arg1 == 0xA) {var_a1=0; var_a2=(s32*)D_8007E5A8;} else {var_a1=*(s16*)(D_8007E600+arg1*2); var_a2=*(s32**)(D_8007E5D8+var_a1*4);} func_8000430C(arg0,var_a1,var_a2); *(s16*)((u8*)arg0+0x46)=arg1. Tried: s16 arg1 gave 2318 (extra sll/sra, 0x28 frame); s32 arg1 gave 2011. Remaining: frame 0x28 vs target 0x20; s0/s1 swapped (target s0=arg0, s1=arg1); target merges the two a2 loads into one call tail via j, ours duplicates the call. Next step (untested): restructure so both branches only set var_a1/var_a2 and a single call follows. Claim lost mid-session (get_claims empty, claim_function not loaded), so not released via release_and_continue.",
   "by": "claude-haiku-129",
   "created_at": 1797875853.2090418,
@@ -5370,7 +5370,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:8a380c4a49715c0fa2a08462c557b2e38a7de5ddf8a2d2e7a7f2302757a3cab6"
  },
  {
-  "function": "func_80035708",
+  "function": "initSpriteActor",
   "text": "Best 170 (93%, revision d870868a1760bbbf4912): void func_80035708(void *arg0, s32 arg1) { func_80003B10(arg0, 0, 0, 0, 0); *(u8 **)arg0 = D_8007E570; *(s32 *)(arg0+0x18) = func_80066250(D_8007C040); *(s32 *)(arg0+0x1C) = arg1; } with extern func_80003B10(void*, s32, s32, s32, s32). Only diff: target saves arg1 to $s1 before zeroing and copies the zero a1 into a2 and a3 (move a2,a1; move a3,a1), while ours uses $zero directly. Tried: s32 z=0 passed as (z,z,z,0) and (z,z,z,z) -> both 170, same asm. Next step: find a source that makes the three zero args come from one register variable copy (e.g. the 0 comes from a local that was reassigned from arg1 or from a helper), rather than literal zeros.",
   "by": "claude-haiku-128",
   "created_at": 1797876052.4284742,
@@ -5379,7 +5379,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:9d965319fd1174db46165c218d1786935d10c7a01ff96d13ad8b03c37be8936c"
  },
  {
-  "function": "func_80034730",
+  "function": "updateBallFrame",
   "text": "Best 160 (94%, revision 8ee3ceb2fe2bfb7cb58e): extern void func_800183C8(void*, s32); extern s16 D_8007BA9A; void func_80034730(void *arg0, s32 arg1) { if (D_8007BA9A == 0) { if ((*(s32*)((u8*)arg0+0x68) & 0x100) && (*(s16*)((u8*)arg0+0x34) == 0)) (*(void (**)(void*, s32))(*(u8**)arg0 + 0x24))(arg0, 0); func_800183C8(arg0, arg1); } }. Only diff: the epilogue. Target ends with lw ra/s1/s0, addiu sp, jr ra, nop (delay slot nop); ours fills the delay slot with the sp add and places jr before the loads. Tried: early-return form (fd2c95987...) gives the same 160. Next step: try a version where the call to func_800183C8 is the tail (return value unused) or check whether the target's `jr $ra; nop` implies the function ends with a non-void return or an explicit `return;` before a fallthrough.",
   "by": "claude-haiku-128",
   "created_at": 1797876072.1779368,
@@ -5388,7 +5388,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:21bfc4e1e7d3d65ac9c0537150e92f30843383f75dc5e51863c035d80d6e5519"
  },
  {
-  "function": "func_80030B24",
+  "function": "updateFallingPart",
   "text": "Hand-written C tried 3 times, all worse than the saved draft: scores 740 (saved draft: 220 historical, 470 rechecked). Remaining differences: (1) the table D_8007DDE4 is loaded as lui/addiu of the exact symbol, then lhu 2(reg). Writing `+2` in the source, or `arg2*4+2` through a u8* temp, or a 4-byte struct field `.b`, all folded to %lo(D_8007DDE6). (2) Register order differs throughout (addu $a1 operand order, lw $a0 ordering). Next step: start from the saved draft (get_candidate base=saved_best), not from the hand-written C above, and try a struct-field version of the table access on that draft.\nhand-written C with table accessed as struct field .b or u8* +2; folded to %lo(D_8007DDE6)\nscore 740 unchanged across all 3 variants",
   "by": "claude-haiku-128",
   "created_at": 1797876470.3780951,
@@ -5896,7 +5896,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:65a6f72345606eb2e230daa77c5bf4b67e2ab2b85cc4d71eb7cfbc6a635e0d7e"
  },
  {
-  "function": "func_8004BD74",
+  "function": "updateFireState",
   "text": "Global D_8007BA84 is indexed as s32 array by signed (arg1 >> 16) (needs sra; unsigned gives srl and fails). Structure: if (arg1 & (tbl[arg1>>16] | 0x1000)) { switch on s16 at +0x28: case 2 computes 0x20 - s32 at +4, clamps to 0 if negative, falls to case 3 which stores 4 to +0x28 }. Best so far 575 (saved, historical). Tried this claim: if-chain (1435), switch with fallthrough unsigned index (870), switch signed with store-then-clamp (675). Remaining diff: target loads the table address with lui+addiu separately and uses bltzl (sw zero in delay slot) for the clamp; compiler gives bgez. Next step: express the clamp as a conditional branch-likely shape, or try an if/else with the 0-store in the then-branch and the store of temp in the else, with the table indexed through a local s32 index variable.\nswitch with fallthrough; signed table index; store-then-clamp\n675 (worse than saved 575)",
   "by": "claude-haiku-128",
   "created_at": 1797880868.051625,
@@ -5914,7 +5914,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f6715e55eedf7b5df83af780d485d82303da1c0100ce9ec300f10a50435c9cf2"
  },
  {
-  "function": "func_8004BE3C",
+  "function": "initSpriteActorMoving",
   "text": "Init function: func_80035708(); arg0->0 = D_80080950; arg0->0x40 = 0; arg0->0x44 = sign(arg2) ? 0xFFFC0000 : 0x40000; func_8000430C(arg0, 0x11, 0). Target keeps a real branch on the sign of (arg2<<16) (sll 16; bgez; sw zero in delay slot; j to merged sw 0x44), but GCC 2.7.2 turns every if/else with constant arms into branchless code (sra/and/or, or sltu/negu). Tried: (arg2<<16)<0 and (s16)arg2<0 with temp merge: 1180; arg2&0x8000 form: 1480. Best kept 1180 (revision e1715a75b5f035fce0b8). Next step: try a default-then-override form, or a form where the 0x40 store sits after the branch, to force a real branch.",
   "by": "claude-haiku-128",
   "created_at": 1797881037.0061052,
@@ -5923,7 +5923,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f89ae78359b673c1c93465af98fb2d8b35494bbbcb48bd37253f620c82dafedd"
  },
  {
-  "function": "func_8004C96C",
+  "function": "initBounceSprite",
   "text": "Not matched. Best saved is 160 (94%), revision b24504b61ea76567c2f7: `s16` field store `*(s16*)(arg0+0x40) = ((s32)(arg2<<16) < 0) ? -2 : 2;` then reload and `if (>0)` store 0x800000 into *(arg0+0x18)+4. Target and best differ only in the epilogue: target has `addiu sp` before `jr ra` with a `nop` delay slot, ours fills the delay slot. Tried: a local v for the ternary (1125, worse, branches reorder). Next step: try a source variant that ends the function with a different final statement or uses `arg1` so the epilogue layout changes; the tail is the only remaining mismatch.\nlocal s16 v for ternary\n1125 (worse); saved best 160 kept",
   "by": "claude-haiku-129",
   "created_at": 1797881049.590244,
@@ -5932,7 +5932,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b94c0578d37e796c90df40ba1c8df5cfaf7b8100f6036b5e9fedc4d0f4032d25"
  },
  {
-  "function": "func_800619F4",
+  "function": "insertSpriteSorted",
   "text": "Not matched. Best saved is 850 (69.6%), revision cf2c5f97dc65c4975a90: sorted-list insert into head D_800F62C8 keyed on s32 at +4, link at +0xC. Structure: if head==NULL {arg0->C=NULL; head=arg0; return;} then do { if (arg0[4] < cur[4]) { if prev {prev->C=arg0; arg0->C=cur} else {arg0->C=head; head=arg0}; return; } prev=cur; cur=prev->C; } while (cur); then arg0->C=NULL; prev->C=arg0. Target keeps the head address in $a2 (lui once, reused for both loads and stores) and prev in $a1; ours recomputes lui per access and puts prev in $a2. Remaining diff is register allocation and the j targets, plus one inserted lui. Next step: try a local `char **head = &D_800F62C8;` or `*head` reads so the address is shared, then try_local_repairs on register families.",
   "by": "claude-haiku-129",
   "created_at": 1797881410.116416,
@@ -5941,7 +5941,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2b5d9933d6c3551a4041da97528367a91d19be6e796fe111cbfafb8cbb3bdfbe"
  },
  {
-  "function": "func_8005CDCC",
+  "function": "insertDrawNode",
   "text": "Not matched. Best saved is 790 (73.6%), revision db5e11baf59474dbc846: same sorted-list insert as func_800619F4 but keyed on D_800F6F90, with the head check first, then an early insert at head, then do-while loop with `if (arg0[4] >= cur[4])` inserting before cur. Target uses the head address in $a3 for every access (one lui), and prev in $a2, cur in $a1. Tried `char **head = &D_800F6F90;` (1075, worse: adds addiu and moves prev/cur registers). Next step: write the loop so cur and prev swap roles (prev in $a2 from the start) and keep the global accessed via a single `D_800F6F90` lvalue; then try_local_repairs on register families.\nhead as char** pointer to the global\n1075 (worse); saved best 790 kept",
   "by": "claude-haiku-129",
   "created_at": 1797881506.582169,
@@ -5950,7 +5950,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:ffb2b8889a208c41393162b9a8f602492d79c49c34265bc12af15925d980edab"
  },
  {
-  "function": "func_80043E48",
+  "function": "updateBallAnimFrame",
   "text": "Best 170 (94%). Register/scheduling only: target loads the global via lui v0 + lh a1; ours via lui a1. Five variants tried (temp, cast, address forms) with no change; released with a handoff.\nNested ifs (gives the beql/bnel shape); func_8000430C declared (u8*, s16, s32) and called as (arg0, D_8007FC40, 0) (635 -> 170); temp s16 t before call (170); *(s16*)&D_8007FC40 (170)\nBranch shape and call args match. Only the global load register differs: target does lui v0 then lh a1,%lo(v0); ours does lui a1 then lh a1,%lo(a1). Also the move $a0,$s0 after the jal is hoisted differently.",
   "by": "claude-haiku-128",
   "created_at": 1797881827.342016,
@@ -5986,7 +5986,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:e9460ae5e1e1cfeba06011bbd766e63e7b9b93a310018bfb182fc221e77a7820"
  },
  {
-  "function": "func_8005D280",
+  "function": "emitTintCombineGfx",
   "text": "Not matched. Best saved is 1165 (from an earlier attempt; my best this claim 1965). Shape: display-list writer. If D_800F3B80 != 0: load p=D_800EE254 first, then D_800AF1AB = 0 (sb), then write two words at p (p[0]=0xFCFFFFFF, p[1]=0xFFFCF279), advance the global three times (p+2, p+4, p+6 words; the last store wins), then write q[0]=0xB900031D, q[1]=0x0F0A4000, r[0]=0xE7000000, r[1]=0 where q=p+2, r=p+4 words. Target builds all constants with lui/ori up front (a3, a1, t0, a2) and reuses them. Ours rebuilds constants per use and loads D_800EE254 again. Next step: write it with the four constants held in local variables declared first, so the compiler hoists them into $a3/$a1/$t0/$a2, and use `Gfx *` macros if the project has them (check get_context).\np loaded before sb, global advanced three times\n1965 (worse than saved 1165)",
   "by": "claude-haiku-129",
   "created_at": 1797882095.060436,
@@ -5995,7 +5995,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:3d6386622266e90b1762c67579241d6d29799743ea477e834205fedd22c1ce73"
  },
  {
-  "function": "func_80043A00",
+  "function": "allocSpriteObject",
   "text": "Not matched. Best saved is 430 (87.3%), revision 1a462a4354358d31f78d: p/i locals, `if (D_800B1714 > 0) for(;;){ if (p->0x54 != 0) { i++; p += 0x58; if (i < n) continue; } break; }` then `if (i < D_800B1714) { func_80043A88(p, arg0, arg1, i); return p; } return NULL;`. Remaining diff is the prologue/loop shape: target loads the count once into $v0 before the loop (lui/lw), keeps the table pointer in $s0 with lui/lw D_800B1710 in $v1, does `move $a2,$a1` before the call, and tests n with blez. Tried: do-while with break (1190), early n<=0 return with goto-style for(;;) (1950), both worse. Next step: keep the 430 loop and try moving the initial `D_800B1714 > 0` test to a separate n local to match the blez on $v0.\nfor(;;) loop with break; do-while with break; early n<=0 return\n430 kept; 1190 and 1950 worse",
   "by": "claude-haiku-129",
   "created_at": 1797882118.368365,
@@ -6004,7 +6004,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:e2ac77f1e9baa8eac690935f25544e05c7ffaa180b6fc3d170777c6249a08eb8"
  },
  {
-  "function": "func_8004F5B8",
+  "function": "updateCountdownObject",
   "text": "Best 700 (78.7%). Key fix: field +4 must be u32 (target uses multu/mfhi/srl for the /60 test, not signed div). Remaining: the candidate gets an extra 8-byte stack frame (addiu sp,-8 at top, addiu sp,8 at end) and the lhu of the +0xF8 value is placed later than target. Target loads +0xF8 twice before the bltz (lh v0 and lhu a2), and reloads +0x2C per field. Tried: separate s16/u16 locals (700 or 1230), pointer-increment form (1230), temp u16 before the if (700, frame persists).",
   "by": "claude-haiku-128",
   "created_at": 1797882144.382153,
@@ -6013,7 +6013,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:260c19365afa6da5ad3313a47e7981d792a65faa2256f0cea24c6f063c45488f"
  },
  {
-  "function": "func_80047FF8",
+  "function": "initChildSprite",
   "text": "Not matched. Best saved is 275 (91.9%), revision 2d5465507ad18604f4d1: `func_80003B10(0,0,0,0,0)` (5 args, the 5th on the stack), `*(char**)(arg0) = D_80080118; *(s32*)(arg0+0x18) = func_80066250(D_8007C040); *(s32*)(arg0+0x1C) = arg1; memcpy(arg0+0x50, arg2, 4); func_80048310(arg0);`. Target keeps arg0, arg1 and arg2 in s0, s1, s2 across the calls (move s1,a1 and move s2,a2 happen first). Remaining diffs: the saves are placed after the first call in ours, and the 4-byte copy uses lwl/lwr/swl/swr in the target, which memcpy does not produce. Tried: a `src` local (no change). Next step: write the copy as an explicit unaligned pattern or check whether another function in this game does the same unaligned 4-byte copy (find_similar), and reorder so arg1/arg2 are read before the first call.\nsrc local to force arg2 save before call\nno change (275)",
   "by": "claude-haiku-129",
   "created_at": 1797882155.984719,
@@ -6022,7 +6022,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c4d75eaae2320fbe9b7c38aa9108a8dc2815685dc69d572ff561b44ba6ad7d97"
  },
  {
-  "function": "func_80063890",
+  "function": "drawBlockCount",
   "text": "Best 1230. Calls func_8006444C(arg0 & 0xFFFF, &sp10), then clears u16 entries at 0x8037FB2C: outer loop 16 times (counter a1, do-while with slti a1,0x10), inner 0x30 entries (do-while), index is a running base += 0x280 (halfword index). Stores 0x8037FB2C into D_800F3D60, then calls func_80064598(&sp10, 3, 0xFFFF, 1). Structure is right (sh of zero, do-while loops). Remaining: the compiler counts the outer loop down (bgez) while the target counts up (slti a1,0x10); the target sets the D_800F3D60 store before the loop and keeps the address in a2 separately. Tried: for-loops (1430, s32 index), do-while with u16* tab (1230). Next step: make the outer counter used in the address (e.g. compare base != 0x2800) or swap the loop variable so the up-count matches.",
   "by": "claude-haiku-128",
   "created_at": 1797882169.962749,
@@ -6031,7 +6031,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:9f0e1942eae917a2c91d2c3af128031c7704a1b408fed7a390c4c8a733abe852"
  },
  {
-  "function": "func_80043B40",
+  "function": "updateDroppingBall",
   "text": "Best 605 (83.6%). Key fixes: the +0x28/+0x2A stores take the low-half values read as s16 from +0x44 and +0x48 (lh, after each s32 update), and the locals are s32 (s16 locals gave lhu). Remaining: register and scheduling only. Target puts the +0x48 halfword in a1 and copies it to v1 for the slti/bnez; ours compares v0 and loads the +0x44 half into v1. Tried a reordered variant (605, no change).",
   "by": "claude-haiku-128",
   "created_at": 1797882202.7883031,
@@ -6040,7 +6040,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:dbb0a4f019c3f578160ad3172b730c6c6552e8f52725d78243d1a92c891e3669"
  },
  {
-  "function": "func_8004C2DC",
+  "function": "bounceSpriteX",
   "text": "Frame is 0x20 with s0 at 0x18 and ra at 0x1c, so the function needs an 8-byte local area at 0x10..0x17 (u16 buf[4] gives that frame). Logic: calls func_80003C84; *0x28 (u16) += *0x40 (u16); x = new *0x28; stores x and *0x2A into the local pair; if (x < -0x148) v=-0x290, else if (x >= 0x49) v=0x90, then the local = v - x and *0x40 is negated; finally stores the pair back to 0x28 and 0x2A. Best saved 1361 (historical). Tried: u16 buf[4] with the if/else form (1945), the else-if chain (3215, worse). Target branches: slti x,-0x148 then bnez to the -0x290 block; else slti x,0x49 and skip. Next step: keep u16 buf[4], keep the original two-compare form ((s16)x < -0x148 || (s16)x >= 0x49) and check that the lhu of 0x2A happens before the add; then fix the register for the value.",
   "by": "claude-haiku-128",
   "created_at": 1797882230.549716,
@@ -6049,7 +6049,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f2ca3dd0f3468a3be58a6004d27fdefb4f21a0324a46cec8cb44d897ecb101b2"
  },
  {
-  "function": "func_8005CF90",
+  "function": "addPackedTextNode",
   "text": "Best candidate revision 314d20fb7c65b8a7138f scores 340 (from 751). Winning change: buf.s[0] assignment moved after buf.b[2] = arg2 (target loads s[0] before the arg2 byte store). Remaining diff is scheduling only: target hoists lui D_800F6AE6 above the first lbu, and lui D_800F6AEA above the sh 0x18 store; addiu $a2 placement differs. Tried and worse or equal: moving s[1] before byte copies (880), moving s[1] and s[2] up front (970), temp for s[0] (compile error or equal 340), try_local_repairs families all 349-1043 or no better. Next step: untested, try a struct layout where buf.s is declared before buf.b, or write the s[1] and s[2] loads as separate local temps to steer lui placement.",
   "by": "claude-haiku-129",
   "created_at": 1797882254.313774,
@@ -6067,7 +6067,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b7c543b7dbbe15f94c21508c944fad2a5d11fba6856e963ccaa2b5dc31dad648"
  },
  {
-  "function": "func_800483A8",
+  "function": "initDefaultSpriteObject",
   "text": "Best 960 (75%). Shape is right: func_80003B10 takes 5 args (all 0, the 5th via sp+0x10), then arg0->+0 = &D_80080140, arg0->+0x18 = func_80066250(&D_8007C040), arg0->+0x1C = arg1, copies the four words of arg2 (s32 *) to +0x50..+0x5C, and sets the s16 at (ret+0x28) = 1. Remaining: saved-register assignment is swapped (target s1 = arg1, s2 = arg2; ours s1 = arg2, s2 = arg1). Tried: local copy of arg2 (960). Next step: change which parameter is used first, e.g. store arg1 to +0x1C before the first call, or type arg2 as a struct and read its fields in a different order, then check the s1/s2 assignment.",
   "by": "claude-haiku-128",
   "created_at": 1797882285.5860422,
@@ -6469,7 +6469,7 @@
   "score_after": 2646
  },
  {
-  "function": "func_80031EE0",
+  "function": "lookupEntryValue",
   "text": "Best candidate 7872b9d95cfde8cb8cd6 scores 230 (92%); saved best is this source. Shape matches: two-level pointer walk, q = t1 + off computed before the off != 0 test (its delay slot in the target), cnt = q[-1] test, loop with p[0] != want (bnel) that returns p[1] on match, single shared return 0. Remaining diff is register allocation: target has q in $v0 and p in $v1 with move $v1,$v0 before the loop, cnt in $a1, want in $a3, i in $a0. Ours has q/p in $v1, cnt in $a2, want in $a1. Tried: split base/t1 variables and declaration reordering (both 230), local repair families (structured_backedge, guard_forward_jump, branch_orientation, guard_member_reread, offset_pointer_local_inline, negative_offset_base, guard_tail_return_hoist, s16_param_widen, return_zero_to_zero_local) all worse or equal. Next step: try a loop variable that is not the pointer p (e.g. a separate end pointer or index-based p[2*i]) to change which register the compiler picks for cnt.",
   "by": "claude-haiku-128",
   "created_at": 1797886823.331918,
@@ -6478,7 +6478,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:d2fabb93438a62c2e5991339c2c5804b396b3f4b59e24d2c5a1097b0cad72b45"
  },
  {
-  "function": "func_80031F60",
+  "function": "allocSprite",
   "text": "Not matched. Saved best (779) is the loop with global bound reloaded: `for (i = 0; i < D_800B16D4; i++, p++)`. Target keeps frame 0x18 (saves s0@0x10, ra@0x14), caches the bound in $v1 inside the loop, and reloads D_800B16D4 after the loop for the final `i < D_800B16D4` check. Tried: local `n = D_800B16D4` as loop bound with the post-loop reload (score 1184, frame becomes 0x20 with extra s0 spill, registers differ). Two ordering variants of that (loop p++/i++ swap, moving the n load after p=) gave the same 1184. Not tried: try_local_repairs on saved best with loop_bound_named_global / loop_bound_pointer families.\nlocal n loop bound (0x20 frame)\nscore 1184, frame 0x20, not better than 779",
   "by": "claude-haiku-129",
   "created_at": 1797887028.5446699,
@@ -7480,7 +7480,7 @@
   "score_after": 6588
  },
  {
-  "function": "func_80003D94",
+  "function": "drawSpriteRecords",
   "text": "Hand-off of func_80003D94: best 4711 (201 differing rows) in /tmp/dd-bam2-v/03D94_best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x58 | addiu $sp, $sp, -0x60\n  s | sw $ra, 0x54($sp) | sw $ra, 0x5c($sp)\n  s | sw $fp, 0x50($sp) | sw $fp, 0x58($sp)\n  s | sw $s7, 0x4c($sp) | sw $s7, 0x54($sp)\n  s | sw $s6, 0x48($sp) | sw $s6, 0x50($sp)\n  s | sw $s5, 0x44($sp) | sw $s5, 0x4c($sp)\n  s | sw $s4, 0x40($sp) | sw $s4, 0x48($sp)\n  s | sw $s3, 0x3c($sp) | sw $s3, 0x44($sp)\n  s | sw $s2, 0x38($sp) | sw $s2, 0x40($sp)\n  s | sw $s1, 0x34($sp) | sw $s1, 0x3c($sp)\n  s | sw $s0, 0x30($sp) | sw $s0, 0x38($sp)\n  r | lw $a2, 0x2c($a1) | lw $t8, 0x2c($a1)\n  r | move $s1, $a0 | move $s0, $a0\n  r | sll $v0, $a2, 2 | sll $v0, $t8, 2\n  i | sw $a2, 0x1c($sp) | sw $t8, 0x24($sp)\n  r | lw $a0, 0x18($s1) | lw $a0, 0x18($s0)\n  s | sw $v0, 0x18($sp) | sw $v0, 0x1c($sp)\n  r | lw $v0, 0x24($s1) | lw $v0, 0x24($s0)\n  r | lw $v1, 0x20($s1) | lw $a0, 0x20($s0)\n  r | lh $v0, 0x30($s1) | lh $v0, 0x30($s0)\n  r | lw $a0, 4($v1) | lw $v1, 4($a0)\n  r | addu $a0, $a0, $v0 | addu $v1, $v1, $v0\n  > |  | lhu $v0, 0xc($v1)\n  o |  | sh $v0, 0x10($sp)\n  r | lh $v0, 0x30($s1) | lh $v0, 0x30($s0)\n  r | lw $v1, 4($v1) | lw $v1, 4($a0)\n  i | lhu $v0, 0xc($a0) | lhu $v0, 0xe($v1)\n  < | lhu $v1, 0xe($v1) | \n  o | sh $v0, 0x10($sp) | \n  r | sh $v1, 0x12($sp) | sh $v0, 0x12($sp)\n  r | lw $v0, 0x18($s1) | lw $v0, 0x18($s0)\n  r | lw $v1, 0x24($s1) | lw $v1, 0x24($s0)\n  r | addiu $s0, $v1, 0xe | addiu $s1, $v1, 0xe\n  > |  | lhu $v0, -4($s1)\n  r | lh $a2, 0x2c($s1) | lh $a2, 0x2c($s0)\n  < | lhu $a0, -4($s0) | \n  r | lh $t0, 0x2e($s1) | lh $t0, 0x2e($s0)\n  r | andi $v0, $a0, 0xf000 | andi $v0, $v0, 0xf000\n  r | lw $v1, 0x18($s1) | lw $v1, 0x18($s0)\n  r | lw $v1, 0x18($s1) | lw $a0, 0x18($s0)\n  ... 161 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s0 where the target has $s1 (50 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s1 where the target has $s0 (21 rows):\n  why not $s0: pseudo 72 conflicts with it and was allocated first (priority 1.75 > 1.28) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a0 where the target has $a3 (8 rows):\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block (also in $a3: pseudo 87 (1.09), pseudo 233 (1.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block (also in $a3: pseudo 87 (1.09), pseudo 233 (1.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a0 where the target has $v1 (7 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 74 (0.53), pseudo 94 (3.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 74 (0.53), pseudo 94 (3.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  $t1 where the target has $a0 (5 rows):\n  why not $a0: pseudo 92 conflicts with it and was allocated first (priority 1.95 > 0.92) in",
   "by": "manual-a343f48b875746c3",
   "created_at": 1797900047.357341,
@@ -8014,6 +8014,14 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Identical body to checkBoardEmpty (0x8002B51C, now readable). Left unnamed: a rename here needs a decision about whether it is a second copy in another overlay. Use make_readable with the same source as checkBoardEmpty, and a name chosen after checking callers (func_8002DB74).\n\n[Released without compiling it once; notes not checked by a compile.] Identical body to checkBoardEmpty (0x8002B51C, now readable). Needs a decision on whether this is a second copy in another overlay before naming. Its only caller is func_8002DB74. Next step: check that caller, then make_readable with the checkBoardEmpty source.",
   "by": "claude-haiku-148",
   "created_at": 1797950258.3879108,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "alSynStopVoice",
+  "text": "[Released without compiling it once; notes not checked by a compile.] polish_function refused the pointer-typed locals (fn, owner) as non-simple. The PORT ifdef branches and the dead fn = 0xF store need a careful make_readable. Not attempted.\n\n[Released without compiling it once; notes not checked by a compile.] Still not readable. polish_function rejects its function-pointer locals; needs a hand-written make_readable that keeps the PORT branches and the dead fn=0xF store. Skipped for now.\n\n[Released without compiling it once; notes not checked by a compile.] Claim queue keeps returning this function. It needs a hand-written make_readable that keeps the PORT branches and the dead fn=0xF store; polish_function refuses its function-pointer locals.",
+  "by": "claude-haiku-149",
+  "created_at": 1797961075.7340071,
   "score_before": 0,
   "score_after": 0
  }

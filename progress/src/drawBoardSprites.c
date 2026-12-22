@@ -12,11 +12,11 @@ typedef struct {
 } Board;
 void drawTextString(void *, s32, s32);
 void drawSpriteObject(void *, s32, s32);
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern u8 D_800AF1AA;
 
 /* Draws one frame of the board: the text rows that are switched on, HUD sprites and the
-   ball grid. Ball drawing is skipped while D_8007BA9A is set. */
+   ball grid. Ball drawing is skipped while ballUpdateSuspended is set. */
 void drawBoardSprites(Board *o, DrawCtx *c) {
     s32 i, j;
     VObj *b;
@@ -54,7 +54,7 @@ void drawBoardSprites(Board *o, DrawCtx *c) {
             o->xE4 = 0;
         }
     }
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         D_800AF1AA = 1;
         for (i = 0; i < o->w; i++) {
             for (j = 0; j < 13; j++) {

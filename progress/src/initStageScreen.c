@@ -80,7 +80,7 @@ extern u8 D_800F3260[];
 extern u8 D_800F1AA8[];
 
 void func_8003CF50(Obj45 *, s32);
-void *func_80066880(void *, s32, s32, s32);
+void *createSpriteObjectWithData(void *, s32, s32, s32);
 s32 updateSpriteStreamLoad(void *, void *);
 void func_80052CE4(s32);
 s32 func_8005ACE8(void);
@@ -112,11 +112,11 @@ void initStageScreen(Obj45 *screen, s32 stage) {
 
     func_8003CF50(screen, stage);
     screen->vt = D_8007FBD8;
-    screen->x2C = func_80066880(D_800F2FC0, 0, -0x78, 3);
+    screen->x2C = createSpriteObjectWithData(D_800F2FC0, 0, -0x78, 3);
     while (updateSpriteStreamLoad(screen->x2C, D_800F2FC0) != 0) {
         func_80052CE4(D_800EF348);
     }
-    screen->x30 = func_80066880(D_800F2FC0 + 0x18, 0, -0x88, 1);
+    screen->x30 = createSpriteObjectWithData(D_800F2FC0 + 0x18, 0, -0x88, 1);
     while (updateSpriteStreamLoad(screen->x30, D_800F2FD8) != 0) {
         func_80052CE4(D_800EF348);
     }

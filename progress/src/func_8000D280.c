@@ -97,7 +97,7 @@ typedef struct {
     s32 x11C[4];
 } G;
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern s16 D_8007C654[];
 
 void advanceSpriteAnim();
@@ -114,11 +114,11 @@ void resetBoardState(Pl *);
 void setupBoard(Pl *);
 void func_80015ED0(Ctl *, s32);
 void func_80016BBC(Ctl *, s32);
-void func_8000EA38(G *);
+void tickWheelCountdown(G *);
 void func_8000E9E0();
 s32 func_80054B80(Sys *, s32, s32);
-void func_800551A4(s32);
-void func_80054DF0(s32);
+void runScreen(s32);
+void freeScreen(s32);
 
 void func_8000D280(G *g, s32 arg1) {
     s32 i;
@@ -127,7 +127,7 @@ void func_8000D280(G *g, s32 arg1) {
     s32 s;
     s16 t;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         advanceSpriteAnim(g->xFC);
         advanceSpriteAnim(g->x100, arg1);
         if (g->x28->x254 == 0x10) {
@@ -167,7 +167,7 @@ void func_8000D280(G *g, s32 arg1) {
     if ((g->x2C->x2A & 0x10) || !(g->x28->x2A & 0x20)) {
         g->x2C->vt->f[5](g->x2C, arg1);
     }
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         if ((g->x28->x2A & 0x20) && g->x2C->x28 == 0 && !(g->x2C->x2A & 0x30)) {
             g->x28->x20->x68->x46 = 2;
             applySpriteAnimFrame(g->x28->x20->x68);
@@ -390,7 +390,7 @@ void func_8000D280(G *g, s32 arg1) {
         }
         if ((g->x28->x28 >= 4 && g->x28->x28 <= 6) || (g->x2C->x28 >= 4 && g->x2C->x28 <= 6)
             || g->x28->x28 == 10 || g->x2C->x28 == 10) {
-            func_8000EA38(g);
+            tickWheelCountdown(g);
             g->x28->x20->x48 |= 0x20;
             g->x2C->x20->x48 |= 0x20;
         }
@@ -407,8 +407,8 @@ void func_8000D280(G *g, s32 arg1) {
     } else if (g->x18->xAC != -1) {
         if (--g->xF2 == 0) {
             s = func_80054B80(g->x18, g->x30->x90->x1C, g->x34->x90->x1C);
-            func_800551A4(s);
-            func_80054DF0(s);
+            runScreen(s);
+            freeScreen(s);
         }
     }
 }

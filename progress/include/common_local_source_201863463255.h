@@ -81,4 +81,4 @@ void freeBall(void *ball);
 void freeGameMemory(void *ptr);
 void freeGameBlock(void *arg0);
 void freeSpriteObject(void *arg0);
-void func_8001B208(BallBoard *arg0);
+void freeObjectSlots(BallBoard *arg0);

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,18 +13,19 @@ typedef s32 M2C_UNK32;
 
 s32 visitBubbleNode();
 
-void visitAllBubbles(void *arg0) {
-    s32 temp_a1;
-    s32 var_s0;
+/* Visits every ball in the top row of the board. */
+void visitAllBubbles(BubbleBoard *board) {
+    s32 i;
+    void *ball;
 
-    var_s0 = 0;
-    if (M2C_FIELD(arg0, u8 *, 0xF4) != 0) {
+    i = 0;
+    if (board->width != 0) {
         do {
-            temp_a1 = *(s32 *)((var_s0 * 8) + M2C_FIELD(arg0, s32 *, 0xC0));
-            if (temp_a1 != 0) {
-                visitBubbleNode(arg0, temp_a1);
+            ball = board->grid[i].ball;
+            if (ball != NULL) {
+                visitBubbleNode(board, ball);
             }
-            var_s0 += 1;
-        } while (var_s0 < (s32) M2C_FIELD(arg0, u8 *, 0xF4));
+            i += 1;
+        } while (i < board->width);
     }
 }

@@ -34,7 +34,7 @@ typedef struct {
     s16 x50;
 } O;
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern u8 D_8007EAD8[];
 void advanceSpriteAnim(void *, void *);
 void setSpriteAnimFrame(O *, s32, void *);
@@ -65,7 +65,7 @@ static inline void walk(O *o) {
 void func_80036DB4(O *o, void *arg1) {
     s32 flags;
 
-    if (D_8007BA9A != 0) {
+    if (ballUpdateSuspended != 0) {
         return;
     }
     advanceSpriteAnim(o, arg1);

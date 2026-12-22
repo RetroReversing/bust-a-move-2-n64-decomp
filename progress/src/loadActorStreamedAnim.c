@@ -10,7 +10,7 @@ s32 func_80065E00();
 s32 cdStreamTick();
 s32 cdStreamOpen();
 s32 cdStreamApply();
-s32 func_80067770();
+s32 allocMenuScaleObject();
 s32 cdStreamUpdate();
 extern s16 D_8007EF70[];
 extern s32 D_8007EFF0[];
@@ -29,7 +29,7 @@ extern u8 D_800F3620[];
     actor->unk28 = D_8007EF70[typeIndex];
     actor->unk2A = -15;
     func_80038BCC(actor, 1);
-    actor->unk40 = func_80067770(D_800F3620 + 0x210, D_800F3620 + 0x240);
+    actor->unk40 = allocMenuScaleObject(D_800F3620 + 0x210, D_800F3620 + 0x240);
     while (cdStreamUpdate(actor->unk40, D_800F3620 + 0x210, D_800F3620 + 0x240) != 0) {
         func_80052CE4(D_800EF348);
     }

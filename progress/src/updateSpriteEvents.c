@@ -1,14 +1,14 @@
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 typedef void (*FnI)(void *, s32);
 void setSpriteAnimFrame(void *, s32, s32);
-void func_800347B0(void *, void *);
-extern s16 D_8007BA9A;
+void updateBallObject(void *, void *);
+extern s16 ballUpdateSuspended;
 extern s16 D_8007FD00;
 
 /* Per-frame sprite events: when not paused, restarts anim D_8007FD00 if its timer has run out and flag 0x100 is set, fires the child's slot 8 on flagged ticks, then runs the base update. */
 void updateSpriteEvents(void *sprite, void *parent) {
     void *child;
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         if (F(s32, sprite, 0x68) & 0x100) {
             if (F(s16, sprite, 0x34) == 0) {
                 setSpriteAnimFrame(sprite, D_8007FD00, 0);
@@ -18,6 +18,6 @@ void updateSpriteEvents(void *sprite, void *parent) {
                 F(FnI, F(void *, child, 0), 8)(child, 0x18);
             }
         }
-        func_800347B0(sprite, parent);
+        updateBallObject(sprite, parent);
     }
 }

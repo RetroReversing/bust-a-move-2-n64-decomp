@@ -59,18 +59,18 @@ s32 cdStreamTick(s32, u8 *);
 void func_80052CE4(s32);
 void cdStreamApply(s32);
 void func_80065E00(s32);
-void func_80066084(s32, s32);
+void loadStreamTableEntry(s32, s32);
 void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
 s32 func_80031B40(u8 *);
 Brd *createActor(O *, s32, s32, Game *);
-Brd *func_800169F0(O *, s32, s32, Game *);
+Brd *createMenuIcon(O *, s32, s32, Game *);
 s32 func_80052180(Ctx *, s32);
 void runSceneTransition(s32, s32);
-void func_8005237C(s32);
+void destroySceneResources(s32);
 s32 func_8003B100(Ctx *, s32);
 void runCursorScreen(s32);
-void func_8003B358(s32);
+void destroyTwoRowObject(s32);
 s32 nextRandom(void);
 void initGameState(Game *);
 void initPlayfield(Game *);
@@ -79,18 +79,18 @@ void func_80016BBC(Brd *, O *);
 void func_80066A7C(Any *, O *);
 void func_80066B7C(Any *, O *);
 void runSceneFrame(Any *, O *);
-void func_80016240(Brd *);
-void func_80016F34(Brd *);
+void destroyObjectTree(Brd *);
+void destroySubObject(Brd *);
 
 #define DONE(o) (((s16)o->x28->x2A & 1) || ((s16)o->x2C->x2A & 1) || ((s16)o->x28->x2A & 0x4000) || (((Game **)o)[10]->x2A & 0x8000) || \
                  ((s16)o->x2C->x2A & 0x4000) || (((Game **)o)[11]->x2A & 0x8000))
 
 Sel *func_80052CF0(Ctx *, s32);
 void runAudioCueScreen(Sel *);
-void func_80052FA0(Sel *);
+void destroyActorObject(Sel *);
 s32 func_80067490(u8 *);
 s32 resolveStreamTable(s32, u8 *);
-void func_8006750C(s32);
+void freeObjectChildList(s32);
 void resetBoardState(Game *);
 void setupBoard(Game *);
 
@@ -115,7 +115,7 @@ s16 func_80008A70(O *o) {
     while (cdStreamTick(h, D_8007C4CC[o->x6C & 0xF]) != 0) {
         func_80052CE4(D_800EF348);
     }
-    func_80066084(h, 1);
+    loadStreamTableEntry(h, 1);
     func_8005AF48(&name, 0, 0x1EE);
     func_8005CDC4(0);
     if (o->x18->x838 != 0) {
@@ -125,7 +125,7 @@ s16 func_80008A70(O *o) {
         runAudioCueScreen(c);
         sel[0] = c->x40->x4E;
         sel[1] = c->x44->x4E;
-        func_80052FA0(c);
+        destroyActorObject(c);
     }
     if (D_8007C1E0[sel[0]] != D_8007C1E0[sel[1]] && D_8007C1E0[sel[1]] >= 2) {
         while (cdStreamTick(h, D_8007C504[D_8007C1E0[sel[1]]]) != 0) {
@@ -138,9 +138,9 @@ s16 func_80008A70(O *o) {
         }
     }
     func_80065E00(h);
-    o->x34 = func_800169F0(o, D_8007C1E0[sel[1]], 2, o->x2C);
+    o->x34 = createMenuIcon(o, D_8007C1E0[sel[1]], 2, o->x2C);
     if (t != 0) {
-        func_8006750C(o->x34->x90->x1C);
+        freeObjectChildList(o->x34->x90->x1C);
         o->x34->x90->x1C = t;
     }
     o->x2C->x20 = o->x34;
@@ -168,7 +168,7 @@ s16 func_80008A70(O *o) {
         while (cdStreamTick(h, D_8007C4CC[o->x6C & 0xF]) != 0) {
             func_80052CE4(D_800EF348);
         }
-        func_80066084(h, 1);
+        loadStreamTableEntry(h, 1);
         func_80065E00(h);
         func_8005AF48(&name, 0, 0x1EE);
         func_8005CDC4(0);
@@ -209,8 +209,8 @@ s16 func_80008A70(O *o) {
         func_80065E00(o->x68);
     }
     o->x18->x8->vt->fC(o->x18->x8, o);
-    func_80016240(o->x30);
-    func_80016F34(o->x34);
+    destroyObjectTree(o->x30);
+    destroySubObject(o->x34);
     D_800EE24A[0] = 0x78;
     return o->x28->x26;
 }

@@ -26,7 +26,7 @@ extern f32 m2c_fbits;
     for (index = 0; index < 3; index++) {
         func_80042460(((s32 *)((s8 *)screen + 0xA0))[index]);
     }
-    func_8006750C(M2C_FIELD(screen, s32 *, 0xB0));
+    freeObjectChildList(M2C_FIELD(screen, s32 *, 0xB0));
     freeSpriteObject(M2C_FIELD(screen, s32 *, 0x9C));
     freeSpriteObject(M2C_FIELD(screen, s32 *, 0x98));
     freeSpriteObject(M2C_FIELD(screen, s32 *, 0x94));
@@ -49,8 +49,8 @@ extern f32 m2c_fbits;
             freeSpriteObject(row[slot]);
         }
     }
-    func_80066424(M2C_FIELD(screen, s32 *, 0x34));
-    func_80066424(M2C_FIELD(screen, s32 *, 0x30));
-    func_80066798(M2C_FIELD(screen, s32 *, 0x2C));
+    freeGameBlockObject(M2C_FIELD(screen, s32 *, 0x34));
+    freeGameBlockObject(M2C_FIELD(screen, s32 *, 0x30));
+    freeObjectBlock(M2C_FIELD(screen, s32 *, 0x2C));
     destroyLinkedObject(screen);
 }

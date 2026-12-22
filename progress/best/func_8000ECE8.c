@@ -24,17 +24,17 @@ s32 func_8002FEC0(s32); /* matched callee */
 s32 createTextObject(s16, s16, s16, s32); /* matched callee */
 s32 createNumberObj(s16, s16, s16, s32, s32); /* matched callee */
 s32 createTextObj(s16, s16, s16, s32, s32); /* matched callee */
-s32 func_80032B90(s16, s16, s16, s32, s32); /* matched callee */
-s32 func_80032FD0(s16, s16, s16, s32, s32); /* matched callee */
-s32 func_80033280(s16, s16, s16, s32, s32); /* matched callee */
+s32 createPositionedSprite(s16, s16, s16, s32, s32); /* matched callee */
+s32 createIndexedIconObj(s16, s16, s16, s32, s32); /* matched callee */
+s32 createIndexedSpriteObj(s16, s16, s16, s32, s32); /* matched callee */
 s32 createSpriteChild(s32); /* matched callee */
 s32 createSpriteFromDesc(s32); /* matched callee */
 s32 allocSpriteFromDesc(s32); /* matched callee */
 s32 updateSpriteStreamLoad(void *, void *); /* matched callee */
-s32 func_80066670(s32, s16, s16, s16); /* matched callee */
+s32 createTileMap(s32, s16, s16, s16); /* matched callee */
 s32 func_80067490(s32); /* matched callee */
 s32 resolveStreamTable(void *); /* matched callee */
-s32 func_80034390(s32, void *, M2C_UNK);            /* extern */
+s32 createSpriteObjectRow(s32, void *, M2C_UNK);            /* extern */
 M2C_UNK func_80052CE4(s32);                         /* extern */
 s32 func_8005ACE8();                           /* extern */
 extern M2C_UNK D_80000750;
@@ -93,7 +93,7 @@ void func_8000ECE8(void *arg0, void *arg1) {
     func_80005DB8(arg0);
     M2C_FIELD(arg1, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0x94);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_8007C9C8;
-    M2C_FIELD(arg0, s32 *, 0x40) = func_80066670((s32) &D_800F2FA8, 0, 0, 7);
+    M2C_FIELD(arg0, s32 *, 0x40) = createTileMap((s32) &D_800F2FA8, 0, 0, 7);
 loop_1:
     if (updateSpriteStreamLoad((void *) M2C_FIELD(arg0, s32 *, 0x40), &D_800F2FA8) != 0) {
         func_80052CE4(D_800EF348);
@@ -113,21 +113,21 @@ loop_1:
     M2C_FIELD(arg0, s32 *, 0x114) = createTextObj(0x28, -0x23, 0, (s32) &D_800007E4, 4);
     M2C_FIELD(arg0, s32 *, 0x118) = createTextObj(0x28, -0x13, 0, (s32) &D_800007E8, 4);
     M2C_FIELD(arg0, s32 *, 0x11C) = createTextObj(0x28, -3, 0, (s32) &D_800007EC, 4);
-    M2C_FIELD(arg0, s32 *, 0x108) = func_80032B90(-0x23, -0x23, 0, 0, 4);
-    M2C_FIELD(arg0, s32 *, 0x10C) = func_80032B90(-0x23, -0x13, 0, 0, 4);
-    M2C_FIELD(arg0, s32 *, 0x110) = func_80032B90(-0x23, -3, 0, 0, 4);
+    M2C_FIELD(arg0, s32 *, 0x108) = createPositionedSprite(-0x23, -0x23, 0, 0, 4);
+    M2C_FIELD(arg0, s32 *, 0x10C) = createPositionedSprite(-0x23, -0x13, 0, 0, 4);
+    M2C_FIELD(arg0, s32 *, 0x110) = createPositionedSprite(-0x23, -3, 0, 0, 4);
     M2C_FIELD(arg0, s32 *, 0x104) = createTextObj(-0x1E, -0x41, 0, (s32) &D_800007F0, 1);
     M2C_FIELD(arg0, s32 *, 0xF8) = createTextObj(-0x4B, -0x23, 0, (s32) &D_800007E4, 2);
     M2C_FIELD(arg0, s32 *, 0xFC) = createTextObj(-0x4B, -0x13, 0, (s32) &D_800007E8, 2);
     M2C_FIELD(arg0, s32 *, 0x100) = createTextObj(-0x4B, -3, 0, (s32) &D_800007EC, 2);
     M2C_FIELD(arg0, s32 *, 0x44) = createTextObj(-0x82, -0x6E, 0, (s32) &D_800007F8, 2);
-    M2C_FIELD(arg0, s32 *, 0x54) = func_80032B90(-0x3C, -0x6E, 0, 0, 4);
-    M2C_FIELD(arg0, s32 *, 0xEC) = func_80032B90(0x8C, -0x6E, 0, 0, 4);
+    M2C_FIELD(arg0, s32 *, 0x54) = createPositionedSprite(-0x3C, -0x6E, 0, 0, 4);
+    M2C_FIELD(arg0, s32 *, 0xEC) = createPositionedSprite(0x8C, -0x6E, 0, 0, 4);
     M2C_FIELD(arg0, s32 *, 0x48) = createTextObj(0x36, -0x6E, 0, (s32) &D_80000800, 1);
     M2C_FIELD(arg0, s32 *, 0x4C) = createNumberObj(0x6E, -0x6E, 0, 0, 0);
     M2C_FIELD(arg0, s32 *, 0x50) = createNumberObj(0x50, -0x6E, 0, 0, 0);
-    M2C_FIELD(arg0, s32 *, 0x64) = func_80032FD0(-0x40, -8, 0, (s32) &D_80000808, 3);
-    M2C_FIELD(arg0, s32 *, 0x60) = func_80033280(-0x10, 0x20, 0, 0xA, 0);
+    M2C_FIELD(arg0, s32 *, 0x64) = createIndexedIconObj(-0x40, -8, 0, (s32) &D_80000808, 3);
+    M2C_FIELD(arg0, s32 *, 0x60) = createIndexedSpriteObj(-0x10, 0x20, 0, 0xA, 0);
     M2C_FIELD(arg0, s32 *, 0x154) = createTextObj(0x28, -8, 0, (s32) &D_80000814, 2);
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     M2C_FIELD(arg0, s16 *, 0x120) = 0;
@@ -278,7 +278,7 @@ loop_24:
         func_80052CE4(D_800EF348);
         goto loop_24;
     }
-    M2C_FIELD(arg0, s32 *, 0xE8) = func_80034390(M2C_FIELD(arg0, s32 *, 0xE4), arg1, 1);
+    M2C_FIELD(arg0, s32 *, 0xE8) = createSpriteObjectRow(M2C_FIELD(arg0, s32 *, 0xE4), arg1, 1);
     M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x28), u16 *, 0x1AE) = (u16) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u16 *, 0x854);
     M2C_FIELD(arg0, s16 *, 0xDA) = 0;
     M2C_FIELD(arg0, s16 *, 0xD8) = 0;
@@ -306,6 +306,6 @@ loop_24:
     M2C_FIELD(arg0, s32 *, 0x13C) = createTextObject(-0x28, -0x20, 0, (s32) &D_80000844);
     M2C_FIELD(arg0, s16 *, 0x134) = 0;
     M2C_FIELD(arg0, u16 *, 0xF2) = (u16) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u16 *, 0xAE);
-    M2C_FIELD(arg0, s32 *, 0x140) = func_80032FD0(-0x78, -0x51, 0, (s32) &D_80000850, 4);
+    M2C_FIELD(arg0, s32 *, 0x140) = createIndexedIconObj(-0x78, -0x51, 0, (s32) &D_80000850, 4);
     func_8000F698(arg0);
 }

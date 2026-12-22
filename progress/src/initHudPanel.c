@@ -18,7 +18,7 @@ void func_80052CE4(s32);
 s32 func_8005ACE8(void);
 s32 createSpriteFromDesc(SprDef *);
 s32 updateSpriteStreamLoad(u8 *, u8 *);
-u8 *func_80066670(u8 *, s32, s32, s32);
+u8 *createTileMap(u8 *, s32, s32, s32);
 extern u8 D_8007CAF0[];
 extern s32 D_800EF348;
 extern u8 D_800F2F90[];
@@ -29,7 +29,7 @@ void initHudPanel(Obj *obj, s32 unusedParam) {
 
     func_80005DB8(obj);
     obj->vt = D_8007CAF0;
-    obj->x40 = func_80066670(D_800F2F90, 0, 0, 5);
+    obj->x40 = createTileMap(D_800F2F90, 0, 0, 5);
     while (updateSpriteStreamLoad(obj->x40, D_800F2F90) != 0) {
         func_80052CE4(D_800EF348);
     }

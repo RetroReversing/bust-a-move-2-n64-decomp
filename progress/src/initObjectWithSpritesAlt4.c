@@ -1,0 +1,29 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 initObjectBase();
+s32 func_80019DA0();
+s32 allocSprite();
+s32 allocSpriteObject();
+extern char D_8007D0E8[];
+extern char D_8007D100[];
+
+/* Variant of initObjectWithSprites: same setup with sprite kind 1, then animation frame 10. */ void initObjectWithSpritesAlt4(void *obj, s32 param, s32 extraParam) {
+    initObjectBase(obj, D_8007D0E8, param, extraParam);
+    M2C_FIELD(obj, s32 **, 0) = D_8007D100;
+    M2C_FIELD(obj, s16 *, 0x60) = 1;
+    M2C_FIELD(obj, s32 *, 0x78) = allocSpriteObject(1, param);
+    M2C_FIELD(obj, s32 *, 0x74) = allocSprite();
+    func_80019DA0(obj, 0xA);
+}

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK unlinkTwoNextNodes(void *);                      /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
 
 void destroyObject(void *arg0) {
     s32 temp_a0_2;
@@ -25,7 +25,7 @@ void destroyObject(void *arg0) {
     }
     temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x1C);
     if (temp_a0_2 != 0) {
-        func_8006750C(temp_a0_2);
+        freeObjectChildList(temp_a0_2);
     }
     unlinkTwoNextNodes(arg0);
 }

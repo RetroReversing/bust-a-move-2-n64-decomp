@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK initTextObject(s32, s16, s16, s16, s32);     /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 createTextObject(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
-    s32 temp_v0;
+/* Allocates a 0x34-byte text object and initializes it at (x, y) with the given attributes and text. */ s32 createTextObject(s16 x, s16 y, s16 attr, s32 text) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x34);
-    initTextObject(temp_v0, arg0, arg1, arg2, arg3);
-    return temp_v0;
+    obj = allocGameMemory(0x34);
+    initTextObject(obj, x, y, attr, text);
+    return obj;
 }

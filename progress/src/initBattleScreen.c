@@ -97,19 +97,19 @@ void func_80052CE4(s32);
 Bd53 *func_80020050(Gm53 *, s32);
 Bd53 *func_800246D0(Gm53 *, s32);
 Pl53 *createActor(Obj53 *, s32, s32, Bd53 *);
-Pl53 *func_800169F0(Obj53 *, s32, s32, Bd53 *);
+Pl53 *createMenuIcon(Obj53 *, s32, s32, Bd53 *);
 void resetBoardState(Bd53 *);
 void setupBoard(Bd53 *);
 void func_80015ED0(Pl53 *, Obj53 *);
 void func_80016BBC(Pl53 *, Obj53 *);
 void *func_800484A0(Sub53 *, void *);
 void linkObjects(void *, Pl53 *);
-Win53 *func_80066670(void *, s32, s32, s32);
+Win53 *createTileMap(void *, s32, s32, s32);
 s32 updateSpriteStreamLoad(Win53 *, void *);
 Spr53 *createTextObj(s32, s32, s32, void *, s32);
 s32 func_80067490(void *);
 s32 resolveStreamTable(s32, void *);
-s32 func_80034390(s32, Gm53 *, s32);
+s32 createSpriteObjectRow(s32, Gm53 *, s32);
 Spr53 *createSpriteChild(s32);
 void setSpriteAnimFrame(Spr53 *, s32, s32);
 void func_8005AF48(Rect16 *, s32, s32);
@@ -137,7 +137,7 @@ void initBattleScreen(Obj53 *screen, Gm53 *g, s16 row, s16 col) {
     screen->x38->x4C = screen->x34;
     screen->x2C->x20 = screen->x38;
     screen->x38->x74->x54 = 0;
-    screen->x3C = func_800169F0(screen, D_800ADFF8[row][col], 2, screen->x30);
+    screen->x3C = createMenuIcon(screen, D_800ADFF8[row][col], 2, screen->x30);
     screen->x3C->x4C = screen->x34;
     screen->x30->x20 = screen->x3C;
     screen->x3C->x74->x54 = 0;
@@ -155,7 +155,7 @@ void initBattleScreen(Obj53 *screen, Gm53 *g, s16 row, s16 col) {
     screen->x3C->x48 = 0;
     linkObjects(screen->x40 = func_800484A0(screen->x38->x74, D_800ADFF0), screen->x38);
     linkObjects(screen->x44 = func_800484A0(screen->x3C->x74, D_800ADFF0), screen->x3C);
-    screen->x48 = func_80066670(D_800F2FA8, 0, 0, 6);
+    screen->x48 = createTileMap(D_800F2FA8, 0, 0, 6);
     while (updateSpriteStreamLoad(screen->x48, D_800F2FA8) != 0) {
         func_80052CE4(D_800EF348);
     }
@@ -167,7 +167,7 @@ void initBattleScreen(Obj53 *screen, Gm53 *g, s16 row, s16 col) {
     while (resolveStreamTable(screen->x50, (D_800F2FA8 + 0x4C8)) != 0) {
         func_80052CE4(D_800EF348);
     }
-    screen->x54 = func_80034390(screen->x50, g, 1);
+    screen->x54 = createSpriteObjectRow(screen->x50, g, 1);
     screen->x58 = func_80067490(D_800F2FA8 + 0x300);
     while (resolveStreamTable(screen->x58, D_800F32A8) != 0) {
         func_80052CE4(D_800EF348);

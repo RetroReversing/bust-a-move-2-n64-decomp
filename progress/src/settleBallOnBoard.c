@@ -96,7 +96,7 @@ extern s16 D_8007CDA6[];
 extern Piece *droppedBalls[];
 s16 countConnectedBalls(Piece *, Board *);
 Piece *findAdjacentSpecialBall(Piece *, Board *, s32);
-void func_8001F3A4(Board *);
+void resetBoardBallState(Board *);
 void func_8001F410(Board *, Piece *);
 void *allocBall(s32, Vec *, s16);
 s32 lookupSinTable(s32);
@@ -213,7 +213,7 @@ void settleBallOnBoard(Piece *a, Scene *sc) {
                 a->x7C->xE4 = 1;
                 a->x68 = 0x100;
             }
-            func_8001F3A4(a->x7C);
+            resetBoardBallState(a->x7C);
             a->x7C->x2A |= 0x400;
         }
         a->x7C->vt->f44(a->x7C);

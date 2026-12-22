@@ -16,12 +16,12 @@ M2C_UNK freeSpriteObject(s32);                         /* extern */
 M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
-M2C_UNK func_80066798(s32);                         /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK freeObjectBlock(s32);                         /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
 
 /* Frees everything the high score screen allocated: its sprites, game blocks and the scene's linked object list. */ void destroyHighScoreScene(void *scene) {
     releaseObject(M2C_FIELD(scene, s32 *, 0x60));
-    func_8006750C(M2C_FIELD(scene, s32 *, 0x5C));
+    freeObjectChildList(M2C_FIELD(scene, s32 *, 0x5C));
     freeGameBlock(M2C_FIELD(scene, s32 *, 0x58));
     freeGameBlock(M2C_FIELD(scene, s32 *, 0x54));
     freeSpriteObject(M2C_FIELD(scene, s32 *, 0x50));
@@ -33,6 +33,6 @@ M2C_UNK func_8006750C(s32);                         /* extern */
     freeGameBlock(M2C_FIELD(scene, s32 *, 0x38));
     freeSpriteObject(M2C_FIELD(scene, s32 *, 0x34));
     freeGameBlock(M2C_FIELD(scene, s32 *, 0x30));
-    func_80066798(M2C_FIELD(scene, s32 *, 0x2C));
+    freeObjectBlock(M2C_FIELD(scene, s32 *, 0x2C));
     destroyLinkedObject(scene);
 }

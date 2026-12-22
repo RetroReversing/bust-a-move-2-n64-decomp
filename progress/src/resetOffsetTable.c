@@ -22,7 +22,7 @@ s32 *allocGameMemory(s32);                            /* extern */
 M2C_UNK freeGameMemory(s32 *);                       /* extern */
 M2C_UNK func_8005AD60(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_80065A34(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_80065E40(void *, M2C_UNK);             /* extern */
+M2C_UNK resetCdStreamObject(void *, M2C_UNK);             /* extern */
 extern void *D_800B03A0;
 extern M2C_UNK D_800B03A4;
 
@@ -42,7 +42,7 @@ typedef struct {
     s32 entryCount;
 
     freeGameMemory((((Rec_func_80068434_arg0 *) obj)->mC));
-    func_80065E40(obj, 0);
+    resetCdStreamObject(obj, 0);
     (((Rec_func_80068434_arg0 *) obj)->m0) = &D_800B03A4;
     func_8005AD60(0, 0, 1);
     func_80065A34(0, 0x7F, 0x7F);

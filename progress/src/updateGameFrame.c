@@ -109,7 +109,7 @@ typedef struct {
     s16 x120;
 } ObjA;
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern s16 D_8007C958[];
 s32 nextRandom(void);
 void func_80034518(ChrA *, s32);
@@ -128,7 +128,7 @@ void func_80065B80(void *);
     s32 n;
     void *msg;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         scene->x4++;
         if (scene->xE8->x34 == 0) {
             func_80034518(scene->xE8, nextRandom() % 6);
@@ -136,7 +136,7 @@ void func_80065B80(void *);
         func_800344EC(scene->xE8, ctx);
     }
     scene->x28->vt->f14(scene->x28, ctx);
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         if (!(scene->x28->x20->x48 & 0x20) && scene->x28->xEE == 0) {
             scene->xF4 += (scene->xF4 <= 0x57E3E);
         }

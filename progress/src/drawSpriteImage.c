@@ -58,7 +58,7 @@ typedef struct {
 extern s32 D_800F6AE4;
 extern s32 D_800F6AE8;
 extern s16 sTintActive;
-extern u8 D_800AF1AB;
+extern u8 tintDirty;
 extern u8 D_800B52B0;
 extern s16 spriteOverlayEnabled;
 extern s32 spriteFrameBuffer;
@@ -115,7 +115,7 @@ void drawSpriteImage(Img5D *img) {
     if (img->flags & 0x40000000) {
         D_800B52B0 = (img->flags >> 22) & 0xC0;
         if (D_800B52B0 != 0) {
-            D_800AF1AB = 1;
+            tintDirty = 1;
         }
     }
     if (x > 0x140 || y > 0xF0 || x + img->w < 0 || y + img->h < 0) {
@@ -270,7 +270,7 @@ void drawSpriteImage(Img5D *img) {
         } while (!done2);
     }
     if (sTintActive != 0) {
-        D_800AF1AB = 0;
+        tintDirty = 0;
         WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);
         WORDS(gfxCursor++, 0xB900031D, 0x0F0A4000);
         WORDS(gfxCursor++, 0xE7000000, 0);

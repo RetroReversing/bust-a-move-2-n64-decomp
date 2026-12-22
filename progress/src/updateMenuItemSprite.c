@@ -16,13 +16,13 @@ s32 advanceSpriteAnim();
 s32 setSpriteAnimFrame();
 s32 nextRandom();
 s32 drawMenuElementFrame();
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern char D_8007EC88[];
 
 /* Advances a menu item's sprite while the sprite system is not paused: randomly picks one of two frames when the item is idle, and draws its queued menu element frame once, then clears the request. */ void updateMenuItemSprite(void *item) {
     s16 pendingFrame;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         advanceSpriteAnim();
         if ((M2C_FIELD(item, s16 *, 0x34) == 0) && (M2C_FIELD(item, s16 *, 0x48) == 1)) {
             setSpriteAnimFrame(item, nextRandom() & 1, 0);

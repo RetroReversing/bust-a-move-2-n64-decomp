@@ -37,7 +37,7 @@ void func_8006229C(s32);
 void func_8006227C(void);
 void func_80062258(void);
 void loadTransitionBackground(void);
-Col3D3 *func_80066880(void *, s32, s32, s32);
+Col3D3 *createSpriteObjectWithData(void *, s32, s32, s32);
 s32 updateSpriteStreamLoad(Col3D3 *, void *);
 Spr3D3 *createSpriteChild(s32);
 void setSpriteAnimFrame(Spr3D3 *, s32, s32);
@@ -162,7 +162,7 @@ void updateTransitionState(Obj3D3 *trans) {
         timer = trans->x4;
         if (timer >= 0x100) {
             game = transitionGame;
-            trans->x2C = func_80066880(transitionLoadBuf, 0, 0, 1);
+            trans->x2C = createSpriteObjectWithData(transitionLoadBuf, 0, 0, 1);
             while (updateSpriteStreamLoad(trans->x2C, transitionLoadBuf) != 0) {
             }
             trans->x2C->r = 0;

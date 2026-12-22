@@ -41,12 +41,12 @@ typedef struct {
 
 extern EntList D_80080F48[];
 
-void func_80003D94(void *, Ctx *);
+void drawSpriteRecords(void *, Ctx *);
 void setObjectText(Spr *, s32);
 void drawSpriteString(Spr *, s32, s32);
 void drawSpriteObject(Spr *, s32, s32);
 void wrapAnimCounters(Spr *, s32, s32);
-void func_8006694C(Spr *, s32, s32);
+void queueAnimatedSprite(Spr *, s32, s32);
 
 /* Draws one object for its current state: the main sprites and their point lists in state 2, the side sprites in states 3-4, and the body sprite in states 5-6. */ void drawObjectByState(Obj *obj, Ctx *ctx) {
     s32 i;
@@ -65,16 +65,16 @@ void func_8006694C(Spr *, s32, s32);
             drawSpriteString(obj->x48, v, idx);
         }
         for (i = 0; i < obj->x58; i++) {
-            func_80003D94(obj->x38[i], ctx);
+            drawSpriteRecords(obj->x38[i], ctx);
         }
         break;
     case 3:
     case 4:
         if (obj->x5A == 2) {
-            func_80003D94(obj->x38[0], ctx);
+            drawSpriteRecords(obj->x38[0], ctx);
         }
-        func_8006694C(obj->x30, v, idx);
-        func_8006694C(obj->x34, v, idx);
+        queueAnimatedSprite(obj->x30, v, idx);
+        queueAnimatedSprite(obj->x34, v, idx);
         break;
     case 5:
     case 6:

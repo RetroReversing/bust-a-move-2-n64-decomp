@@ -370,7 +370,7 @@ typedef struct {
 } ALCSPlayer;
 void            __unmapVoice(ALSeqPlayer *seqp, ALVoice *voice);
 char		__voiceNeedsNoteKill(ALSeqPlayer *seqp, ALVoice *voice, ALMicroTime killTime);
-s16             __vsVol(ALVoiceState *voice, ALSeqPlayer *seqp);
+s16             computeVoiceVolume(ALVoiceState *voice, ALSeqPlayer *seqp);
 ALMicroTime     __vsDelta(ALVoiceState *voice, ALMicroTime t);
 void		__initFromBank(ALSeqPlayer *seqp, ALBank *b);
 void		__seqpReleaseVoice(ALSeqPlayer *seqp, ALVoice *voice,

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016240(s32);                         /* extern */
-M2C_UNK func_80016F34(s32);                         /* extern */
+M2C_UNK destroyObjectTree(s32);                         /* extern */
+M2C_UNK destroySubObject(s32);                         /* extern */
 M2C_UNK freeBoardResources(s32);                         /* extern */
 M2C_UNK freeBallBoardAlt(s32);                         /* extern */
 M2C_UNK freeSpriteObject(s32);                         /* extern */
@@ -23,21 +23,21 @@ M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK func_80065AE0();                            /* extern */
 M2C_UNK unlinkTwoNextNodes(s32);                         /* extern */
 M2C_UNK func_80065E00(s32);                         /* extern */
-M2C_UNK func_80066798(s32);                         /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK freeObjectBlock(s32);                         /* extern */
+M2C_UNK freeObjectChildList(s32);                         /* extern */
 
 /* Frees the sub-objects and resources held by obj, in order (its fields at 0x2C-0x60). */ void freeObjectResources(void *obj) {
     releaseObject(M2C_FIELD(obj, s32 *, 0x60));
     releaseObject(M2C_FIELD(obj, s32 *, 0x5C));
-    func_8006750C(M2C_FIELD(obj, s32 *, 0x58));
+    freeObjectChildList(M2C_FIELD(obj, s32 *, 0x58));
     func_800344CC(M2C_FIELD(obj, s32 *, 0x54));
-    func_8006750C(M2C_FIELD(obj, s32 *, 0x50));
+    freeObjectChildList(M2C_FIELD(obj, s32 *, 0x50));
     freeSpriteObject(M2C_FIELD(obj, s32 *, 0x4C));
-    func_80066798(M2C_FIELD(obj, s32 *, 0x48));
+    freeObjectBlock(M2C_FIELD(obj, s32 *, 0x48));
     unlinkTwoNextNodes(M2C_FIELD(obj, s32 *, 0x44));
     unlinkTwoNextNodes(M2C_FIELD(obj, s32 *, 0x40));
-    func_80016F34(M2C_FIELD(obj, s32 *, 0x3C));
-    func_80016240(M2C_FIELD(obj, s32 *, 0x38));
+    destroySubObject(M2C_FIELD(obj, s32 *, 0x3C));
+    destroyObjectTree(M2C_FIELD(obj, s32 *, 0x38));
     freeBallBoardAlt(M2C_FIELD(obj, s32 *, 0x30));
     freeBoardResources(M2C_FIELD(obj, s32 *, 0x2C));
     func_80065E00(M2C_FIELD(obj, s32 *, 0x34));

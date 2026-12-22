@@ -10,7 +10,7 @@ s32 func_80065E00();
 s32 cdStreamTick();
 s32 cdStreamOpen();
 s32 cdStreamApply();
-s32 func_80067770();
+s32 allocMenuScaleObject();
 s32 cdStreamUpdate();
 extern s16 D_8007E8A0[];
 extern s32 D_8007E920[];
@@ -30,7 +30,7 @@ void loadActorStreamedAlt3(Actor *actor, s32 typeIndex, s32 keepSpriteFlags) {
     actor->unk28 = D_8007E8A0[typeIndex];
     actor->unk2A = -15;
     func_800364AC(actor, 1);
-    actor->unk40 = func_80067770(D_800F3548 + 0x330, D_800F3548 + 0x3A8);
+    actor->unk40 = allocMenuScaleObject(D_800F3548 + 0x330, D_800F3548 + 0x3A8);
     while (cdStreamUpdate(actor->unk40, D_800F3548 + 0x330, D_800F3548 + 0x3A8) != 0) {
         func_80052CE4(D_800EF348);
     }

@@ -90,24 +90,24 @@ extern u8 D_800F3470[];
 
 void setSpriteAnimFrame(void *arg0, s32 arg1, void *arg2);
 void func_80005DB8(void *arg0);
-void func_80012694(Obj *p);
+void resetObjectState(Obj *p);
 s32 func_80028C00(s32 arg0, s16 arg1);
 s32 func_8002C660(s32 arg0, s16 arg1);
 s32 func_8002FEC0(s32 arg0);
 s32 createTextObject(s32, s32, s32, u8 *);
 s32 createNumberObj(s32, s32, s32, s32, s32);
 s32 createTextObj(s32, s32, s32, u8 *, s32);
-s32 func_80032B90(s32, s32, s32, s32, s32);
-s32 func_80032FD0(s32, s32, s32, u8 *, s32);
-s32 func_80033280(s32, s32, s32, s32, s32);
-s32 func_80034390(s32, Par *, s32);
+s32 createPositionedSprite(s32, s32, s32, s32, s32);
+s32 createIndexedIconObj(s32, s32, s32, u8 *, s32);
+s32 createIndexedSpriteObj(s32, s32, s32, s32, s32);
+s32 createSpriteObjectRow(s32, Par *, s32);
 Ch *createSpriteChild(s32);
 void func_80052CE4(s32);
 s32 func_8005ACE8(void);
 s32 createSpriteFromDesc(Spr *);
 Img *allocSpriteFromDesc(Spr *);
 s32 updateSpriteStreamLoad(Pos2 *, u8 *);
-Pos2 *func_80066670(u8 *, s32, s32, s32);
+Pos2 *createTileMap(u8 *, s32, s32, s32);
 s32 func_80067490(u8 *);
 s32 resolveStreamTable(s32, u8 *);
 
@@ -120,7 +120,7 @@ void func_80011DD8(Obj *o, Par *p) {
     D_8007BA9C = 0;
     p->x14 = p->x94;
     o->vt = D_8007CA98;
-    o->x40 = func_80066670(D_800F2FA8, 0, 0, 7);
+    o->x40 = createTileMap(D_800F2FA8, 0, 0, 7);
     while (updateSpriteStreamLoad(o->x40, D_800F2FA8) != 0) {
         func_80052CE4(D_800EF348);
     }
@@ -132,21 +132,21 @@ void func_80011DD8(Obj *o, Par *p) {
     o->x114 = createTextObj(0x28, -0x23, 0, D_800008AC, 4);
     o->x118 = createTextObj(0x28, -0x13, 0, D_800008B0, 4);
     o->x11C = createTextObj(0x28, -3, 0, D_800008B4, 4);
-    o->x108 = func_80032B90(-0x23, -0x23, 0, 0, 4);
-    o->x10C = func_80032B90(-0x23, -0x13, 0, 0, 4);
-    o->x110 = func_80032B90(-0x23, -3, 0, 0, 4);
+    o->x108 = createPositionedSprite(-0x23, -0x23, 0, 0, 4);
+    o->x10C = createPositionedSprite(-0x23, -0x13, 0, 0, 4);
+    o->x110 = createPositionedSprite(-0x23, -3, 0, 0, 4);
     o->x104 = createTextObj(-0x1E, -0x41, 0, D_800008B8, 1);
     o->xF8 = createTextObj(-0x4B, -0x23, 0, D_800008AC, 2);
     o->xFC = createTextObj(-0x4B, -0x13, 0, D_800008B0, 2);
     o->x100 = createTextObj(-0x4B, -3, 0, D_800008B4, 2);
     o->x44 = createTextObj(-0x82, -0x6E, 0, D_800008C0, 2);
-    o->x54 = func_80032B90(-0x3C, -0x6E, 0, 0, 4);
-    o->xEC = func_80032B90(0x8C, -0x6E, 0, 0, 4);
+    o->x54 = createPositionedSprite(-0x3C, -0x6E, 0, 0, 4);
+    o->xEC = createPositionedSprite(0x8C, -0x6E, 0, 0, 4);
     o->x48 = createTextObj(0x36, -0x6E, 0, D_800008C8, 1);
     o->x4C = createNumberObj(0x6E, -0x6E, 0, 0, 0);
     o->x50 = createNumberObj(0x50, -0x6E, 0, 0, 0);
-    o->x64 = func_80032FD0(-0x40, -8, 0, D_800008D0, 3);
-    o->x60 = func_80033280(-0x10, 0x20, 0, 0xA, 0);
+    o->x64 = createIndexedIconObj(-0x40, -8, 0, D_800008D0, 3);
+    o->x60 = createIndexedSpriteObj(-0x10, 0x20, 0, 0xA, 0);
     o->x68 = 0;
     o->x120 = 0;
     o->x28 = func_80028C00((s32)p, 1);
@@ -287,7 +287,7 @@ void func_80011DD8(Obj *o, Par *p) {
     while (resolveStreamTable(o->xE4, D_800F3470) != 0) {
         func_80052CE4(D_800EF348);
     }
-    o->xE8 = func_80034390(o->xE4, p, 0);
+    o->xE8 = createSpriteObjectRow(o->xE4, p, 0);
     o->xDA = 0;
     o->xD8 = 0;
     o->xD6 = 0;
@@ -312,5 +312,5 @@ void func_80011DD8(Obj *o, Par *p) {
     o->x136 = 0;
     D_8007BAA8 = 0;
     o->xF2 = o->x18->xAE;
-    func_80012694(o);
+    resetObjectState(o);
 }

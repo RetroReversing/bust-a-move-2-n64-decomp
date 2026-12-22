@@ -8,7 +8,7 @@ s32 func_80065E00();
 s32 cdStreamTick();
 s32 cdStreamOpen();
 s32 cdStreamApply();
-s32 func_80066670();
+s32 createTileMap();
 s32 updateSpriteStreamLoad();
 s32 func_80067490();
 s32 resolveStreamTable();
@@ -27,7 +27,7 @@ void initStreamedObjectPair(Obj *obj, s32 arg1) {
 
     func_8003CF50(obj, arg1);
     obj->vt = D_8007E540;
-    obj->x2C = func_80066670(D_800F3158, 0, 0, 2);
+    obj->x2C = createTileMap(D_800F3158, 0, 0, 2);
     while (updateSpriteStreamLoad(obj->x2C, D_800F3158) != 0) {
         func_80052CE4(D_800EF348);
     }

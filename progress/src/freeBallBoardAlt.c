@@ -1,15 +1,15 @@
 void freeGameBlock(void *arg0);
 void freeSpriteObject(void *arg0);
-void func_8006750C(void *arg0);
+void freeObjectChildList(void *arg0);
 void freeBall(void *arg0);
 void freeGameMemory(void *arg0);
-void func_8001B208(BallBoardAlt *arg0);
+void freeObjectSlots(BallBoardAlt *arg0);
 /* Alt of freeBallBoard: frees the sub-objects, the balls in the grid, and the grid itself. */
 void freeBallBoardAlt(BallBoardAlt *board) {
     s32 i;
     s32 j;
 
-    func_8006750C(board->u250);
+    freeObjectChildList(board->u250);
     freeSpriteObject(board->u1D4);
     freeSpriteObject(board->u1C0);
     freeSpriteObject(board->u1C4);
@@ -56,5 +56,5 @@ void freeBallBoardAlt(BallBoardAlt *board) {
     if (board->cells != NULL) {
         freeGameMemory(board->cells);
     }
-    func_8001B208(board);
+    freeObjectSlots(board);
 }

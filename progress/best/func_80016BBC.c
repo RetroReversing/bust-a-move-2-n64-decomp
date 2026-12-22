@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_80015C98(void *); /* matched callee */
 void clearPanelState(void *); /* matched callee */
 s32 nextRandom(void); /* matched callee */
-s16 func_80031EE0(s32, s16);                        /* extern */
+s16 lookupEntryValue(s32, s16);                        /* extern */
 M2C_UNK seedRandom(s16);                         /* extern */
 extern M2C_UNK D_8007CC20;
 extern M2C_UNK D_8007CC28;
@@ -61,7 +61,7 @@ void func_80016BBC(void *arg0, void **arg1) {
     if (temp_a0_3 != NULL) {
         M2C_FIELD(M2C_FIELD(temp_a0_3, M2C_UNK **, 0), M2C_UNK (**)(void *), 4)(temp_a0_3);
     }
-    temp_v0_2 = func_80031EE0(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s16 *, 0x4A));
+    temp_v0_2 = lookupEntryValue(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s16 *, 0x4A));
     if (temp_v0_2 == 0) {
         seedRandom(M2C_FIELD(arg0, s16 *, 0x78));
         temp_v0_3 = nextRandom();
@@ -79,7 +79,7 @@ void func_80016BBC(void *arg0, void **arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0x84) = ((M2C_UNK (*)())var_v1)(var_a0_2, M2C_FIELD(arg0, s32 *, 0x70), var_s1, &D_8007CC30);
     temp_v0_4 = (u16) M2C_FIELD(arg0, s16 *, 0x4A) + 1;
     M2C_FIELD(arg0, s16 *, 0x4A) = temp_v0_4;
-    temp_v0_5 = func_80031EE0(M2C_FIELD(arg0, s32 *, 0x4C), temp_v0_4);
+    temp_v0_5 = lookupEntryValue(M2C_FIELD(arg0, s32 *, 0x4C), temp_v0_4);
     if (temp_v0_5 == 0) {
         seedRandom(M2C_FIELD(arg0, s16 *, 0x78));
         temp_v0_6 = nextRandom();

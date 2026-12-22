@@ -72,12 +72,12 @@ extern u8 D_800808F4[];
 extern u8 D_8008090C[];
 
 void func_8003CF50(Obj4A *, s32);
-void *func_8004D8E0(s32, s32, s32, void *, s32);
-void *func_8004D6F0(s32, s32, s32, s32);
+void *createIndexedTextObj(s32, s32, s32, void *, s32);
+void *createDefaultSpriteObject(s32, s32, s32, s32);
 s32 func_80067490(void *);
 s32 resolveStreamTable(s32, void *);
 void func_80052CE4(s32);
-Ld4A *func_80066880(s32, s32, s32, s32);
+Ld4A *createSpriteObjectWithData(s32, s32, s32, s32);
 s32 updateSpriteStreamLoad(void *, s32);
 s32 cdStreamOpen(s32);
 s32 cdStreamTick(s32, s32);
@@ -100,14 +100,14 @@ void initScoreScreen(Obj4A *screen, s32 stage, Ent4A *cfg, s32 value, s16 mode) 
     func_8003CF50(screen, stage);
     screen->vt = D_80080924;
     for (i = 0; i < 84; i++) {
-        screen->x2C[i] = func_8004D8E0(D_80080440[i].a, D_80080440[i].b, 1, D_80080440[i].d, D_80080440[i].c);
+        screen->x2C[i] = createIndexedTextObj(D_80080440[i].a, D_80080440[i].b, 1, D_80080440[i].d, D_80080440[i].c);
     }
     screen->x194 = func_80067490(D_800F32D8);
     while (resolveStreamTable(screen->x194, D_800F32D8) != 0) {
         func_80052CE4(D_800EF348);
     }
     for (k = 0; k < 6; k++) {
-        screen->x198[k] = func_80066880(D_80080830[k], 0, 8, 2);
+        screen->x198[k] = createSpriteObjectWithData(D_80080830[k], 0, 8, 2);
         while (updateSpriteStreamLoad(screen->x198[k], D_80080830[k]) != 0) {
             func_80052CE4(D_800EF348);
         }
@@ -139,13 +139,13 @@ void initScoreScreen(Obj4A *screen, s32 stage, Ent4A *cfg, s32 value, s16 mode) 
     screen->x1D8->x28 = -0xA0;
     screen->x1D8->x2A = 0x68;
     screen->x1D8->x18->x28 = 1;
-    screen->x1DC = (s32)func_80066880((s32)D_800F3128, 0, 0, 0);
+    screen->x1DC = (s32)createSpriteObjectWithData((s32)D_800F3128, 0, 0, 0);
     while (updateSpriteStreamLoad((void *)screen->x1DC, (s32)D_800F3128) != 0) {
         func_80052CE4(D_800EF348);
     }
-    screen->x1E0 = func_8004D8E0(-0x50, -0x40, 0, scoreLabelText, 0);
-    screen->x1E4 = func_8004D8E0(0x2C, -0x28, 0, ptsLabelText, 0);
-    screen->x1E8 = func_8004D6F0(0x1C, -0x28, 0, value);
+    screen->x1E0 = createIndexedTextObj(-0x50, -0x40, 0, scoreLabelText, 0);
+    screen->x1E4 = createIndexedTextObj(0x2C, -0x28, 0, ptsLabelText, 0);
+    screen->x1E8 = createDefaultSpriteObject(0x1C, -0x28, 0, value);
     if (mode == 1) {
         scoreRect.xC = 0x30;
         scoreRect.xE = 0x1E7;

@@ -74,13 +74,13 @@ typedef struct {
 extern s16 D_8007D9E8[];
 extern s16 D_8007BA98;
 extern u16 D_8007BAA0;
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern u8 D_800AF1AA;
 void drawTextString(void *, s32, s32);
 void drawSpriteObject(void *, s32, s32);
 void drawNumber(void *, s32, s32);
 void func_8003C370(Spr20 *, s32);
-void func_80003D94(Spr20 *, Ctx20 *);
+void drawSpriteRecords(Spr20 *, Ctx20 *);
 
 /* Draws the board's sprites, grid balls, and the pending-garbage icon row for one frame. */ void drawBoardObjects(Obj20 *o, Ctx20 *c) {
     s32 i;
@@ -111,7 +111,7 @@ void func_80003D94(Spr20 *, Ctx20 *);
         }
     }
     drawSpriteObject(o->xB8, c->x1C[c->x2C], c->x2C);
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         D_800AF1AA = 1;
         for (i = 0; i < o->w; i++) {
             for (j = 0; j < 13; j++) {
@@ -135,7 +135,7 @@ void func_80003D94(Spr20 *, Ctx20 *);
             } else {
                 func_8003C370(o->x3C[i], 0);
             }
-            func_80003D94(o->x3C[i], c);
+            drawSpriteRecords(o->x3C[i], c);
         }
     }
     if (o->x18->x9C == 1 && D_8007BA98 == 0) {

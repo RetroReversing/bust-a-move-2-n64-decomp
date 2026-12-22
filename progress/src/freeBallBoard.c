@@ -2,7 +2,7 @@ void freeGameBlock(void *arg0);
 void freeSpriteObject(void *arg0);
 void freeBall(void *arg0);
 void freeGameMemory(void *arg0);
-void func_8001B208(BallBoard *arg0);
+void freeObjectSlots(BallBoard *arg0);
 /* Frees everything owned by a BallBoard: its sub-objects, every ball in the grid, and the grid itself. */
 void freeBallBoard(BallBoard *board) {
     s32 i;
@@ -60,5 +60,5 @@ void freeBallBoard(BallBoard *board) {
     if (board->cells != NULL) {
         freeGameMemory(board->cells);
     }
-    func_8001B208(board);
+    freeObjectSlots(board);
 }

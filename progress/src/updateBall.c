@@ -84,7 +84,7 @@ typedef struct {
     s16 u88;
 } Ball183C8;
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 void advanceSpriteAnim(void);
 void settleBallOnBoard(Ball183C8 *arg0, Thing183C8 *arg1);
 s32 stepFallingBall(Ball183C8 *arg0, Thing183C8 *arg1);
@@ -97,7 +97,7 @@ void func_80043BD4(Fx183C8 *arg0, s32 arg1);
     s32 step;
     s16 speedX;
 
-    if (D_8007BA9A != 0) {
+    if (ballUpdateSuspended != 0) {
         return;
     }
     advanceSpriteAnim();

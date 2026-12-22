@@ -7,9 +7,9 @@ typedef struct {
     s16 timer;
 } Task;
 void func_800159C8(Task *, s32);
-void func_800159F8(Task *, s32);
+void updateSlotDrop(Task *, s32);
 void tickTimerSlot(Task *, s32);
-void func_80015B44(Task *, s32);
+void updateTaskTimer(Task *, s32);
 
 /* Advances both slots of a task by one frame according to their state (0-3), then counts down the task timer. */ void updateTaskStates(Task *task) {
     s32 slot;
@@ -21,13 +21,13 @@ void func_80015B44(Task *, s32);
             func_800159C8(task, slot);
             break;
         case 1:
-            func_800159F8(task, slot);
+            updateSlotDrop(task, slot);
             break;
         case 2:
             tickTimerSlot(task, slot);
             break;
         case 3:
-            func_80015B44(task, slot);
+            updateTaskTimer(task, slot);
             break;
         }
     }

@@ -43,12 +43,12 @@ extern u8 D_80001104[];
 extern u8 D_800F3230[];
 
 void func_8003CF50(void *);
-Res *func_80066670(void *, s32, s32, s32);
-Res *func_80066880(void *, s32, s32, s32);
+Res *createTileMap(void *, s32, s32, s32);
+Res *createSpriteObjectWithData(void *, s32, s32, s32);
 s32 updateSpriteStreamLoad(Res *, void *);
 void func_80052CE4(s32);
 s32 createTextObj(s16, s16, s16, void *, s32);
-s32 func_80032FD0(s16, s16, s16, void *, s32);
+s32 createIndexedIconObj(s16, s16, s16, void *, s32);
 s32 createNumberObj(s16, s16, s16, void *, s32);
 s32 createSpriteFromDesc(void *);
 s32 func_80041FC0(void);
@@ -64,16 +64,16 @@ s32 func_80042390(s16, s32);
 
     func_8003CF50(menu);
     menu->vtbl = D_8007F7C8;
-    menu->x2C = func_80066670(&D_800F2ED0[0], 0, 0, 3);
+    menu->x2C = createTileMap(&D_800F2ED0[0], 0, 0, 3);
     while (updateSpriteStreamLoad(menu->x2C, &D_800F2ED0[0]) != 0) {
         func_80052CE4(D_800EF348);
     }
-    menu->x30 = func_80066880(&D_800F2ED0[1], 0, 0, 2);
+    menu->x30 = createSpriteObjectWithData(&D_800F2ED0[1], 0, 0, 2);
     while (updateSpriteStreamLoad(menu->x30, &D_800F2ED0[1]) != 0) {
         func_80052CE4(D_800EF348);
     }
     menu->x30->x8 = 0x40000000;
-    menu->x34 = func_80066880(&D_800F2ED0[2], 0, 0, 2);
+    menu->x34 = createSpriteObjectWithData(&D_800F2ED0[2], 0, 0, 2);
     while (updateSpriteStreamLoad(menu->x34, &D_800F2ED0[2]) != 0) {
         func_80052CE4(D_800EF348);
     }
@@ -85,7 +85,7 @@ s32 func_80042390(s16, s32);
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {
-            menu->x5C[i][j] = func_80032FD0(0, 0, 0, D_8007F774[i][j], 0);
+            menu->x5C[i][j] = createIndexedIconObj(0, 0, 0, D_8007F774[i][j], 0);
         }
     }
     menu->x74 = createSpriteFromDesc(D_8007F6C0);
@@ -96,9 +96,9 @@ s32 func_80042390(s16, s32);
         menu->x80[i] = createSpriteFromDesc(D_8007F78C[i]);
     }
     menu->x90 = createSpriteFromDesc(D_8007F738);
-    menu->x94 = func_80032FD0(-0x58, -0x6C, 0, D_800010D0, 0);
-    menu->x98 = func_80032FD0(-0x88, 0x80, 0, D_800010DC, 0);
-    menu->x9C = func_80032FD0(-0x80, 0x80, 0, D_800010F0, 0);
+    menu->x94 = createIndexedIconObj(-0x58, -0x6C, 0, D_800010D0, 0);
+    menu->x98 = createIndexedIconObj(-0x88, 0x80, 0, D_800010DC, 0);
+    menu->x9C = createIndexedIconObj(-0x80, 0x80, 0, D_800010F0, 0);
     menu->xB0 = func_80067490(D_800F3230);
     while (resolveStreamTable(menu->xB0, D_800F3230) != 0) {
         func_80052CE4(D_800EF348);

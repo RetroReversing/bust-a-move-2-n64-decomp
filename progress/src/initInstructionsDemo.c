@@ -45,7 +45,7 @@ void func_80015ED0(Ctl *, O *);
 s32 func_80067490(u8 *);
 s32 resolveStreamTable(s32, u8 *);
 Item *createSpriteChild(s32);
-Box *func_80066670(u8 *, s32, s32, s32);
+Box *createTileMap(u8 *, s32, s32, s32);
 s32 updateSpriteStreamLoad(Box *, u8 *);
 Tex *createSpriteFromDesc(u8 *);
 s32 createTextObj(s32, s32, s32, u8 *, s32);
@@ -85,7 +85,7 @@ void initInstructionsDemo(O *screen, Arg *args) {
         screen->x3C[slot]->x2A = -0x66;
         screen->x3C[slot]->x18->x28 = 5;
     }
-    screen->x5C = func_80066670(D_800F2FA8, 0, 0, 6);
+    screen->x5C = createTileMap(D_800F2FA8, 0, 0, 6);
     while (updateSpriteStreamLoad(screen->x5C, D_800F2FA8) != 0) {
         func_80052CE4(D_800EF348);
     }

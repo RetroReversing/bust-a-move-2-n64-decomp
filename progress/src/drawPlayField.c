@@ -80,7 +80,7 @@ typedef struct {
 
 extern s16 D_8007DB58[];
 extern s16 D_8007BAA4;
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern s16 D_8007BA98;
 extern u16 D_8007BAA0;
 extern u8 D_800AF1AA;
@@ -142,7 +142,7 @@ void drawLargeTextString(void *, s32, s32);
             field->xE4 = 0;
         }
     }
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         D_800AF1AA = 1;
         for (i = 0; i < field->w; i++) {
             for (j = 0; j < 13; j++) {

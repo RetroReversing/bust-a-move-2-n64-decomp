@@ -47,7 +47,7 @@ extern Pair15 D_8007E118[];
 
 void func_80015C98(Pl15 *);
 void clearPanelState(void *);
-s32 func_80031EE0(s32, s16);
+s32 lookupEntryValue(s32, s16);
 void seedRandom(s32);
 s32 nextRandom(void);
 
@@ -69,7 +69,7 @@ void func_80015ED0(Pl15 *o, VObj15 *list) {
     if (o->x88 != NULL) {
         o->x88->vt->f4((VObj15 *)o->x88);
     }
-    c = func_80031EE0(o->x4C, o->x4A);
+    c = lookupEntryValue(o->x4C, o->x4A);
     if (c == 0) {
         seedRandom(o->x78);
         o->x78 = nextRandom();
@@ -79,7 +79,7 @@ void func_80015ED0(Pl15 *o, VObj15 *list) {
     } else {
         o->x84 = (*(D_8007CB28 + k))[c - 1](o->x44->x14, o->x70, k);
     }
-    c = func_80031EE0(o->x4C, ++o->x4A);
+    c = lookupEntryValue(o->x4C, ++o->x4A);
     if (c == 0) {
         seedRandom(o->x78);
         o->x78 = nextRandom();

@@ -3,12 +3,12 @@
 extern s32 D_800B14F0[];
 extern u8 D_800F61A8[];
 extern u8 D_800F1468[];
-extern u8 D_800F6F88;
+extern u8 __osContLastCmd;
 extern u8 D_800F62A8[];
 void osRecvMesg(s32, s32, s32);
 u8 __osContDataCrc(void *);
-void func_800753F4(void);
-void func_80075460(void);
+void waitForPiAccess(void);
+void __osSiRelAccess(void);
 void __osSiRawStartDma(s32, void *);
 void *memcpy(void *, const void *, u32);
 
@@ -21,8 +21,8 @@ void *memcpy(void *, const void *, u32);
 
   if (D_800B14F0[args[2]] == 0)
     return 5;
-  func_800753F4();
-  D_800F6F88 = 3;
+  waitForPiAccess();
+  __osContLastCmd = 3;
   __osSiRawStartDma(1, D_800F61A8 + (args[2] << 6));
   osRecvMesg(args[1], 0, 1);
   __osSiRawStartDma(0, respPtr);
@@ -36,6 +36,6 @@ void *memcpy(void *, const void *, u32);
   status = (sp10[2] & 0xC0) >> 4;
   if (status == 0 && __osContDataCrc(D_800F62A8) != sp10[0x26])
     status = 4;
-  func_80075460();
+  __osSiRelAccess();
   return status;
 }

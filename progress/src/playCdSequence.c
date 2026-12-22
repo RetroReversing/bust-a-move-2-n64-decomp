@@ -9,7 +9,7 @@ s32 func_80065E00();
 s32 cdStreamTick();
 s32 cdStreamOpen();
 s32 cdStreamApply();
-s32 func_8004AF70(Ctx *, s32, s32, s16);
+s32 allocScoreScreen(Ctx *, s32, s32, s16);
 s32 playAudioCue();
 s32 cdControl();
 s32 linkObjects();
@@ -34,7 +34,7 @@ s32 playCdSequence(Obj *seq, s16 kind) {
     cdStreamApply(stream);
     func_80065E00(stream);
     seq->x28 = D_80080200[kind](seq->x18);
-    seq->x2C = func_8004AF70(seq->x18, seq->x30, seq->x34, seq->x38);
+    seq->x2C = allocScoreScreen(seq->x18, seq->x30, seq->x34, seq->x38);
     playAudioCue(seq->x18->x84, 0xB, 2);
     do {
         cdControl(1, 0, status);

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK freeBall(void *);                      /* extern */
 s32 stepFallingBall(void *, void **);                 /* extern */
 M2C_UNK func_8001F410(void *, void *);              /* extern */
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 
 /* Updates a falling ball: once it reaches the landing row it is set down and its sprite is started, otherwise it keeps stepping and is freed when the step reports done. */ void updateFallingBall(void *ball, void **handler) {
     void *sprite;
@@ -23,7 +23,7 @@ extern s16 D_8007BA9A;
     void *sprite3;
     void *sprite4;
 
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         if (M2C_FIELD(ball, s16 *, 0x2A) >= 0x40) {
             if (!(M2C_FIELD(ball, s32 *, 0x68) & 1)) {
                 M2C_FIELD(M2C_FIELD(ball, void **, 0x18), s16 *, 0x28) = 1;

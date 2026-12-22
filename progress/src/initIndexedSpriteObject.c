@@ -4,7 +4,7 @@ typedef struct { void *unk0; char pad4[0x14]; Sprite *unk18; char pad1C[0xC]; s1
 s32 initSpriteObject();
 s32 func_8001C0F0();
 s32 func_80052CE4();
-s32 func_80067770();
+s32 allocMenuScaleObject();
 s32 cdStreamUpdate();
 extern s16 D_8007D630[];
 extern char D_8007D6C4[];
@@ -21,7 +21,7 @@ extern char D_800F3200[];
         obj->unk28 = D_8007D630[index];
         obj->unk2A = -0xF;
         func_8001C0F0(obj, 0);
-        obj->unk40 = func_80067770(D_800F3200 + 0x5B8, D_800F3200 + 0x600);
+        obj->unk40 = allocMenuScaleObject(D_800F3200 + 0x5B8, D_800F3200 + 0x600);
         while (cdStreamUpdate(obj->unk40, D_800F3200 + 0x5B8, D_800F3200 + 0x600) != 0) {
             func_80052CE4(D_800EF348);
         }

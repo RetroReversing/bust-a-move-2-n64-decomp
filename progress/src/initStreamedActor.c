@@ -18,7 +18,7 @@ typedef struct StreamedActor {
 s32 initSpriteObject();
 void func_8001BEA4(StreamedActor *actor, s32 animIndex);
 s32 func_80052CE4();
-s32 func_80067770();
+s32 allocMenuScaleObject();
 s32 cdStreamUpdate();
 extern s16 D_8007D570[];
 extern u8 D_8007D604[];
@@ -36,7 +36,7 @@ void initStreamedActor(StreamedActor *actor, s32 animIndex, s32 resetFlags) {
         actor->x = D_8007D570[animIndex];
         actor->y = -0xF;
         func_8001BEA4(actor, 0);
-        actor->streamHandle = func_80067770(D_800F31E8 + 0x5B8, D_800F31E8 + 0x600);
+        actor->streamHandle = allocMenuScaleObject(D_800F31E8 + 0x5B8, D_800F31E8 + 0x600);
         while (cdStreamUpdate(actor->streamHandle, D_800F31E8 + 0x5B8, D_800F31E8 + 0x600) != 0) {
             func_80052CE4(D_800EF348);
         }

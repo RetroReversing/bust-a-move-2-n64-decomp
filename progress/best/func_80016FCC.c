@@ -1,12 +1,12 @@
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern u8 D_8007CC20[];
 extern u8 D_8007CC28[];
 extern u8 D_8007CC30[];
 extern u8 D_8007E118[];
 
-s16 func_80031EE0(void *a, s16 b);
+s16 lookupEntryValue(void *a, s16 b);
 s16 nextRandom(void);
 void seedRandom(s16 a);
 
@@ -19,7 +19,7 @@ void func_80016FCC(void *arg0, void **arg1) {
     void *o;
     void *tmp;
 
-    if (D_8007BA9A != 0) {
+    if (ballUpdateSuspended != 0) {
         return;
     }
     s1 = 0;
@@ -43,7 +43,7 @@ void func_80016FCC(void *arg0, void **arg1) {
         F(u16, F(void *, F(void *, arg0, 0x74), 0x18), 0x16) = *(u16 *)(D_8007E118 + (F(s16, tmp, 0x60) - 1) * 4 + 2);
         F(u16, F(void *, arg0, 0x74), 0x50) = F(u16, tmp, 0x60) - 1;
 
-        ret = func_80031EE0(F(void *, arg0, 0x4C), F(s16, arg0, 0x4A));
+        ret = lookupEntryValue(F(void *, arg0, 0x4C), F(s16, arg0, 0x4A));
         if (ret == 0) {
             seedRandom(F(s16, arg0, 0x78));
             v = nextRandom();

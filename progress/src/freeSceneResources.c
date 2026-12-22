@@ -5,15 +5,15 @@ typedef struct { char pad0[0x28]; Base *unk28, *unk2C; char pad30[0x4C]; s32 unk
 extern s16 stickScaleEnableMask;
 extern s32 D_800B1654;
 extern s32 D_800B1658;
-void func_80005DF8();
+void destroyObjectLinks();
 void destroyObjectWithBlocks();
 void freeSpriteObject();
 void func_800344CC();
 void func_800346AC();
 void releaseObject();
 void freeGameBlock();
-void func_80066798();
-void func_8006750C();
+void freeObjectBlock();
+void freeObjectChildList();
 
 /* Frees every sub-object and list owned by a scene, then the scene itself. */ void freeSceneResources(Obj *scene) {
     s32 i, j;
@@ -22,19 +22,19 @@ void func_8006750C();
     freeSpriteObject(scene->unkF4);
     scene->unk2C->vt->unk4(scene->unk2C);
     scene->unk28->vt->unk4(scene->unk28);
-    func_8006750C(F(scene, 0xF8));
+    freeObjectChildList(F(scene, 0xF8));
     releaseObject(F(scene, 0x100));
     releaseObject(F(scene, 0xFC));
     freeGameBlock(F(scene, 0xDC));
     freeGameBlock(F(scene, 0xE0));
     func_800344CC(F(scene, 0xE8));
-    func_8006750C(F(scene, 0xE4));
+    freeObjectChildList(F(scene, 0xE4));
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {
             func_800346AC(scene->unkB8[i][j]);
         }
     }
-    func_8006750C(F(scene, 0xD0));
+    freeObjectChildList(F(scene, 0xD0));
     for (i = 0; i < 4; i++) {
         freeGameBlock(scene->unk7C[i]);
     }
@@ -63,6 +63,6 @@ void func_8006750C();
     freeSpriteObject(D_800B1658);
     freeSpriteObject(F(scene, 0x12C));
     freeGameBlock(F(scene, 0x130));
-    func_80066798(F(scene, 0x40));
-    func_80005DF8(scene);
+    freeObjectBlock(F(scene, 0x40));
+    destroyObjectLinks(scene);
 }

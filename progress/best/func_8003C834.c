@@ -55,7 +55,7 @@ extern s16 D_800EE248[];
 extern u8 *D_8007F258[][12][3];
 extern s32 D_800EE134;
 extern s16 D_800AF1C6;
-extern s16 D_800AF1C8;
+extern s16 saveWriteDone;
 extern s16 pakFormatPending;
 extern s16 pakReady;
 extern s16 D_8007BA98;
@@ -81,7 +81,7 @@ void func_8005CDC4(s32);
 void copyTileRectData(s16 *, s32);
 void freeGameMemory(s32);
 void func_80062CF4(void);
-void func_8003F718(Mode *);
+void destroyMultiPartObject(Mode *);
 
 #define LAYOUT(o)                \
     (o)->x38->x28 = 0x3D;        \
@@ -194,7 +194,7 @@ s32 func_8003C834(O *o) {
             runOptionsScreen(p);
             unlinkObjects(p, o);
             freeObjectSprites(p);
-            D_800AF1C8 = 0;
+            saveWriteDone = 0;
             do {
                 k = n;
                 do {
@@ -235,7 +235,7 @@ s32 func_8003C834(O *o) {
                 }
                 n = 0;
             } while (1);
-            if (D_800AF1C8 != 0 && pakFormatPending != 0 && pakReady != 0) {
+            if (saveWriteDone != 0 && pakFormatPending != 0 && pakReady != 0) {
                 runStringScreen(D_800EE134, 0x10, -1);
             }
             func_80062CF4();
@@ -249,7 +249,7 @@ s32 func_8003C834(O *o) {
         unlinkObjects(o->x18->xC, o);
         unlinkObjects(o->x18->x8, o);
         unlinkObjects(m, o);
-        func_8003F718(m);
+        destroyMultiPartObject(m);
     } while (o->x48 != 0);
     D_8007BA98 = 0;
     return r;

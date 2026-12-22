@@ -37,7 +37,7 @@ extern char D_80001008[];
 extern char D_80001014[];
 void func_8003CF50(O *, Tbl *);
 s32 nextRandom(void);
-s32 func_80041DB0(s32, s16, s16, s32);
+s32 allocAngledSprite(s32, s16, s16, s32);
 void linkObjects(O *, s32);
 s32 createNumberObj(s32, s32, s32, s32, s32);
 s32 createTextObj(s32, s32, s32, char *, s32);
@@ -54,7 +54,7 @@ s32 createTextObj(s32, s32, s32, char *, s32);
     for (i = 0; i < 64; i++) {
         kind = nextRandom() & 7;
         speed = (s16)((nextRandom() % 6 + 1) * 16);
-        linkObjects(screen, func_80041DB0(kind, i * 64, speed, nextRandom() & 3));
+        linkObjects(screen, allocAngledSprite(kind, i * 64, speed, nextRandom() & 3));
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 5; j++) {

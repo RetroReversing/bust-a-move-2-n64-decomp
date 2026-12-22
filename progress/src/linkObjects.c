@@ -13,26 +13,26 @@ typedef struct {
     Link *links;
 } ObjB;
 
-extern Link *D_800B01F0;
-extern s32 D_800B01F4;
+extern Link *linkPool;
+extern s32 linkPoolSize;
 
-void linkObjects(ObjA *a, ObjB *b) {
-    Link *p = D_800B01F0;
+/* Links two objects together by taking a free pair of entries from linkPool, one per side. */ void linkObjects(ObjA *objA, ObjB *objB) {
+    Link *link = linkPool;
     s32 i;
 
-    for (i = 0; i < D_800B01F4; i++) {
-        if (p->data == NULL) {
+    for (i = 0; i < linkPoolSize; i++) {
+        if (link->data == NULL) {
             break;
         }
-        p += 2;
+        link += 2;
     }
-    if (i < D_800B01F4) {
-        p->next = a->links;
-        p->data = b;
-        a->links = p;
-        p++;
-        p->next = b->links;
-        p->data = a;
-        b->links = p;
+    if (i < linkPoolSize) {
+        link->next = objA->links;
+        link->data = objB;
+        objA->links = link;
+        link++;
+        link->next = objB->links;
+        link->data = objA;
+        objB->links = link;
     }
 }

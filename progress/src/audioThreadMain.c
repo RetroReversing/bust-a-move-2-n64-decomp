@@ -3,7 +3,7 @@ typedef struct { u8 data[0x18]; } OSMesgQueue;
 
 extern OSMesgQueue D_800EE230;
 extern OSMesgQueue D_800EE188;
-extern OSMesgQueue D_800EE118;
+extern OSMesgQueue audioMesgQueue;
 extern OSMesg D_800F3B7C;
 extern OSMesg D_800F3B60;
 extern OSMesg D_800EF364;
@@ -14,7 +14,7 @@ extern s32 D_800EF368;
 void osCreateMesgQueue(OSMesgQueue *mq, OSMesg *msg, s32 count);
 void osSetEventMesg(s32 e, OSMesgQueue *mq, OSMesg m);
 s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flag);
-s32 func_80069390(void);
+s32 readCpuCount(void);
 void submitAudioTask(s32 arg0);
 void updateAudioFrame(void);
 void runAudioFrame(void);
@@ -29,17 +29,17 @@ void runAudioFrame(void);
     osSetEventMesg(9, &D_800EE188, D_800EF364);
     for (;;) {
         D_800EE154 = 0;
-        osRecvMesg(&D_800EE118, NULL, 1);
+        osRecvMesg(&audioMesgQueue, NULL, 1);
         D_800EE154 = 1;
-        frameStart = func_80069390();
+        frameStart = readCpuCount();
         submitAudioTask(0);
         updateAudioFrame();
         osRecvMesg(&D_800EE230, NULL, 1);
         osRecvMesg(&D_800EE188, NULL, 1);
-        runStart = func_80069390();
+        runStart = readCpuCount();
         runAudioFrame();
         osRecvMesg(&D_800EE230, NULL, 1);
-        D_800EF360 = func_80069390() - runStart;
-        D_800EF368 = func_80069390() - frameStart;
+        D_800EF360 = readCpuCount() - runStart;
+        D_800EF368 = readCpuCount() - frameStart;
     }
 }

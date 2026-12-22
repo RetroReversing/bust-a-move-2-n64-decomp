@@ -3,10 +3,10 @@ extern R stageLabelRect;
 void copyTileRectData(R *, u8 *);
 void releaseObject(void *);
 void func_800514CC(void *);
-void func_8006750C(void *);
+void freeObjectChildList(void *);
 void destroyObject(void *);
 void freeGameBlock(void *);
-void func_80066424(void *);
+void freeGameBlockObject(void *);
 void destroyLinkedObject(void *);
 
 typedef struct {
@@ -37,7 +37,7 @@ typedef struct {
     releaseObject(display->x74);
     releaseObject(display->x70);
     func_800514CC(display->x6C);
-    func_8006750C(display->x68);
+    freeObjectChildList(display->x68);
     destroyObject(display->x64);
     freeGameBlock(display->x60);
     freeGameBlock(display->x5C);
@@ -49,7 +49,7 @@ typedef struct {
     for (idx = 0; idx < 6; idx++) {
         freeGameBlock(display->x34[idx]);
     }
-    func_80066424(display->x30);
-    func_80066424(display->x2C);
+    freeGameBlockObject(display->x30);
+    freeGameBlockObject(display->x2C);
     destroyLinkedObject(display);
 }

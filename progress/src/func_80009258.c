@@ -84,7 +84,7 @@ extern char D_80000648[];
 extern char D_8000064C[];
 extern char D_80000668[];
 extern s16 D_8007BA98;
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern s16 D_8007BA9C;
 extern s16 D_8007BAA0;
 extern s16 D_8007BAA6;
@@ -103,7 +103,7 @@ void drawLargeTextString(Spr *, s32, s32);
 void drawNumber(Spr *, s32, s32);
 void drawTextString(Spr *, s32, s32);
 void drawPackedText(Spr *, s32, s32);
-void func_80003D94(Spr *, R *);
+void drawSpriteRecords(Spr *, R *);
 void drawHudSegments(void);
 s32 func_80062CA4(s32);
 
@@ -164,7 +164,7 @@ void func_80009258(O *o, R *r) {
                 o->xB8[i][j]->x28 = D_8007C5B8[i][j];
                 o->xB8[i][j]->x2A = D_8007BAA0 - 1;
                 if (j < o->x18->x88) {
-                    func_80003D94(o->xB8[i][j], r);
+                    drawSpriteRecords(o->xB8[i][j], r);
                 }
             }
         }
@@ -185,29 +185,29 @@ void func_80009258(O *o, R *r) {
         func_800662CC(o->xA0, GFX(r));
         func_800662CC(o->xA4[o->xF0], GFX(r));
     }
-    func_80003D94(o->xE8, r);
+    drawSpriteRecords(o->xE8, r);
     if (!(o->x4 & 0x3F)) {
         D_8007C5B0 = (D_8007C5B0 + 1) & 1;
     }
     if (D_8007C458[o->x6C & 0xF] != 0) {
         wrapAnimCounters(o->x40, GFX(r));
     }
-    if (D_8007BA9A != 0) {
+    if (ballUpdateSuspended != 0) {
         drawPackedText(D_800B1644, GFX(r));
-        func_80003D94(o->x18->x84C, r);
+        drawSpriteRecords(o->x18->x84C, r);
         if (D_8007BA9C != 0) {
             drawHudSegments();
-            func_80003D94(o->x18->x850, r);
+            drawSpriteRecords(o->x18->x850, r);
         }
         if (D_8007BAA6 != 0) {
-            func_80003D94(o->x134, r);
+            drawSpriteRecords(o->x134, r);
             drawPackedText(o->x138, GFX(r));
             drawPackedText(o->x13C, GFX(r));
-            func_80003D94(o->x130, r);
+            drawSpriteRecords(o->x130, r);
         }
     }
-    func_80003D94(o->x120, r);
-    func_80003D94(o->x124, r);
+    drawSpriteRecords(o->x120, r);
+    drawSpriteRecords(o->x124, r);
     drawPackedText(o->x128, GFX(r));
     for (i = 0; i < 2; i++) {
         if (func_80062CA4(i + 1) == 0) {

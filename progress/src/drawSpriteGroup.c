@@ -17,7 +17,7 @@ typedef struct {
     s32 extraIds[16];
 } SpriteGroup;
 
-void func_80003D94(s32 spriteId, RenderCtx *ctx);
+void drawSpriteRecords(s32 spriteId, RenderCtx *ctx);
 void drawSpriteObject(s32 spriteId, s32 slot, s32 slotIdx);
 
 // Draws a sprite group: its head and body parts, plus up to 16 extra parts
@@ -27,9 +27,9 @@ void drawSpriteGroup(SpriteGroup *group, RenderCtx *ctx) {
     s32 headId = group->headId, tailId = group->tailId;
     s32 *ids = group->bodyIds;
 
-    func_80003D94(headId, ctx);
+    drawSpriteRecords(headId, ctx);
     if (group->state == 3) {
-        func_80003D94(tailId, ctx);
+        drawSpriteRecords(tailId, ctx);
     }
     slot = ctx->slot[ctx->slotIdx];
     slotIdx = ctx->slotIdx;
@@ -38,7 +38,7 @@ void drawSpriteGroup(SpriteGroup *group, RenderCtx *ctx) {
     }
     if (group->state >= 2 && group->x4 < 0x10A) {
         for (i = 0; i < 16; i++) {
-            func_80003D94(group->extraIds[i], ctx);
+            drawSpriteRecords(group->extraIds[i], ctx);
         }
     }
 }

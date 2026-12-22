@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80005DF8(void *);                      /* extern */
+M2C_UNK destroyObjectLinks(void *);                      /* extern */
 M2C_UNK destroyObjectWithBlocks(s32);                         /* extern */
 M2C_UNK freeSpriteObject(s32);                         /* extern */
 M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
-M2C_UNK func_80066798(s32);                         /* extern */
+M2C_UNK freeObjectBlock(s32);                         /* extern */
 extern s16 stickScaleEnableMask;
 extern s32 D_800B1634;
 extern s32 D_800B1638;
 
-/* Frees the sprite objects, child resources and sound handles owned by an actor, clears the stick scale mask and then calls func_80005DF8 on the actor. */ void releaseActorResources(void *actor) {
+/* Frees the sprite objects, child resources and sound handles owned by an actor, clears the stick scale mask and then calls destroyObjectLinks on the actor. */ void releaseActorResources(void *actor) {
     void **owner;
 
     owner = M2C_FIELD(actor, void ***, 0x28);
@@ -44,7 +44,7 @@ extern s32 D_800B1638;
     freeSpriteObject(D_800B1634);
     freeSpriteObject(M2C_FIELD(actor, s32 *, 0x74));
     freeGameBlock(M2C_FIELD(actor, s32 *, 0x78));
-    func_80066798(M2C_FIELD(actor, s32 *, 0x40));
+    freeObjectBlock(M2C_FIELD(actor, s32 *, 0x40));
     stickScaleEnableMask = 0;
-    func_80005DF8(actor);
+    destroyObjectLinks(actor);
 }

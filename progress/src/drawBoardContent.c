@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003D94(s32, void *);                 /* extern */
+M2C_UNK drawSpriteRecords(s32, void *);                 /* extern */
 M2C_UNK func_80016594(s32, void *);                 /* extern */
 M2C_UNK func_80017290(s32, void *);                 /* extern */
 M2C_UNK drawLeftBoardObjects(s32);                         /* extern */
@@ -38,7 +38,7 @@ M2C_UNK wrapAnimCounters(s32, s32, s32);               /* extern */
     if (M2C_FIELD(board, s32 *, 4) & 0x20) {
         drawTextString(M2C_FIELD(board, s32 *, 0x4C), slotValue, idx);
     }
-    func_80003D94(M2C_FIELD(board, s32 *, 0x54), ctx);
-    func_80003D94(M2C_FIELD(board, s32 *, 0x5C), ctx);
-    func_80003D94(M2C_FIELD(board, s32 *, 0x60), ctx);
+    drawSpriteRecords(M2C_FIELD(board, s32 *, 0x54), ctx);
+    drawSpriteRecords(M2C_FIELD(board, s32 *, 0x5C), ctx);
+    drawSpriteRecords(M2C_FIELD(board, s32 *, 0x60), ctx);
 }

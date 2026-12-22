@@ -18,12 +18,12 @@ typedef struct {
     s16 x5E;
     s16 x60;
 } O;
-void func_8006645C(Spr *, void *, s32);
-void func_8006694C(Spr *, void *, s32);
+void wrapSpriteAndQueue(Spr *, void *, s32);
+void queueAnimatedSprite(Spr *, void *, s32);
 void drawSpriteObject(Spr *, void *, s32);
 void drawPackedText(Spr *, void *, s32);
 void setSpriteAnimStep(Spr *, s32);
-void func_80003D94(Spr *, Ctx *);
+void drawSpriteRecords(Spr *, Ctx *);
 
 /* Draws one frame of the selection menu: the four fixed sprites, then the option row for the current state, with the selected option drawn brighter. */ void drawSelectionMenu(O *menu, Ctx *ctx) {
     s32 i;
@@ -35,9 +35,9 @@ void func_80003D94(Spr *, Ctx *);
     slot = ctx->x2C;
     sprPtr = menu->x30;
     for (i = 0; i < 4; sprPtr++, i++) {
-        func_8006645C(*sprPtr, dl, slot);
+        wrapSpriteAndQueue(*sprPtr, dl, slot);
     }
-    func_8006694C(menu->x2C, dl, slot);
+    queueAnimatedSprite(menu->x2C, dl, slot);
     switch (menu->state) {
     case 1:
         drawSpriteObject(menu->x44, dl, slot);
@@ -54,7 +54,7 @@ void func_80003D94(Spr *, Ctx *);
         menu->x40->x18->x19 = 0x80;
         menu->x40->x18->x1A = 0x80;
         setSpriteAnimStep(menu->x40, 7);
-        func_80003D94(menu->x40, ctx);
+        drawSpriteRecords(menu->x40, ctx);
         for (i = 0; i < 3; i++) {
             menu->x40->x28 = -0xA0;
             menu->x40->x2A = -0x70;
@@ -68,7 +68,7 @@ void func_80003D94(Spr *, Ctx *);
                 menu->x40->x18->x1A = 0x80;
             }
             setSpriteAnimStep(menu->x40, i + 4);
-            func_80003D94(menu->x40, ctx);
+            drawSpriteRecords(menu->x40, ctx);
         }
         break;
     case 3:
@@ -78,7 +78,7 @@ void func_80003D94(Spr *, Ctx *);
         menu->x40->x18->x19 = 0x80;
         menu->x40->x18->x1A = 0x80;
         setSpriteAnimStep(menu->x40, 7);
-        func_80003D94(menu->x40, ctx);
+        drawSpriteRecords(menu->x40, ctx);
         for (i = 0; i < 2; i++) {
             menu->x40->x28 = -0xA0;
             menu->x40->x2A = -0x70;
@@ -92,7 +92,7 @@ void func_80003D94(Spr *, Ctx *);
                 menu->x40->x18->x1A = 0x80;
             }
             setSpriteAnimStep(menu->x40, i + 9);
-            func_80003D94(menu->x40, ctx);
+            drawSpriteRecords(menu->x40, ctx);
         }
         break;
     }

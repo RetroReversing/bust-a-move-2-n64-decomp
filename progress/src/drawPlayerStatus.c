@@ -1,4 +1,4 @@
-void func_80003D94(void *, void *); void drawSignedNumber(void *, s32, s32); void drawPackedText(void *, s32, s32);
+void drawSpriteRecords(void *, void *); void drawSignedNumber(void *, s32, s32); void drawPackedText(void *, s32, s32);
 extern u16 connectedPadCount; extern void *noControllerText;
 typedef struct { u8 p[0x1C]; s32 ctx[4]; s32 idx; } C;
 typedef struct { u8 p[0x83C]; s16 n; } G; typedef struct { u8 p[0x2C]; s32 n; } N;
@@ -13,7 +13,7 @@ void drawPlayerStatus(O *panel, C *layout) {
         slotPos = layout->ctx[slotIndex];
         slot = slotIndex;
         if (panel->f4C) {
-            func_80003D94(panel->a, layout);
+            drawSpriteRecords(panel->a, layout);
         }
         drawPackedText(panel->b, slotPos, slot);
         panel->n->n = panel->g->n;

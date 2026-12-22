@@ -13,10 +13,10 @@ void drawPackedText(Spr *, s32, s32);
 void func_8005AAD4(u8 *, u8 *, s32);
 void setMenuElementFrame(s32, s32);
 void func_800662CC(Spr *, s32, s32);
-void func_80003D94(Spr *, Gfx *);
+void drawSpriteRecords(Spr *, Gfx *);
 void wrapAnimCounters(Spr *, s32, s32);
 void drawSpriteObject(Spr *, s32, s32);
-void func_80046558(Obj *, Gfx *);
+void drawSpritePair(Obj *, Gfx *);
 #define MOVE(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))
 
 /* Drives the message box: reveals each message line one character at a time
@@ -94,10 +94,10 @@ void updateMessageBox(Obj *box, Gfx *gfxState) {
         func_800662CC(box->unkB0, gfxId, cur);
     }
     if (time >= 0x23B) {
-        func_80003D94(box->unkAC, gfxState);
+        drawSpriteRecords(box->unkAC, gfxState);
     }
     wrapAnimCounters(box->unk44, gfxId, cur);
     drawSpriteObject(box->unkB8, gfxId, cur);
     drawSpriteObject(box->unkBC, gfxId, cur);
-    func_80046558(box, gfxState);
+    drawSpritePair(box, gfxState);
 }

@@ -2,7 +2,7 @@ extern s32 D_800EF348;
 extern u32 D_800F3218;
 
 void initSpriteObject(void *, s32, s32, s32, s32);
-void *func_800334B0(s32, s32, s32);
+void *allocSpriteFromParams(s32, s32, s32);
 s32 func_80067490(void *);
 s32 resolveStreamTable(s32, void *);
 void func_80052CE4(s32);
@@ -34,7 +34,7 @@ typedef struct {
     while (resolveStreamTable(obj->x64, &D_800F3218) != 0) {
         func_80052CE4(D_800EF348);
     }
-    child = func_800334B0(obj->x64, kind, variant);
+    child = allocSpriteFromParams(obj->x64, kind, variant);
     obj->x68 = child;
     *(s16 *)(*(u8 **)((u8 *)child + 0x18) + 0x28) = 0;
     obj->x6E = variant;

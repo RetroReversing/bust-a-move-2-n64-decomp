@@ -5,13 +5,13 @@ typedef struct {
 s32 initSpriteObject();
 s32 setObjState();
 s32 createSpriteChild();
-s32 func_80036D00();
+s32 setSpriteFacing();
 s32 func_80052CE4();
 s32 func_80065E00();
 s32 cdStreamTick();
 s32 cdStreamOpen();
 s32 cdStreamApply();
-s32 func_80067770();
+s32 allocMenuScaleObject();
 s32 cdStreamUpdate();
 extern s32 D_8007EB40[];
 extern s32 D_800EF348;
@@ -24,7 +24,7 @@ extern u8 D_800F3590[];
     initSpriteObject(actor, 0, 0, 0, D_800F3590);
     actor->unk0 = D_8007EB40;
     setObjState(actor, 1);
-    actor->unk40 = func_80067770(D_800F3590 + 0x408, D_800F3590 + 0x510);
+    actor->unk40 = allocMenuScaleObject(D_800F3590 + 0x408, D_800F3590 + 0x510);
     while (cdStreamUpdate(actor->unk40, D_800F3590 + 0x408, D_800F3590 + 0x510) != 0) {
         func_80052CE4(D_800EF348);
     }
@@ -37,5 +37,5 @@ extern u8 D_800F3590[];
     }
     cdStreamApply(streamHandle);
     func_80065E00(streamHandle);
-    func_80036D00(actor);
+    setSpriteFacing(actor);
 }

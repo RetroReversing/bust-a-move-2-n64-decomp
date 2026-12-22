@@ -27,7 +27,7 @@ typedef struct {
     s16 playSound;
 } SlideObj;
 
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern s16 textSlideOffsets[];
 void advanceSpriteAnim(SlideObj *);
 void freeSpriteObject(Text *);
@@ -36,7 +36,7 @@ void destroyObject(SlideObj *);
 // Slides a text object in by a per-frame offset table, sounding it at the
 // start; when its end frame is reached the text and this object are freed.
 void updateTextSlide(SlideObj *obj, GameCtx *game) {
-    if (D_8007BA9A == 0) {
+    if (ballUpdateSuspended == 0) {
         advanceSpriteAnim(obj);
         if (obj->delay == 0) {
             if (obj->playSound != 0 && obj->frame == 0) {

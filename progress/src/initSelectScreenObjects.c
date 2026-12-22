@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 createNumberObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 createTextObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
-s32 func_80032FD0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
-s32 func_80034830(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+s32 createIndexedIconObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
+s32 createIconSprite(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_8003CF50();                            /* extern */
 s32 createSpriteFromDesc(M2C_UNK *);                       /* extern */
 s32 updateSpriteStreamLoad(s32, M2C_UNK *);                  /* extern */
-s32 func_80066670(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 createTileMap(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_80000DAC;
 extern M2C_UNK D_80000DB0;
 extern M2C_UNK D_80000DB8;
@@ -33,19 +33,19 @@ extern M2C_UNK D_800F3068;
 /* Fills a select screen object: stores its state table and creates the sprite, text and number objects it draws, using the offsets stored in the screen struct. */ void initSelectScreenObjects(void *screen) {
     func_8003CF50();
     M2C_FIELD(screen, M2C_UNK **, 0) = &D_8007F0A4;
-    M2C_FIELD(screen, s32 *, 0x2C) = func_80066670(&D_800F3068, 0, 0, 1);
+    M2C_FIELD(screen, s32 *, 0x2C) = createTileMap(&D_800F3068, 0, 0, 1);
     do {
 
     } while (updateSpriteStreamLoad(M2C_FIELD(screen, s32 *, 0x2C), &D_800F3068) != 0);
     M2C_FIELD(screen, s32 *, 0x30) = createSpriteFromDesc(&D_8007F020);
     M2C_FIELD(screen, s32 *, 0x34) = createTextObj(0x30, -0x70, 0, &D_80000DB0, 0);
     M2C_FIELD(screen, s32 *, 0x38) = createNumberObj(0x78, -0x70, 0, 0, 0);
-    M2C_FIELD(screen, s32 *, 0x3C) = func_80034830(0, 0, 0, 0, 2);
+    M2C_FIELD(screen, s32 *, 0x3C) = createIconSprite(0, 0, 0, 0, 2);
     M2C_FIELD(screen, s32 *, 0x40) = createTextObj(0, 0, 0, &D_80000DAC, 3);
     M2C_FIELD(screen, s32 *, 0x44) = createTextObj(0, 0, 0, &D_80000DB8, 3);
     M2C_FIELD(screen, s32 *, 0x48) = createNumberObj(0, 0, 0, 0, 3);
     M2C_FIELD(screen, s32 *, 0x4C) = createSpriteFromDesc(&D_8007F038);
-    M2C_FIELD(screen, s32 *, 0x50) = func_80032FD0(0, 0, 0, &D_80000DBC, 2);
+    M2C_FIELD(screen, s32 *, 0x50) = createIndexedIconObj(0, 0, 0, &D_80000DBC, 2);
     M2C_FIELD(screen, s32 *, 0x54) = createSpriteFromDesc(&D_8007F050);
     M2C_FIELD(screen, s32 *, 0x58) = createSpriteFromDesc(&D_8007F050);
 }

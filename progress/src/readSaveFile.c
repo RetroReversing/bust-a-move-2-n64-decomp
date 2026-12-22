@@ -3,9 +3,9 @@ extern s32 saveFileNo;
 extern s16 saveChannel;
 extern char pakHandles[];
 
-s32 readSaveFile(s32 arg0, s32 arg1, s32 arg2) {
-    if (osPfsReadWriteFile((saveChannel * 0x68) + pakHandles, saveFileNo, 0, 0, arg2, arg1) != 0) {
+/* Reads size bytes of the current save file from the controller pak into buffer; returns size, or -1 on failure. */ s32 readSaveFile(s32 unused, s32 buffer, s32 size) {
+    if (osPfsReadWriteFile((saveChannel * 0x68) + pakHandles, saveFileNo, 0, 0, size, buffer) != 0) {
         return -1;
     }
-    return arg2;
+    return size;
 }

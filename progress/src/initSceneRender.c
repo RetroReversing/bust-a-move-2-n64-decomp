@@ -55,7 +55,7 @@ void func_80061334(s32, s32, s32);
 void func_8006133C(s32);
 void func_80061344(void);
 void func_8006134C(void);
-void *func_800321A0(s32, s32, s32, s32);
+void *createSpriteObject(s32, s32, s32, s32);
 
 /* Sets up the scene's render state: two small buffers, a 320x240 viewport, three lights, fog, and the background sprite. */ void initSceneRender(Obj *scene) {
     Light l;
@@ -115,5 +115,5 @@ void *func_800321A0(s32, s32, s32, s32);
     func_8006133C(1);
     func_80061344();
     func_8006134C();
-    scene->x30 = func_800321A0(0x91, -0x69, 0, 0);
+    scene->x30 = createSpriteObject(0x91, -0x69, 0, 0);
 }

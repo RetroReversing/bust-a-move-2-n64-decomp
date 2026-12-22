@@ -1,31 +1,31 @@
 typedef struct Link { struct Link *next; void *owner; } Link;
 
-void unlinkObjects(u8 *arg0, u8 *arg1) {
-    Link *node;
-    Link **pp;
-    Link *it;
-    Link **pp2;
+/* Breaks the link between objA and objB: removes objB from objA's link list (at 0x8) and objA from objB's list (at 0x10). */ void unlinkObjects(u8 *objA, u8 *objB) {
+    Link *link;
+    Link **prevLink;
+    Link *otherLink;
+    Link **prevOtherLink;
 
-    node = *(Link **)(arg0 + 8);
-    pp = (Link **)(arg0 + 8);
-    while (node != NULL) {
-        if (node->owner == arg1) {
-            *pp = node->next;
-            it = *(Link **)(arg1 + 0x10);
-            pp2 = (Link **)(arg1 + 0x10);
-            while (it != NULL) {
-                if (it->owner == arg0) {
-                    *pp2 = it->next;
-                    node->owner = NULL;
+    link = *(Link **)(objA + 8);
+    prevLink = (Link **)(objA + 8);
+    while (link != NULL) {
+        if (link->owner == objB) {
+            *prevLink = link->next;
+            otherLink = *(Link **)(objB + 0x10);
+            prevOtherLink = (Link **)(objB + 0x10);
+            while (otherLink != NULL) {
+                if (otherLink->owner == objA) {
+                    *prevOtherLink = otherLink->next;
+                    link->owner = NULL;
                     return;
                 }
-                pp2 = &it->next;
-                it = it->next;
+                prevOtherLink = &otherLink->next;
+                otherLink = otherLink->next;
             }
-            pp = (Link **)node;
+            prevLink = (Link **)link;
         } else {
-            pp = (Link **)node;
+            prevLink = (Link **)link;
         }
-        node = node->next;
+        link = link->next;
     }
 }

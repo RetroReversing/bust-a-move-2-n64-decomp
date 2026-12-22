@@ -51,15 +51,15 @@ s32 cdStreamTick(s32, u8 *);
 void func_80052CE4(s32);
 void cdStreamApply(s32);
 void func_80065E00(s32);
-void func_80066084(s32, s32);
+void loadStreamTableEntry(s32, s32);
 void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
 s32 func_80031B40(u8 *);
 Brd *createActor(O *, s32, s32, Game *);
 s32 func_80052180(Ctx *, s32);
 void runSceneTransition(s32, s32);
-void func_8005237C(s32);
-s32 func_8003B920(Ctx *, s32, Game *);
+void destroySceneResources(s32);
+s32 allocGameOverScreen(Ctx *, s32, Game *);
 s16 runLoadingScreen(s32);
 void destroyGameSession(s32);
 void initGameState(Game *);
@@ -67,7 +67,7 @@ void func_80015ED0(Brd *, O *);
 void func_80066A7C(Any *, O *);
 void func_80066B7C(Any *, O *);
 void runSceneFrame(Any *, O *);
-void func_80016240(Brd *);
+void destroyObjectTree(Brd *);
 
 #define FLAGS(g) (*(s32 *)&(g)->x28)
 
@@ -102,7 +102,7 @@ void func_80016240(Brd *);
         while (cdStreamTick(handle, D_8007C998) != 0) {
             func_80052CE4(D_800EF348);
         }
-        func_80066084(handle, 1);
+        loadStreamTableEntry(handle, 1);
         func_8005AF48(&sessionName, 0, 0x1EE);
         func_80065E00(handle);
         func_8005CDC4(0);
@@ -116,8 +116,8 @@ void func_80016240(Brd *);
             target = (o->x18->x82 == 1) ? o->x18->x8 : o->x18->xC;
             target->vt->f8(target, s);
             runSceneTransition(s, 1);
-            func_8005237C(s);
-            s = func_8003B920(o->x18, o->x40, o->x28);
+            destroySceneResources(s);
+            s = allocGameOverScreen(o->x18, o->x40, o->x28);
             target = (o->x18->x82 == 1) ? o->x18->x8 : o->x18->xC;
             target->vt->f8(target, s);
             o->x6C = runLoadingScreen(s); } while (0);
@@ -172,7 +172,7 @@ void func_80016240(Brd *);
         o->vt->fC(o, o);
         func_80065E00(o->x68);
     }
-    func_80016240(o->x30);
+    destroyObjectTree(o->x30);
     D_800EE24A[0] = 0x78;
     return o->x28->x26;
 }

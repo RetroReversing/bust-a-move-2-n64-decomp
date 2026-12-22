@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK freeSpriteObject(s32);                         /* extern */
 M2C_UNK releaseObject(s32);                         /* extern */
-M2C_UNK func_80046484(void *);                      /* extern */
+M2C_UNK freeGameObjectBuffers(void *);                      /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
 
 /* Frees a game object: its two blocks and release objects, the 24 child objects at +0x4C (unlinking each), its sprite, then the object itself. */ void freeGameObject(void *obj) {
@@ -31,5 +31,5 @@ M2C_UNK freeGameBlock(s32);                         /* extern */
         destroyObject(((void **)((s8 *)obj + 0x4C))[childIndex]);
     }
     freeSpriteObject(M2C_FIELD(obj, s32 *, 0x48));
-    func_80046484(obj);
+    freeGameObjectBuffers(obj);
 }

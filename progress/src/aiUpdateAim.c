@@ -12,7 +12,7 @@ typedef struct {
     s16 x2A;
     s16 x2C;
 } AI;
-extern s16 D_8007BA9A;
+extern s16 ballUpdateSuspended;
 extern s32 nameConfirmMasks[];
 void aiGetColumnCandidates(void *, s32, Slot **, u8 **);
 s16 aiScoreCell(AI *, u8 *);
@@ -33,7 +33,7 @@ void aiPushKeys(AI *, s32);
 
     chan = ai->x8->x4;
     keyMask = 0x20000;
-    if (D_8007BA9A != 0) {
+    if (ballUpdateSuspended != 0) {
         return;
     }
     side = ai->x4;
