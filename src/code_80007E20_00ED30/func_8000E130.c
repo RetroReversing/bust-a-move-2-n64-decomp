@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863462968.h"
+
 #define PREV(i) (*(u32 *)((s32)g + ((i) << 2) + 0x1C))
 typedef struct VT { s32 x0; s32 x4; void (*f8)(); void (*fC)(); } VT;
 typedef struct Obj { VT *vt; s32 x4; s32 x8; } Obj;
@@ -226,4 +226,3 @@ void func_8000E130(Game *g, u32 in) {
     }
     PREV(in >> 16) = in;
 }
-

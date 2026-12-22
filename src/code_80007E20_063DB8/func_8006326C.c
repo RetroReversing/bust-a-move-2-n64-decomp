@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863464123.h"
+
 extern u32 D_800004A8;
 extern u32 D_800004AC;
 
@@ -13,4 +13,3 @@ void func_8006326C(void) {
     D_800004A8 = w0;
     D_800004AC = w1;
 }
-

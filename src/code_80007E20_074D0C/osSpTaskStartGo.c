@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800A1BAC in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -24,4 +24,3 @@ void osSpTaskStartGo(void) {
     } while (func_80074140() != 0);
     func_80074160(0x125);
 }
-

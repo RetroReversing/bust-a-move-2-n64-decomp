@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8008743C in FIFA 99 (matched), with its names changed by decompdecomp */
 /* identical to func_80013634 in Toy Story 2 (matched), with its names changed by decompdecomp */
 /* identical to func_80041050 in RAINBOW SIX (matched), with its names changed by decompdecomp */
@@ -14,4 +14,3 @@ s32 func_8003C370();
 void func_8003C304(s32 arg0) {
     func_8003C370(arg0, 0);
 }
-

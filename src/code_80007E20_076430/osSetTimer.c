@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osSetTimer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetTimer in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetTimer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -37,4 +37,3 @@ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *m
 
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80040090 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800383D0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002D320 (matched), with its names changed by decompdecomp */

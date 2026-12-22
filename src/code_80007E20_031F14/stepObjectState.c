@@ -1,0 +1,34 @@
+#include "common_local_source_201863463291.h"
+
+typedef struct StateObj {
+    s32 pad0;
+    s32 ticks;
+    u8 pad8[0x90];
+    s16 state;
+    u16 stateFrames;
+} StateObj;
+s32 updateStateSlots(void *);
+s32 runObjectStartup(void *);
+extern s16 D_8007BA9A;
+
+/* Advances an object's state machine by one tick, unless the global D_8007BA9A is set. */
+void stepObjectState(StateObj *obj) {
+    s16 state;
+
+    if (D_8007BA9A == 0) {
+        state = obj->state;
+        switch (state) {
+        case 3:
+            obj->state = 1;
+            break;
+        case 0:
+            updateStateSlots(obj);
+            break;
+        case 1:
+            runObjectStartup(obj);
+            break;
+        }
+        obj->stateFrames = (u16) (obj->stateFrames + 1);
+        obj->ticks = (s32) (obj->ticks + 1);
+    }
+}

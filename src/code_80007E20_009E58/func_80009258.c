@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863462953.h"
+
 typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } R;
 typedef struct {
     u8 p0[8];
@@ -98,7 +98,7 @@ extern Spr *D_800B1640;
 extern Spr *D_800B1644;
 void drawSpriteObject(Spr *, s32, s32);
 void func_800662CC(Spr *, s32, s32);
-void func_800667D0(Spr *, s32, s32);
+void wrapAnimCounters(Spr *, s32, s32);
 void setObjectText(Spr *, char *);
 void drawHudNumber(Spr *, s32, s32);
 void drawLargeTextString(Spr *, s32, s32);
@@ -192,7 +192,7 @@ void func_80009258(O *o, R *r) {
         D_8007C5B0 = (D_8007C5B0 + 1) & 1;
     }
     if (D_8007C458[o->x6C & 0xF] != 0) {
-        func_800667D0(o->x40, GFX(r));
+        wrapAnimCounters(o->x40, GFX(r));
     }
     if (D_8007BA9A != 0) {
         drawPackedText(D_800B1644, GFX(r));
@@ -219,4 +219,3 @@ void func_80009258(O *o, R *r) {
         }
     }
 }
-

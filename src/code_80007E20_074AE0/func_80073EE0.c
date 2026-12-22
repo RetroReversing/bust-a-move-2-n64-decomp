@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8027FBD8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004A580 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007C810 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -93,5 +93,3 @@ s32 func_80073EE0(void)
 {
   return inline_fn(0 - 1);
 }
-
-

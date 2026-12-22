@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void updateBall(void *, s32);
 extern s16 D_8007BA9A;
 
@@ -11,4 +11,3 @@ void func_80034730(void *arg0, s32 arg1) {
         updateBall(arg0, arg1);
     }
 }
-

@@ -21,3 +21,10 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Grid types for the map node processor: a map holds a width and an array of 8-byte cells. */
+typedef void (*GridHitHandler)(void *map, s32 hit);
+typedef struct GridVTable { u8 pad0[0x48]; GridHitHandler onHit; } GridVTable;
+typedef struct GridCell { s32 nodeOffset; s16 unk4; s16 processed; } GridCell;
+typedef struct GridNode { u8 pad0[0x62]; s16 processed; s16 pos[2]; } GridNode;
+typedef struct GridMap { GridVTable *vtable; u8 pad4[0xBC]; GridCell *cells; u8 padC4[0x30]; u8 width; } GridMap;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800A14C0 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynSetVol in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800489E0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -38,4 +38,3 @@ s32 _timeToSamples(void *, s32, s32);
         }
     }
 }
-

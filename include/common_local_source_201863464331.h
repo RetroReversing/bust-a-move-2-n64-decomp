@@ -375,7 +375,7 @@ ALMicroTime     __vsDelta(ALVoiceState *voice, ALMicroTime t);
 void		__initFromBank(ALSeqPlayer *seqp, ALBank *b);
 void		__seqpReleaseVoice(ALSeqPlayer *seqp, ALVoice *voice,
                                            ALMicroTime deltaTime);
-void            __seqpStopOsc(ALSeqPlayer *seqp, ALVoiceState *vs);
+void            seqpStopVoiceOsc(ALSeqPlayer *seqp, ALVoiceState *vs);
 void	__CSPPostNextSeqEvent(ALCSPlayer *seqp);
 extern void             __CSPHandleNextSeqEvent(ALCSPlayer *seqp);
 extern void             __CSPHandleMIDIMsg(ALCSPlayer *seqp, ALEvent *event);

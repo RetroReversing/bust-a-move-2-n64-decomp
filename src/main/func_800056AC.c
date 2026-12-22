@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863462936.h"
+
 typedef struct {
     u8 p0[0x2A];
     u16 x2A;
@@ -285,4 +285,3 @@ void func_800056AC(Top *top, s16 mode) {
     }
     func_8001570C(h);
 }
-

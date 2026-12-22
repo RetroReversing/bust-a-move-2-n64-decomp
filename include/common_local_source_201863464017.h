@@ -21,3 +21,13 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Streamed read state for streamReadByte: source ROM address, bytes left, and a double-buffered DMA chunk. */
+typedef struct DmaStream {
+    s32 romAddr;   /* 0x00: next ROM address to DMA from */
+    s32 bytesLeft; /* 0x04: bytes not yet requested */
+    s32 bufIndex;  /* 0x08: buffer currently being read (0 or 1) */
+    s32 bufPos;    /* 0x0C: read offset inside the current buffer */
+    s32 prevLen;   /* 0x10: length of the buffer being read */
+    s32 curLen;    /* 0x14: length of the chunk just requested */
+} DmaStream;

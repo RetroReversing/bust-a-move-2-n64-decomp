@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guRotateF in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRotateF in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRotateF in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -44,4 +44,3 @@ void guRotateF(float mf[4][4], float angle, float x, float y, float z)
     mf[1][0] = xy - (z * sine);
     mf[0][1] = xy + (z * sine);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863464022.h"
+
 typedef struct { u8 *src; u32 left; s32 idx; u32 pos; u32 end; u32 chunk; } Stream;
 extern Stream *lzhufSourcePtr;
 extern u8 *sStreamBufs[];
@@ -202,4 +202,3 @@ void func_8005BAAC(u8 *in, u8 *out, u32 textsize) {
         sStreamPendingDma--;
     }
 }
-

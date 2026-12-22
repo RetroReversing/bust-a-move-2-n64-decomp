@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 aiClockRate;
 #define AI_CONTROL_REG   0x04500008
 #define AI_DACRATE_REG   0x04500010

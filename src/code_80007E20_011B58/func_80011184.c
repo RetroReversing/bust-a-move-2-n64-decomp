@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863462981.h"
+
 struct Obj;
 typedef struct {
     u8 p0[8];
@@ -231,4 +231,3 @@ void func_80011184(O *o, u32 pad) {
 end:
     PREV = pad;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8027A290 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B3B00 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800169C8 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -39,4 +39,3 @@ s32 func_8006E618(void *arg0, s32 arg1) {
     }
     return 0x3E8;
 }
-

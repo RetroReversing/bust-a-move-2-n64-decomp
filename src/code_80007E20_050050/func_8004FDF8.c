@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463811.h"
+
 typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } R;
 typedef struct {
     u8 p0[0xA];
@@ -44,7 +44,7 @@ void setSpriteAnimFrame(Spr *, s32, void *);
 void drawPackedText(Spr *, s32, s32);
 void drawSignedNumber(Spr *, s32, s32);
 void drawNumber(Spr *, s32, s32);
-void func_800667D0(Spr *, s32, s32);
+void wrapAnimCounters(Spr *, s32, s32);
 
 #define RGB(s, x, y, z) ((s)->r = (x), (s)->g = (y), (s)->b = (z))
 
@@ -203,6 +203,5 @@ void func_8004FDF8(O *o, R *r) {
         drawNumber(o->xCC, gfx, cur);
     }
     func_80003D94(o->x38, r);
-    func_800667D0(o->x2C, gfx, cur);
+    wrapAnimCounters(o->x2C, gfx, cur);
 }
-

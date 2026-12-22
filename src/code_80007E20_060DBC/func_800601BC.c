@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863464063.h"
+
 typedef struct {
     u32 w0;
     u32 w1;
@@ -273,4 +273,3 @@ void func_800601BC(Layer *arg0, s32 arg1) {
         WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);
     }
 }
-

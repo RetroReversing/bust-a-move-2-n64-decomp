@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8027FE98 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D8C0 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801CE730 in Glover (local match library) (matched), with its names changed by decompdecomp */
@@ -12,7 +12,7 @@
 /* identical to func_800422B0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091710 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80044F70 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80066380 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initSpriteObjectFields in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B1680 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007FBC0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000FFD0 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
@@ -54,4 +54,3 @@
 s32 func_80074140(void) {
     return (*(volatile s32 *)0xA4040010 & 0x1C) != 0;
 }
-

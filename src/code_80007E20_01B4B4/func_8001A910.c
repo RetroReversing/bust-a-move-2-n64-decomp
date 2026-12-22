@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80019B20 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8005CAC8 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -21,4 +21,3 @@ M2C_UNK freeBall();                            /* extern */
 void func_8001A910(void) {
     freeBall();
 }
-

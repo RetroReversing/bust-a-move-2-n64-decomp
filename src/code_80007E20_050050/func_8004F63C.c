@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463810.h"
+
 typedef struct { u8 p0[0x10]; s32 x10; u8 p14[0x84 - 0x14]; s32 x84; s16 x88; u8 p8A[0x83C - 0x8A]; s16 x83C; } Game;
 typedef struct { u8 p0[0xA]; s16 xA; u8 pC[0x28 - 0xC]; s16 x28; } Spr;
 typedef struct {
@@ -195,4 +195,3 @@ void func_8004F63C(O *o, s32 k) {
     }
     o->prev[s] = k;
 }
-

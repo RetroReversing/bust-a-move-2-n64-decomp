@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863462991.h"
+
 typedef struct VT { void (*f[16])(); } VT;
 typedef struct W { VT *vt; u8 p4[6]; s16 xA; u8 pC[0x1C]; s16 x28; u8 p2A[2]; s32 x2C; } W;
 typedef struct Pl { VT *vt; u8 p4[0x20]; s16 x24; u8 p26[2]; s16 x28; u8 p2A[0xC4]; s16 xEE; u8 pF0[0xBE]; s16 x1AE; } Pl;
@@ -97,7 +97,7 @@ void drawHudSegments(void);
 s32 func_80062CA4(s32);
 void drawSpriteObject(W *, s32, s32);
 void func_800662CC(W *, s32, s32);
-void func_800667D0(W *, s32, s32);
+void wrapAnimCounters(W *, s32, s32);
 
 #define DRAW(f, w) f(w, a->x1C[a->x2C], a->x2C)
 #define BLINK(n) (o->x120 != (n) || (o->x4 & 0x3F) > 0x20)
@@ -218,7 +218,7 @@ void func_80013094(Obj *o, Arg *a) {
     if (!(o->x4 & 0x3F)) {
         D_8007CAC4 = (D_8007CAC4 + 1) & 1;
     }
-    DRAW(func_800667D0, o->x40);
+    DRAW(wrapAnimCounters, o->x40);
     if (D_8007BA9A != 0) {
         DRAW(drawPackedText, D_800B1674);
         func_80003D94(o->x18->x84C, a);
@@ -241,4 +241,3 @@ void func_80013094(Obj *o, Arg *a) {
         }
     }
 }
-

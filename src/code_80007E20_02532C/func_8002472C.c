@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463200.h"
+
 typedef struct Spr { u16 x, y, w, h; s16 a; u8 u, v; s16 c, d, e, f, g; } Spr;
 typedef struct Names { u8 *n[13]; } Names;
 typedef struct Sp { s32 x0; s32 x4; } Sp;
@@ -73,7 +73,7 @@ void func_80052CE4(s32);
 s32 func_8005ACE8(void);
 Sp *createSpriteFromDesc(Spr *);
 s32 func_80067490(u8 *);
-s32 func_80067580(s32, u8 *);
+s32 resolveStreamTable(s32, u8 *);
 
 void func_8002472C(Obj *o, s32 arg1, s16 arg2) {
     Spr spr;
@@ -395,8 +395,7 @@ void func_8002472C(Obj *o, s32 arg1, s16 arg2) {
     o->x1B8 = createNumberObj(0x19, -0x6E, 0, 2, D_8007DA64[o->x18->x9E]);
     o->x1BC = 0;
     o->x250 = func_80067490(D_800F34B8);
-    while (func_80067580(o->x250, D_800F34B8) != 0) {
+    while (resolveStreamTable(o->x250, D_800F34B8) != 0) {
         func_80052CE4(D_800EF348);
     }
 }
-

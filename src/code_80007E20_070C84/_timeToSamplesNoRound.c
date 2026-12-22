@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _timeToSamplesNoRound in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _timeToSamplesNoRound in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800451B4 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -24,4 +24,3 @@ extern f64 D_80003648;
 s32 _timeToSamplesNoRound(void *arg0, s32 arg1) {
     return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_80003640) + D_80003648);
 }
-

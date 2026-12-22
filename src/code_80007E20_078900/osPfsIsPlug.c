@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osPfsIsPlug in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u16 type; u8 status; u8 errno; } CS;
 extern u8 __osMaxControllers;
 extern char D_800E95E6[];
 s32 __osPfsRequestData(s32);
-void func_800780B0();
+void readChannelInitData();
 void func_800753F4();
 void func_80075460();
 s32 __osSiRawStartDma();
@@ -30,7 +30,7 @@ s32 osRecvMesg(s32, s32 *, s32);
         osRecvMesg(queue, &msg, 1);
         ret = __osSiRawStartDma(0, pifCmd);
         osRecvMesg(queue, &msg, 1);
-        func_800780B0(&bitpattern, data);
+        readChannelInitData(&bitpattern, data);
         for (channel = 0; channel < __osMaxControllers; channel++) {
             if (!(data[channel].status & 4)) { retriesLeft--; break; }
         }
@@ -44,4 +44,3 @@ s32 osRecvMesg(s32, s32 *, s32);
     *pattern = pakMask;
     return ret;
 }
-

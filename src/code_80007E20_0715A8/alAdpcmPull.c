@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alAdpcmPull in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAdpcmPull in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045AD0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -8079,4 +8079,3 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
 
     return ptr;
 }
-

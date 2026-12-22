@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863464560.h"
+
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 void *func_800192C4(void);
 void func_8001A094(void *, s32, s32);
@@ -8,4 +8,3 @@ void *func_8001A040(s32 arg0, s32 arg1) {
     func_8001A094(p, arg0, arg1);
     return p;
 }
-

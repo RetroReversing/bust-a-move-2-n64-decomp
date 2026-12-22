@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863462954.h"
+
 typedef struct { u8 b[8]; } Name;
 typedef struct VT { void (*f[16])(); } VT;
 typedef struct { VT *vt; } VObj;
@@ -110,7 +110,7 @@ void func_80034518(TE8 *, s32);
 void func_800344EC(TE8 *, s32);
 void func_800346CC(void *, s32);
 void func_800346F8(void *, s32);
-void func_800335CC(T68 *);
+void applySpriteAnimFrame(T68 *);
 void stopAudioPlayer(s32);
 void playAudioCue(s32, s32, s32);
 void resetBoardState(Pl *);
@@ -182,9 +182,9 @@ void func_80009920(G *g, s32 arg1) {
         if ((g->x28->x2A & 0x20) && g->x2C->x28 == 0 && !(g->x2C->x2A & 0x30)) {
             D_800EE2C0 = 2;
             g->x28->x20->x68->x46 = 2;
-            func_800335CC(g->x28->x20->x68);
+            applySpriteAnimFrame(g->x28->x20->x68);
             g->x2C->x20->x68->x46 = 2;
-            func_800335CC(g->x2C->x20->x68);
+            applySpriteAnimFrame(g->x2C->x20->x68);
             g->x28->x20->x48 |= 0x20;
             g->x2C->x20->x48 |= 0x24;
             g->x30->x74->x54 = 0;
@@ -207,9 +207,9 @@ void func_80009920(G *g, s32 arg1) {
         if ((g->x2C->x2A & 0x20) && g->x28->x28 == 0 && !(g->x28->x2A & 0x30)) {
             D_800EE2C0 = 1;
             g->x28->x20->x68->x46 = 2;
-            func_800335CC(g->x28->x20->x68);
+            applySpriteAnimFrame(g->x28->x20->x68);
             g->x2C->x20->x68->x46 = 2;
-            func_800335CC(g->x2C->x20->x68);
+            applySpriteAnimFrame(g->x2C->x20->x68);
             g->x28->x20->x48 |= 0x24;
             g->x2C->x20->x48 |= 0x20;
             g->x30->x74->x54 = 0;
@@ -363,4 +363,3 @@ void func_80009920(G *g, s32 arg1) {
         }
     }
 }
-

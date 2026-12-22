@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863462952.h"
+
 typedef struct VT { u8 p0[8]; void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); } VT;
 typedef struct { VT *vt; } Any;
 typedef struct Node { struct Node *next; Any *obj; } Node;
@@ -69,10 +69,10 @@ Brd *createActor(O *, s32, s32, Game *);
 Brd *func_800169F0(O *, s32, s32, Game *);
 s32 func_80052180(Ctx *, s32);
 void runSceneTransition(s32, s32);
-void func_8005237C(s32);
+void destroySceneResources(s32);
 s32 func_8003B100(Ctx *, s32);
 void runCursorScreen(s32);
-void func_8003B358(s32);
+void destroyTwoRowObject(s32);
 s32 nextRandom(void);
 void initGameState(Game *);
 void initPlayfield(Game *);
@@ -88,10 +88,10 @@ void func_80016F34(Brd *);
                  ((s16)o->x2C->x2A & 0x4000) || (((Game **)o)[11]->x2A & 0x8000))
 
 Sel *func_80052CF0(Ctx *, s32);
-void func_8005324C(Sel *);
+void runAudioCueScreen(Sel *);
 void func_80052FA0(Sel *);
 s32 func_80067490(u8 *);
-s32 func_80067580(s32, u8 *);
+s32 resolveStreamTable(s32, u8 *);
 void func_8006750C(s32);
 void resetBoardState(Game *);
 void setupBoard(Game *);
@@ -124,7 +124,7 @@ s16 func_80008A70(O *o) {
         c = func_80052CF0(o->x18, o->x40);
         o->x18->x8->vt->f8(o->x18->x8, c);
         o->x18->xC->vt->f8(o->x18->xC, c);
-        func_8005324C(c);
+        runAudioCueScreen(c);
         sel[0] = c->x40->x4E;
         sel[1] = c->x44->x4E;
         func_80052FA0(c);
@@ -135,7 +135,7 @@ s16 func_80008A70(O *o) {
         }
         cdStreamApply(h);
         t = func_80067490(D_8007C540[D_8007C1E0[sel[1]]]);
-        while (func_80067580(t, D_8007C540[D_8007C1E0[sel[1]]]) != 0) {
+        while (resolveStreamTable(t, D_8007C540[D_8007C1E0[sel[1]]]) != 0) {
             func_80052CE4(D_800EF348);
         }
     }
@@ -216,4 +216,3 @@ s16 func_80008A70(O *o) {
     D_800EE24A[0] = 0x78;
     return o->x28->x26;
 }
-

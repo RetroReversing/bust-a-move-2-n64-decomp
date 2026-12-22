@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800A8D30 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strchr in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004A0A0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -22,4 +22,3 @@ u8 *strchr(u8 *str, s32 ch) {
     }
     return p;
 }
-

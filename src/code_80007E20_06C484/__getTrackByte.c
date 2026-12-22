@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __getTrackByte in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80040A24 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80038D64 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -53,5 +53,3 @@
   }
   return seq;
 }
-
-

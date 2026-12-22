@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863462990.h"
+
 typedef struct VT { u8 p0[8]; void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); } VT;
 typedef struct { VT *vt; } Any;
 typedef struct Node { struct Node *next; Any *obj; } Node;
@@ -60,10 +60,10 @@ Brd *createActor(O *, s32, s32, Game *);
 Brd *func_800169F0(O *, s32, s32, Game *);
 s32 func_80052180(Ctx *, s32);
 void runSceneTransition(s32, s32);
-void func_8005237C(s32);
+void destroySceneResources(s32);
 s32 func_8003B100(Ctx *, s32);
 void runCursorScreen(s32);
-void func_8003B358(s32);
+void destroyTwoRowObject(s32);
 s32 nextRandom(void);
 void initGameState(Game *);
 void initPlayfield(Game *);
@@ -120,12 +120,12 @@ s16 func_80012988(O *o) {
             o->x18->x8->vt->f8(o->x18->x8, s);
             o->x18->xC->vt->f8(o->x18->xC, s);
             runSceneTransition(s, 3);
-            func_8005237C(s);
+            destroySceneResources(s);
             s = func_8003B100(o->x18, o->x40);
             o->x18->x8->vt->f8(o->x18->x8, s);
             o->x18->xC->vt->f8(o->x18->xC, s);
             runCursorScreen(s);
-            func_8003B358(s);
+            destroyTwoRowObject(s);
         }
         o->x18->x8->vt->f8(o->x18->x8, o->x30);
         o->x18->x8->vt->f8(o->x18->x8, o->x38);
@@ -181,4 +181,3 @@ s16 func_80012988(O *o) {
     D_800EE24A[0] = 0x78;
     return o->x28->x26;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __nextSampleTime in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __nextSampleTime in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __nextSampleTime in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -20,25 +20,24 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8006D160(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 
-s32 __nextSampleTime(void *arg0, void **arg1) {
-    s32 var_s1;
-    void *var_a0;
+/* Finds the queued synth event due soonest after the current sample position, stores it in *nextEvent (NULL if none), and returns its time. */ s32 __nextSampleTime(void *synth, void **nextEvent) {
+    s32 minDelta;
+    void *event;
 
-    var_s1 = 0x7FFFFFFF;
-    if (M2C_FIELD(arg0, void **, 0) == NULL) {
+    minDelta = 0x7FFFFFFF;
+    if (M2C_FIELD(synth, void **, 0) == NULL) {
         func_8006D160("EX", "synthesizer.c", 0x133);
     }
-    *arg1 = NULL;
-    var_a0 = M2C_FIELD(arg0, void **, 0);
-    if (var_a0 != NULL) {
+    *nextEvent = NULL;
+    event = M2C_FIELD(synth, void **, 0);
+    if (event != NULL) {
         do {
-            if ((M2C_FIELD(var_a0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20)) < var_s1) {
-                *arg1 = var_a0;
-                var_s1 = M2C_FIELD(var_a0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20);
+            if ((M2C_FIELD(event, s32 *, 0x10) - M2C_FIELD(synth, s32 *, 0x20)) < minDelta) {
+                *nextEvent = event;
+                minDelta = M2C_FIELD(event, s32 *, 0x10) - M2C_FIELD(synth, s32 *, 0x20);
             }
-            var_a0 = M2C_FIELD(var_a0, void **, 0);
-        } while (var_a0 != NULL);
+            event = M2C_FIELD(event, void **, 0);
+        } while (event != NULL);
     }
-    return M2C_FIELD(*arg1, s32 *, 0x10);
+    return M2C_FIELD(*nextEvent, s32 *, 0x10);
 }
-

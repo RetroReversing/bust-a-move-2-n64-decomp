@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463884.h"
+
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 void func_8003CF50(void *);
 s32 createSpriteFromDesc(u8 *);
@@ -13,4 +13,3 @@ void func_80055278(void *arg0) {
         (&F(s32, arg0, 0x2C))[i] = createSpriteFromDesc(D_800AE1F0[i]);
     }
 }
-

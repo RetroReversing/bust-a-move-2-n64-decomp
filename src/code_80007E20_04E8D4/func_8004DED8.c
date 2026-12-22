@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463785.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006694C(s32, s32, s32);               /* extern */
+M2C_UNK queueAnimatedSprite(s32, s32, s32);               /* extern */
 
 void func_8004DED8(void *arg0, void *arg1) {
     s32 temp_s0;
@@ -22,7 +22,6 @@ void func_8004DED8(void *arg0, void *arg1) {
 
     temp_s0 = M2C_FIELD(arg1, s32 *, 0x2C);
     temp_s1 = M2C_FIELD(((temp_s0 * 4) + arg1), s32 *, 0x1C);
-    func_8006694C(M2C_FIELD(arg0, s32 *, 0x2C), temp_s1, temp_s0);
-    func_8006694C(M2C_FIELD(arg0, s32 *, 0x30), temp_s1, temp_s0);
+    queueAnimatedSprite(M2C_FIELD(arg0, s32 *, 0x2C), temp_s1, temp_s0);
+    queueAnimatedSprite(M2C_FIELD(arg0, s32 *, 0x30), temp_s1, temp_s0);
 }
-

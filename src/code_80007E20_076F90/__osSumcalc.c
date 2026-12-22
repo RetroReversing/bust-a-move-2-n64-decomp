@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800A3E30 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSumcalc in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSumcalc in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -15,4 +15,3 @@ u16 __osSumcalc(u8 *arg0, s32 arg1) {
     }
     return sum;
 }
-

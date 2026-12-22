@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863462992.h"
+
 typedef struct VT { void (*f[16])(); } VT;
 typedef struct Any { VT *vt; } Any;
 typedef struct { u8 p0[0x1C]; s32 x1C; } A90;
@@ -110,7 +110,7 @@ extern s16 D_8007CA28[];
 
 void func_800344EC(void *, s32);
 void func_80034518(void *, s32);
-void func_8003B358(void *);
+void destroyTwoRowObject(void *);
 void func_80054DF0(void *);
 s32 func_800551A4(void *);
 s32 nextRandom(void);
@@ -120,7 +120,7 @@ void func_80015ED0(Brd *, s32);
 void func_80016BBC(Brd *, s32);
 void initGameState(Pl *);
 void initPlayfield(Pl *);
-void func_800335CC(Sub68 *);
+void applySpriteAnimFrame(Sub68 *);
 void *func_8003B100(Sys *, W *);
 void runCursorScreen(void *);
 void *func_80054B80(Sys *, s32, s32);
@@ -171,9 +171,9 @@ void func_80013AD0(Obj *o, s32 arg1) {
             o->x2C->x20->x40 = 1;
             o->x28->xEE = 2;
             o->x28->x20->x68->x46 = 2;
-            func_800335CC(o->x28->x20->x68);
+            applySpriteAnimFrame(o->x28->x20->x68);
             o->x2C->x20->x68->x46 = 2;
-            func_800335CC(o->x2C->x20->x68);
+            applySpriteAnimFrame(o->x2C->x20->x68);
             o->xD4++;
             if (o->x2C->xEE < 2) {
                 o->x30->x90->vt->f[9](o->x30->x90, 8);
@@ -205,9 +205,9 @@ void func_80013AD0(Obj *o, s32 arg1) {
             o->x2C->x20->x40 = 1;
             o->x2C->xEE = 2;
             o->x28->x20->x68->x46 = 2;
-            func_800335CC(o->x28->x20->x68);
+            applySpriteAnimFrame(o->x28->x20->x68);
             o->x2C->x20->x68->x46 = 2;
-            func_800335CC(o->x2C->x20->x68);
+            applySpriteAnimFrame(o->x2C->x20->x68);
             o->xD6++;
             if (o->x28->xEE < 2) {
                 o->x30->x90->vt->f[9](o->x30->x90, 9);
@@ -236,7 +236,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
                 o->x18->x8->vt->f[2](o->x18->x8, p);
                 o->x18->xC->vt->f[2](o->x18->xC, p);
                 runCursorScreen(p);
-                func_8003B358(p);
+                destroyTwoRowObject(p);
                 o->xDA = 0;
                 o->xD8 = 0;
                 o->xDC->x2C = 0;
@@ -264,7 +264,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
                 o->x18->x8->vt->f[2](o->x18->x8, p);
                 o->x18->xC->vt->f[2](o->x18->xC, p);
                 runCursorScreen(p);
-                func_8003B358(p);
+                destroyTwoRowObject(p);
                 o->xDA = 0;
                 o->xD8 = 0;
                 o->xDC->x2C = 0;
@@ -360,4 +360,3 @@ void func_80013AD0(Obj *o, s32 arg1) {
         }
     }
 }
-

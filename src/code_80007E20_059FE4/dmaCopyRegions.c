@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 u32 piReadRomWord(u32);
 void piReadBlock(u32, u32, u32);
 void dmaCopyBytes(u32, u32, u32);

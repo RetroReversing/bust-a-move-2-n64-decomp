@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800A3E68 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osIdCheckSum in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osIdCheckSum in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -41,4 +41,3 @@ typedef s32 M2C_UNK32;
     } while ((u32) p < end);
     return 0;
 }
-

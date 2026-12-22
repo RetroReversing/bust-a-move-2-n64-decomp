@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80035740 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to PiRawStartDma in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEPiRawStartDma in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -36,4 +36,3 @@ if(cachedRecord!=devRecord){
 switch(direction){case 0:lenReg=(volatile u32*)0xa460000c;break;case 1:lenReg=(volatile u32*)0xa4600008;break;default:return -1;}
 *lenReg=byteCount-1;return 0; }
 }
-

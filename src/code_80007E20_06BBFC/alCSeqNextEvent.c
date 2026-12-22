@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alCSeqNextEvent in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004019C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800384DC in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */

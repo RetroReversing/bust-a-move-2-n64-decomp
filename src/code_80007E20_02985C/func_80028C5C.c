@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463229.h"
+
 typedef struct Spr { u16 x, y, w, h; s16 a; u8 u, v; s16 c, d, e, f, g; } Spr;
 typedef struct Names { u8 *n[13]; } Names;
 typedef struct Sp { s32 x0; s32 x4; } Sp;
@@ -70,7 +70,7 @@ extern u8 D_8007DC1C[];
 void initCdStreamObject(Obj *p, s32 arg1);
 s32 createNumberObj(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4);
 s32 createTextObj(s16 arg0, s16 arg1, s16 arg2, u8 *arg3, s32 arg4);
-s32 func_80032FD0(s16 arg0, s16 arg1, s16 arg2, u8 *arg3, s32 arg4);
+s32 createIndexedIconObj(s16 arg0, s16 arg1, s16 arg2, u8 *arg3, s32 arg4);
 s32 func_8005ACE8(void);
 s32 nextRandom(void);
 Sp *createSpriteFromDesc(Spr *);
@@ -461,7 +461,7 @@ void func_80028C5C(Obj *o, s32 arg1, s16 arg2) {
         spr.g = 4;
         o->x1E0[i] = createSpriteFromDesc(&spr);
     }
-    o->x23C = func_80032FD0(-0x78, -0x38, 0, D_80000BE0, 4);
+    o->x23C = createIndexedIconObj(-0x78, -0x38, 0, D_80000BE0, 4);
     o->x1AE = 0;
     o->xC0 = 0;
     o->x1B0 = -0x40;
@@ -474,8 +474,8 @@ void func_80028C5C(Obj *o, s32 arg1, s16 arg2) {
         o->x17A[i].a = D_8007DB20[i] * 1024;
         o->x17A[i].b = 0x800;
     }
-    o->x244 = func_80032FD0(-0x40, -0x38, 0, D_80000BF0, 4);
-    o->x248 = func_80032FD0(-0x70, -0x38, 0, D_80000BFC, 4);
+    o->x244 = createIndexedIconObj(-0x40, -0x38, 0, D_80000BF0, 4);
+    o->x248 = createIndexedIconObj(-0x70, -0x38, 0, D_80000BFC, 4);
     o->x1D4 = createTextObj(-0x74, 6, 1, D_80000C0C, 0);
     o->x1C0 = createTextObj(-0x24, -0x1E, 1, D_80000C1C, 0);
     o->x1C4 = createTextObj(4, 0x26, 1, D_80000C28, 0);
@@ -502,4 +502,3 @@ void func_80028C5C(Obj *o, s32 arg1, s16 arg2) {
     o->x1BC = 0;
     o->x240 = 0;
 }
-

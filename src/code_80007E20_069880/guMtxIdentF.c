@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guMtxIdentF in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdentF in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdentF in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -35,4 +35,3 @@ void guMtxIdentF(s32 *arg0)
     arg0 += 4;
   } while (i < 4);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463223.h"
+
 void func_8002857C(u8 *arg0, s32 arg1) {
     u8 *temp;
     temp = *(u8 **)(arg0 + 0x18);

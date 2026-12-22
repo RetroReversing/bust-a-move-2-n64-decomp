@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463593.h"
+
 extern s16 D_8007BA9A;
 extern s16 D_8007FC40;
 void setSpriteAnimFrame(u8 *, s16, s32);
@@ -15,4 +15,3 @@ void func_80043E48(u8 *arg0, s32 arg1) {
         func_800347B0(arg0, arg1);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __resetPerfChanState in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800439DC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __resetPerfChanState in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -30,4 +30,3 @@ void __resetPerfChanState(void *arg0, s32 arg1) {
     M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s16 *, 4) = 0xC8;
     M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), f32 *, 0xC) = 1.0f;
 }
-

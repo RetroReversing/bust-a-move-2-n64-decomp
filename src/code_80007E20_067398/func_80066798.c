@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863464198.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,10 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK freeGameMemory(s32);                         /* extern */
-M2C_UNK func_80066424(void *);                      /* extern */
+M2C_UNK freeGameBlockObject(void *);                      /* extern */
 
 void func_80066798(void *arg0) {
     freeGameMemory(M2C_FIELD(arg0, s32 *, 0x40));
-    func_80066424(arg0);
+    freeGameBlockObject(arg0);
 }
-

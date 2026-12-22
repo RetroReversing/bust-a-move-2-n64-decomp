@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,19 +19,18 @@ extern M2C_UNK D_80003620;
 extern M2C_UNK D_80003624;
 extern f64 D_80003630;
 
-s32 _DivS32ByF32(s32 arg0, f32 arg1) {
-    f64 temp_ft0;
-    s32 var_v1;
+/* Divides an integer by a float, clamping the result to INT32_MAX; asserts in sndplayer.c if the divisor is zero. */ s32 _DivS32ByF32(s32 numerator, f32 divisor) {
+    f64 quotient;
+    s32 result;
 
-    if (arg1 == 0.0f) {
+    if (divisor == 0.0f) {
         func_8006D160(&D_80003620, &D_80003624, 0x11D);
     }
-    temp_ft0 = (f64) ((f32) arg0 / arg1);
-    if (D_80003630 < temp_ft0) {
-        var_v1 = 0x7FFFFFFF;
+    quotient = (f64) ((f32) numerator / divisor);
+    if (D_80003630 < quotient) {
+        result = 0x7FFFFFFF;
     } else {
-        var_v1 = (s32) temp_ft0;
+        result = (s32) quotient;
     }
-    return var_v1;
+    return result;
 }
-

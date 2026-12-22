@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _timeToSamples in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _timeToSamples in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800451FC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -24,4 +24,3 @@ extern f64 D_80003658;
 s32 _timeToSamples(void *arg0, s32 arg1) {
     return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_80003650) + D_80003658) & ~0xF;
 }
-

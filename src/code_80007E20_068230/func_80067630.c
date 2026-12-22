@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863464222.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,13 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocGameMemory(M2C_UNK);                         /* extern */
-M2C_UNK func_80067678(s32, s32);                    /* extern */
+M2C_UNK buildRecordIndex(s32, s32);                    /* extern */
 
 s32 func_80067630(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = allocGameMemory(0xC);
-    func_80067678(temp_v0, arg0);
+    buildRecordIndex(temp_v0, arg0);
     return temp_v0;
 }
-

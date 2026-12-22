@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _pullSubFrame in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct ALFilter_s {
     struct ALFilter_s *source;
@@ -116,4 +116,3 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
     env->delta += outCount;
     return cmd;
 }
-

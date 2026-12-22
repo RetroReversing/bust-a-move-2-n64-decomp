@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alLink in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLink in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006415C in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -15,4 +15,3 @@
 /* identical to alLink in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 struct N { struct N *next; struct N **prev; };
 void alLink(struct N *arg0, struct N **arg1) { arg0->next = *arg1; arg0->prev = arg1; if (*arg1) (*arg1)->prev = (struct N **)arg0; *arg1 = arg0; }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863462962.h"
+
 typedef struct Spr { u16 x, y, w, h; s16 a; u8 u, v; s16 c, d, e, f, g; } Spr;
 typedef struct Pos2 { u8 pad[0x14]; s16 x14; u16 x16; } Pos2;
 typedef struct Img { u8 pad[0x20]; s16 x20; s16 x22; } Img;
@@ -100,11 +100,11 @@ s32 func_800321A0(s32, s32, s32, s16);
 s32 createTextObject(s32, s32, s32, u8 *);
 s32 createNumberObj(s32, s32, s32, s32, s32);
 s32 createTextObj(s16, s16, s16, u8 *, s32);
-s32 func_80032FD0(s32, s32, s32, u8 *, s32);
-s32 func_80033280(s32, s32, s32, s32, s32);
+s32 createIndexedIconObj(s32, s32, s32, u8 *, s32);
+s32 createIndexedSpriteObj(s32, s32, s32, s32, s32);
 s32 func_80034390(s32, Par *, s32);
 Ch *func_80034550(s32, Par *, s32, s32);
-Ch *func_800356C0(s32);
+Ch *createSpriteChild(s32);
 void func_80052CE4(s32);
 s32 func_8005ACE8(void);
 s32 createSpriteFromDesc(Spr *);
@@ -112,7 +112,7 @@ Img *allocSpriteFromDesc(Spr *);
 s32 updateSpriteStreamLoad(Pos2 *, u8 *);
 Pos2 *func_80066670(u8 *, s32, s32, s32);
 s32 func_80067490(u8 *);
-s32 func_80067580(s32, u8 *);
+s32 resolveStreamTable(s32, u8 *);
 
 void func_8000B308(Obj *o, Par *p) {
     Spr spr;
@@ -151,8 +151,8 @@ void func_8000B308(Obj *o, Par *p) {
     }
     o->x4C = createTextObj(0x36 - D_8007C626[o->x18->x82], -0x6E, 0, D_800006F8, 0);
     o->x50 = createTextObj(0x2E - D_8007C626[o->x18->x82], -0x6E, 0, D_80000708, 0);
-    o->x64 = func_80032FD0(-0x40, -8, 0, D_80000714, 3);
-    o->x60 = func_80033280(-0x10, 0x20, 0, 0xA, 0);
+    o->x64 = createIndexedIconObj(-0x40, -8, 0, D_80000714, 3);
+    o->x60 = createIndexedSpriteObj(-0x10, 0x20, 0, 0xA, 0);
     o->xDC = createNumberObj(-0x10, 0x68, 0, 0, 0);
     o->xE0 = createNumberObj(0x10, 0x68, 0, 0, 0);
     o->x68 = 0;
@@ -258,7 +258,7 @@ void func_8000B308(Obj *o, Par *p) {
 
 
     o->xD0 = func_80067490((u8 *)&D_800F32A8[20]);
-    while (func_80067580(o->xD0, (u8 *)&D_800F32A8[20]) != 0) {
+    while (resolveStreamTable(o->xD0, (u8 *)&D_800F32A8[20]) != 0) {
         func_80052CE4(D_800EF348);
     }
     for (i = 0; i < 2; i++) {
@@ -268,7 +268,7 @@ void func_8000B308(Obj *o, Par *p) {
         }
     }
     o->xE4 = func_80067490((u8 *)&D_800F32A8[19]);
-    while (func_80067580(o->xE4, (u8 *)&D_800F32A8[19]) != 0) {
+    while (resolveStreamTable(o->xE4, (u8 *)&D_800F32A8[19]) != 0) {
         func_80052CE4(D_800EF348);
     }
     o->xE8 = func_80034390(o->xE4, p, 1);
@@ -277,29 +277,29 @@ void func_8000B308(Obj *o, Par *p) {
     o->xD6 = 0;
     o->xD4 = 0;
     o->x6C = D_800F14AC;
-    o->xF4 = func_80032FD0(-0x78, -0x38, 0, D_80000720, 4);
+    o->xF4 = createIndexedIconObj(-0x78, -0x38, 0, D_80000720, 4);
     p->xA0 = D_800F61A0[0];
     p->xA4 = D_800F61A0[1];
     o->xF8 = func_80067490((u8 *)D_800F32A8);
-    while (func_80067580(o->xF8, (u8 *)D_800F32A8) != 0) {
+    while (resolveStreamTable(o->xF8, (u8 *)D_800F32A8) != 0) {
         func_80052CE4(D_800EF348);
     }
-    o->xFC = func_800356C0(o->xF8);
+    o->xFC = createSpriteChild(o->xF8);
     setSpriteAnimFrame(o->xFC, 0, 0);
     o->xFC->x28 = -0xB0;
     o->xFC->x2A = -0x70;
     o->xFC->x18->x28 = 5;
-    o->x100 = func_800356C0(o->xF8);
+    o->x100 = createSpriteChild(o->xF8);
     setSpriteAnimFrame(o->x100, 1, 0);
     o->x100->x28 = -0xB0;
     o->x100->x2A = -0x70;
     o->x100->x18->x28 = 5;
-    o->x134 = func_800356C0(p->x848);
+    o->x134 = createSpriteChild(p->x848);
     setSpriteAnimFrame(o->x134, 3, 0);
     o->x134->x28 = -0x33;
     o->x134->x2A = -0x40;
     o->x134->x18->x28 = 0;
-    o->x138 = func_800356C0(p->x848);
+    o->x138 = createSpriteChild(p->x848);
     setSpriteAnimFrame(o->x138, 5, 0);
     o->x138->x28 = -0x2F;
     o->x138->x2A = -0x40;
@@ -310,4 +310,3 @@ void func_8000B308(Obj *o, Par *p) {
     o->xF2 = o->x18->xAE;
     func_8000BC58(o);
 }
-

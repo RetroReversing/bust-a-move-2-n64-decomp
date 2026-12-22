@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osYieldThread in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -27,4 +27,3 @@ void osYieldThread(void)
   func_80069CC4(&D_800B0428, 2);
   __osRestoreInt(temp_s0);
 }
-

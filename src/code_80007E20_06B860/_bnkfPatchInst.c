@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _bnkfPatchInst in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _bnkfPatchInst in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _bnkfPatchInst in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -44,4 +44,3 @@ if (var_s1 < M2C_FIELD(arg0, s16 *, 0xE)) goto __repair_rows;
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863464047.h"
+
 typedef struct {
     u32 w0;
     u32 w1;
@@ -233,4 +233,3 @@ void func_8005D668(Img5D *img) {
         WORDS(gfxCursor++, 0xE7000000, 0);
     }
 }
-

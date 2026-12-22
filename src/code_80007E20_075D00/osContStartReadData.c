@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osContStartReadData in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-extern char D_800F5FA0[];
+extern char __osContPifRam[];
 extern u8 D_800F6F88;
 s32 osRecvMesg(s32, s32, s32);
 void func_800753F4(void);
@@ -20,12 +20,11 @@ s32 osContStartReadData(s32 mq)
     func_800753F4();
     if (D_800F6F88 != 1) {
         __osPackReadData();
-        __osSiRawStartDma(1, D_800F5FA0);
+        __osSiRawStartDma(1, __osContPifRam);
         osRecvMesg(mq, 0, 1);
     }
-    ret = __osSiRawStartDma(0, D_800F5FA0);
+    ret = __osSiRawStartDma(0, __osContPifRam);
     D_800F6F88 = 1;
     func_80075460();
     return ret;
 }
-

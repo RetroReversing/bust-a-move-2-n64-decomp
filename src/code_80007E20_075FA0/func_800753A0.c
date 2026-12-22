@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8003B840 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BA6D0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -27,4 +27,3 @@ void func_800753A0(void) {
     osCreateMesgQueue(&D_800EE2A8, &D_800E9930, 1);
     osSendMesg(&D_800EE2A8, 0, 0);
 }
-

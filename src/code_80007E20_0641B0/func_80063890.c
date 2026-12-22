@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863464131.h"
+
 void formatBlocks(s32, s32 *);
 void drawText(s32 *, s32, s32, s32);
 extern s32 fbDrawPtr;
@@ -23,4 +23,3 @@ void func_80063890(s32 arg0) {
     } while (i < 0x10);
     drawText(&sp10, 3, 0xFFFF, 1);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8009F9D0 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _frexpf in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _frexpf in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -7581,4 +7581,3 @@ _frexpf(f64 value, s32 *exponent)
         --*exponent;
     return (value > 0.0 ? magnitude : -magnitude);
 }
-

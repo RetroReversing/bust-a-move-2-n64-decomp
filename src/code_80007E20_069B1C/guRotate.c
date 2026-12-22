@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 m[4][4]; } Mtx;
 extern f32 D_800B03D0;
 void guNormalize(f32 *,f32 *,f32 *);
@@ -50,4 +50,3 @@ void guRotate(Mtx *m, f32 angleDeg, f32 axisX, f32 axisY, f32 axisZ) {
     r[0][1] = xyOneMinusCos + (axisZn * sine);
     guMtxF2L(r, m);
 }
-

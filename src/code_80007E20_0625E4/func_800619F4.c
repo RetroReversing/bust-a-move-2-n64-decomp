@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863464085.h"
+
 typedef struct Rec_func_800619F4_arg0 {
     u8 pad0[0x4];
     s32 m4;
@@ -36,4 +36,3 @@ void func_800619F4(Rec_func_800619F4_arg0 *arg0) {
     arg0->mC = NULL;
     prev->mC = arg0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463820.h"
+
 typedef struct {
     u8 p0[4];
     u32 x4;
@@ -25,7 +25,7 @@ extern s32 D_800EE0F4[];
 void setMenuElementFrame(void *, s32);
 void func_80062A00(s32);
 void renderStringBlock(void *, void *, s32);
-s32 func_80068048(s32, s32);
+s32 initSaveSlotPak(s32, s32);
 s16 func_8006806C(s32);
 
 #define TRIG(m) (!(o->x34[p] & (m)) && (pad & (m)))
@@ -137,7 +137,7 @@ void func_80050B60(O *o, s32 pad) {
         case 9:
             if (o->x4 > 0x30) {
                 for (i = 0; i < 2; i++) {
-                    r = func_80068048(saveSlots[i], 8);
+                    r = initSaveSlotPak(saveSlots[i], 8);
                     if (r == -3) {
                         renderStringBlock(o->x2C, stringBlockOffsets[9], stringBlockSizes[9]);
                         o->x4 = 0;
@@ -206,4 +206,3 @@ void func_80050B60(O *o, s32 pad) {
     }
     o->x34[p] = pad;
 }
-

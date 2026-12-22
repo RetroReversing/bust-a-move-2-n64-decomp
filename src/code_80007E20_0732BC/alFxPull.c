@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alFxPull in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alFxPull in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct { u32 w0, w1; } Acmd;
@@ -57,7 +57,7 @@ void func_8006D160(char *, char *, s32);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
-Acmd *_filterBuffer(void *lp, s32 buff, s32 count, Acmd *p);
+Acmd *writeFilterBufferCmds(void *lp, s32 buff, s32 count, Acmd *p);
 
 /* Runs one reverb (ALFx) filter pass: loads the input and delay-line buffers into DMEM, applies each delay section's feedforward/feedback/gain mixes and filters, saves the results back, and returns the advanced command list. */ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
@@ -109,7 +109,7 @@ Acmd *_filterBuffer(void *lp, s32 buff, s32 count, Acmd *p);
             ptr = _saveBuffer(r, in_ptr, buff1, outCount, ptr);
         }
         if (d->lp) {
-            ptr = _filterBuffer(d->lp, buff2, outCount, ptr);
+            ptr = writeFilterBufferCmds(d->lp, buff2, outCount, ptr);
         }
         if (!d->rs) {
             ptr = _saveBuffer(r, out_ptr, buff2, outCount, ptr);
@@ -128,4 +128,3 @@ Acmd *_filterBuffer(void *lp, s32 buff, s32 count, Acmd *p);
     aDMEMMove(ptr++, output, 0x6C0, outCount << 1);
     return ptr;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __vsVol in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043638 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __vsVol in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -20,4 +20,3 @@ typedef s32 M2C_UNK32;
 s32 __vsVol(void *arg0, void *arg1) {
     return (s32) (((s32) (M2C_FIELD(arg0, u8 *, 0x36) * M2C_FIELD(arg0, u8 *, 0x33) * M2C_FIELD(arg0, u8 *, 0x30)) >> 6) * ((s32) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), u8 *, 0xD) * M2C_FIELD(arg1, s16 *, 0x32) * M2C_FIELD(((M2C_FIELD(arg0, u8 *, 0x31) * 0x10) + M2C_FIELD(arg1, s32 *, 0x60)), u8 *, 9)) >> 0xE) * 2) >> 0x10;
 }
-

@@ -333,7 +333,7 @@ ALMicroTime     __vsDelta(ALVoiceState *voice, ALMicroTime t);
 void		__initFromBank(ALSeqPlayer *seqp, ALBank *b);
 void		__seqpReleaseVoice(ALSeqPlayer *seqp, ALVoice *voice,
                                            ALMicroTime deltaTime);
-void            __seqpStopOsc(ALSeqPlayer *seqp, ALVoiceState *vs);
+void            seqpStopVoiceOsc(ALSeqPlayer *seqp, ALVoiceState *vs);
 void		__postNextSeqEvent(ALSeqPlayer *seqp);
 static  void            __handleMIDIMsg(ALSeqPlayer *seqp, ALEvent *event);
 static  void            __handleMetaMsg(ALSeqPlayer *seqp, ALEvent *event);
@@ -361,7 +361,7 @@ char __voiceNeedsNoteKill (ALSeqPlayer *seqp, ALVoice *voice, ALMicroTime killTi
 ;
 void __initFromBank(ALSeqPlayer *seqp, ALBank *b)
 ;
-void __seqpStopOsc(ALSeqPlayer *seqp, ALVoiceState *vs)
+void seqpStopVoiceOsc(ALSeqPlayer *seqp, ALVoiceState *vs)
 ;
 static void __setUsptFromTempo (ALSeqPlayer *seqp, f32 tempo)
 ;

@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u16 D_800E8710;
 extern u32 D_800EDC68, D_800EDC48;
 extern u64 D_800EDCE8;
 void *func_80074A10(void);
 void __osViSwapContext(void);
-u32 func_80069390(void);
+u32 readCpuCount(void);
 void __osTimerInterrupt(void);
 void osRecvMesg(s32, void *, s32);
 void osSendMesg(s32, s32, s32);
@@ -40,11 +40,11 @@ void viMgrMain(void *viMgr) {
             D_800EDC68++;
             if (first) {
                 first = 0;
-                count = func_80069390();
+                count = readCpuCount();
                 D_800EDCE8 = count;
             }
             count = D_800EDC48;
-            D_800EDC48 = func_80069390();
+            D_800EDC48 = readCpuCount();
             count = D_800EDC48 - count;
             D_800EDCE8 += count;
             break;

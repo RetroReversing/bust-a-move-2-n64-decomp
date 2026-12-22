@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800A16B0 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocFX in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocFX in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -35,4 +35,3 @@ s32 alSynAllocFX(void *arg0, s16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     func_800724A0(M2C_FIELD(arg0, s32 *, 0x30), 2, M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20);
     return M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alSeqNextEvent in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043D28 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80037D48 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -76,4 +76,3 @@ void alSeqNextEvent(AlSeqPlayer *seq, AlSeqEvent *ev) {
         ev->data2 = 0;
     }
 }
-

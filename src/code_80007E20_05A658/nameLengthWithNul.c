@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8010D470 in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_803014B8 in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800820B4 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -53,4 +53,3 @@ s32 nameLengthWithNul(u8 *arg0)
     }
     return p - arg0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463585.h"
+
 typedef struct { u8 p0[0x1C]; s32 x1C; u8 p20[8]; s16 x28; s16 x2A; u8 p2C[8]; s16 x34; u8 p36[0xE]; s32 x44, x48, x4C, x50; s16 x54; } Obj;
 extern s16 D_8007BA9A;
 void advanceSpriteAnim(Obj *);
@@ -20,4 +20,3 @@ void func_80043B40(Obj *p) {
         }
     }
 }
-

@@ -1,8 +1,7 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alSeqTicksToSec in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043EF8 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSeqTicksToSec in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u8 pad[0x18]; s16 division; } PR_Seq;
 f32 alSeqTicksToSec(PR_Seq *seq,s32 ticks,u32 tempo) { return ((f32)ticks*(f32)tempo)/((f32)seq->division*1000000.0); }
-

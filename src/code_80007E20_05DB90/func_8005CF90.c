@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863464040.h"
+
 s32 addDrawNode(s32, s32, void *);
 extern u16 spriteOffsetX;
 extern u16 D_800F6AEA;
@@ -25,4 +25,3 @@ void func_8005CF90(char *arg0, s32 arg1, u8 arg2) {
     buf.s[4] = *(u16 *)(arg0 + 0x12);
     addDrawNode(6, arg1, &buf);
 }
-

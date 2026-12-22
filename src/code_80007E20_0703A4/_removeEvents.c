@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _removeEvents in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80044834 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _removeEvents in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -21,26 +21,25 @@ s32 func_80069FF0(s32);                             /* extern */
 M2C_UNK alLink(void *, void *);              /* extern */
 M2C_UNK alUnlink(void *);                      /* extern */
 
-void _removeEvents(void *arg0, s32 arg1) {
-    s32 temp_s4;
-    void *temp_s1;
-    void *var_s0;
+/* Moves every event of the given type out of the queue's event list and relinks it after the queue head, folding each removed event's delta into the next event so timing is kept; wraps the work in a func_80069FF0 save/restore pair. */ /* Moves every event of the given type out of the queue's event list and relinks it after the queue head, folding each removed event's delta into the next event so timing is kept; interrupts stay off meanwhile. */ void _removeEvents(void *queue, s32 eventType) {
+    s32 prevIntState;
+    void *next;
+    void *event;
 
-    temp_s4 = func_80069FF0(1);
-    var_s0 = M2C_FIELD(arg0, void **, 8);
-    if (var_s0 != NULL) {
+    prevIntState = func_80069FF0(1);
+    event = M2C_FIELD(queue, void **, 8);
+    if (event != NULL) {
         do {
-            temp_s1 = M2C_FIELD(var_s0, void **, 0);
-            if (M2C_FIELD(var_s0, s32 *, 0x10) == arg1) {
-                if (temp_s1 != NULL) {
-                    M2C_FIELD(temp_s1, s32 *, 8) = (s32) (M2C_FIELD(temp_s1, s32 *, 8) + M2C_FIELD(var_s0, s32 *, 8));
+            next = M2C_FIELD(event, void **, 0);
+            if (M2C_FIELD(event, s32 *, 0x10) == eventType) {
+                if (next != NULL) {
+                    M2C_FIELD(next, s32 *, 8) = (s32) (M2C_FIELD(next, s32 *, 8) + M2C_FIELD(event, s32 *, 8));
                 }
-                alUnlink(var_s0);
-                alLink(var_s0, arg0);
+                alUnlink(event);
+                alLink(event, queue);
             }
-            var_s0 = temp_s1;
-        } while (var_s0 != NULL);
+            event = next;
+        } while (event != NULL);
     }
-    func_80069FF0(temp_s4);
+    func_80069FF0(prevIntState);
 }
-

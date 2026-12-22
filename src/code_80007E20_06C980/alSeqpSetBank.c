@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80099820 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80040F30 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSeqpSetBank in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -42,4 +42,3 @@ void alSeqpSetVol(s32 arg0, s16 arg1) {
     evt.msg.vol = arg1;
     alEvtqPostEvent((void *)(arg0 + 0x48), &evt, 0);
 }
-

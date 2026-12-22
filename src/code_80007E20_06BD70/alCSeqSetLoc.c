@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alCSeqSetLoc in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004093C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCSeqSetLoc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -46,4 +46,3 @@ void alCSeqSetLoc(void *arg0, void *arg1) {
     }
 if (var_t0 < 0x10) goto __repair_rows;
 }
-

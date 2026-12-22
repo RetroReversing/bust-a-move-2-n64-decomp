@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800A0E00 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSavePull in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSavePull in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -7506,4 +7506,3 @@ s32 alSaveParam(void *filter, s32 paramID, void *param);
     {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 6  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  f->dramout );	} ;
     return ptr;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __CSPRepostEvent in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800421D8 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __CSPRepostEvent in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -40,4 +40,3 @@ void __CSPRepostEvent(u8 *arg0, u8 *arg1) {
     }
     func_80069FF0(temp_s0);
 }
-

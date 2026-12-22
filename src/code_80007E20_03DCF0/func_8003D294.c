@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
-#line 1 "func.c"
+#include "common_local_source_201863463508.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK freeSpriteObject(s32);                         /* extern */
 M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
-M2C_UNK func_80066424(s32);                         /* extern */
+M2C_UNK freeGameBlockObject(s32);                         /* extern */
 extern s32 transitionGame;
 
 void func_8003D294(void *arg0) {
@@ -39,8 +39,7 @@ void func_8003D294(void *arg0) {
     } while (var_s1 < 0xBU);
     if (transitionGame == 0) {
         releaseObject(M2C_FIELD(arg0, s32 *, 0x30));
-        func_80066424(M2C_FIELD(arg0, s32 *, 0x2C));
+        freeGameBlockObject(M2C_FIELD(arg0, s32 *, 0x2C));
     }
     destroyLinkedObject(arg0);
 }
-
