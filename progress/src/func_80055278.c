@@ -1,0 +1,13 @@
+#define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
+void func_8003CF50(void *);
+s32 func_80066100(u8 *);
+extern u8 D_800AE1F0[][0x16];
+extern u8 D_800AE21C[];
+void func_80055278(void *arg0) {
+    s32 i;
+    func_8003CF50(arg0);
+    F(u8 *, arg0, 0) = D_800AE21C;
+    for (i = 0; i < 2; i++) {
+        (&F(s32, arg0, 0x2C))[i] = func_80066100(D_800AE1F0[i]);
+    }
+}

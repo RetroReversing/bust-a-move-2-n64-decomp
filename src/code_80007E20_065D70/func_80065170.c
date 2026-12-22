@@ -1,0 +1,69 @@
+#include "common_local_source_201863464147.h"
+
+typedef u64 Acmd;
+
+extern u8 D_800B01E0;
+extern s16 D_800B01C8;
+extern s32 D_800E8694;
+extern u8 D_800E8630[];
+extern s32 D_800B01DC;
+extern s32 D_800B01B0;
+extern void *D_800B6048[];
+extern void *D_800E8680;
+extern Acmd *D_800E85E0[];
+extern Acmd *D_800E867C;
+extern s32 D_800B01BC;
+extern s32 D_800E8690;
+extern s16 *D_800E85F0[];
+extern u32 D_800E86A0;
+extern s16 D_800B01C0[];
+extern u16 D_800E869A;
+extern u16 D_800B01DA;
+extern s32 D_800E869C;
+extern s32 D_800F13E4;
+extern s32 D_800E8688;
+extern s32 D_800B019C;
+extern f32 D_800B01A0;
+extern s16 D_800B01CA;
+
+void func_800656CC(void);
+void func_80064B84(s32 idx);
+u32 osVirtualToPhysical(void *addr);
+s32 func_80069390(void);
+Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
+void func_800649BC(void);
+void func_80065AFC(void);
+
+void func_80065170(void) {
+    func_800656CC();
+    if (D_800B01E0 == 0) {
+        for (D_800E8694 = 0; D_800E8694 < D_800B01C8; D_800E8694++) {
+            func_80064B84(D_800E8630[D_800E8694]);
+        }
+    }
+    D_800B01C8 = 0;
+    D_800B01DC++;
+    D_800E8680 = D_800B6048[D_800B01B0];
+    D_800E867C = D_800E85E0[D_800B01B0];
+    D_800E8690 = D_800B01BC % 3;
+    D_800E86A0 = osVirtualToPhysical(D_800E85F0[D_800E8690]);
+    D_800B01C0[D_800E8690] = (D_800E869A - D_800B01DA + 0x38) & ~0xF;
+    if (D_800B01C0[D_800E8690] < D_800E869C) {
+        D_800B01C0[D_800E8690] = D_800E869C;
+    }
+    D_800F13E4 = func_80069390();
+    if (D_800B01C0[D_800E8690] > 0x300) {
+        D_800B01C0[D_800E8690] = 0x300;
+    }
+    D_800E867C = alAudioFrame(D_800E867C, &D_800E8688, (s16 *)D_800E86A0, D_800B01C0[D_800E8690]);
+    D_800F13E4 = func_80069390() - D_800F13E4;
+    if (D_800F13E4 > D_800B019C) {
+        D_800B019C = D_800F13E4;
+    }
+    D_800B01A0 += (f32)D_800F13E4;
+    func_800649BC();
+    if (D_800B01CA != 0) {
+        func_80065AFC();
+        D_800B01CA--;
+    }
+}

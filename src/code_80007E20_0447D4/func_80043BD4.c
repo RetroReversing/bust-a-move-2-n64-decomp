@@ -1,0 +1,9 @@
+#include "common_local_source_201863463586.h"
+
+typedef struct { u8 pad0[0x54]; s16 unk54; } Obj;
+void func_8000430C(Obj *, s32, void *);
+extern u8 D_8007FC00[];
+extern s16 D_8007FC06[];
+void func_80043BD4(Obj *arg0) {
+    func_8000430C(arg0, D_8007FC06[arg0->unk54], D_8007FC00);
+}

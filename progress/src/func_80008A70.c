@@ -1,0 +1,216 @@
+typedef struct VT { u8 p0[8]; void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); } VT;
+typedef struct { VT *vt; } Any;
+typedef struct Node { struct Node *next; Any *obj; } Node;
+typedef struct { u8 p0[4]; Any *x4; Any *x8; Any *xC; u8 p10[0x838 - 0x10]; s16 x838; } Ctx;
+typedef struct { u8 p0[0x1C]; s32 x1C; } Mdl;
+typedef struct { u8 p0[0x40]; s16 x40; u8 p42[0xA]; s32 x4C; u8 p50[0x28]; s16 x78; u8 p7A[0x16]; Mdl *x90; } Brd;
+typedef struct {
+    u8 p0[0x20];
+    Brd *x20;
+    u8 p24[2];
+    s16 x26;
+    s16 x28;
+    u16 x2A;
+    u8 p2C[0x78 - 0x2C];
+    s16 x78;
+    u8 p7A[0x94 - 0x7A];
+    s32 x94;
+    u8 p98[0xF0 - 0x98];
+    s32 xF0;
+    u8 pF4[0xBA];
+    s16 x1AE;
+    u8 p1B0[0xC];
+    s16 x1BC;
+} Game;
+typedef struct { u8 p0[0x4E]; s16 x4E; } Pl;
+typedef struct { u8 p0[0x40]; Pl *x40; Pl *x44; } Sel;
+typedef struct {
+    VT *vt;
+    u8 p4[4];
+    Node *x8;
+    u8 pC[0xC];
+    Ctx *x18;
+    u8 p1C[4];
+    s32 x20;
+    s32 x24;
+    Game *x28;
+    Game *x2C;
+    Brd *x30;
+    Brd *x34;
+    Any *x38;
+    u8 p3C[4];
+    s32 x40;
+    u8 p44[0x24];
+    s32 x68;
+    u16 x6C;
+} O;
+typedef struct { u8 b[8]; } Name;
+extern Name D_80000688;
+extern u8 D_800F3B00[];
+extern u8 *D_8007C48C[];
+extern u8 *D_8007C4CC[];
+extern u8 *D_8007C504[];
+extern u8 *D_8007C540[];
+extern s16 D_8007C1E0[];
+extern s32 D_800EF348;
+extern s16 D_800EE24A[];
+s32 func_80065F60(u8 *);
+s32 func_80065E6C(s32, u8 *);
+void func_80052CE4(s32);
+void func_80065FE0(s32);
+void func_80065E00(s32);
+void func_80066084(s32, s32);
+void func_8005AF48(Name *, s32, s32);
+void func_8005CDC4(s32);
+s32 func_80031B40(u8 *);
+Brd *func_80015D00(O *, s32, s32, Game *);
+Brd *func_800169F0(O *, s32, s32, Game *);
+s32 func_80052180(Ctx *, s32);
+void func_80052B00(s32, s32);
+void func_8005237C(s32);
+s32 func_8003B100(Ctx *, s32);
+void func_8003B844(s32);
+void func_8003B358(s32);
+s32 func_8005CACC(void);
+void func_80029834(Game *);
+void func_8002D290(Game *);
+void func_80015ED0(Brd *, O *);
+void func_80016BBC(Brd *, O *);
+void func_80066A7C(Any *, O *);
+void func_80066B7C(Any *, O *);
+void func_800054A4(Any *, O *);
+void func_80016240(Brd *);
+void func_80016F34(Brd *);
+
+#define DONE(o) (((s16)o->x28->x2A & 1) || ((s16)o->x2C->x2A & 1) || ((s16)o->x28->x2A & 0x4000) || (((Game **)o)[10]->x2A & 0x8000) || \
+                 ((s16)o->x2C->x2A & 0x4000) || (((Game **)o)[11]->x2A & 0x8000))
+
+Sel *func_80052CF0(Ctx *, s32);
+void func_8005324C(Sel *);
+void func_80052FA0(Sel *);
+s32 func_80067490(u8 *);
+s32 func_80067580(s32, u8 *);
+void func_8006750C(s32);
+void func_80020994(Game *);
+void func_80025088(Game *);
+
+#define DONE(o) (((s16)o->x28->x2A & 1) || ((s16)o->x2C->x2A & 1) || ((s16)o->x28->x2A & 0x4000) || (((Game **)o)[10]->x2A & 0x8000) || \
+                 ((s16)o->x2C->x2A & 0x4000) || (((Game **)o)[11]->x2A & 0x8000))
+
+s16 func_80008A70(O *o) {
+    s32 t = 0;
+    Name name = D_80000688;
+    s16 sel[2];
+    s32 h;
+    Sel *c;
+    Node *node;
+
+    sel[0] = 0;
+    sel[1] = 1;
+    h = func_80065F60(D_8007C48C[o->x6C & 0xF]);
+    while (func_80065E6C(h, D_8007C48C[o->x6C & 0xF]) != 0) {
+        func_80052CE4(D_800EF348);
+    }
+    func_80065FE0(h);
+    while (func_80065E6C(h, D_8007C4CC[o->x6C & 0xF]) != 0) {
+        func_80052CE4(D_800EF348);
+    }
+    func_80066084(h, 1);
+    func_8005AF48(&name, 0, 0x1EE);
+    func_8005CDC4(0);
+    if (o->x18->x838 != 0) {
+        c = func_80052CF0(o->x18, o->x40);
+        o->x18->x8->vt->f8(o->x18->x8, c);
+        o->x18->xC->vt->f8(o->x18->xC, c);
+        func_8005324C(c);
+        sel[0] = c->x40->x4E;
+        sel[1] = c->x44->x4E;
+        func_80052FA0(c);
+    }
+    if (D_8007C1E0[sel[0]] != D_8007C1E0[sel[1]] && D_8007C1E0[sel[1]] >= 2) {
+        while (func_80065E6C(h, D_8007C504[D_8007C1E0[sel[1]]]) != 0) {
+            func_80052CE4(D_800EF348);
+        }
+        func_80065FE0(h);
+        t = func_80067490(D_8007C540[D_8007C1E0[sel[1]]]);
+        while (func_80067580(t, D_8007C540[D_8007C1E0[sel[1]]]) != 0) {
+            func_80052CE4(D_800EF348);
+        }
+    }
+    func_80065E00(h);
+    o->x34 = func_800169F0(o, D_8007C1E0[sel[1]], 2, o->x2C);
+    if (t != 0) {
+        func_8006750C(o->x34->x90->x1C);
+        o->x34->x90->x1C = t;
+    }
+    o->x2C->x20 = o->x34;
+    o->vt->f8(o, o->x34);
+    o->x18->xC->vt->f8(o->x18->xC, o->x34);
+    o->x18->xC->vt->f8(o->x18->xC, o->x38);
+    o->x18->xC->vt->f8(o->x18->xC, o->x2C);
+    o->x28->x20 = o->x30 = func_80015D00(o, D_8007C1E0[sel[0]], 1, o->x28);
+    o->vt->f8(o, o->x30);
+    o->x18->x8->vt->f8(o->x18->x8, o->x30);
+    o->x18->x8->vt->f8(o->x18->x8, o->x38);
+    o->x18->x8->vt->f8(o->x18->x8, o->x28);
+    o->x18->x8->vt->f8(o->x18->x8, o);
+    o->x18->xC->vt->f8(o->x18->xC, o);
+    o->x20 = o->x24 = 0xFFFF;
+    o->x28->x20->x78 = o->x2C->x20->x78 = func_8005CACC();
+    o->x28->x94 = o->x2C->x94 = func_8005CACC();
+    while (!DONE(o)) {
+        o->vt->f8(o, o);
+        h = func_80065F60(D_8007C48C[o->x6C & 0xF]);
+        while (func_80065E6C(h, D_8007C48C[o->x6C & 0xF]) != 0) {
+            func_80052CE4(D_800EF348);
+        }
+        func_80065FE0(h);
+        while (func_80065E6C(h, D_8007C4CC[o->x6C & 0xF]) != 0) {
+            func_80052CE4(D_800EF348);
+        }
+        func_80066084(h, 1);
+        func_80065E00(h);
+        func_8005AF48(&name, 0, 0x1EE);
+        func_8005CDC4(0);
+        o->x68 = func_80031B40(D_800F3B00);
+        while (func_80065E6C(o->x68, D_800F3B00) != 0) {
+            func_80052CE4(D_800EF348);
+        }
+        o->x28->x1BC = o->x6C;
+        o->x2C->x1BC = o->x6C;
+        o->x30->x4C = o->x68;
+        o->x34->x4C = o->x68;
+        o->x28->xF0 = o->x68;
+        o->x28->x1AE = 0;
+        func_80020994(o->x28);
+        o->x2C->xF0 = o->x68;
+        o->x2C->x1AE = 0;
+        func_80025088(o->x2C);
+        func_80015ED0(o->x30, o);
+        func_80016BBC(o->x34, o);
+        o->x30->x40 = 1;
+        o->x34->x40 = 1;
+        o->x38->vt->f20(o->x38);
+        o->x28->x2A |= 8;
+        o->x2C->x2A |= 8;
+        o->x20 = o->x24 = 0xFFFF;
+        while (!DONE(o)) {
+            func_80066A7C(o->x18->x8, o);
+            func_80066B7C(o->x18->xC, o);
+            node = o->x8;
+            while (node != 0) {
+                Any *obj = node->obj;
+                node = node->next;
+                obj->vt->f14(obj, o);
+            }
+            func_800054A4(o->x18->x4, o);
+        }
+        o->vt->fC(o, o);
+        func_80065E00(o->x68);
+    }
+    o->x18->x8->vt->fC(o->x18->x8, o);
+    func_80016240(o->x30);
+    func_80016F34(o->x34);
+    D_800EE24A[0] = 0x78;
+    return o->x28->x26;
+}

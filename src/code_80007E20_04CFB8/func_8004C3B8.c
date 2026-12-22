@@ -1,0 +1,19 @@
+#include "common_local_source_201863463751.h"
+
+typedef struct { s32 unk0; s32 unk4; } Sub;
+typedef struct { void *vt; u8 pad4[0x14]; Sub *unk18; u8 pad1C[0xC]; s16 x; s16 y; u8 pad2C[0x14]; s16 unk40; } Obj;
+extern u8 D_800809E0[];
+extern u8 D_800809E8[];
+s32 func_8005CACC(void);
+void func_80035708(Obj *, s32);
+void func_8000430C(Obj *, s32, void *);
+
+void func_8004C3B8(Obj *arg0, s32 arg1) {
+    func_80035708(arg0, arg1);
+    arg0->vt = D_800809E8;
+    arg0->unk40 = (func_8005CACC() & 3) - 2 < 0 ? -1 : 1;
+    arg0->unk18->unk4 = 0x800000;
+    arg0->x = -0x128 - (func_8005CACC() & 7) * 8;
+    arg0->y = -0x17;
+    func_8000430C(arg0, 1, D_800809E0);
+}

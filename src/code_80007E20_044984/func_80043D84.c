@@ -1,0 +1,29 @@
+#include "common_local_source_201863463590.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 func_8000430C();
+s32 func_80018300();
+extern s16 D_8007FC40;
+extern char D_8007FC54[];
+extern char D_8007FC6C[];
+
+void func_80043D84(void *arg0, s32 arg1, s32 arg2) {
+    func_80018300(arg0, D_8007FC54, arg1, arg2);
+    M2C_FIELD(arg0, s32 **, 0) = D_8007FC6C;
+    M2C_FIELD(arg0, s16 *, 0x60) = 9;
+    M2C_FIELD(arg0, s32 *, 0x68) = 0x100;
+    func_8000430C(arg0, D_8007FC40, 0);
+}

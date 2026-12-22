@@ -1,0 +1,17 @@
+#include "common_local_source_201863463407.h"
+
+s32 func_8000430C();
+extern s32 D_8007E7F0[];
+extern s16 D_8007E834[];
+extern s32 *D_8007E818[];
+
+void func_8003621C(void *arg0, s32 arg1) {
+    s32 index;
+
+    if (arg1 == 10) {
+        func_8000430C(arg0, 0, D_8007E7F0);
+    } else {
+        index = D_8007E834[arg1];
+        func_8000430C(arg0, index, D_8007E818[index]);
+    }
+}

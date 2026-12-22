@@ -1,0 +1,114 @@
+#include "common_local_source_201863463544.h"
+
+typedef struct {
+    u8 pad0[8];
+    s32 x8;
+} Res;
+
+typedef struct {
+    void *vtbl;
+    u8 pad4[0x28];
+    Res *x2C;
+    Res *x30;
+    Res *x34;
+    s32 x38[3][3];
+    s32 x5C[2][3];
+    s32 x74;
+    s32 x78;
+    s32 x7C;
+    s32 x80[4];
+    s32 x90;
+    s32 x94;
+    s32 x98;
+    s32 x9C;
+    s32 xA0[3];
+    s32 xAC;
+    s32 xB0;
+} Obj;
+
+typedef struct {
+    u8 data[0x18];
+} Desc;
+
+extern u8 D_8007F7C8[];
+extern Desc D_800F2ED0[];
+extern s32 D_800EF348;
+extern void *D_8007F750[3][3];
+extern void *D_8007F774[2][3];
+extern void *D_8007F78C[4];
+extern u8 D_8007F6C0[];
+extern u8 D_8007F738[];
+extern u8 D_800010D0[];
+extern u8 D_800010DC[];
+extern u8 D_800010F0[];
+extern u8 D_80001104[];
+extern u8 D_800F3230[];
+
+void func_8003CF50(void *);
+Res *func_80066670(void *, s32, s32, s32);
+Res *func_80066880(void *, s32, s32, s32);
+s32 func_800664F8(Res *, void *);
+void func_80052CE4(s32);
+s32 func_80032910(s16, s16, s16, void *, s32);
+s32 func_80032FD0(s16, s16, s16, void *, s32);
+s32 func_80032700(s16, s16, s16, void *, s32);
+s32 func_80066100(void *);
+s32 func_80041FC0(void);
+void func_80065BC0(void *, s32);
+s32 func_80067490(void *);
+s32 func_80067580(s32, void *);
+s32 func_80042390(s16, s32);
+
+void func_8003FF28(Obj *o) {
+    s32 i;
+    s32 j;
+    s32 r;
+
+    func_8003CF50(o);
+    o->vtbl = D_8007F7C8;
+    o->x2C = func_80066670(&D_800F2ED0[0], 0, 0, 3);
+    while (func_800664F8(o->x2C, &D_800F2ED0[0]) != 0) {
+        func_80052CE4(D_800EF348);
+    }
+    o->x30 = func_80066880(&D_800F2ED0[1], 0, 0, 2);
+    while (func_800664F8(o->x30, &D_800F2ED0[1]) != 0) {
+        func_80052CE4(D_800EF348);
+    }
+    o->x30->x8 = 0x40000000;
+    o->x34 = func_80066880(&D_800F2ED0[2], 0, 0, 2);
+    while (func_800664F8(o->x34, &D_800F2ED0[2]) != 0) {
+        func_80052CE4(D_800EF348);
+    }
+    o->x34->x8 = 0x40000000;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            o->x38[i][j] = func_80032910(0, 0, 0, D_8007F750[i][j], 0);
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 3; j++) {
+            o->x5C[i][j] = func_80032FD0(0, 0, 0, D_8007F774[i][j], 0);
+        }
+    }
+    o->x74 = func_80066100(D_8007F6C0);
+    o->x78 = func_80032700(0, 0x60, 0, 0, 0);
+    o->x7C = r = func_80041FC0();
+    func_80065BC0(o, r);
+    for (i = 0; i < 4; i++) {
+        o->x80[i] = func_80066100(D_8007F78C[i]);
+    }
+    o->x90 = func_80066100(D_8007F738);
+    o->x94 = func_80032FD0(-0x58, -0x6C, 0, D_800010D0, 0);
+    o->x98 = func_80032FD0(-0x88, 0x80, 0, D_800010DC, 0);
+    o->x9C = func_80032FD0(-0x80, 0x80, 0, D_800010F0, 0);
+    o->xB0 = func_80067490(D_800F3230);
+    while (func_80067580(o->xB0, D_800F3230) != 0) {
+        func_80052CE4(D_800EF348);
+    }
+    for (i = 0; i < 3; i++) {
+        r = func_80042390(i, o->xB0);
+        o->xA0[i] = r;
+        func_80065BC0(o, r);
+    }
+    o->xAC = func_80032910(-0x90, 0x58, 0, D_80001104, 0);
+}
