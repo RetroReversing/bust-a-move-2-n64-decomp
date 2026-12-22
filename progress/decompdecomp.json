@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797962602.002186,
- "revision": 1982,
+ "saved_at": 1797963648.183551,
+ "revision": 1987,
  "title": "Bust A Move 2",
  "platform": "n64",
  "game": {
@@ -5126,7 +5126,7 @@
   },
   "305044:2147785620": {
    "vram": 2147785620,
-   "function": "func_80049B94",
+   "function": "drawIndexedSpriteEntry",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5174,7 +5174,7 @@
   },
   "306996:2147787572": {
    "vram": 2147787572,
-   "function": "func_8004A334",
+   "function": "drawItemSpriteAndText",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5222,7 +5222,7 @@
   },
   "307860:2147788436": {
    "vram": 2147788436,
-   "function": "func_8004A694",
+   "function": "drawIndexedSpriteRow",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5270,7 +5270,7 @@
   },
   "308724:2147789300": {
    "vram": 2147789300,
-   "function": "func_8004A9F4",
+   "function": "drawItemSpriteAndTextAlt",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -7156,7 +7156,7 @@
   },
   "148548:2147629124": {
    "vram": 2147629124,
-   "function": "func_80023844",
+   "function": "clearGridCellUnk6Alt",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -7254,7 +7254,7 @@
   },
   "166592:2147647168": {
    "vram": 2147647168,
-   "function": "func_80027EC0",
+   "function": "resetGridCells",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -7278,7 +7278,7 @@
   },
   "181912:2147662488": {
    "vram": 2147662488,
-   "function": "func_8002BA98",
+   "function": "clearGridCellUnk6B",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -7302,7 +7302,7 @@
   },
   "196344:2147676920": {
    "vram": 2147676920,
-   "function": "func_8002F2F8",
+   "function": "clearGridCellsUnk6",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -14628,6 +14628,18 @@
     "-mfp32",
     "-O2"
    ]
+  },
+  "343808:2147824384": {
+   "vram": 2147824384,
+   "function": "func_80053300",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
   }
  },
  "instructions": "",
@@ -15685,7 +15697,8 @@
   "local_source_201863464577": "common_local_source_201863464577.h",
   "local_source_201863464578": "common_local_source_201863464578.h",
   "local_source_201863464579": "common_local_source_201863464579.h",
-  "local_source_201863464580": "common_local_source_201863464580.h"
+  "local_source_201863464580": "common_local_source_201863464580.h",
+  "local_source_201863464582": "common_local_source_201863464582.h"
  },
  "functions": {
   "initSpriteObject": {
@@ -17192,11 +17205,10 @@
    "readable": false,
    "build": "src/code_80007E20_0243E4/handleSweptBall.c"
   },
-  "func_80023844": {
+  "clearGridCellUnk6Alt": {
    "vram": 2147629124,
    "matched_by": "manual-2572a18a0af94024",
-   "readable": false,
-   "build": "src/code_80007E20_0243E4/func_80023844.c"
+   "readable": true
   },
   "visitAllBubbles": {
    "vram": 2147629224,
@@ -17366,11 +17378,10 @@
    "readable": false,
    "build": "src/code_80007E20_028A60/func_80027E60.c"
   },
-  "func_80027EC0": {
+  "resetGridCells": {
    "vram": 2147647168,
    "matched_by": "manual-2572a18a0af94024",
-   "readable": false,
-   "build": "src/code_80007E20_028A60/func_80027EC0.c"
+   "readable": true
   },
   "expandTopRow": {
    "vram": 2147647268,
@@ -17504,11 +17515,10 @@
    "readable": false,
    "build": "src/code_80007E20_02C2E0/func_8002BA38.c"
   },
-  "func_8002BA98": {
+  "clearGridCellUnk6B": {
    "vram": 2147662488,
    "matched_by": "manual-2572a18a0af94024",
-   "readable": false,
-   "build": "src/code_80007E20_02C2E0/func_8002BA98.c"
+   "readable": true
   },
   "expandCurrentRow": {
    "vram": 2147662588,
@@ -17643,11 +17653,10 @@
    "readable": false,
    "build": "src/code_80007E20_02FB40/func_8002F298.c"
   },
-  "func_8002F2F8": {
+  "clearGridCellsUnk6": {
    "vram": 2147676920,
    "matched_by": "manual-2572a18a0af94024",
-   "readable": false,
-   "build": "src/code_80007E20_02FB40/func_8002F2F8.c"
+   "readable": true
   },
   "expandMapRow": {
    "vram": 2147677020,
@@ -19234,8 +19243,7 @@
   "setSpriteAnimStep": {
    "vram": 2147751456,
    "matched_by": "manual-bbbe4ae358854240",
-   "readable": false,
-   "build": "src/code_80007E20_042220/setSpriteAnimStep.c"
+   "readable": true
   },
   "func_80041690": {
    "vram": 2147751568,
@@ -20017,7 +20025,7 @@
   "initObjectFields": {
    "vram": 2147783720,
    "matched_by": "manual-403194e459a04862",
-   "readable": false
+   "readable": true
   },
   "func_8004948C": {
    "vram": 2147783820,
@@ -20068,11 +20076,10 @@
    "readable": true,
    "build": "src/code_80007E20_04A650/updateColorFade.c"
   },
-  "func_80049B94": {
+  "drawIndexedSpriteEntry": {
    "vram": 2147785620,
    "matched_by": "manual-33cd7bb39c194dfa",
-   "readable": false,
-   "build": "src/code_80007E20_04A650/func_80049B94.c"
+   "readable": true
   },
   "stepScreenState": {
    "vram": 2147785720,
@@ -20126,11 +20133,10 @@
    "readable": true,
    "build": "src/code_80007E20_04AD18/updateColorPulse.c"
   },
-  "func_8004A334": {
+  "drawItemSpriteAndText": {
    "vram": 2147787572,
    "matched_by": "manual-33cd7bb39c194dfa",
-   "readable": false,
-   "build": "src/code_80007E20_04AD18/func_8004A334.c"
+   "readable": true
   },
   "stepScreenStateAlt": {
    "vram": 2147787672,
@@ -20160,11 +20166,10 @@
    "readable": true,
    "build": "src/code_80007E20_04B078/updateColorPulseAlt.c"
   },
-  "func_8004A694": {
+  "drawIndexedSpriteRow": {
    "vram": 2147788436,
    "matched_by": "manual-33cd7bb39c194dfa",
-   "readable": false,
-   "build": "src/code_80007E20_04B078/func_8004A694.c"
+   "readable": false
   },
   "updateScreenPhase": {
    "vram": 2147788536,
@@ -20195,11 +20200,10 @@
    "readable": true,
    "build": "src/code_80007E20_04B4B0/updateColorFadeAlt.c"
   },
-  "func_8004A9F4": {
+  "drawItemSpriteAndTextAlt": {
    "vram": 2147789300,
    "matched_by": "manual-33cd7bb39c194dfa",
-   "readable": false,
-   "build": "src/code_80007E20_04B4B0/func_8004A9F4.c"
+   "readable": true
   },
   "advanceScreenPhase": {
    "vram": 2147789400,
@@ -20922,8 +20926,8 @@
   },
   "func_80053300": {
    "vram": 2147824384,
-   "best_score": 160,
-   "best_by": "autopilot"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "initDemoScreen": {
    "vram": 2147824456,
@@ -24708,7 +24712,7 @@
   "freeBallGrid": "local_source_201863463185",
   "layoutBallGrid": "local_source_201863463186",
   "resetBoardBallFlags": "local_source_201863463187",
-  "func_80023844": "local_source_201863463189",
+  "clearGridCellUnk6Alt": "local_source_201863463189",
   "visitAllBubbles": "local_source_201863463190",
   "visitBubbleNode": "local_source_201863463191",
   "popMatchedBalls": "local_source_201863463192",
@@ -24733,7 +24737,7 @@
   "checkStageEnd": "local_source_201863463214",
   "spawnBoardBalls": "local_source_201863463216",
   "resetGridBallFlags": "local_source_201863463217",
-  "func_80027EC0": "local_source_201863463219",
+  "resetGridCells": "local_source_201863463219",
   "expandTopRow": "local_source_201863463220",
   "expandGridNode": "local_source_201863463221",
   "popMatchedBubbles": "local_source_201863463222",
@@ -24753,7 +24757,7 @@
   "checkBoardEmpty": "local_source_201863463238",
   "spawnLevelBallsAlt": "local_source_201863463240",
   "clearBoardBallStates": "local_source_201863463241",
-  "func_8002BA98": "local_source_201863463243",
+  "clearGridCellUnk6B": "local_source_201863463243",
   "expandCurrentRow": "local_source_201863463244",
   "expandTileNode": "local_source_201863463245",
   "dropUnanchoredBalls": "local_source_201863463246",
@@ -24770,7 +24774,7 @@
   "refreshColorSetForPlayfield": "local_source_201863463261",
   "spawnInitialBalls": "local_source_201863463264",
   "resetGridBallFlagsSlot": "local_source_201863463265",
-  "func_8002F2F8": "local_source_201863463267",
+  "clearGridCellsUnk6": "local_source_201863463267",
   "expandMapRow": "local_source_201863463268",
   "expandMapNode": "local_source_201863463269",
   "dropFloatingBallsAlt": "local_source_201863463270",
@@ -25158,7 +25162,7 @@
   "runStreamedScene": "local_source_201863463700",
   "initTreasureBoxActor": "local_source_201863463702",
   "updateColorFade": "local_source_201863463704",
-  "func_80049B94": "local_source_201863463705",
+  "drawIndexedSpriteEntry": "local_source_201863463705",
   "stepScreenState": "local_source_201863463706",
   "initRelaxScreen": "local_source_201863463707",
   "destroyStreamedObjectParts": "local_source_201863463708",
@@ -25167,16 +25171,16 @@
   "runScreenPhase": "local_source_201863463711",
   "initMarriageScene": "local_source_201863463713",
   "updateColorPulse": "local_source_201863463715",
-  "func_8004A334": "local_source_201863463716",
+  "drawItemSpriteAndText": "local_source_201863463716",
   "stepScreenStateAlt": "local_source_201863463717",
   "func_8004A430": "local_source_201863464578",
   "initKingActor": "local_source_201863463719",
   "updateColorPulseAlt": "local_source_201863463721",
-  "func_8004A694": "local_source_201863463722",
+  "drawIndexedSpriteRow": "local_source_201863463722",
   "updateScreenPhase": "local_source_201863463723",
   "func_8004A790": "local_source_201863464579",
   "initFriendsActor": "local_source_201863463725",
-  "func_8004A9F4": "local_source_201863463728",
+  "drawItemSpriteAndTextAlt": "local_source_201863463728",
   "advanceScreenPhase": "local_source_201863463729",
   "initMedalScreen": "local_source_201863463730",
   "func_8004AC24": "local_source_201863463731",
@@ -25297,6 +25301,7 @@
   "handleNameEntrySlotInput": "local_source_201863463855",
   "drawSceneObject": "local_source_201863463856",
   "runAudioCueScreen": "local_source_201863463857",
+  "func_80053300": "local_source_201863464582",
   "initDemoScreen": "local_source_201863463859",
   "destroyObjectResources": "local_source_201863463860",
   "updateAiPlayer": "local_source_201863463861",
@@ -27285,7 +27290,7 @@
    "status": "open"
   },
   {
-   "name": "func_80023844",
+   "name": "clearGridCellUnk6Alt",
    "vram": 2147629124,
    "size": 100,
    "status": "open"
@@ -27465,7 +27470,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027EC0",
+   "name": "resetGridCells",
    "vram": 2147647168,
    "size": 100,
    "status": "open"
@@ -27609,7 +27614,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002BA98",
+   "name": "clearGridCellUnk6B",
    "vram": 2147662488,
    "size": 100,
    "status": "open"
@@ -27753,7 +27758,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002F2F8",
+   "name": "clearGridCellsUnk6",
    "vram": 2147676920,
    "size": 100,
    "status": "open"
@@ -30444,7 +30449,7 @@
    "status": "open"
   },
   {
-   "name": "func_80049B94",
+   "name": "drawIndexedSpriteEntry",
    "vram": 2147785620,
    "size": 100,
    "status": "open"
@@ -30510,7 +30515,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004A334",
+   "name": "drawItemSpriteAndText",
    "vram": 2147787572,
    "size": 100,
    "status": "open"
@@ -30553,7 +30558,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004A694",
+   "name": "drawIndexedSpriteRow",
    "vram": 2147788436,
    "size": 100,
    "status": "open"
@@ -30596,7 +30601,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004A9F4",
+   "name": "drawItemSpriteAndTextAlt",
    "vram": 2147789300,
    "size": 100,
    "status": "open"
@@ -36690,6 +36695,12 @@
    "kind": "func"
   },
   {
+   "name": "clearGridCellUnk6Alt",
+   "address": 2147629124,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "visitAllBubbles",
    "address": 2147629224,
    "size": 108,
@@ -36828,6 +36839,12 @@
    "kind": "func"
   },
   {
+   "name": "resetGridCells",
+   "address": 2147647168,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "expandTopRow",
    "address": 2147647268,
    "size": 108,
@@ -36930,6 +36947,12 @@
    "kind": "func"
   },
   {
+   "name": "clearGridCellUnk6B",
+   "address": 2147662488,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "expandCurrentRow",
    "address": 2147662588,
    "size": 128,
@@ -37029,6 +37052,12 @@
    "name": "resetGridBallFlagsSlot",
    "address": 2147676716,
    "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "clearGridCellsUnk6",
+   "address": 2147676920,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -38688,6 +38717,12 @@
    "kind": "func"
   },
   {
+   "name": "drawIndexedSpriteEntry",
+   "address": 2147785620,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "stepScreenState",
    "address": 2147785720,
    "size": 144,
@@ -38736,6 +38771,12 @@
    "kind": "func"
   },
   {
+   "name": "drawItemSpriteAndText",
+   "address": 2147787572,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "stepScreenStateAlt",
    "address": 2147787672,
    "size": 144,
@@ -38754,6 +38795,12 @@
    "kind": "func"
   },
   {
+   "name": "drawIndexedSpriteRow",
+   "address": 2147788436,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "updateScreenPhase",
    "address": 2147788536,
    "size": 144,
@@ -38769,6 +38816,12 @@
    "name": "updateColorFadeAlt",
    "address": 2147789044,
    "size": 256,
+   "kind": "func"
+  },
+  {
+   "name": "drawItemSpriteAndTextAlt",
+   "address": 2147789300,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -42507,6 +42560,12 @@
    "name": "saveMenuOpened",
    "address": 2148005204,
    "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "spriteAnimDataTable",
+   "address": 2148005888,
+   "size": 0,
    "kind": "data"
   },
   {

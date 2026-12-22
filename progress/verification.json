@@ -19899,7 +19899,7 @@
    "unit": "code_80007E20_0243E4",
    "mode": "rom"
   },
-  "func_80023844": {
+  "clearGridCellUnk6Alt": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -19909,10 +19909,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "e6e76f00ed305462311a3028c9b22dad8876de3031d74de1c8e8e97a783e4084",
-   "recorded_at": 1797876421.043823,
-   "attempt_id": 201863467851,
-   "source_sha256": "a099487ede08d271128dde8a8059a1edf9f8f65d08e68caf69f77754cf133635",
+   "symbols_sha256": "320b3e1bc17a7e4499be43e0ec986306010ddef48f6196fed19c3b25ceaa1fdb",
+   "recorded_at": 1797962658.624504,
+   "attempt_id": 201863471108,
+   "source_sha256": "9bb37df17a3c5ea367635e267396c8414f648a427686f3e5291c66d962ce3583",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 442,
    "compiler": {
@@ -19948,7 +19948,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -19957,31 +19957,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863463189",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -22123,7 +22098,7 @@
    "unit": "code_80007E20_028A60",
    "mode": "rom"
   },
-  "func_80027EC0": {
+  "resetGridCells": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -22133,10 +22108,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "e6e76f00ed305462311a3028c9b22dad8876de3031d74de1c8e8e97a783e4084",
-   "recorded_at": 1797876680.709909,
-   "attempt_id": 201863467880,
-   "source_sha256": "3824bd1198c93e6ef2a6a8c6b8f83ec9b871ac7b316f7fba94c50353d5b93743",
+   "symbols_sha256": "320b3e1bc17a7e4499be43e0ec986306010ddef48f6196fed19c3b25ceaa1fdb",
+   "recorded_at": 1797962658.428749,
+   "attempt_id": 201863471107,
+   "source_sha256": "da16f72eb1fcabaccedd2b604829a1398633978d01fc57678ede283dbbc301ac",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 448,
    "compiler": {
@@ -22172,7 +22147,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -22181,31 +22156,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863463219",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -23939,7 +23889,7 @@
    "unit": "code_80007E20_02C2E0",
    "mode": "rom"
   },
-  "func_8002BA98": {
+  "clearGridCellUnk6B": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -23949,10 +23899,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "e6e76f00ed305462311a3028c9b22dad8876de3031d74de1c8e8e97a783e4084",
-   "recorded_at": 1797876811.700408,
-   "attempt_id": 201863467902,
-   "source_sha256": "f6411414e8318277b8d5a2db0c1ab0615b773fd91ea6eda2ada267c143771caa",
+   "symbols_sha256": "b1a8b37452e340972489f6874fbf990164da93c86d0b1f1527133dd952c9bbf6",
+   "recorded_at": 1797962723.366018,
+   "attempt_id": 201863471111,
+   "source_sha256": "60cb1d5da6c5907113615d4112a6d21246fd0fd512e2afa7d2c7e76d5346c203",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 451,
    "compiler": {
@@ -23988,7 +23938,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -23997,31 +23947,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863463243",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -25751,7 +25676,7 @@
    "unit": "code_80007E20_02FB40",
    "mode": "rom"
   },
-  "func_8002F2F8": {
+  "clearGridCellsUnk6": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -25761,10 +25686,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "e6e76f00ed305462311a3028c9b22dad8876de3031d74de1c8e8e97a783e4084",
-   "recorded_at": 1797876826.434494,
-   "attempt_id": 201863467909,
-   "source_sha256": "31c939444c9eb8a54b2773c81c22d3f0e505813cf0f134b91a4e1428104d996d",
+   "symbols_sha256": "b4ae4f0d8778ae4d296fa111608e1cfd045367c198af059cf5e04e6522f94254",
+   "recorded_at": 1797962712.511134,
+   "attempt_id": 201863471110,
+   "source_sha256": "2330d6c39f32210f68b969d2ef4f62e6de323e81d2aeede39b527e2f8a321bb9",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 453,
    "compiler": {
@@ -25800,7 +25725,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -25809,31 +25734,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863463267",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -46307,10 +46207,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "3daf010e1ac35bc38545d3565d4910c741d055c4534c08db502534e67bc184bc",
-   "recorded_at": 1797882109.717731,
-   "attempt_id": 201863468457,
-   "source_sha256": "0f5eb5a75e3062ada07f7cc86cc1ef7161bc8a93bffdaa230e814e36bdc6e792",
+   "symbols_sha256": "b1a8b37452e340972489f6874fbf990164da93c86d0b1f1527133dd952c9bbf6",
+   "recorded_at": 1797962725.708245,
+   "attempt_id": 201863471112,
+   "source_sha256": "f8dddc9ec4eb58cd6e92758b1aa4864114fb16b4ff3067c04df832047a29b806",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 588,
    "compiler": {
@@ -46346,7 +46246,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -46355,31 +46255,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863463554",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -56438,10 +56313,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "68866acc257e9c3cce8f3eb8d7abfbdd2eab69247a684e70b0c72d7bd8dcfaa7",
-   "recorded_at": 1797875425.363273,
-   "attempt_id": 201863467726,
-   "source_sha256": "8211473737b3fac89f0f490b3398190e102843d0f093947ca7296cb71df84468",
+   "symbols_sha256": "1b6b8c9c47ba50c62d945d0b48575bcbf3d5f2472c77d7d57e67bc3e24593039",
+   "recorded_at": 1797962762.0697742,
+   "attempt_id": 201863471117,
+   "source_sha256": "76ebb39e80d62e0b3bb12ac5d7be17396060443beb0c2b0b2766b7e71fc06a6b",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 420,
    "compiler": {
@@ -56477,7 +56352,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -56486,31 +56361,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863463694",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -57233,7 +57083,7 @@
    "unit": "local_source_201863463704",
    "mode": "rom"
   },
-  "func_80049B94": {
+  "drawIndexedSpriteEntry": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -57243,10 +57093,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "68866acc257e9c3cce8f3eb8d7abfbdd2eab69247a684e70b0c72d7bd8dcfaa7",
-   "recorded_at": 1797869694.521711,
-   "attempt_id": 201863467513,
-   "source_sha256": "af976ec897c23786f43afac9c695cd1b3bb2183967e987927b316b78a5f97565",
+   "symbols_sha256": "1b6b8c9c47ba50c62d945d0b48575bcbf3d5f2472c77d7d57e67bc3e24593039",
+   "recorded_at": 1797962762.004432,
+   "attempt_id": 201863471116,
+   "source_sha256": "375acf814f4750493984d71cfa49c3c4d87baec1c953937c63f16ce95078138d",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 283,
    "compiler": {
@@ -57282,7 +57132,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -57291,31 +57141,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863463705",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -57958,7 +57783,7 @@
    "unit": "local_source_201863463715",
    "mode": "rom"
   },
-  "func_8004A334": {
+  "drawItemSpriteAndText": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -57968,10 +57793,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "68866acc257e9c3cce8f3eb8d7abfbdd2eab69247a684e70b0c72d7bd8dcfaa7",
-   "recorded_at": 1797869870.4707131,
-   "attempt_id": 201863467517,
-   "source_sha256": "7b4d3db579f491e27516ccb9c54806748f3e904596e8be3cdaff3fb50ecd5ebf",
+   "symbols_sha256": "cbc0a756a0aca9657fe39baa242f0bc8f6c06d615d51a15b32e250a0376d14d7",
+   "recorded_at": 1797963595.613066,
+   "attempt_id": 201863471119,
+   "source_sha256": "7d03143f23efc08edefe0b5f2060cb3766979fafd08ac3dc7655b8a2d74e872c",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 287,
    "compiler": {
@@ -58007,7 +57832,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -58016,31 +57841,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863463716",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -58343,7 +58143,7 @@
    "unit": "local_source_201863463721",
    "mode": "rom"
   },
-  "func_8004A694": {
+  "drawIndexedSpriteRow": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -58732,7 +58532,7 @@
    "unit": "code_80007E20_04B4B0",
    "mode": "rom"
   },
-  "func_8004A9F4": {
+  "drawItemSpriteAndTextAlt": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -58742,10 +58542,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "68866acc257e9c3cce8f3eb8d7abfbdd2eab69247a684e70b0c72d7bd8dcfaa7",
-   "recorded_at": 1797870316.8316019,
-   "attempt_id": 201863467525,
-   "source_sha256": "6552a94cd71ae999348d61114136be861479ffcbfb2774516ef049fd2232f1e4",
+   "symbols_sha256": "8b67fe41d680e84edb549dbd4e32839df822e284c180ce37b1ae21c742043bf1",
+   "recorded_at": 1797963647.42513,
+   "attempt_id": 201863471121,
+   "source_sha256": "cfc510fd1af61706476c10a5f9283d375f03b223ee25824a2d8f5c318393ac53",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 295,
    "compiler": {
@@ -58781,7 +58581,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -58790,31 +58590,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863463728",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -116636,6 +116411,99 @@
    "vram": 2147798240,
    "unit": "local_source_201863464580",
    "mode": "rom"
+  },
+  "func_80053300": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
+   },
+   "symbols_sha256": "b1a8b37452e340972489f6874fbf990164da93c86d0b1f1527133dd952c9bbf6",
+   "recorded_at": 1797962743.874909,
+   "attempt_id": 201863471113,
+   "source_sha256": "b2e5ad94203e5c2c34c7626de9fee464d35a05e486d6ac882216f35602644ce5",
+   "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
+   "context_version": 1099,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "512c2c5d983b75afa69fa0a535bf279b937474828af0baa3c97aab695eeb0539",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b",
+     "game_code": "NBUE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "local_source_201863464582",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
+   },
+   "target_sha256": "1d832ce9d7b6b854e0477f8802e3e27be020c318cb736a4a401a5a27526f9940",
+   "relocations_sha256": "3c3cc4379b5cf0bd0c4b81658128e4d7ecd2e645672b974b7f8b91691701b1db",
+   "vram": 2147824384,
+   "unit": "local_source_201863464582",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -116892,7 +116760,7 @@
   "0b9a9a277bda524c414992190361862f81e50ec0f0dae9add0a9cc9e47737394": "typedef struct Ball23 Ball23;\ntypedef struct {\n    u8 pad[0x24];\n    void (*f24)(Ball23 *, s32);\n} VT23;\ntypedef struct {\n    u8 pad[0x28];\n    s16 x28;\n} Spr23;\nstruct Ball23 {\n    VT23 *vt;\n    u8 pad4[0x14];\n    Spr23 *x18;\n    u8 pad1C[0xC];\n    s16 x28;\n    s16 x2A;\n    u8 pad2C[0x38];\n    s16 x64;\n    s16 x66;\n    s32 x68;\n};\ntypedef struct {\n    Ball23 *p;\n    s16 type;\n    s16 x6;\n} Cell23;\ntypedef struct {\n    u8 pad[0x14];\n    s32 x14;\n    u8 pad18[0x84];\n    s16 x9C;\n    s16 x9E;\n} Gm23;\ntypedef struct {\n    u8 pad[0xC];\n    s16 xC;\n} Anim23;\ntypedef struct {\n    u8 pad0[0x18];\n    Gm23 *x18;\n    u16 x1C;\n    u8 pad1E[0xA2];\n    Cell23 *grid;\n    u8 padC4[0x2C];\n    Anim23 *anim;\n    u8 w;\n    u8 padF5[0xB9];\n    u16 x1AE;\n    u8 pad1B0[0xC];\n    s16 x1BC;\n} Obj23;\ntypedef struct {\n    u16 v[12];\n} Tbl23;\n\ntypedef Ball23 *(*Make23)(s32, Obj23 *);\nextern Tbl23 D_80000AA8;\nextern Make23 D_8007D91C[];\nextern s16 D_8007BAA4;\nvoid fillLevelGrid(Anim23 *, Cell23 *, s16);\n\n/* Clears the ball grid, sets the drop speed, fills it from the level record and spawns a ball for each filled cell. */\nvoid layoutBallGrid(Obj23 *obj) {\n    Tbl23 colors;\n    s32 i;\n    s32 j;\n    s32 y;\n    s32 colorCount;\n\n    colors = D_80000AA8;\n    for (i = 0; i < obj->w; i++) {\n        for (j = 0; j < 13; j++) {\n            (obj->grid + i)[j * obj->w].p = NULL;\n            (obj->grid + i)[j * obj->w].type = 0;\n            (obj->grid + i)[j * obj->w].x6 = 0;\n        }\n    }\n    if (obj->x18->x9C == 2 && obj->x18->x9E != 2) {\n        obj->anim->xC = 0x10;\n    } else {\n        obj->anim->xC = obj->x1AE;\n    }\n    if (obj->x18->x9C == 1) {\n        colorCount = colors.v[obj->x1BC];\n    } else {\n        colorCount = 0;\n    }\n    fillLevelGrid(obj->anim, obj->grid, colorCount);\n    for (j = 0; j < 13; j++) {\n        for (i = 0; i < obj->w; i++) {\n            if ((obj->grid + i)[j * obj->w].type != 0) {\n                (obj->grid + i)[j * obj->w].p = D_8007D91C[(obj->grid + i)[j * obj->w].type](obj->x18->x14, obj);\n                (obj->grid + i)[j * obj->w].p->x68 = 0x100;\n                (obj->grid + i)[j * obj->w].p->x64 = i;\n                (obj->grid + i)[j * obj->w].p->x66 = j;\n                (obj->grid + i)[j * obj->w].p->x18->x28 = 4;\n                (obj->grid + i)[j * obj->w].p->x28 = ((j + (obj->x1C & 1)) & 1) * 8 - 0x88 - (obj->w / 17) * 72 + (i << 4);\n                (obj->grid + i)[j * obj->w].p->x2A = j * 14 - 0x58;\n                if (D_8007BAA4 == 0) {\n                    (obj->grid + i)[j * obj->w].p->vt->f24((obj->grid + i)[j * obj->w].p, 6);\n                }\n            }\n        }\n    }\n}\n",
   "3ad7f253bff80ac828da1666c43e20a7f3e0b3a364d94f6f2384ea82429cb7f6": "typedef struct { char pad0[0x62]; s16 unk62; } GridItem;\ntypedef struct { GridItem *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\n/* Clears the flag at 0x62 on every ball on the board; same body as resetBoardBallState, called through a function table. */ void resetBoardBallFlags(GridOwner *board) {\n    GridItem *item;\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < board->columns; col++) {\n            item = (board->cells + col)[row * board->columns].obj;\n            if (item != NULL) {\n                item->unk62 = 0;\n            }\n        }\n    }\n}\n",
   "ad93efa5b49262d7de8fbea8b421da5b81eae2acb62407de3f47d33cee9e74ec": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_800237E4(void *arg0, void *arg1) {\n    void *temp_v1;\n\n    *(s32 *)((M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0))) = 0;\n    temp_v1 = (M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0));\n    M2C_FIELD(temp_v1, s16 *, 6) = 0;\n    M2C_FIELD(temp_v1, s16 *, 4) = 0;\n}\n",
-  "a099487ede08d271128dde8a8059a1edf9f8f65d08e68caf69f77754cf133635": "typedef struct { void *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\nvoid func_80023844(GridOwner *arg0) {\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < arg0->columns; col++) {\n            (arg0->cells + col)[row * arg0->columns].unk6 = 0;\n        }\n    }\n}\n",
+  "9bb37df17a3c5ea367635e267396c8414f648a427686f3e5291c66d962ce3583": "typedef struct { void *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\n/* Zeroes the unk6 field of every cell in a 13-row grid; a table-called duplicate of clearGridCellUnk6. */ void clearGridCellUnk6Alt(GridOwner *grid) {\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < grid->columns; col++) {\n            (grid->cells + col)[row * grid->columns].unk6 = 0;\n        }\n    }\n}\n",
   "7ba987deab746b050ff2a2f17f4387d4c251513e8436647721b16cceab155f08": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 visitBubbleNode();\n\n/* Visits every ball in the top row of the board. */\nvoid visitAllBubbles(BubbleBoard *board) {\n    s32 i;\n    void *ball;\n\n    i = 0;\n    if (board->width != 0) {\n        do {\n            ball = board->grid[i].ball;\n            if (ball != NULL) {\n                visitBubbleNode(board, ball);\n            }\n            i += 1;\n        } while (i < board->width);\n    }\n}\n",
   "cf2d447a563d9fb5f77a12d8cdf3318afd6f13a88e2491c4fed5f8094d375541": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getNeighborRight(void *, void *);                  /* extern */\ns32 getNeighborDownRight(void *, void *);                  /* extern */\ns32 getNeighborDownLeft(void *, void *);                  /* extern */\ns32 getNeighborLeft(void *, void *);                  /* extern */\ns32 getNeighborUpLeft(void *, void *);                  /* extern */\ns32 getNeighborUpRight(void *, void *);                  /* extern */\n\n/* Marks a bubble node visited once, links its six hex neighbours through the board callback, then flags its grid cell as filled. */\ns32 visitBubbleNode(void *board, void *node) {\n    s32 right;\n    s32 downRight;\n    s32 downLeft;\n    s32 left;\n    s32 upLeft;\n    s32 upRight;\n    void *pos;\n\n    if (M2C_FIELD(node, s16 *, 0x62) != 0) {\n        return 0;\n    }\n    M2C_FIELD(node, s16 *, 0x62) = 1;\n    pos = node + 0x64;\n    right = getNeighborRight(board, pos);\n    if (right != 0) {\n        M2C_FIELD(M2C_FIELD(board, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(board, right);\n    }\n    downRight = getNeighborDownRight(board, pos);\n    if (downRight != 0) {\n        M2C_FIELD(M2C_FIELD(board, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(board, downRight);\n    }\n    downLeft = getNeighborDownLeft(board, pos);\n    if (downLeft != 0) {\n        M2C_FIELD(M2C_FIELD(board, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(board, downLeft);\n    }\n    left = getNeighborLeft(board, pos);\n    if (left != 0) {\n        M2C_FIELD(M2C_FIELD(board, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(board, left);\n    }\n    upLeft = getNeighborUpLeft(board, pos);\n    if (upLeft != 0) {\n        M2C_FIELD(M2C_FIELD(board, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(board, upLeft);\n    }\n    upRight = getNeighborUpRight(board, pos);\n    if (upRight != 0) {\n        M2C_FIELD(M2C_FIELD(board, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(board, upRight);\n    }\n    M2C_FIELD(((M2C_FIELD(node, s16 *, 0x66) * M2C_FIELD(board, u8 *, 0xF4) * 8) + ((M2C_FIELD(node, s16 *, 0x64) * 8) + M2C_FIELD(board, s32 *, 0xC0))), s16 *, 6) = 1;\n    return 1;\n}\n",
   "84dd45e0082f27025e1e40884d3e2eca791714174058bf659fe897e0befeeac4": "typedef struct Ball23 Ball23;\ntypedef struct Lst23 Lst23;\ntypedef struct {\n    u8 pad[0x28];\n    s16 x28;\n} Img23;\nstruct Ball23 {\n    void *vt;\n    s32 x4;\n    u8 pad8[0x10];\n    Img23 *x18;\n    u8 pad1C[0xC];\n    s16 x28;\n    s16 x2A;\n    u8 pad2C[0x3C];\n    s32 x68;\n    u8 pad6C[2];\n    s16 x6E;\n};\ntypedef struct {\n    u8 pad[8];\n    void (*f8)(Lst23 *, Ball23 *);\n} LVT23;\nstruct Lst23 {\n    LVT23 *vt;\n};\ntypedef struct Snd23 Snd23;\ntypedef struct {\n    u8 pad[0x24];\n    void (*f24)(Snd23 *, s32);\n    void (*f28)(Snd23 *, s32);\n} SVT23;\nstruct Snd23 {\n    SVT23 *vt;\n};\ntypedef struct Gm23 Gm23;\ntypedef struct {\n    u8 pad[8];\n    void (*f8)(Gm23 *, s32);\n} GVT23;\nstruct Gm23 {\n    GVT23 *vt;\n    u8 pad4[0x9C];\n    s32 xA0[4];\n};\ntypedef struct {\n    u8 pad[0x48];\n    u16 x48;\n    u8 pad4A[0x30];\n    s16 x7A;\n    u8 pad7C[0x14];\n    Snd23 *x90;\n} Pl23;\ntypedef struct {\n    Ball23 *p;\n    s16 x4;\n    s16 x6;\n} Cell23;\ntypedef struct {\n    s16 x;\n    s16 y;\n} Pt23;\ntypedef struct {\n    u8 pad[0x18];\n    Gm23 *x18;\n    u8 pad1C[4];\n    Pl23 *x20;\n    u8 pad24[0x10];\n    s16 x34;\n    s16 x36;\n    u8 pad38[0x88];\n    Cell23 *grid;\n    s16 xC4;\n    u8 padC6[0x2E];\n    u8 w;\n    u8 padF5[0x15B];\n    void *x250;\n    u8 pad254[2];\n    s16 x256;\n} Obj23;\n\nBall23 *allocBall(void *, Pt23 *, s32);\nvoid spawnScorePopup(Lst23 *, s32, s32);\n\n/* Pops every resting ball on the grid (bottom row first), staggers its fall, replaces it with a new ball, then awards the chain score. */ void popMatchedBalls(Obj23 *board, Lst23 *list) {\n    s32 col;\n    s32 row;\n    s32 popIndex;\n    s32 t;\n    s32 shift;\n    s32 chainScore;\n    s16 mode;\n    s16 dropRows;\n    s16 maxShift;\n    Pt23 spawnPos;\n    Ball23 *spawned;\n\n    popIndex = 0;\n    board->xC4 = 0;\n    for (row = 12; row >= 0; row--) {\n        for (col = board->w - 1; col >= 0; col--) {\n            if ((board->grid + col)[row * board->w].p != NULL && (board->grid + col)[row * board->w].x6 == 0) {\n            board->x20->x90->vt->f24(board->x20->x90, 7);\n            board->x20->x48 |= 0x10;\n            (board->grid + col)[row * board->w].p->x68 = 1;\n            (board->grid + col)[row * board->w].p->x6E = popIndex;\n            (board->grid + col)[row * board->w].p->x4 = 0;\n            (board->grid + col)[row * board->w].p->x18->x28 = 1;\n            list->vt->f8(list, (board->grid + col)[row * board->w].p);\n            spawnPos.x = (board->grid + col)[row * board->w].p->x28;\n            spawnPos.y = (board->grid + col)[row * board->w].p->x2A;\n            spawned = allocBall(board->x250, &spawnPos, 0);\n            spawned->x18->x28 = 1;\n            list->vt->f8(list, spawned);\n            (board->grid + col)[row * board->w].p = NULL;\n            (board->grid + col)[row * board->w].x4 = (board->grid + col)[row * board->w].x6 = 0;\n            popIndex++;\n            board->xC4++;\n            }\n        }\n    }\n    dropRows = board->x34;\n    if (dropRows == -1) {\n        if (board->xC4 >= 3) {\n            board->x36 = ((board->xC4 - 3) * 0x1800 + board->x256) / 4096;\n            board->x256 = (board->x256 + ((board->xC4 - 3) * 0x1800) % 4096) & 0xFFF;\n        } else {\n            board->x36 = 0;\n            goto skip;\n        }\n    } else {\n        board->x36 = ((dropRows + board->xC4 - 3) * 0x1800 + board->x256) / 4096;\n        board->x256 = (board->x256 + ((dropRows + board->xC4 - 3) * 0x1800) % 4096) & 0xFFF;\n    }\nskip:\n    mode = (board->x34 != -1) ? board->x34 : 4;\n    if (board->xC4 != 0) {\n        chainScore = 10;\n        if (mode == 3) {\n            maxShift = (board->xC4 > 20) ? 20 : board->xC4;\n        } else {\n            maxShift = (board->xC4 > 17) ? 17 : board->xC4;\n        }\n        for (shift = 0; shift < maxShift; shift++) {\n            chainScore <<= 1;\n        }\n        spawnScorePopup(list, chainScore, 1);\n        board->x18->xA0[board->x20->x7A] += chainScore;\n        if (board->xC4 >= 4) {\n            board->x20->x90->vt->f28(board->x20->x90, 1);\n        } else {\n            board->x20->x90->vt->f28(board->x20->x90, 0);\n        }\n        board->x18->vt->f8(board->x18, 5);\n    } else {\n        board->x18->vt->f8(board->x18, 9);\n        board->x18->vt->f8(board->x18, 4);\n    }\n    board->x34 = 0;\n}\n",
@@ -116922,7 +116790,7 @@
   "6d950e4d3bd6578f321cc33101fefa987f87289c8a5d1fea1ae46f0f97df40dd": "typedef struct {\n    void *p[9];\n    void (*f24)(void *, s32);\n} BallVT;\n\ntypedef struct {\n    u8 p0[0x28];\n    s16 x28;\n} Sprite;\n\ntypedef struct {\n    BallVT *vt;\n    u8 p4[0x14];\n    Sprite *sprite;\n    u8 p1C[0xC];\n    s16 posX, posY;\n    u8 p2C[0x34];\n    s16 x60;\n    u8 p62[2];\n    s16 col, row;\n    s32 x68;\n} Ball;\n\ntypedef struct {\n    Ball *ball;\n    s16 type;\n    s16 aux;\n} Cell;\n\ntypedef struct {\n    u8 p0[0x14];\n    s32 id;\n} Gfx;\n\ntypedef struct {\n    u8 p0[0xC];\n    s16 level;\n} TileMap;\n\ntypedef struct {\n    u8 p0[0x18];\n    Gfx *gfx;\n    u16 rowPhase;\n    u8 p1E[0xA2];\n    Cell *cells;\n    u8 pC4[0x2C];\n    TileMap *tiles;\n    u8 cols;\n    u8 pF5[0xB9];\n    s16 levelId;\n    u8 p1B0[0xC];\n    s16 x1BC;\n} Playfield;\n\nextern Ball *(*ballSpawners[])(s32, Playfield *);\nextern s16 D_8007BAA4;\nvoid fillBoardCells(TileMap *tiles, Cell *cells, s32 flip);\n\n/* Rebuilds the board for the current level: clears every cell, fills them from the level's\n   tile map, then spawns a ball into each non-empty cell. */\nvoid spawnBoardBalls(Playfield *pf) {\n    s32 col;\n    s32 row;\n\n    for (col = 0; col < pf->cols; col++) {\n        for (row = 0; row < 13; row++) {\n            (pf->cells + col)[row * pf->cols].ball = NULL;\n            (pf->cells + col)[row * pf->cols].type = 0;\n            (pf->cells + col)[row * pf->cols].aux = 0;\n        }\n    }\n    pf->tiles->level = pf->levelId;\n    fillBoardCells(pf->tiles, pf->cells, 1);\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < pf->cols; col++) {\n            if ((pf->cells + col)[row * pf->cols].type != 0) {\n                (pf->cells + col)[row * pf->cols].ball = ballSpawners[(pf->cells + col)[row * pf->cols].type](pf->gfx->id, pf);\n                (pf->cells + col)[row * pf->cols].ball->x68 = 0x100;\n                (pf->cells + col)[row * pf->cols].ball->col = col;\n                (pf->cells + col)[row * pf->cols].ball->row = row;\n                (pf->cells + col)[row * pf->cols].ball->sprite->x28 = 4;\n                (pf->cells + col)[row * pf->cols].ball->posX = (s16)(((row + (pf->rowPhase & 1)) & 1) * 8 + 8) - (pf->cols / 17) * 72 + col * 16;\n                (pf->cells + col)[row * pf->cols].ball->posY = row * 14 - 0x58;\n                if (D_8007BAA4 == 0) {\n                    (pf->cells + col)[row * pf->cols].ball->vt->f24((pf->cells + col)[row * pf->cols].ball, 6);\n                }\n            }\n        }\n    }\n}\n",
   "a7336adadf3596b06f08c8fb0e1812e42700d7e389b929111486d2a9d9228ef0": "typedef struct { char pad0[0x62]; s16 unk62; } GridItem;\ntypedef struct { GridItem *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\n/* Clears the flag at 0x62 on every ball in the 13-row grid; reached through a function table. */ void resetGridBallFlags(GridOwner *grid) {\n    GridItem *item;\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < grid->columns; col++) {\n            item = (grid->cells + col)[row * grid->columns].obj;\n            if (item != NULL) {\n                item->unk62 = 0;\n            }\n        }\n    }\n}\n",
   "fc96a29fe89d7724d48f4bcdfe64f4e7c1401f51e5466ffe2b61a1267f7faf11": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80027E60(void *arg0, void *arg1) {\n    void *temp_v1;\n\n    *(s32 *)((M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0))) = 0;\n    temp_v1 = (M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0));\n    M2C_FIELD(temp_v1, s16 *, 6) = 0;\n    M2C_FIELD(temp_v1, s16 *, 4) = 0;\n}\n",
-  "3824bd1198c93e6ef2a6a8c6b8f83ec9b871ac7b316f7fba94c50353d5b93743": "typedef struct { void *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\nvoid func_80027EC0(GridOwner *arg0) {\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < arg0->columns; col++) {\n            (arg0->cells + col)[row * arg0->columns].unk6 = 0;\n        }\n    }\n}\n",
+  "da16f72eb1fcabaccedd2b604829a1398633978d01fc57678ede283dbbc301ac": "typedef unsigned char u8;\ntypedef signed short s16;\ntypedef signed int s32;\n\ntypedef struct { void *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\n/* Clears the unk6 field of every cell in the 13-row grid owned by grid (cells are stored row by row, columns per row). */\nvoid resetGridCells(GridOwner *grid) {\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < grid->columns; col++) {\n            (grid->cells + col)[row * grid->columns].unk6 = 0;\n        }\n    }\n}\n",
   "76970141ddf5c242f794df6dbb9f67ed422479d05b34b291b53c68ba90234366": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 expandGridNode();\n\n/* Expands every ball in the top row of the board. */\nvoid expandTopRow(BubbleBoard *board) {\n    s32 i;\n    void *ball;\n\n    i = 0;\n    if (board->width != 0) {\n        do {\n            ball = board->grid[i].ball;\n            if (ball != NULL) {\n                expandGridNode(board, ball);\n            }\n            i += 1;\n        } while (i < board->width);\n    }\n}\n",
   "3f16027e841027a065efda441d7d588bd240848895f34dcd0a639dc01312ee88": "s32 getNeighborRight(void *, void *);\ns32 getNeighborDownRight(void *, void *);\ns32 getNeighborDownLeft(void *, void *);\ns32 getNeighborLeft(void *, void *);\ns32 getNeighborUpLeft(void *, void *);\ns32 getNeighborUpRight(void *, void *);\n\n/* Marks a grid node as processed, runs its six neighbour probes, passes each hit to the map's handler, then flags the node's cell. Returns 0 if the node was already processed. */\ns32 expandGridNode(GridMap *map, GridNode *node) {\n    s32 neighbor0;\n    s32 neighbor1;\n    s32 neighbor2;\n    s32 neighbor3;\n    s32 neighbor4;\n    s32 neighbor5;\n\n    if (node->processed != 0) {\n        return 0;\n    }\n    node->processed = 1;\n    neighbor0 = getNeighborRight(map, node->pos);\n    if (neighbor0 != 0) {\n        map->vtable->onHit(map, neighbor0);\n    }\n    neighbor1 = getNeighborDownRight(map, node->pos);\n    if (neighbor1 != 0) {\n        map->vtable->onHit(map, neighbor1);\n    }\n    neighbor2 = getNeighborDownLeft(map, node->pos);\n    if (neighbor2 != 0) {\n        map->vtable->onHit(map, neighbor2);\n    }\n    neighbor3 = getNeighborLeft(map, node->pos);\n    if (neighbor3 != 0) {\n        map->vtable->onHit(map, neighbor3);\n    }\n    neighbor4 = getNeighborUpLeft(map, node->pos);\n    if (neighbor4 != 0) {\n        map->vtable->onHit(map, neighbor4);\n    }\n    neighbor5 = getNeighborUpRight(map, node->pos);\n    if (neighbor5 != 0) {\n        map->vtable->onHit(map, neighbor5);\n    }\n    (map->cells + node->pos[0])[node->pos[1] * map->width].processed = 1;\n    return 1;\n}\n",
   "a47120576431aec79400432bdf57037c9b2ff0c6b7893c1db47e3fc323006052": "typedef struct Ball23 Ball23;\ntypedef struct Lst23 Lst23;\ntypedef struct {\n    u8 pad[0x28];\n    s16 x28;\n} Img23;\nstruct Ball23 {\n    void *vt;\n    s32 x4;\n    u8 pad8[0x10];\n    Img23 *x18;\n    u8 pad1C[0xC];\n    s16 x28;\n    s16 x2A;\n    u8 pad2C[0x3C];\n    s32 x68;\n    u8 pad6C[2];\n    s16 x6E;\n};\ntypedef struct {\n    u8 pad[8];\n    void (*f8)(Lst23 *, Ball23 *);\n} LVT23;\nstruct Lst23 {\n    LVT23 *vt;\n};\ntypedef struct Snd23 Snd23;\ntypedef struct {\n    u8 pad[0x24];\n    void (*f24)(Snd23 *, s32);\n    void (*f28)(Snd23 *, s32);\n} SVT23;\nstruct Snd23 {\n    SVT23 *vt;\n};\ntypedef struct Gm23 Gm23;\ntypedef struct {\n    u8 pad[8];\n    void (*f8)(Gm23 *, s32);\n} GVT23;\nstruct Gm23 {\n    GVT23 *vt;\n    u8 pad4[0x9C];\n    s32 xA0[4];\n};\ntypedef struct {\n    u8 pad[0x48];\n    u16 x48;\n    u8 pad4A[0x30];\n    s16 x7A;\n    u8 pad7C[0x14];\n    Snd23 *x90;\n} Pl23;\ntypedef struct {\n    Ball23 *p;\n    s16 x4;\n    s16 x6;\n} Cell23;\ntypedef struct {\n    s16 x;\n    s16 y;\n} Pt23;\ntypedef struct {\n    u8 pad[0x18];\n    Gm23 *x18;\n    u8 pad1C[4];\n    Pl23 *x20;\n    u8 pad24[0x10];\n    s16 x34;\n    s16 x36;\n    u8 pad38[0x88];\n    Cell23 *grid;\n    s16 xC4;\n    u8 padC6[0x2E];\n    u8 w;\n    u8 padF5[0x15B];\n    void *x250;\n    u8 pad254[2];\n    s16 x256;\n} Obj23;\n\nBall23 *func_80034A90(void *, Pt23 *, s32);\nvoid func_80033750(Lst23 *, s32, s32);\n\n/* Pops every matched bubble on the grid (bottom up), spawns a flying bubble for each, then awards the score for the pop and updates the drop counter. */ void popMatchedBubbles(Obj23 *o, Lst23 *list) {\n    s32 i;\n    s32 j;\n    s32 popped;\n    s32 t;\n    s32 q;\n    s32 score;\n    s16 m;\n    s16 r;\n    s16 lim;\n    Pt23 pt;\n    Ball23 *b;\n\n    popped = 0;\n    o->xC4 = 0;\n    for (j = 12; j >= 0; j--) {\n        for (i = o->w - 1; i >= 0; i--) {\n            if ((o->grid + i)[j * o->w].p != NULL && (o->grid + i)[j * o->w].x6 == 0) {\n            o->x20->x90->vt->f24(o->x20->x90, 7);\n            o->x20->x48 |= 0x10;\n            (o->grid + i)[j * o->w].p->x68 = 1;\n            (o->grid + i)[j * o->w].p->x6E = popped;\n            (o->grid + i)[j * o->w].p->x4 = 0;\n            (o->grid + i)[j * o->w].p->x18->x28 = 1;\n            list->vt->f8(list, (o->grid + i)[j * o->w].p);\n            pt.x = (o->grid + i)[j * o->w].p->x28;\n            pt.y = (o->grid + i)[j * o->w].p->x2A;\n            b = func_80034A90(o->x250, &pt, 1);\n            b->x18->x28 = 1;\n            list->vt->f8(list, b);\n            (o->grid + i)[j * o->w].p = NULL;\n            (o->grid + i)[j * o->w].x4 = (o->grid + i)[j * o->w].x6 = 0;\n            popped++;\n            o->xC4++;\n            }\n        }\n    }\n    r = o->x34;\n    if (r == -1) {\n        if (o->xC4 >= 3) {\n            o->x36 = ((o->xC4 - 3) * 0x1800 + o->x256) / 4096;\n            o->x256 = (o->x256 + ((o->xC4 - 3) * 0x1800) % 4096) & 0xFFF;\n        } else {\n            o->x36 = 0;\n            goto skip;\n        }\n    } else {\n        o->x36 = ((r + o->xC4 - 3) * 0x1800 + o->x256) / 4096;\n        o->x256 = (o->x256 + ((r + o->xC4 - 3) * 0x1800) % 4096) & 0xFFF;\n    }\nskip:\n    m = (o->x34 != -1) ? o->x34 : 4;\n    if (o->xC4 != 0) {\n        score = 10;\n        if (m == 3) {\n            lim = (o->xC4 > 20) ? 20 : o->xC4;\n        } else {\n            lim = (o->xC4 > 17) ? 17 : o->xC4;\n        }\n        for (q = 0; q < lim; q++) {\n            score <<= 1;\n        }\n        func_80033750(list, score, 2);\n        o->x18->xA0[o->x20->x7A] += score;\n        if (o->xC4 >= 4) {\n            o->x20->x90->vt->f28(o->x20->x90, 1);\n        } else {\n            o->x20->x90->vt->f28(o->x20->x90, 0);\n        }\n        o->x18->vt->f8(o->x18, 5);\n    } else {\n        o->x18->vt->f8(o->x18, 9);\n        o->x18->vt->f8(o->x18, 4);\n    }\n    o->x34 = 0;\n}\n",
@@ -116946,7 +116814,7 @@
   "814810cd341a4852f2281a208fefebc1bf95368d93f40fcf5a04ff0d8c5f8b2e": "typedef struct Ball Ball;\n\ntypedef struct {\n    u8 pad0[0x28];\n    s16 x28;\n} Sprite;\n\nstruct Ball {\n    u8 pad0[0x18];\n    Sprite *sprite;\n    u8 pad1C[0xC];\n    s16 posX;\n    s16 posY;\n    u8 pad2C[0x34];\n    s16 kind;\n    u8 pad62[0x2];\n    s16 col;\n    s16 row;\n    s32 flags;\n};\n\ntypedef struct {\n    Ball *ball;\n    s16 type;\n    s16 aux;\n} Cell;\n\ntypedef struct {\n    u8 pad0[0xC];\n    s16 level;\n} TileMap;\n\ntypedef struct {\n    u8 pad0[0x14];\n    s32 id;\n} Gfx;\n\ntypedef struct {\n    u8 pad0[0x18];\n    Gfx *gfx;\n    u16 rowPhase;\n    u8 pad1E[0xA2];\n    Cell *cells;\n    u8 padC4[0x2C];\n    TileMap *tiles;\n    u8 cols;\n    u8 padF5[0xB9];\n    s16 levelId;\n} Playfield;\n\nextern Ball *(*levelBallSpawnersAlt[])(s32, Playfield *);\nvoid fillLevelGrid(TileMap *tiles, Cell *cells, s32 flip);\n\n/* Alternate of spawnLevelBalls: clears the cell grid, sets the tile level from levelId, fills the grid from the level's tile map, then spawns a ball into each filled cell. Ball x positions are offset by row parity. */\nvoid spawnLevelBallsAlt(Playfield *pf) {\n    s32 col;\n    s32 row;\n\n    for (col = 0; col < pf->cols; col++) {\n        for (row = 0; row < 13; row++) {\n            (pf->cells + col)[row * pf->cols].ball = NULL;\n            (pf->cells + col)[row * pf->cols].type = 0;\n            (pf->cells + col)[row * pf->cols].aux = 0;\n        }\n    }\n    row = 0;\n    pf->tiles->level = pf->levelId;\n    fillLevelGrid(pf->tiles, pf->cells, row);\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < pf->cols; col++) {\n            if ((pf->cells + col)[row * pf->cols].type != 0) {\n                (pf->cells + col)[row * pf->cols].ball = levelBallSpawnersAlt[(pf->cells + col)[row * pf->cols].type](pf->gfx->id, pf);\n                (pf->cells + col)[row * pf->cols].ball->flags = (pf->cells + col)[row * pf->cols].ball->kind == 15 ? 0x10000 : (pf->cells + col)[row * pf->cols].ball->flags | 0x100;\n                (pf->cells + col)[row * pf->cols].ball->col = col;\n                (pf->cells + col)[row * pf->cols].ball->row = row;\n                (pf->cells + col)[row * pf->cols].ball->sprite->x28 = 4;\n                (pf->cells + col)[row * pf->cols].ball->posX = (s16)(((row + (pf->rowPhase & 1)) & 1) * 8 - 0x88) - (u8)(pf->cols / 17) * 72 + col * 16;\n                (pf->cells + col)[row * pf->cols].ball->posY = row * 14 - 0x58;\n            }\n        }\n    }\n}",
   "14da8f6b3d783e0e8a62235e532973408544358ca776c466015f091770c467fe": "/* Clears the unk62 state of every ball on the board. */\nvoid clearBoardBallStates(BubbleBoard *board) {\n    BubbleBall *ball;\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < board->width; col++) {\n            ball = (board->grid + col)[row * board->width].ball;\n            if (ball != NULL) {\n                ball->unk62 = 0;\n            }\n        }\n    }\n}\n",
   "3c5ec3e615ec45479a011f8e1c39f771e6fbe9289c0866f5f1a28c7ec74893d9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8002BA38(void *arg0, void *arg1) {\n    void *temp_v1;\n\n    *(s32 *)((M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0))) = 0;\n    temp_v1 = (M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0));\n    M2C_FIELD(temp_v1, s16 *, 6) = 0;\n    M2C_FIELD(temp_v1, s16 *, 4) = 0;\n}\n",
-  "f6411414e8318277b8d5a2db0c1ab0615b773fd91ea6eda2ada267c143771caa": "typedef struct { void *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\nvoid func_8002BA98(GridOwner *arg0) {\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < arg0->columns; col++) {\n            (arg0->cells + col)[row * arg0->columns].unk6 = 0;\n        }\n    }\n}\n",
+  "60cb1d5da6c5907113615d4112a6d21246fd0fd512e2afa7d2c7e76d5346c203": "typedef struct { void *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\n/* Zeroes the unk6 field of every cell in a 13-row grid; same body as clearGridCellUnk6. */ void clearGridCellUnk6B(GridOwner *grid) {\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < grid->columns; col++) {\n            (grid->cells + col)[row * grid->columns].unk6 = 0;\n        }\n    }\n}\n",
   "9bbd0dd8450eb369e6cb7465f51640efd8de7540058e77696ab1920ab2a555e6": "typedef struct { s32 o; s16 a, b; } Cell;\ntypedef struct { char pad0[0x1C]; s16 row; char pad1[0xC0-0x1E]; Cell *cells; char pad2[0x30]; u8 width; } Grid;\nvoid expandTileNode(Grid *, s32);\n\n/* Expands every occupied cell in the grid's current row. */\nvoid expandCurrentRow(Grid *grid) {\n    s32 i;\n\n    for (i = 0; i < grid->width; i++) {\n        s32 o = (grid->cells + i)[grid->row * grid->width].o;\n        if (o != 0) {\n            expandTileNode(grid, o);\n        }\n    }\n}\n",
   "07ff40c768ddd9e92d33c94aec0bca03904d9ddc0916a457ff280dd9468f9412": "s32 getNeighborRight(void *, void *);\ns32 getNeighborDownRight(void *, void *);\ns32 getNeighborDownLeft(void *, void *);\ns32 getNeighborLeft(void *, void *);\ns32 getNeighborUpLeft(void *, void *);\ns32 getNeighborUpRight(void *, void *);\n\n/* Marks a tile node as processed, runs its six neighbour probes, passes each hit to the map's handler, then flags the node's cell. Returns 0 if the node was already processed. */\ns32 expandTileNode(GridMap *map, GridNode *node) {\n    s32 neighbor0;\n    s32 neighbor1;\n    s32 neighbor2;\n    s32 neighbor3;\n    s32 neighbor4;\n    s32 neighbor5;\n\n    if (node->processed != 0) {\n        return 0;\n    }\n    node->processed = 1;\n    neighbor0 = getNeighborRight(map, node->pos);\n    if (neighbor0 != 0) {\n        map->vtable->onHit(map, neighbor0);\n    }\n    neighbor1 = getNeighborDownRight(map, node->pos);\n    if (neighbor1 != 0) {\n        map->vtable->onHit(map, neighbor1);\n    }\n    neighbor2 = getNeighborDownLeft(map, node->pos);\n    if (neighbor2 != 0) {\n        map->vtable->onHit(map, neighbor2);\n    }\n    neighbor3 = getNeighborLeft(map, node->pos);\n    if (neighbor3 != 0) {\n        map->vtable->onHit(map, neighbor3);\n    }\n    neighbor4 = getNeighborUpLeft(map, node->pos);\n    if (neighbor4 != 0) {\n        map->vtable->onHit(map, neighbor4);\n    }\n    neighbor5 = getNeighborUpRight(map, node->pos);\n    if (neighbor5 != 0) {\n        map->vtable->onHit(map, neighbor5);\n    }\n    (map->cells + node->pos[0])[node->pos[1] * map->width].processed = 1;\n    return 1;\n}\n",
   "e20d226db26f94db1327080ddec1366666f7a71f75f3eb985f3c1926f812718f": "typedef struct Thing2BCF8 Thing2BCF8;\n\ntypedef struct {\n    void *f0;\n    void *f4;\n    void (*f8)(Thing2BCF8 *, void *);\n    void *fC[6];\n    void (*f24)(Thing2BCF8 *, s32);\n    void (*f28)(Thing2BCF8 *, s32);\n} Vt2BCF8;\n\nstruct Thing2BCF8 {\n    Vt2BCF8 *vt;\n};\n\ntypedef struct {\n    u8 pad0[0x28];\n    s16 u28;\n} Spr2BCF8;\n\ntypedef struct {\n    Vt2BCF8 *vt;\n    s32 u4;\n    u8 pad8[0x10];\n    Spr2BCF8 *spr;\n    u8 pad1C[0x44];\n    s16 u60;\n    u8 pad62[0x6];\n    s32 u68;\n    u8 pad6C[0x2];\n    s16 u6E;\n} Ball2BCF8;\n\ntypedef struct {\n    Ball2BCF8 *ball;\n    s16 u4;\n    s16 u6;\n} Cell2BCF8;\n\ntypedef struct {\n    u8 pad0[0x48];\n    u16 u48;\n    u8 pad4A[0x30];\n    s16 u7A;\n    u8 pad7C[0x14];\n    Thing2BCF8 *u90;\n} Board2BCF8;\n\ntypedef struct {\n    Vt2BCF8 *vt;\n    u8 pad4[0x9C];\n    s32 uA0[1];\n} Res2BCF8;\n\ntypedef struct {\n    u8 pad0[0x18];\n    Res2BCF8 *res;\n    u8 pad1C[0x4];\n    Board2BCF8 *board;\n    u8 pad24[0x10];\n    s16 u34;\n    u8 pad36[0x8A];\n    Cell2BCF8 *grid;\n    s16 uC4;\n    u8 padC6[0x2E];\n    u8 w;\n} Obj2BCF8;\n\nvoid spawnScorePopup(Thing2BCF8 *arg0, s32 arg1, s32 arg2);\n\n/* Drops every ball no longer attached to the top row, and when asked to award it, scores the drop with a doubling bonus per ball. */ void dropUnanchoredBalls(Obj2BCF8 *obj, Thing2BCF8 *arg1, s16 arg2) {\n    s32 i;\n    s32 j;\n    s32 dropOrder;\n    s32 step;\n    s32 dropScore;\n    s16 bonusSteps;\n    Cell2BCF8 *cell;\n\n    dropOrder = 0;\n    obj->uC4 = 0;\n    for (j = 12; j >= 0; j--) {\n        for (i = obj->w - 1; i >= 0; i--) {\n            if ((obj->grid + i)[j * obj->w].ball != NULL && (obj->grid + i)[j * obj->w].u6 == 0) {\n                if ((obj->grid + i)[j * obj->w].ball->u60 != 14) {\n                    obj->board->u90->vt->f24(obj->board->u90, 7);\n                    obj->board->u48 |= 0x10;\n                    obj->uC4++;\n                }\n                (obj->grid + i)[j * obj->w].ball->u68 |= 1;\n                (obj->grid + i)[j * obj->w].ball->u6E = dropOrder;\n                (obj->grid + i)[j * obj->w].ball->u4 = 0;\n                (obj->grid + i)[j * obj->w].ball->spr->u28 = 1;\n                arg1->vt->f8(arg1, (obj->grid + i)[j * obj->w].ball);\n                (obj->grid + i)[j * obj->w].ball = NULL;\n                (obj->grid + i)[j * obj->w].u4 = (obj->grid + i)[j * obj->w].u6 = 0;\n                dropOrder++;\n            }\n        }\n    }\n    if (arg2) {\n        if (obj->uC4 != 0) {\n            dropScore = 10;\n            if (obj->u34 == 3) {\n                bonusSteps = obj->uC4 > 20 ? 20 : obj->uC4;\n            } else {\n                bonusSteps = obj->uC4 > 17 ? 17 : obj->uC4;\n            }\n            for (step = 0; step < bonusSteps; step++) {\n                dropScore *= 2;\n            }\n            spawnScorePopup(arg1, dropScore, 1);\n            obj->res->uA0[obj->board->u7A] += dropScore;\n            if (obj->uC4 >= 4) {\n                obj->board->u90->vt->f28(obj->board->u90, 1);\n            } else {\n                obj->board->u90->vt->f28(obj->board->u90, 0);\n            }\n            obj->res->vt->f8((Thing2BCF8 *)obj->res, (void *)5);\n        } else {\n            obj->res->vt->f8((Thing2BCF8 *)obj->res, (void *)9);\n            obj->res->vt->f8((Thing2BCF8 *)obj->res, (void *)4);\n        }\n    }\n}\n",
@@ -116970,7 +116838,7 @@
   "a7c403780d65c5a0adc980473f6fc0d36d4672827d9c9505b63837a190a68482": "typedef struct {\n    u8 pad0[0x28];\n    s16 x28;\n} Sprite;\n\ntypedef struct {\n    u8 pad0[0x18];\n    Sprite *sprite;\n    u8 pad1C[0xC];\n    s16 posX, posY;\n    u8 pad2C[0x34];\n    s16 x60;\n    u8 pad62[0x2];\n    s16 col, row;\n    s32 x68;\n} Ball;\n\ntypedef struct {\n    Ball *ball;\n    s16 type;\n    s16 aux;\n} Cell;\n\ntypedef struct {\n    u8 pad0[0xC];\n    s16 level;\n} TileMap;\n\ntypedef struct {\n    u8 pad0[0x14];\n    void *id;\n} Res;\n\ntypedef struct {\n    u8 pad0[0x18];\n    Res *res;\n    u16 rowPhase;\n    u8 pad1E[0xA2];\n    Cell *cells;\n    u8 padC4[0x2C];\n    TileMap *tiles;\n    u8 cols;\n    u8 padF5[0xB9];\n    s16 levelId;\n} Playfield;\n\nextern Ball *(*initialBallSpawners[])(void *, Playfield *);\nvoid fillBoardCells(TileMap *tiles, Cell *cells, s32 flip);\n\n/* Spawns the starting balls for a playfield: clears the grid, fills it from the level's tile map,\n   then creates a ball for each non-empty cell. */\nvoid spawnInitialBalls(Playfield *pf) {\n    s32 col;\n    s32 row;\n\n    for (col = 0; col < pf->cols; col++) {\n        for (row = 0; row < 13; row++) {\n            (pf->cells + col)[row * pf->cols].ball = NULL;\n            (pf->cells + col)[row * pf->cols].type = 0;\n            (pf->cells + col)[row * pf->cols].aux = 0;\n        }\n    }\n    row = 0;\n    pf->tiles->level = pf->levelId;\n    fillBoardCells(pf->tiles, pf->cells, row);\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < pf->cols; col++) {\n            if ((pf->cells + col)[row * pf->cols].type != 0) {\n                (pf->cells + col)[row * pf->cols].ball = initialBallSpawners[(pf->cells + col)[row * pf->cols].type](pf->res->id, pf);\n                (pf->cells + col)[row * pf->cols].ball->x68 = ((pf->cells + col)[row * pf->cols].ball->x60 == 15) ? 0x10000 : (pf->cells + col)[row * pf->cols].ball->x68 | 0x100;\n                (pf->cells + col)[row * pf->cols].ball->col = col;\n                (pf->cells + col)[row * pf->cols].ball->row = row;\n                (pf->cells + col)[row * pf->cols].ball->sprite->x28 = 4;\n                (pf->cells + col)[row * pf->cols].ball->posX = (s16)(((row + (pf->rowPhase & 1)) & 1) * 8 + 8) - (u8)(pf->cols / 17) * 72 + col * 16;\n                (pf->cells + col)[row * pf->cols].ball->posY = row * 14 - 0x58;\n            }\n        }\n    }\n}\n",
   "030446e086c0ff6ae01ecfe648f92adcbe164b6eb3ac8ff094d5058d67f6990e": "typedef struct { char pad0[0x62]; s16 unk62; } GridItem;\ntypedef struct { GridItem *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\n/* Clears the flag at 0x62 on every ball in the 13-row grid; same logic as resetGridBallFlags, reached through a function table. */ void resetGridBallFlagsSlot(GridOwner *grid) {\n    GridItem *item;\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < grid->columns; col++) {\n            item = (grid->cells + col)[row * grid->columns].obj;\n            if (item != NULL) {\n                item->unk62 = 0;\n            }\n        }\n    }\n}\n",
   "6685d0ccd09ddae8f7de70c1c6eadef46dde5871e733e10b4795417088b3baf4": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8002F298(void *arg0, void *arg1) {\n    void *temp_v1;\n\n    *(s32 *)((M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0))) = 0;\n    temp_v1 = (M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0));\n    M2C_FIELD(temp_v1, s16 *, 6) = 0;\n    M2C_FIELD(temp_v1, s16 *, 4) = 0;\n}\n",
-  "31c939444c9eb8a54b2773c81c22d3f0e505813cf0f134b91a4e1428104d996d": "typedef struct { void *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\nvoid func_8002F2F8(GridOwner *arg0) {\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < arg0->columns; col++) {\n            (arg0->cells + col)[row * arg0->columns].unk6 = 0;\n        }\n    }\n}\n",
+  "2330d6c39f32210f68b969d2ef4f62e6de323e81d2aeede39b527e2f8a321bb9": "typedef struct { void *obj; s16 unk4; s16 unk6; } GridCell;\ntypedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;\n\n/* Clears the unk6 field of every cell in a 13-row grid. */\nvoid clearGridCellsUnk6(GridOwner *grid) {\n    s32 row;\n    s32 col;\n\n    for (row = 0; row < 13; row++) {\n        for (col = 0; col < grid->columns; col++) {\n            (grid->cells + col)[row * grid->columns].unk6 = 0;\n        }\n    }\n}\n",
   "993d08cb83d9e5f9dcbb2da7446c0cda1d2f3a3b900e1bbaee929b28cab94bd0": "typedef struct { s32 o; s16 a, b; } C; typedef struct { char p[0x1C]; s16 y; char q[0xC0-0x1E]; C *g; char r[0x30]; u8 w; } T;\nvoid expandMapNode(T *, s32);\n/* Runs expandMapNode on every occupied cell in the map's current row, left to right. */ void expandMapRow(T *map) { s32 col; for (col = 0; col < map->w; col++) { s32 o = (map->g + col)[map->y * map->w].o; if (o != 0) { expandMapNode(map, o); } } }\n",
   "5c916d10450f6bf2175c4e7cdfc6df56ea60ad0026dd448fc5cae9307cc7d947": "s32 getNeighborRight(void *, void *);\ns32 getNeighborDownRight(void *, void *);\ns32 getNeighborDownLeft(void *, void *);\ns32 getNeighborLeft(void *, void *);\ns32 getNeighborUpLeft(void *, void *);\ns32 getNeighborUpRight(void *, void *);\n\n/* Marks a map node as processed, runs its six neighbour probes, passes each hit to the map's handler, then flags the node's cell. Returns 0 if the node was already processed. */\ns32 expandMapNode(GridMap *map, GridNode *node) {\n    s32 neighbor0;\n    s32 neighbor1;\n    s32 neighbor2;\n    s32 neighbor3;\n    s32 neighbor4;\n    s32 neighbor5;\n\n    if (node->processed != 0) {\n        return 0;\n    }\n    node->processed = 1;\n    neighbor0 = getNeighborRight(map, node->pos);\n    if (neighbor0 != 0) {\n        map->vtable->onHit(map, neighbor0);\n    }\n    neighbor1 = getNeighborDownRight(map, node->pos);\n    if (neighbor1 != 0) {\n        map->vtable->onHit(map, neighbor1);\n    }\n    neighbor2 = getNeighborDownLeft(map, node->pos);\n    if (neighbor2 != 0) {\n        map->vtable->onHit(map, neighbor2);\n    }\n    neighbor3 = getNeighborLeft(map, node->pos);\n    if (neighbor3 != 0) {\n        map->vtable->onHit(map, neighbor3);\n    }\n    neighbor4 = getNeighborUpLeft(map, node->pos);\n    if (neighbor4 != 0) {\n        map->vtable->onHit(map, neighbor4);\n    }\n    neighbor5 = getNeighborUpRight(map, node->pos);\n    if (neighbor5 != 0) {\n        map->vtable->onHit(map, neighbor5);\n    }\n    (map->cells + node->pos[0])[node->pos[1] * map->width].processed = 1;\n    return 1;\n}\n",
   "87ac4ad6411a6133ccba55b550e8c570d207d4fbfcb7d8cdb06a20246d6ac177": "typedef struct Thing2BCF8 Thing2BCF8;\n\ntypedef struct {\n    void *f0;\n    void *f4;\n    void (*f8)(Thing2BCF8 *, void *);\n    void *fC[6];\n    void (*f24)(Thing2BCF8 *, s32);\n    void (*f28)(Thing2BCF8 *, s32);\n} Vt2BCF8;\n\nstruct Thing2BCF8 {\n    Vt2BCF8 *vt;\n};\n\ntypedef struct {\n    u8 pad0[0x28];\n    s16 u28;\n} Spr2BCF8;\n\ntypedef struct {\n    Vt2BCF8 *vt;\n    s32 u4;\n    u8 pad8[0x10];\n    Spr2BCF8 *spr;\n    u8 pad1C[0x44];\n    s16 u60;\n    u8 pad62[0x6];\n    s32 u68;\n    u8 pad6C[0x2];\n    s16 u6E;\n} Ball2BCF8;\n\ntypedef struct {\n    Ball2BCF8 *ball;\n    s16 u4;\n    s16 u6;\n} Cell2BCF8;\n\ntypedef struct {\n    u8 pad0[0x48];\n    u16 u48;\n    u8 pad4A[0x30];\n    s16 u7A;\n    u8 pad7C[0x14];\n    Thing2BCF8 *u90;\n} Board2BCF8;\n\ntypedef struct {\n    Vt2BCF8 *vt;\n    u8 pad4[0x9C];\n    s32 uA0[1];\n} Res2BCF8;\n\ntypedef struct {\n    u8 pad0[0x18];\n    Res2BCF8 *res;\n    u8 pad1C[0x4];\n    Board2BCF8 *board;\n    u8 pad24[0x10];\n    s16 u34;\n    u8 pad36[0x8A];\n    Cell2BCF8 *grid;\n    s16 uC4;\n    u8 padC6[0x2E];\n    u8 w;\n} Obj2BCF8;\n\nvoid spawnScorePopup(Thing2BCF8 *arg0, s32 arg1, s32 arg2);\n\n// Same as dropFloatingBalls, but chain bonuses use popup style 2.\nvoid dropFloatingBallsAlt(Obj2BCF8 *obj, Thing2BCF8 *fx, s16 chain) {\n    s32 i;\n    s32 j;\n    s32 dropIndex;\n    s32 k;\n    s32 score;\n    s16 count;\n    Cell2BCF8 *cell;\n\n    dropIndex = 0;\n    obj->uC4 = 0;\n    for (j = 12; j >= 0; j--) {\n        for (i = obj->w - 1; i >= 0; i--) {\n            if ((obj->grid + i)[j * obj->w].ball != NULL && (obj->grid + i)[j * obj->w].u6 == 0) {\n                if ((obj->grid + i)[j * obj->w].ball->u60 != 14) {\n                    obj->board->u90->vt->f24(obj->board->u90, 7);\n                    obj->board->u48 |= 0x10;\n                    obj->uC4++;\n                }\n                (obj->grid + i)[j * obj->w].ball->u68 |= 1;\n                (obj->grid + i)[j * obj->w].ball->u6E = dropIndex;\n                (obj->grid + i)[j * obj->w].ball->u4 = 0;\n                (obj->grid + i)[j * obj->w].ball->spr->u28 = 1;\n                fx->vt->f8(fx, (obj->grid + i)[j * obj->w].ball);\n                (obj->grid + i)[j * obj->w].ball = NULL;\n                (obj->grid + i)[j * obj->w].u4 = (obj->grid + i)[j * obj->w].u6 = 0;\n                dropIndex++;\n            }\n        }\n    }\n    if (chain) {\n        if (obj->uC4 != 0) {\n            score = 10;\n            if (obj->u34 == 3) {\n                count = obj->uC4 > 20 ? 20 : obj->uC4;\n            } else {\n                count = obj->uC4 > 17 ? 17 : obj->uC4;\n            }\n            for (k = 0; k < count; k++) {\n                score *= 2;\n            }\n            spawnScorePopup(fx, score, 2);\n            obj->res->uA0[obj->board->u7A] += score;\n            if (obj->uC4 >= 4) {\n                obj->board->u90->vt->f28(obj->board->u90, 1);\n            } else {\n                obj->board->u90->vt->f28(obj->board->u90, 0);\n            }\n            obj->res->vt->f8((Thing2BCF8 *)obj->res, (void *)5);\n        } else {\n            obj->res->vt->f8((Thing2BCF8 *)obj->res, (void *)9);\n            obj->res->vt->f8((Thing2BCF8 *)obj->res, (void *)4);\n        }\n    }\n}\n",
@@ -117243,7 +117111,7 @@
   "d028a71ee19ff2a5178e5b9655047c09476c4da09928e720fbae10e00a13d527": "#define F(T, p, o) (*(T *)((u8 *)(p) + (o)))\nvoid func_80003B10(void *, s32, s32, u8 *, s32);\ns32 func_80066250(u8 *);\nextern u8 D_8007C040[];\nextern u8 D_8007F82C[];\nvoid func_80041448(void *arg0, s32 arg1) {\n    func_80003B10(arg0, 0, 0, D_8007C040, 0);\n    F(u8 *, arg0, 0) = D_8007F82C;\n    F(s32, arg0, 0x1C) = arg1;\n    F(s16, arg0, 0x44) = 0;\n}\n",
   "cf13c842bf2cde150ae94e92b332f5da91bf4497c39a9ab4cf5c24a42f09b286": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80003C28();                            /* extern */\n\nvoid func_800414A4(void *arg0) {\n    M2C_FIELD(arg0, s32 *, 0x1C) = 0;\n    func_80003C28();\n}\n",
   "5ec8fd945c2df7771800f7516ea8321acb3022945b5ed9a6060d55e896be5321": "typedef struct {\n    u8 pad0[4];\n    u32 timer;\n    u8 pad8[0x20];\n    s16 x;\n    s16 y;\n    u8 pad2C[0x18];\n    s16 state;\n} Obj;\n\ntypedef struct {\n    u8 pad0[0x18];\n    s32 x18;\n} Ctx;\n\nvoid advanceSpriteAnim(Obj *, Ctx *);\nvoid setMenuElementFrame(s32, s32);\n\nstatic inline void movePos(Obj *o, s32 dx, s32 dy) {\n    o->x += dx;\n    o->y += dy;\n}\n\n/* Scrolls a banner sprite to the right in three steps: move, hold, move again.\n * Flashes the menu element on a timer while it moves. */\nvoid updateBannerScroll(Obj *banner, Ctx *ctx) {\n    advanceSpriteAnim(banner, ctx);\n    switch (banner->state) {\n    case 1:\n        movePos(banner, 2, 0);\n        if (banner->timer % 20 == 0) {\n            setMenuElementFrame(ctx->x18, 0xF);\n        }\n        if ((banner->timer & 0x3F) == 0) {\n            banner->timer = 0;\n            banner->state = 2;\n        }\n        break;\n    case 2:\n        if (banner->timer > 0x1DE) {\n            banner->timer = -1;\n            banner->state = 3;\n        }\n        break;\n    case 3:\n        movePos(banner, 2, 0);\n        if (banner->timer % 22 == 0) {\n            setMenuElementFrame(ctx->x18, 0xF);\n        }\n        if (banner->timer > 0xA0) {\n            banner->state = 2;\n        }\n        break;\n    }\n}\n",
-  "0f5eb5a75e3062ada07f7cc86cc1ef7161bc8a93bffdaa230e814e36bdc6e792": "typedef struct { s32 unk0; s32 unk4; u8 pad8[0x3C]; s16 unk44; } Obj;\nvoid func_8000430C(Obj *, s32, void *);\nextern void *D_8007F800[];\nvoid func_80041620(Obj *arg0, s32 arg1) {\n    func_8000430C(arg0, arg1, D_8007F800[arg1]);\n    arg0->unk4 = 0;\n    if (arg1 == 2) {\n        arg0->unk44 = 1;\n    } else {\n        arg0->unk44 = 0;\n    }\n}\n",
+  "f8dddc9ec4eb58cd6e92758b1aa4864114fb16b4ff3067c04df832047a29b806": "typedef struct { s32 unk0; s32 unk4; u8 pad8[0x3C]; s16 unk44; } Obj;\nvoid setSpriteAnimFrame(Obj *, s32, void *);\nextern void *spriteAnimDataTable[];\n\n/* Switches a sprite to animation step stepIndex and resets its step timer. Step 2 sets the unk44 flag. */\nvoid setSpriteAnimStep(Obj *sprite, s32 stepIndex) {\n    setSpriteAnimFrame(sprite, stepIndex, spriteAnimDataTable[stepIndex]);\n    sprite->unk4 = 0;\n    if (stepIndex == 2) {\n        sprite->unk44 = 1;\n    } else {\n        sprite->unk44 = 0;\n    }\n}\n",
   "0787c0cd0ed37e2f07a33696e04d4447659a8103ed4c9cfe842b4a40ed110334": "/* adapted from similar verified C in func_8008AC50 in ROCKETROBOTONWHEELS (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8005A734(M2C_UNK);                         /* extern */\nM2C_UNK func_800416C8(s32);                         /* extern */\n\ns32 func_80041690(void) {\n    s32 temp_v0;\n\n    temp_v0 = func_8005A734(0x68);\n    func_800416C8(temp_v0);\n    return temp_v0;\n}\n",
   "6fb111d5ad2b8f842cd8478b26a08c25f7659a47a0cf0688650f818f0caea2ab": "typedef struct { s32 unk0; s32 unk4; s16 x; s16 y; } Sprite;\ntypedef struct {\n    void *unk0;\n    char pad4[0x40];\n    Sprite *unk44[3];\n    s32 unk50, unk54, unk58, unk5C;\n    s16 unk60, unk62, unk64;\n} SpriteCluster;\ntypedef struct { s16 x, y; } Offset;\n\n#define MOVE_BY(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))\n\nvoid initSpriteObject(SpriteCluster *, s16, s16, s32, void *);\nSprite *createSpriteFromDesc(void *);\nextern s32 D_800F31D0[];\nextern s32 D_8007F860[];\nextern s32 D_8007F904[];\nextern Offset D_8007F878[];\n\n/* Initialises a sprite cluster: the base object is set up from D_800F31D0, three sprites are created from D_8007F860 and each is moved by its entry in D_8007F878, then the counters are cleared. */\nvoid initSpriteCluster(SpriteCluster *cluster) {\n    s32 i;\n\n    initSpriteObject(cluster, 0, 0, 0, D_800F31D0);\n    cluster->unk0 = D_8007F904;\n    for (i = 0; i < 3; i++) {\n        cluster->unk44[i] = createSpriteFromDesc(D_8007F860);\n        MOVE_BY(cluster->unk44[i], D_8007F878[i].x, D_8007F878[i].y);\n        cluster->unk44[i]->unk4 = 0;\n    }\n    cluster->unk50 = cluster->unk54 = cluster->unk58 = cluster->unk5C = 0;\n    cluster->unk60 = cluster->unk62 = 0;\n    cluster->unk64 = 0;\n}",
   "f7fce323360f730039b098cb60c8694066f37a425307b279f3cd2531027ae7ba": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80003C28(void *);                      /* extern */\nM2C_UNK func_80065B60(s32);                         /* extern */\n\nvoid func_800417B0(void *arg0) {\n    s32 temp_a0;\n    s32 var_s1;\n    void *var_s0;\n\n    var_s1 = 0;\n    var_s0 = arg0;\n    do {\n        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x44);\n        var_s0 += 4;\n        var_s1 += 1;\n        func_80065B60(temp_a0);\n    } while (var_s1 < 3);\n    func_80003C28(arg0);\n}\n",
@@ -117375,7 +117243,7 @@
   "1a6858eb9a11e7abedab498f7b8260593d3be513367d70feaba6974bd0486026": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nvoid func_80049150(void) {\n\n}\n",
   "0fce47ebebfdf450e95c083b81023dcecf6e444b656a539cbe78d3d0e7b9651b": "typedef struct { s16 x, y; } Vec2;\ntypedef struct { u8 p0[0x60]; s16 x60, x62; } Ball;\ntypedef struct Bd { struct BdVt *vt; u8 p4[0xF0]; u8 xF4, xF5; } Bd;\nstruct BdVt { u8 p0[0x38]; void (*f38)(Bd *); };\ntypedef struct { u8 p0[0x44]; Bd *x44; u8 p48[8]; s16 x50; } G;\ntypedef struct { u8 p0[0x18]; G *x18; } O;\nBall *func_8001B664(Bd *, Vec2 *);\nBall *func_8001B6A4(Bd *, Vec2 *);\nBall *func_8001B820(Bd *, Vec2 *);\nBall *func_8001B7B8(Bd *, Vec2 *);\nBall *func_8001B710(Bd *, Vec2 *);\nBall *func_8001B77C(Bd *, Vec2 *);\ns32 func_80018E70(Ball *, Bd *);\n\n/* Scores a cell for the AI: counts same-colour neighbours that can be linked with it, lowering the score for the bottom rows. */ s16 aiScoreCell(O *ai, u8 *cellPos) {\n    Bd *board;\n    Vec2 size;\n    Vec2 pos;\n    s16 score;\n    s16 ballColor;\n    Ball *neighbor;\n\n    board = ai->x18->x44;\n    score = 0;\n    size.x = board->xF4;\n    size.y = board->xF5;\n    ballColor = ai->x18->x50 + 1;\n    pos.x = cellPos[0];\n    pos.y = cellPos[1];\n    if (pos.x < size.x - 1) {\n        neighbor = func_8001B664(board, &pos);\n        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {\n            score = func_80018E70(neighbor, board);\n        }\n        neighbor = func_8001B6A4(board, &pos);\n        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {\n            score += func_80018E70(neighbor, board);\n        }\n    }\n    if (pos.y != 0) {\n        neighbor = func_8001B820(board, &pos);\n        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {\n            score += func_80018E70(neighbor, board);\n        }\n        neighbor = func_8001B7B8(board, &pos);\n        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {\n            score += func_80018E70(neighbor, board);\n        }\n    }\n    if (pos.x != 0) {\n        neighbor = func_8001B710(board, &pos);\n        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {\n            score += func_80018E70(neighbor, board);\n        }\n        neighbor = func_8001B77C(board, &pos);\n        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {\n            score += func_80018E70(neighbor, board);\n        }\n    }\n    board->vt->f38(board);\n    if (score < 2) {\n        if (cellPos[1] < 11) return score;\n        return 0;\n    }\n    return score;\n}\n",
   "040ed9c21e5d3350e298fc9d08491547ffb360658af4da0ca62ade9414bd18c2": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initObjectFields(s32, s32, M2C_UNK, M2C_UNK, s32); /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x3C-byte object, initializes its fields from the arguments, and returns it. */ s32 allocObject(s32 ownerId, M2C_UNK arg1, M2C_UNK arg2, s16 flags) {\n    s32 obj;\n\n    obj = allocGameMemory(0x3C);\n    initObjectFields(obj, ownerId, arg1, arg2, (s32) flags);\n    return obj;\n}\n",
-  "8211473737b3fac89f0f490b3398190e102843d0f093947ca7296cb71df84468": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_800055C0(void *, s32); /* matched callee */\nextern M2C_UNK D_8008021C;\n\nvoid func_80049428(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {\n    func_800055C0(arg0, arg1);\n    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_8008021C;\n    M2C_FIELD(arg0, s32 *, 0x30) = arg2;\n    M2C_FIELD(arg0, s32 *, 0x34) = arg3;\n    M2C_FIELD(arg0, s16 *, 0x38) = (s16) arg4;\n}",
+  "76ebb39e80d62e0b3bb12ac5d7be17396060443beb0c2b0b2766b7e71fc06a6b": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid initObjectHeader(void *, s32); /* matched callee */\nextern M2C_UNK D_8008021C;\n\n/* Runs the common object header init, then sets the object's vtable and three extra fields. */ void initObjectFields(void *obj, s32 headerParam, s32 unk30, s32 unk34, s32 unk38) {\n    initObjectHeader(obj, headerParam);\n    M2C_FIELD(obj, M2C_UNK **, 0) = &D_8008021C;\n    M2C_FIELD(obj, s32 *, 0x30) = unk30;\n    M2C_FIELD(obj, s32 *, 0x34) = unk34;\n    M2C_FIELD(obj, s16 *, 0x38) = (s16) unk38;\n}",
   "0472d9d91525c5eb87437433ef01c8397cf3c852cff0fe47a537b5accb34f3ab": "/* identical to func_80019B20 (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_8005CAC8 in All Star Baseball 99 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80065B80();                            /* extern */\n\nvoid func_8004948C(void) {\n    func_80065B80();\n}\n",
   "6454f3a0b8282d48c04830ed2b86bfbea95aa5319a3e7b09dd83b50724c6d7b3": "typedef struct { char pad0[8]; s32 x8; s32 xC; char pad10[0x72]; s16 x82; s32 x84; } Ctx;\ntypedef struct VObj VObj;\ntypedef struct { void *f0; void (*f4)(VObj *); char pad8[0x1C]; s32 (*f24)(VObj *, s32); } VTbl;\nstruct VObj { VTbl *vt; };\ntypedef struct { char pad0[0x18]; Ctx *x18; char pad1C[0xC]; VObj *x28; s32 x2C; s32 x30; s32 x34; s16 x38; } Obj;\ntypedef VObj *(*Ctor)(Ctx *);\ns32 func_80052CE4();\ns32 func_80065E00();\ns32 cdStreamTick();\ns32 cdStreamOpen();\ns32 func_80065FE0();\ns32 func_8004AF70(Ctx *, s32, s32, s16);\ns32 playAudioCue();\ns32 cdControl();\ns32 linkObjects();\ns32 func_8004BBCC();\ns32 unlinkObjects();\ns32 stopAudioPlayer();\ns32 func_8004B3CC();\nextern s32 D_800EF348;\nextern u8 D_800F24E0[];\nextern u8 D_800F1A30[];\nextern Ctor D_80080200[];\n\n/* Plays one CD sequence: streams the intro file, builds the sequence object from the constructor table, runs it to completion while its audio cue plays, then streams the outro file. */\ns32 playCdSequence(Obj *seq, s16 kind) {\n    s32 stream;\n    u8 status[8];\n\n    stream = cdStreamOpen(D_800F24E0);\n    while (cdStreamTick(stream, D_800F24E0) != 0) {\n        func_80052CE4(D_800EF348);\n    }\n    func_80065FE0(stream);\n    func_80065E00(stream);\n    seq->x28 = D_80080200[kind](seq->x18);\n    seq->x2C = func_8004AF70(seq->x18, seq->x30, seq->x34, seq->x38);\n    playAudioCue(seq->x18->x84, 0xB, 2);\n    do {\n        cdControl(1, 0, status);\n    } while (!(status[0] & 0x80));\n    while (seq->x28->vt->f24(seq->x28, 0) == 0) {\n    }\n    linkObjects(seq->x18->x82 == 1 ? seq->x18->x8 : seq->x18->xC, seq->x2C);\n    while (func_8004BBCC(seq->x2C) == 0) {\n    }\n    unlinkObjects(seq->x18->x8, seq->x2C);\n    unlinkObjects(seq->x18->xC, seq->x2C);\n    stopAudioPlayer(seq->x18->x84);\n    func_8004B3CC(seq->x2C);\n    seq->x28->vt->f4(seq->x28);\n    stream = cdStreamOpen(D_800F1A30);\n    while (cdStreamTick(stream, D_800F1A30) != 0) {\n        func_80052CE4(D_800EF348);\n    }\n    func_80065FE0(stream);\n    func_80065E00(stream);\n    return 0;\n}",
   "d5d5f1df3a5929b7065408e703cffcf1c023cd5837f548c31a02261114d83bd8": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8004971C(s32, s32, s16);               /* extern */\ns32 func_8005A734(M2C_UNK);                         /* extern */\n\ns32 func_800496C0(s32 arg0, s16 arg1) {\n    s32 temp_v0;\n\n    temp_v0 = func_8005A734(0x38);\n    func_8004971C(temp_v0, arg0, arg1);\n    return temp_v0;\n}\n",
@@ -117385,7 +117253,7 @@
   "d1cd23dd9e1b54dfe0a78d5fd493f7e18acea75fa3122c5e169eb1531afacd27": "typedef struct { s32 unk0; s32 unk4; } Handle;\ntypedef struct { s32 *unk0; char pad4[0x24]; s16 unk28; s16 unk2A; Handle *unk2C; s32 unk30; } Actor;\ns32 func_8003CF50();\ns32 func_8004D8E0();\ns32 func_80052CE4();\ns32 func_80065E00();\ns32 cdStreamTick();\ns32 cdStreamOpen();\ns32 func_80065FE0();\nHandle *createSpriteFromDesc();\nextern s32 treasureBoxMsg[];\nextern s32 D_80080280[];\nextern s32 D_80080298[];\nextern s32 D_800EF348;\nextern s32 D_800F2618[];\n\n/* Sets up the treasure box actor: its sprite, the \"YOU FOUND THE TREASURE BOX\"\n * text, then waits for the box's CD stream to finish loading before marking it ready. */\nvoid initTreasureBoxActor(Actor *actor) {\n    s32 stream;\n\n    func_8003CF50(actor);\n    actor->unk0 = D_80080298;\n    actor->unk2C = createSpriteFromDesc(D_80080280);\n    actor->unk2C->unk4 = 0;\n    actor->unk30 = func_8004D8E0(-0x60, 0x40, 0, treasureBoxMsg, 0);\n    stream = cdStreamOpen(D_800F2618);\n    while (cdStreamTick(stream, D_800F2618) != 0) {\n        func_80052CE4(D_800EF348);\n    }\n    func_80065FE0(stream);\n    func_80065E00(stream);\n    actor->unk28 = 1;\n}",
   "793962b6888767d3fa0e399366cc61f6fdbd705674d9961fa4a2b7ff0d0f5a6d": "/* adapted from similar verified C in func_80036D70 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8003CF88(void *);                      /* extern */\nM2C_UNK func_8003252C(s32);                         /* extern */\nM2C_UNK func_80065B60(s32);                         /* extern */\n\nvoid func_80049A50(void *arg0) {\n    func_8003252C(M2C_FIELD(arg0, s32 *, 0x30));\n    func_80065B60(M2C_FIELD(arg0, s32 *, 0x2C));\n    func_8003CF88(arg0);\n}\n",
   "7f5d2477d3782145078997e6baa8a0c6e07dd8a4e9e6427d34d2ae480e0f303f": "typedef struct FadeTarget {\n    char pad0[0x18];\n    u8 r, g, b;\n} FadeTarget;\n\ntypedef struct ColorFade {\n    s32 *unk0;\n    union { u32 w; struct { u16 h, l; } s; } timer;\n    char pad8[0x20];\n    s16 state;           /* 2 = fading in, 3 = fading out, 0 = done */\n    s16 unk2A;\n    FadeTarget *targetA;\n    FadeTarget *targetB;\n} ColorFade;\n\n/* Steps a colour fade on both targets: brightens to 0x80 (holding it until 0x400 frames), then darkens to black over 0xC0 frames. */\nvoid updateColorFade(ColorFade *fade) {\n    s16 level;\n    s16 step;\n\n    fade->timer.w++;\n    switch (fade->state) {\n    case 2:\n        level = (fade->timer.w * 2 > 0x80) ? 0x80 : fade->timer.s.l * 2;\n        fade->targetA->r = level;\n        fade->targetA->g = level;\n        fade->targetA->b = level;\n        fade->targetB->r = level;\n        fade->targetB->g = level;\n        fade->targetB->b = level;\n        if (fade->timer.w >= 0x400) {\n            fade->timer.w = 0;\n            fade->state = 3;\n        }\n        break;\n    case 3:\n        step = fade->timer.s.l * 2;\n        level = (0x80 - step < 0) ? 0 : 0x80 - step;\n        fade->targetA->r = level;\n        fade->targetA->g = level;\n        fade->targetA->b = level;\n        fade->targetB->r = level;\n        fade->targetB->g = level;\n        fade->targetB->b = level;\n        if (fade->timer.w >= 0xC0) {\n            fade->timer.w = 0;\n            fade->state = 0;\n        }\n        break;\n    }\n}",
-  "af976ec897c23786f43afac9c695cd1b3bb2183967e987927b316b78a5f97565": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8004DA34(s32, s32, s32);               /* extern */\nM2C_UNK func_8006617C(s32, s32, s32);               /* extern */\n\nvoid func_80049B94(void *arg0, void *arg1) {\n    s32 temp_s0;\n    s32 temp_s1;\n\n    temp_s0 = M2C_FIELD(arg1, s32 *, 0x2C);\n    temp_s1 = M2C_FIELD(((temp_s0 * 4) + arg1), s32 *, 0x1C);\n    func_8006617C(M2C_FIELD(arg0, s32 *, 0x2C), temp_s1, temp_s0);\n    func_8004DA34(M2C_FIELD(arg0, s32 *, 0x30), temp_s1, temp_s0);\n}\n",
+  "375acf814f4750493984d71cfa49c3c4d87baec1c953937c63f16ce95078138d": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK drawSpriteString(s32, s32, s32);               /* extern */\nM2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */\n\n/* Draws one entry of an indexed sprite menu: its object and its label, using the entry value that table[index] holds. */\nvoid drawIndexedSpriteEntry(void *entry, void *table) {\n    s32 index;\n    s32 value;\n\n    index = M2C_FIELD(table, s32 *, 0x2C);\n    value = M2C_FIELD(((index * 4) + table), s32 *, 0x1C);\n    drawSpriteObject(M2C_FIELD(entry, s32 *, 0x2C), value, index);\n    drawSpriteString(M2C_FIELD(entry, s32 *, 0x30), value, index);\n}\n",
   "5cda8f401a0ed5c8f9a2a314afdf25e19ac8e195a4de8b8ea57c717affbe76c7": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK stepScreen(void *);                      /* extern */\n\n/* Advances a screen's state machine. On the first frame of state 1 it resets the timer and\n * clears both sub-object flags and moves to state 2. Returns 1 once the screen is done (state 0). */\ns32 stepScreenState(void *screen) {\n    s32 done;\n\n    done = 0;\n    if (M2C_FIELD(screen, s16 *, 0x28) == 1) {\n        M2C_FIELD(screen, s32 *, 4) = 0;\n        M2C_FIELD(screen, s16 *, 0x28) = 2;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x18) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x19) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x1A) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x30), s8 *, 0x18) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x30), s8 *, 0x19) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x30), s8 *, 0x1A) = 0;\n    }\n    stepScreen(screen);\n    if (M2C_FIELD(screen, s16 *, 0x28) == 0) {\n        done = 1;\n    }\n    return done;\n}",
   "ae31419c0c1b2f8cedfa663fcc7062c7caaab38c3b2183d84b78ef43daf1b237": "typedef struct { s32 x0, x4; } Sub;\ntypedef struct { void *vt; u8 p4[0x24]; s16 x28; Sub *x2C[2]; s32 x34; } Obj;\nvoid func_8003CF50(Obj *);\nSub *createSpriteFromDesc(u8 *);\ns32 func_8004D8E0(s16, s16, s16, u8 *, s32);\ns32 cdStreamOpen(u8 *);\ns32 cdStreamTick(s32, u8 *);\nvoid func_80052CE4(s32);\nvoid func_80065FE0(s32);\nvoid func_80065E00(s32);\nextern u8 D_800802C0[][0x16], D_800802EC[], relaxText[], D_800F2630[];\nextern s32 D_800EF348;\n/* Sets up the relax screen object: resets its sprite pair, creates the text object from relaxText, waits for the stream to finish loading, then marks the object ready. */ void initRelaxScreen(Obj *obj) {\n    s32 stream, i;\n\n    func_8003CF50(obj);\n    obj->vt = D_800802EC;\n    for (i = 0; i < 2; i++) {\n        obj->x2C[i] = createSpriteFromDesc(D_800802C0[i]);\n        obj->x2C[i]->x4 = 0;\n    }\n    obj->x34 = func_8004D8E0(-0x60, 0x40, 0, relaxText, 0);\n    stream = cdStreamOpen(D_800F2630);\n    while (cdStreamTick(stream, D_800F2630) != 0) {\n        func_80052CE4(D_800EF348);\n    }\n    func_80065FE0(stream);\n    func_80065E00(stream);\n    obj->x28 = 1;\n}\n",
   "3591c2d4693f13fc4e126fd3083eb2707d0993c3167061f1af3272564e59eddc": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK freeSpriteObject(s32);                         /* extern */\nM2C_UNK destroyLinkedObject(void *);                      /* extern */\nM2C_UNK freeGameBlock(s32);                         /* extern */\n\n/* Frees the sprite object and the two stream blocks at +0x2C and +0x30, then destroys the linked object. */\nvoid destroyStreamedObjectParts(void *obj) {\n    s32 block;\n    s32 i;\n    void *cursor;\n\n    i = 0;\n    freeSpriteObject(M2C_FIELD(obj, s32 *, 0x34));\n    cursor = obj;\n    do {\n        block = M2C_FIELD(cursor, s32 *, 0x2C);\n        cursor += 4;\n        i += 1;\n        freeGameBlock(block);\n    } while (i < 2);\n    destroyLinkedObject(obj);\n}\n",
@@ -117395,7 +117263,7 @@
   "2e0e1103b5f98c3da7e143258f0ac2c68b36f5acb2f16fc98f9068777f5c22c0": "typedef struct { s32 unk0; s32 unk4; } Handle;\ntypedef struct { s32 *unk0; char pad4[0x24]; s16 unk28; s16 unk2A; Handle *unk2C; s32 unk30; } Actor;\ns32 func_8003CF50();\ns32 func_8004D8E0();\ns32 func_80052CE4();\ns32 func_80065E00();\ns32 cdStreamTick();\ns32 cdStreamOpen();\ns32 cdStreamApply();\nHandle *createSpriteFromDesc();\nextern s32 marriageText[];\nextern s32 marriageSpriteDesc[];\nextern s32 marriageSceneVTable[];\nextern s32 D_800EF348;\nextern s32 marriageStreamList[];\n\n/* Sets up the marriage scene: loads its CD stream, creates the sprite and the text, then marks the scene ready. */ void initMarriageScene(Actor *scene) {\n    s32 stream;\n\n    func_8003CF50(scene);\n    scene->unk0 = marriageSceneVTable;\n    scene->unk2C = createSpriteFromDesc(marriageSpriteDesc);\n    scene->unk2C->unk4 = 0;\n    scene->unk30 = func_8004D8E0(-0x58, 0x40, 0, marriageText, 0);\n    stream = cdStreamOpen(marriageStreamList);\n    while (cdStreamTick(stream, marriageStreamList) != 0) {\n        func_80052CE4(D_800EF348);\n    }\n    cdStreamApply(stream);\n    func_80065E00(stream);\n    scene->unk28 = 1;\n}\n",
   "363ed8d357420ded426b1e41016a722c3405480a8d7f32941822167d5019c885": "/* adapted from similar verified C in func_80036D70 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8003CF88(void *);                      /* extern */\nM2C_UNK func_8003252C(s32);                         /* extern */\nM2C_UNK func_80065B60(s32);                         /* extern */\n\nvoid func_8004A1F0(void *arg0) {\n    func_8003252C(M2C_FIELD(arg0, s32 *, 0x30));\n    func_80065B60(M2C_FIELD(arg0, s32 *, 0x2C));\n    func_8003CF88(arg0);\n}\n",
   "e3d7ddbb0067a1fda5e2216a33c7eed4f2b5d603b0b9ba48d2720619c2601306": "typedef struct { char pad0[0x18]; u8 r, g, b; } Handle;\ntypedef struct { s32 *unk0; union { u32 w; struct { u16 h, l; } s; } u4; char pad8[0x20]; s16 unk28; s16 unk2A; Handle *unk2C; Handle *unk30; } Actor;\n\n/* Steps a two-phase brightness pulse: ramps the two handles' RGB up, then down, and loops back to idle. */ void updateColorPulse(Actor *actor) {\n    s16 brightness;\n    s16 fadeOffset;\n\n    actor->u4.w++;\n    switch (actor->unk28) {\n    case 2:\n        brightness = (actor->u4.w * 2 > 0x80) ? 0x80 : actor->u4.s.l * 2;\n        actor->unk2C->r = brightness;\n        actor->unk2C->g = brightness;\n        actor->unk2C->b = brightness;\n        actor->unk30->r = brightness;\n        actor->unk30->g = brightness;\n        actor->unk30->b = brightness;\n        if (actor->u4.w >= 0x400) {\n            actor->u4.w = 0;\n            actor->unk28 = 3;\n        }\n        break;\n    case 3:\n        fadeOffset = actor->u4.s.l * 2;\n        brightness = (0x80 - fadeOffset < 0) ? 0 : 0x80 - fadeOffset;\n        actor->unk2C->r = brightness;\n        actor->unk2C->g = brightness;\n        actor->unk2C->b = brightness;\n        actor->unk30->r = brightness;\n        actor->unk30->g = brightness;\n        actor->unk30->b = brightness;\n        if (actor->u4.w >= 0xC0) {\n            actor->u4.w = 0;\n            actor->unk28 = 0;\n        }\n        break;\n    }\n}\n",
-  "7b4d3db579f491e27516ccb9c54806748f3e904596e8be3cdaff3fb50ecd5ebf": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8004DA34(s32, s32, s32);               /* extern */\nM2C_UNK func_8006617C(s32, s32, s32);               /* extern */\n\nvoid func_8004A334(void *arg0, void *arg1) {\n    s32 temp_s0;\n    s32 temp_s1;\n\n    temp_s0 = M2C_FIELD(arg1, s32 *, 0x2C);\n    temp_s1 = M2C_FIELD(((temp_s0 * 4) + arg1), s32 *, 0x1C);\n    func_8006617C(M2C_FIELD(arg0, s32 *, 0x2C), temp_s1, temp_s0);\n    func_8004DA34(M2C_FIELD(arg0, s32 *, 0x30), temp_s1, temp_s0);\n}\n",
+  "7d03143f23efc08edefe0b5f2060cb3766979fafd08ac3dc7655b8a2d74e872c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK drawSpriteString(s32, s32, s32);               /* extern */\nM2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */\n\n/* Draws an item's sprite and its text label, both using the index and slot value read from the table. */ void drawItemSpriteAndText(void *item, void *table) {\n    s32 index;\n    s32 slotValue;\n\n    index = M2C_FIELD(table, s32 *, 0x2C);\n    slotValue = M2C_FIELD(((index * 4) + table), s32 *, 0x1C);\n    drawSpriteObject(M2C_FIELD(item, s32 *, 0x2C), slotValue, index);\n    drawSpriteString(M2C_FIELD(item, s32 *, 0x30), slotValue, index);\n}\n",
   "994d4249a29758a57bc7bdb551913688bc9bbc84a81dc7bd2b120cb3e5054fdb": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK stepScreen(void *);                      /* extern */\n\n/* Same as stepScreenState: advances a screen's state machine and returns 1 once the screen is done. */\ns32 stepScreenStateAlt(void *screen) {\n    s32 done;\n\n    done = 0;\n    if (M2C_FIELD(screen, s16 *, 0x28) == 1) {\n        M2C_FIELD(screen, s32 *, 4) = 0;\n        M2C_FIELD(screen, s16 *, 0x28) = 2;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x18) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x19) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x1A) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x30), s8 *, 0x18) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x30), s8 *, 0x19) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x30), s8 *, 0x1A) = 0;\n    }\n    stepScreen(screen);\n    if (M2C_FIELD(screen, s16 *, 0x28) == 0) {\n        done = 1;\n    }\n    return done;\n}",
   "7eb633c914954567c0292d46d57e0323bb3f5faa7bcd9f5a2f5b2400622a999a": "typedef struct { s32 unk0; s32 unk4; } Handle;\ntypedef struct { s32 *unk0; char pad4[0x24]; s16 unk28; s16 unk2A; Handle *unk2C; s32 unk30; } Actor;\ns32 func_8003CF50();\ns32 func_8004D8E0();\ns32 func_80052CE4();\ns32 func_80065E00();\ns32 cdStreamTick();\ns32 cdStreamOpen();\ns32 func_80065FE0();\nHandle *createSpriteFromDesc();\nextern s32 kingMsg[];\nextern s32 D_80080360[];\nextern s32 D_80080378[];\nextern s32 D_800EF348;\nextern s32 D_800F2660[];\n\n/* Sets up the \"you are now king\" actor: its sprite, the message text, then waits\n * for its CD stream to finish loading before marking it ready. */\nvoid initKingActor(Actor *actor) {\n    s32 stream;\n\n    func_8003CF50(actor);\n    actor->unk0 = D_80080378;\n    actor->unk2C = createSpriteFromDesc(D_80080360);\n    actor->unk2C->unk4 = 0;\n    actor->unk30 = func_8004D8E0(-0x38, 0x40, 0, kingMsg, 0);\n    stream = cdStreamOpen(D_800F2660);\n    while (cdStreamTick(stream, D_800F2660) != 0) {\n        func_80052CE4(D_800EF348);\n    }\n    func_80065FE0(stream);\n    func_80065E00(stream);\n    actor->unk28 = 1;\n}",
   "d2d93d5e3bad9cfb9cddc6c23ff53ef9edad26ba47eb8b85c8f0c2e32c7cfe48": "/* adapted from similar verified C in func_80036D70 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8003CF88(void *);                      /* extern */\nM2C_UNK func_8003252C(s32);                         /* extern */\nM2C_UNK func_80065B60(s32);                         /* extern */\n\nvoid func_8004A550(void *arg0) {\n    func_8003252C(M2C_FIELD(arg0, s32 *, 0x30));\n    func_80065B60(M2C_FIELD(arg0, s32 *, 0x2C));\n    func_8003CF88(arg0);\n}\n",
@@ -117405,7 +117273,7 @@
   "0d345f38e697fa17d8c238f3ec4a5951a4d0d53b7d7a9aa7978cd875a392a96f": "typedef struct { s32 unk0; s32 unk4; } Handle;\ntypedef struct { s32 *unk0; char pad4[0x24]; s16 unk28; s16 unk2A; Handle *unk2C; s32 unk30; } Actor;\ns32 func_8003CF50();\ns32 func_8004D8E0();\ns32 func_80052CE4();\ns32 func_80065E00();\ns32 cdStreamTick();\ns32 cdStreamOpen();\ns32 func_80065FE0();\nHandle *createSpriteFromDesc();\nextern s32 friendsMsg[];\nextern s32 D_800803A0[];\nextern s32 D_800803B8[];\nextern s32 D_800EF348;\nextern s32 D_800F2678[];\n\n/* Sets up the \"you have many friends\" actor: its sprite, the message text, then waits\n * for its CD stream to finish loading before marking it ready. */\nvoid initFriendsActor(Actor *actor) {\n    s32 stream;\n\n    func_8003CF50(actor);\n    actor->unk0 = D_800803B8;\n    actor->unk2C = createSpriteFromDesc(D_800803A0);\n    actor->unk2C->unk4 = 0;\n    actor->unk30 = func_8004D8E0(-0x60, 0x40, 0, friendsMsg, 0);\n    stream = cdStreamOpen(D_800F2678);\n    while (cdStreamTick(stream, D_800F2678) != 0) {\n        func_80052CE4(D_800EF348);\n    }\n    func_80065FE0(stream);\n    func_80065E00(stream);\n    actor->unk28 = 1;\n}",
   "764483714e5918c6c53feef7736c8ffa6201e85546558f0443ef3d5a0e4e1993": "/* adapted from similar verified C in func_80036D70 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8003CF88(void *);                      /* extern */\nM2C_UNK func_8003252C(s32);                         /* extern */\nM2C_UNK func_80065B60(s32);                         /* extern */\n\nvoid func_8004A8B0(void *arg0) {\n    func_8003252C(M2C_FIELD(arg0, s32 *, 0x30));\n    func_80065B60(M2C_FIELD(arg0, s32 *, 0x2C));\n    func_8003CF88(arg0);\n}\n",
   "d9d0490a6ce6a018128fecc85a77c02e2ada51933704e353ef80fa712fa0f2d0": "/* identical to updateColorFade (matched), with its names changed by decompdecomp */\ntypedef struct { char pad0[0x18]; u8 r, g, b; } Handle;\ntypedef struct { s32 *unk0; union { u32 w; struct { u16 h, l; } s; } u4; char pad8[0x20]; s16 unk28; s16 unk2A; Handle *unk2C; Handle *unk30; } Actor;\n\n/* Steps a colour fade on both targets: brightens to 0x80 (holding it until 0x400 frames), then darkens to black over 0xC0 frames. */ void updateColorFadeAlt(Actor *fade) {\n    s16 level;\n    s16 step;\n\n    fade->u4.w++;\n    switch (fade->unk28) {\n    case 2:\n        level = (fade->u4.w * 2 > 0x80) ? 0x80 : fade->u4.s.l * 2;\n        fade->unk2C->r = level;\n        fade->unk2C->g = level;\n        fade->unk2C->b = level;\n        fade->unk30->r = level;\n        fade->unk30->g = level;\n        fade->unk30->b = level;\n        if (fade->u4.w >= 0x400) {\n            fade->u4.w = 0;\n            fade->unk28 = 3;\n        }\n        break;\n    case 3:\n        step = fade->u4.s.l * 2;\n        level = (0x80 - step < 0) ? 0 : 0x80 - step;\n        fade->unk2C->r = level;\n        fade->unk2C->g = level;\n        fade->unk2C->b = level;\n        fade->unk30->r = level;\n        fade->unk30->g = level;\n        fade->unk30->b = level;\n        if (fade->u4.w >= 0xC0) {\n            fade->u4.w = 0;\n            fade->unk28 = 0;\n        }\n        break;\n    }\n}\n",
-  "6552a94cd71ae999348d61114136be861479ffcbfb2774516ef049fd2232f1e4": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8004DA34(s32, s32, s32);               /* extern */\nM2C_UNK func_8006617C(s32, s32, s32);               /* extern */\n\nvoid func_8004A9F4(void *arg0, void *arg1) {\n    s32 temp_s0;\n    s32 temp_s1;\n\n    temp_s0 = M2C_FIELD(arg1, s32 *, 0x2C);\n    temp_s1 = M2C_FIELD(((temp_s0 * 4) + arg1), s32 *, 0x1C);\n    func_8006617C(M2C_FIELD(arg0, s32 *, 0x2C), temp_s1, temp_s0);\n    func_8004DA34(M2C_FIELD(arg0, s32 *, 0x30), temp_s1, temp_s0);\n}\n",
+  "cfc510fd1af61706476c10a5f9283d375f03b223ee25824a2d8f5c318393ac53": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK drawSpriteString(s32, s32, s32);               /* extern */\nM2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */\n\n/* Draws an item's sprite and its text label, both using the index and slot value read from the table. */ void drawItemSpriteAndTextAlt(void *item, void *table) {\n    s32 index;\n    s32 slotValue;\n\n    index = M2C_FIELD(table, s32 *, 0x2C);\n    slotValue = M2C_FIELD(((index * 4) + table), s32 *, 0x1C);\n    drawSpriteObject(M2C_FIELD(item, s32 *, 0x2C), slotValue, index);\n    drawSpriteString(M2C_FIELD(item, s32 *, 0x30), slotValue, index);\n}\n",
   "bc1cdee0eb2b9bbe97f02a161d1e4f1fee24835df5a2cd761a71f0bd305f1579": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK stepScreen(void *);                      /* extern */\n\n/* Runs one screen phase: on phase 1 it resets the timer, moves to phase 2 and clears two child flags. Steps the screen and returns 1 once the phase is done. */\ns32 advanceScreenPhase(void *screen) {\n    s32 done;\n\n    done = 0;\n    if (M2C_FIELD(screen, s16 *, 0x28) == 1) {\n        M2C_FIELD(screen, s32 *, 4) = 0;\n        M2C_FIELD(screen, s16 *, 0x28) = 2;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x18) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x19) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x2C), s8 *, 0x1A) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x30), s8 *, 0x18) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x30), s8 *, 0x19) = 0;\n        M2C_FIELD(M2C_FIELD(screen, void **, 0x30), s8 *, 0x1A) = 0;\n    }\n    stepScreen(screen);\n    if (M2C_FIELD(screen, s16 *, 0x28) == 0) {\n        done = 1;\n    }\n    return done;\n}",
   "44a78d7e11cca19d70a5e38585ddd245b9d0ee019b05179cb7b3c827c3a6fefc": "typedef struct { s32 x0, x4; } Sub;\ntypedef struct { void *vt; u8 p4[0x24]; s16 x28; Sub *x2C; Sub *x30; s32 x34; } Obj;\nvoid func_8003CF50(Obj *);\nSub *createSpriteFromDesc(u8 *);\ns32 func_8004D8E0(s16, s16, s16, u8 *, s32);\ns32 cdStreamOpen(u8 *);\ns32 cdStreamTick(s32, u8 *);\nvoid func_80052CE4(s32);\nvoid func_80065FE0(s32);\nvoid func_80065E00(s32);\nextern u8 D_800803E0[], D_800803F8[], D_80080410[], medalText[], D_800F2690[];\nextern s32 D_800EF348;\n/* Sets up the medal screen: builds its two sprites and the medal text, waits for its CD stream to load, then marks the screen ready. */ void initMedalScreen(Obj *screen) {\n    s32 stream;\n\n    func_8003CF50(screen);\n    screen->vt = D_80080410;\n    screen->x2C = createSpriteFromDesc(D_800803E0);\n    screen->x2C->x4 = 0;\n    screen->x30 = createSpriteFromDesc(D_800803F8);\n    screen->x30->x4 = 0;\n    screen->x34 = func_8004D8E0(-0x74, 0x40, 0, medalText, 0);\n    stream = cdStreamOpen(D_800F2690);\n    while (cdStreamTick(stream, D_800F2690) != 0) {\n        func_80052CE4(D_800EF348);\n    }\n    func_80065FE0(stream);\n    func_80065E00(stream);\n    screen->x28 = 1;\n}\n",
   "0b181e366c29d37373616b93b82be0ae0afe1a4acdcf5616d9d8ee9501e6641e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8003252C(s32);                         /* extern */\nM2C_UNK func_8003CF88(void *);                      /* extern */\nM2C_UNK func_80065B60(s32);                         /* extern */\n\nvoid func_8004AC24(void *arg0) {\n    func_8003252C(M2C_FIELD(arg0, s32 *, 0x34));\n    func_80065B60(M2C_FIELD(arg0, s32 *, 0x30));\n    func_80065B60(M2C_FIELD(arg0, s32 *, 0x2C));\n    func_8003CF88(arg0);\n}\n",
@@ -118141,7 +118009,8 @@
   "2cd198a1ad51dd6661a1d804648c0ed37c657f5f729532ab59df511fac0b75dd": "/* machine-generated by m2c: a starting point, not a match */\nvoid * allocGameMemory(s32); /* matched callee */\nvoid func_80044E38(s32 **, s32); /* matched callee */\ns32 **func_80044DF0(s32 arg0) {\n    s32 **temp_v0;\n\n    temp_v0 = allocGameMemory(0x48);\n    func_80044E38(temp_v0, arg0);\n    return temp_v0;\n}",
   "2e48d679e48b74ef471cd9b2bf5f33e470297d34266bf6a4a7a934e59069f09d": "/* draft from the matched look-alike createRecord (100% similar), tried by autopilot */\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 allocGameMemory(M2C_UNK);\nM2C_UNK initKingActor(s32, s32);\n\n/* Allocates a 0x1C-byte record and initialises it with a table of tableSize entries. Returns the record. */\ns32 func_8004A430(s32 tableSize) {\n    s32 rec;\n\n    rec = allocGameMemory(52);\n    initKingActor(rec, tableSize);\n    return rec;\n}",
   "00e78872589465292b8bfc15596d6cd8879e198392fa0bfef4695c39205099e1": "void * allocGameMemory(s32); /* matched callee */\nvoid initFriendsActor(void *, s32); /* matched callee */\nvoid *func_8004A790(s32 arg0) {\n    void *temp_v0;\n\n    temp_v0 = allocGameMemory(0x34);\n    initFriendsActor(temp_v0, arg0);\n    return temp_v0;\n}",
-  "108638cd9917e397125332dde5c943c1ae8a739fd991ddd287d3704a36f4f681": "/* machine-generated by m2c: a starting point, not a match */\nvoid * allocGameMemory(s32); /* matched callee */\nvoid initLaunchedActorAlt2(void *, s32); /* matched callee */\nvoid *func_8004CCE0(s32 arg0) {\n    void *temp_v0;\n\n    temp_v0 = allocGameMemory(0x44);\n    initLaunchedActorAlt2(temp_v0, arg0);\n    return temp_v0;\n}"
+  "108638cd9917e397125332dde5c943c1ae8a739fd991ddd287d3704a36f4f681": "/* machine-generated by m2c: a starting point, not a match */\nvoid * allocGameMemory(s32); /* matched callee */\nvoid initLaunchedActorAlt2(void *, s32); /* matched callee */\nvoid *func_8004CCE0(s32 arg0) {\n    void *temp_v0;\n\n    temp_v0 = allocGameMemory(0x44);\n    initLaunchedActorAlt2(temp_v0, arg0);\n    return temp_v0;\n}",
+  "b2e5ad94203e5c2c34c7626de9fee464d35a05e486d6ac882216f35602644ce5": "/* machine-generated by m2c: a starting point, not a match */\nvoid * allocGameMemory(s32); /* matched callee */\nvoid initDemoScreen(void *, void *); /* matched callee */\nvoid *func_80053300(void *arg0) {\n    void *temp_v0;\n\n    temp_v0 = allocGameMemory(0x44);\n    initDemoScreen(temp_v0, arg0);\n    return temp_v0;\n}"
  },
  "headers": {
   "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5": "/* context.h for Bust A Move 2: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

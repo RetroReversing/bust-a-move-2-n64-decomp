@@ -2652,7 +2652,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c8454679db3a0ef34a137f2c9f5adc10c8e8b358266fccfaa0bbe458e09b879d"
  },
  {
-  "function": "func_8004A334",
+  "function": "drawItemSpriteAndText",
   "text": "Profile probe: this saved C scores 350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743741.614271,
@@ -2661,7 +2661,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:81b45532b91469adb323058d3a03bf38f5d0eaa6e6ef86f33d869e6ae24bddf0"
  },
  {
-  "function": "func_8004A694",
+  "function": "drawIndexedSpriteRow",
   "text": "Profile probe: this saved C scores 350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743741.727478,
@@ -2670,7 +2670,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:5ad3bf0e9383b4adf7f9301ccfc47630b48b3d1276fb82d058c23d1cac9a80a0"
  },
  {
-  "function": "func_80049B94",
+  "function": "drawIndexedSpriteEntry",
   "text": "Profile probe: this saved C scores 350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743742.0019488,
@@ -2679,7 +2679,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f106f2e46fbb2aac819019c65c509ed7aac07f4f2d41365854272fcb85394ae6"
  },
  {
-  "function": "func_8004A9F4",
+  "function": "drawItemSpriteAndTextAlt",
   "text": "Profile probe: this saved C scores 350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743742.0540211,

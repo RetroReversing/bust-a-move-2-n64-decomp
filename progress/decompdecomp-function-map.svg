@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" role="img" aria-labelledby="title desc">
-<title id="title">1,503 / 1,526 functions matched (98.5%)</title>
+<title id="title">1,504 / 1,526 functions matched (98.6%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="390" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,503 / 1,526 functions matched (98.5%)</text>
+<text x="20" y="59" font-size="16">1,504 / 1,526 functions matched (98.6%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="787.942" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="788.467" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,503</text>
+<text x="36" y="118" font-size="13">Matched: 1,504</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 23</text>
+<text x="236" y="118" font-size="13">Attempt: 22</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -842,7 +842,7 @@
 <g><title>handleSweptBall: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80023844: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearGridCellUnk6Alt: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>visitAllBubbles: {&#x27;matched&#x27;: 1}</title>
@@ -932,7 +932,7 @@
 <g><title>func_80027E60: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027EC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetGridCells: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>expandTopRow: {&#x27;matched&#x27;: 1}</title>
@@ -1004,7 +1004,7 @@
 <g><title>func_8002BA38: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002BA98: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearGridCellUnk6B: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>expandCurrentRow: {&#x27;matched&#x27;: 1}</title>
@@ -1076,7 +1076,7 @@
 <g><title>func_8002F298: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002F2F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearGridCellsUnk6: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>expandMapRow: {&#x27;matched&#x27;: 1}</title>
@@ -2390,7 +2390,7 @@
 <g><title>updateColorFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049B94: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawIndexedSpriteEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stepScreenState: {&#x27;matched&#x27;: 1}</title>
@@ -2423,7 +2423,7 @@
 <g><title>updateColorPulse: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004A334: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawItemSpriteAndText: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stepScreenStateAlt: {&#x27;matched&#x27;: 1}</title>
@@ -2441,7 +2441,7 @@
 <g><title>updateColorPulseAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004A694: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawIndexedSpriteRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateScreenPhase: {&#x27;matched&#x27;: 1}</title>
@@ -2459,7 +2459,7 @@
 <g><title>updateColorFadeAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004A9F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawItemSpriteAndTextAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>advanceScreenPhase: {&#x27;matched&#x27;: 1}</title>
@@ -2849,8 +2849,8 @@
 <g><title>runAudioCueScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053300: {&#x27;attempt&#x27;: 1}</title>
-<rect x="660.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80053300: {&#x27;matched&#x27;: 1}</title>
+<rect x="660.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initDemoScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="270" width="8.000" height="8" fill="#238636"/>
