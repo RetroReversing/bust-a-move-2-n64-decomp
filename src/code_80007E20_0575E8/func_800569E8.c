@@ -1,42 +1,43 @@
-#include "common_local_source_201863463917.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 r, g, b; } Rgb;
-void func_800569E8(Rgb *arg0, s16 arg1, s32 arg2, s16 arg3) {
-    s16 min;
-    s16 f;
+/* Converts a hue (0..191, six 32-step sectors) with saturation and value into RGB channels written to rgb. */ void func_800569E8(Rgb *rgb, s16 hue, s32 sat, s16 val) {
+    s16 minChan;
+    s16 frac;
 
-    min = 0xFF - arg2;
-    f = (arg3 - min) * (arg1 % 32) / 32;
-    switch (arg1 / 32) {
+    minChan = 0xFF - sat;
+    frac = (val - minChan) * (hue % 32) / 32;
+    switch (hue / 32) {
     case 0:
-        arg0->r = arg3;
-        arg0->g = f + min;
-        arg0->b = min;
+        rgb->r = val;
+        rgb->g = frac + minChan;
+        rgb->b = minChan;
         break;
     case 1:
-        arg0->r = arg3 - f;
-        arg0->g = arg3;
-        arg0->b = min;
+        rgb->r = val - frac;
+        rgb->g = val;
+        rgb->b = minChan;
         break;
     case 2:
-        arg0->r = min;
-        arg0->g = arg3;
-        arg0->b = f + min;
+        rgb->r = minChan;
+        rgb->g = val;
+        rgb->b = frac + minChan;
         break;
     case 3:
-        arg0->r = min;
-        arg0->g = arg3 - f;
-        arg0->b = arg3;
+        rgb->r = minChan;
+        rgb->g = val - frac;
+        rgb->b = val;
         break;
     case 4:
-        arg0->r = f + min;
-        arg0->g = min;
-        arg0->b = arg3;
+        rgb->r = frac + minChan;
+        rgb->g = minChan;
+        rgb->b = val;
         break;
     case 5:
-        arg0->r = arg3;
-        arg0->g = min;
-        arg0->b = arg3 - f;
+        rgb->r = val;
+        rgb->g = minChan;
+        rgb->b = val - frac;
         break;
     }
 }
+

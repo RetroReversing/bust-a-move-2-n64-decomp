@@ -1,5 +1,5 @@
-#include "common_local_source_201863462929.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,17 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005A9DC(void *);                      /* extern */
-M2C_UNK func_80065B60(s32);                         /* extern */
+M2C_UNK freeGameMemory(void *);                      /* extern */
+M2C_UNK freeGameBlock(s32);                         /* extern */
 M2C_UNK unlinkTwoNextNodes(void *);                      /* extern */
 
 void func_80005414(void *arg0) {
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x30));
-    func_8005A9DC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void **, 4));
-    func_8005A9DC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 4));
-    func_8005A9DC(M2C_FIELD(arg0, void **, 0x28));
-    func_8005A9DC(M2C_FIELD(arg0, void **, 0x24));
-    func_8005A9DC(M2C_FIELD(arg0, void **, 0x20));
-    func_8005A9DC(M2C_FIELD(arg0, void **, 0x1C));
+    freeGameBlock(M2C_FIELD(arg0, s32 *, 0x30));
+    freeGameMemory(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void **, 4));
+    freeGameMemory(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 4));
+    freeGameMemory(M2C_FIELD(arg0, void **, 0x28));
+    freeGameMemory(M2C_FIELD(arg0, void **, 0x24));
+    freeGameMemory(M2C_FIELD(arg0, void **, 0x20));
+    freeGameMemory(M2C_FIELD(arg0, void **, 0x1C));
     unlinkTwoNextNodes(arg0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863462968.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #define PREV(i) (*(u32 *)((s32)g + ((i) << 2) + 0x1C))
 typedef struct VT { s32 x0; s32 x4; void (*f8)(); void (*fC)(); } VT;
 typedef struct Obj { VT *vt; s32 x4; s32 x8; } Obj;
@@ -48,7 +48,7 @@ typedef struct Game {
     s16 x144;
 } Game;
 
-extern u32 D_8007BA84[];
+extern u32 fireButtonMasks[];
 extern u16 D_8007BA98;
 extern s16 D_8007BA9A;
 extern u16 D_8007BA9C;
@@ -64,8 +64,8 @@ extern s16 D_800EE24A;
 extern s16 D_800F6F7C;
 
 s32 func_80062CB4(s32 arg0);
-void func_800682E0(void *o);
-void func_800683CC(void *arg0);
+void updateCdRequest(void *o);
+void stopAudioPlayer(void *arg0);
 
 void func_8000E130(Game *g, u32 in) {
     u32 m;
@@ -116,7 +116,7 @@ void func_8000E130(Game *g, u32 in) {
         }
         if ((in & 0x1000) && !(PREV(in >> 16) & 0x1000) && !(g->x28->x20->x48 & 0x20) &&
             !(g->x2C->x20->x48 & 0x20) && !(in & 0x4000) && D_800F6F7C == 0 && D_8007BAA6 == 0) {
-            func_800682E0(g->x18->x84);
+            updateCdRequest(g->x18->x84);
             D_8007BA9A ^= 1;
             if (D_8007BA9A != 0) {
                 if (g->x18->x82 == 1) {
@@ -138,7 +138,7 @@ void func_8000E130(Game *g, u32 in) {
                 }
             }
         }
-        m = D_8007BA84[in >> 16];
+        m = fireButtonMasks[in >> 16];
         if ((in & m) && !(PREV(in >> 16) & m)) {
             s = g->x28;
             if (s->x28 == 8 || g->x2C->x28 == 8) {
@@ -202,7 +202,7 @@ void func_8000E130(Game *g, u32 in) {
                     g->x18->vt->f8(g->x18, 3);
                     g->x144 = (g->x144 + 1) & 1;
                 } else {
-                    u32 m2 = D_8007BA84[in >> 16] | 0x1000;
+                    u32 m2 = fireButtonMasks[in >> 16] | 0x1000;
                     if ((in & m2) && !(PREV(in >> 16) & m2)) {
                         switch (g->x144) {
                         case 0:
@@ -212,7 +212,7 @@ void func_8000E130(Game *g, u32 in) {
                         case 1:
                             g->x28->x2A = 0x4000;
                             g->x18->vt->f8(g->x18, 0xB);
-                            func_800683CC(g->x18->x84);
+                            stopAudioPlayer(g->x18->x84);
                             D_8007BAA6 = 0;
                             D_8007BA9A = 0;
                             break;
@@ -226,3 +226,4 @@ void func_8000E130(Game *g, u32 in) {
     }
     PREV(in >> 16) = in;
 }
+

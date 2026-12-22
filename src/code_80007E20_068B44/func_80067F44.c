@@ -1,49 +1,58 @@
-#include "common.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct SaveHandle {
+    u8 unk00[4];
+    u8 *data;            /* 0x04: save buffer from allocGameMemory */
+    u8 unk08[4];
+    s32 fileNo;          /* 0x0C: pak file number, negative when not open */
+    s16 channel;         /* 0x10: controller pak channel */
+} SaveHandle;
 
 u8 *memcpy(u8 *, u8 *, s32);
-u8 *func_8005A734(s32);
-void func_8005A9DC(u8 *);
-s32 func_80062A50(s32, s32);
-s32 func_80062C04(s32, u8 *, s32);
+u8 *allocGameMemory(s32);
+void freeGameMemory(u8 *);
+s32 openSaveFile(s32, s32);
+s32 writeSaveBuffer(s32, u8 *, s32);
 void func_80062C84(s32);
 s32 func_80068048(void *, s32);
 
-s32 func_80067F44(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
+/* Writes a save to its controller pak file: opens or creates the file (sized in 8 KB blocks), replaces the RAM copy and writes it out. */
+s32 func_80067F44(SaveHandle *save, s32 unused, u8 *data, s32 size) {
     s32 ret;
     s32 r;
-    s32 hi;
-    u8 *p;
-    u8 *q;
+    s32 blockFlags;
+    u8 *oldData;
+    u8 *newData;
 
-    ret = func_80068048(arg0, 8);
+    ret = func_80068048(save, 8);
     if (ret < 0) {
         return ret;
     }
-    hi = ((u32)(arg3 + 0x1FFF) >> 13) << 16;
+    blockFlags = ((u32)(size + 0x1FFF) >> 13) << 16;
     for (;;) {
-        r = func_80062A50(*(s16 *)(arg0 + 0x10), 2);
-        *(s32 *)(arg0 + 0xC) = r;
+        r = openSaveFile(save->channel, 2);
+        save->fileNo = r;
         if (r >= 0) {
             break;
         }
-        r = func_80062A50(*(s16 *)(arg0 + 0x10), hi | 0x200);
-        *(s32 *)(arg0 + 0xC) = r;
+        r = openSaveFile(save->channel, blockFlags | 0x200);
+        save->fileNo = r;
         if (r < 0) {
             return -5;
         }
         func_80062C84(r);
     }
-    p = *(u8 **)(arg0 + 4);
-    if (p != NULL) {
-        func_8005A9DC(p);
+    oldData = save->data;
+    if (oldData != NULL) {
+        freeGameMemory(oldData);
     }
-    q = func_8005A734(arg3);
-    *(u8 **)(arg0 + 4) = q;
-    memcpy(q, arg2, arg3);
-    ret = func_80062C04(*(s32 *)(arg0 + 0xC), *(u8 **)(arg0 + 4), arg3);
-    if (ret != arg3) {
+    newData = allocGameMemory(size);
+    save->data = newData;
+    memcpy(newData, data, size);
+    ret = writeSaveBuffer(save->fileNo, save->data, size);
+    if (ret != size) {
         ret = -7;
     }
-    func_80062C84(*(s32 *)(arg0 + 0xC));
+    func_80062C84(save->fileNo);
     return ret;
 }

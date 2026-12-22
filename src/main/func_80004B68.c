@@ -1,5 +1,5 @@
-#include "common_local_source_201863462925.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 p0[0x100];
     s32 sum;
@@ -16,8 +16,8 @@ typedef struct {
     s32 x188[80][3];
     char x548[80][3][4];
     s16 x908, x90A, x90C, x90E, x910;
-} Save;
-typedef struct { s32 x0; Save *x4; } Slot;
+} SaveBlock;
+typedef struct { s32 x0; SaveBlock *x4; } SaveSlot;
 typedef struct {
     u8 p0[0x1C];
     s32 x1C[5];
@@ -40,70 +40,73 @@ typedef struct {
     s16 x854;
     u8 p856[4];
     s16 x85A;
-} O;
-extern Slot *D_800EE280[];
+} GameState;
+extern SaveSlot *saveSlots[];
 extern s32 D_8007C138[];
 extern s16 D_8007BA9E, D_8007BAA0, D_8007BAA2;
-s32 func_80067E90(Slot *, s32, s32);
+s32 func_80067E90(SaveSlot *, s32, s32);
 void func_8005AAAC(char *, char *);
-void func_8005A9DC(Save *);
+void freeGameMemory(SaveBlock *);
 
-s32 func_80004B68(O *o, s16 slot) {
-    s32 r;
-    Save *b;
-    s32 sum;
+/* Loads save slot into game state. Reads the slot, checks the XOR checksum over the save block
+   (returns -12 if it is bad), copies the saved settings and records into state, and frees the buffer. */
+s32 func_80004B68(GameState *state, s16 slot) {
+    s32 result;
+    SaveBlock *save;
+    s32 checksum;
     u32 k;
     s32 i;
     s32 j;
-    s16 *p;
-    s32 v;
-    s32 n;
+    s16 *word;
+    s32 level;
+    s32 setting;
 
-    sum = 0;
-    r = func_80067E90(D_800EE280[slot], D_8007C138[slot], 0x980);
-    if (r < 0) {
-        return r;
+    checksum = 0;
+    result = func_80067E90(saveSlots[slot], D_8007C138[slot], 0x980);
+    if (result < 0) {
+        return result;
     }
-    b = D_800EE280[slot]->x4;
-    D_800EE280[slot]->x4 = 0;
-    p = &b->x104;
+    save = saveSlots[slot]->x4;
+    saveSlots[slot]->x4 = 0;
+    word = &save->x104;
     for (i = 0; i < 0x3BEU; i++) {
-        sum ^= *p++;
+        checksum ^= *word++;
     }
-    if (sum != b->sum) {
+    if (checksum != save->sum) {
         return -12;
     }
-    o->x83A = b->x104;
-    n = b->x106;
-    v = n >= 10 ? 9 : (n < 3 ? 3 : (n >= 10 ? 9 : n / 3 * 3));
-    o->x83C = v;
-    o->x88 = b->x108;
-    o->x83E = b->x10A;
-    o->x840 = b->x10C;
-    o->x842 = b->x10E;
-    o->xAC = b->x110;
-    o->x844 = b->x114;
-    o->x846 = b->x116;
+    state->x83A = save->x104;
+    setting = save->x106;
+    level = setting >= 10 ? 9 : (setting < 3 ? 3 : (setting >= 10 ? 9 : setting / 3 * 3));
+    state->x83C = level;
+    state->x88 = save->x108;
+    state->x83E = save->x10A;
+    state->x840 = save->x10C;
+    state->x842 = save->x10E;
+    state->xAC = save->x110;
+    state->x844 = save->x114;
+    state->x846 = save->x116;
     for (i = 0; i < 5; i++) {
-        o->x1C[i] = b->x118[i];
-        o->x44[i] = b->x12C[i];
-        func_8005AAAC(o->x5A[i], b->x136[i]);
-        o->x30[i] = b->x14C[i];
-        o->x4E[i] = b->x160[i];
-        func_8005AAAC(o->x6E[i], b->x16A[i]);
-        o->x8A[i] = b->x17E[i];
+        state->x1C[i] = save->x118[i];
+        state->x44[i] = save->x12C[i];
+        func_8005AAAC(state->x5A[i], save->x136[i]);
+        state->x30[i] = save->x14C[i];
+        state->x4E[i] = save->x160[i];
+        func_8005AAAC(state->x6E[i], save->x16A[i]);
+        state->x8A[i] = save->x17E[i];
     }
     for (i = 0; i < 80; i++) {
         for (j = 0; j < 3; j++) {
-            o->x470[i][j] = b->x188[i][j];
-            func_8005AAAC(o->xB0[i][j], b->x548[i][j]);
+            state->x470[i][j] = save->x188[i][j];
+            func_8005AAAC(state->xB0[i][j], save->x548[i][j]);
         }
     }
-    o->x854 = b->x908;
-    o->x85A = b->x90A;
-    D_8007BA9E = b->x90C;
-    D_8007BAA0 = b->x90E;
-    D_8007BAA2 = b->x910;
-    func_8005A9DC(b);
-    return r;
+    state->x854 = save->x908;
+    state->x85A = save->x90A;
+    D_8007BA9E = save->x90C;
+    D_8007BAA0 = save->x90E;
+    D_8007BAA2 = save->x910;
+    freeGameMemory(save);
+    return result;
 }
+

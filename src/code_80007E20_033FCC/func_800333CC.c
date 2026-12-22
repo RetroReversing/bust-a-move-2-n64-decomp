@@ -1,30 +1,32 @@
-#include "common_local_source_201863463333.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u16 x, y; } V;
-typedef struct { u8 p[4]; u16 x, y; u8 q[6]; u8 u, v; } S;
-typedef struct { u8 p0[4]; S s; u8 pad[0x28 - 0x14]; u16 x28, x2A; s32 n; } P;
+typedef struct { u8 p[4]; u16 x, y; u8 q[6]; u8 u, v; } Sprite;
+typedef struct { u8 unk0[4]; Sprite sprite; u8 pad[0x28 - 0x14]; u16 baseX, unk2A; s32 value; } HudNumber;
 typedef struct { u8 b[4]; } Glyph;
-void func_8005D04C(S *, s32, s32);
-extern Glyph D_8007DF9C[];
+void queueSprite(Sprite *, s32, s32);
+extern Glyph digitGlyphs[];
 
-void func_800333CC(P *p, s32 a) {
+/* Draws an unsigned decimal number right-to-left, one glyph per digit,
+ * stepping 0x20 pixels left for each digit. */
+void func_800333CC(HudNumber *hud, s32 arg1) {
     V t;
-    s32 n = p->n;
-    S *s;
+    s32 value = hud->value;
+    Sprite *s;
     s32 q;
     s32 r;
     Glyph *g;
 
-    t.x = p->x28;
-    t.y = p->s.y;
-    s = &p->s;
+    t.x = hud->baseX;
+    t.y = hud->sprite.y;
+    s = &hud->sprite;
     s->x = t.x;
     do {
-        r = n % 10; q = n / 10;
-        s->u = D_8007DF9C[r].b[1];
-        s->v = D_8007DF9C[r].b[3];
-        func_8005D04C(s, a, p->x2A);
-        n = q;
+        r = value % 10; q = value / 10;
+        s->u = digitGlyphs[r].b[1];
+        s->v = digitGlyphs[r].b[3];
+        queueSprite(s, arg1, hud->unk2A);
+        value = q;
         s->x -= 0x20;
-    } while (n);
+    } while (value);
 }

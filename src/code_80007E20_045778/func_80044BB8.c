@@ -1,41 +1,45 @@
-#include "common_local_source_201863463617.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct Sprite {
+    s32 unk0; s32 unk4; char pad8[0x10]; void *info; char pad1C[0xC]; s16 x; s16 y; char pad2C[8]; s16 playing;
+} Sprite;
+typedef struct PanelSwipe {
+    s32 unk0; s32 frameCounter; char pad8[0x20]; s16 phase; char pad2A[6]; Sprite *leftPanel; Sprite *rightPanel; char pad38[0xC]; s16 speed;
+} PanelSwipe;
 
-typedef struct { char pad0[4]; s32 unk4; char pad8[0x7C]; s32 unk84; } SpriteInfo;
-typedef struct { char pad0[0x14]; s16 unk14; s16 unk16; } Offset;
-typedef struct Actor {
-    s32 unk0; s32 unk4; char pad8[0x10]; SpriteInfo *unk18; char pad1C[0xC]; s16 unk28; s16 unk2A; char pad2C[4];
-    struct Actor *unk30; struct Actor *unk34; char pad38[0xC]; s16 unk44; s16 unk46; s16 unk48;
-} Actor;
-s32 func_80003C84();
-s32 func_8000430C();
+void advanceSpriteAnim();
+void setSpriteAnimFrame();
 
-void func_80044BB8(Actor *arg0, s32 arg1) {
-    Actor *left = arg0->unk30;
-    Actor *right = arg0->unk34;
-    s32 time;
+/* Two-panel swipe, faster timing than updatePanelSwipeVariant: the left panel slides right, then the
+ * right panel slides back left, and the swipe ends when the left animation finishes. */
+void func_80044BB8(PanelSwipe *self, s32 animSpeed) {
+    Sprite *left = self->leftPanel;
+    Sprite *right = self->rightPanel;
+    s32 t;
 
-    time = ++arg0->unk4;
-    switch (arg0->unk28) {
+    t = ++self->frameCounter;
+    switch (self->phase) {
     case 1:
-        if (time < 0x37) {
-            left->unk28 += arg0->unk44 * 3;
-            left->unk2A += 0;
+        if (t < 0x37) {
+            left->x += self->speed * 3;
+            left->y += 0;
         }
-        if (time >= 0x4c) {
-            func_8000430C(right, 1, 0);
-            arg0->unk28 = 2;
+        if (t >= 0x4C) {
+            setSpriteAnimFrame(right, 1, NULL);
+            self->phase = 2;
         }
         break;
     case 2:
-        if (time < 0x95) {
-            right->unk28 -= arg0->unk44 * 3;
-            right->unk2A += 0;
+        if (t < 0x95) {
+            right->x -= self->speed * 3;
+            right->y += 0;
         }
-        if (*(s16 *) &left->unk34 == 0) {
-            arg0->unk28 = 0;
+        if (left->playing == 0) {
+            self->phase = 0;
         }
         break;
     }
-    func_80003C84(left, arg1);
-    func_80003C84(right, arg1);
+    advanceSpriteAnim(left, animSpeed);
+    advanceSpriteAnim(right, animSpeed);
 }
+

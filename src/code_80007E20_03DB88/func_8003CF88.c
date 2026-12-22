@@ -1,5 +1,5 @@
-#include "common_local_source_201863463504.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 void unlinkTwoNextNodes(s32); /* matched callee */
-s32 func_80065C38();
+s32 unlinkObjects();
 
 void func_8003CF88(void *arg0) {
     s32 (*temp_v0)(void **);
     void **temp_a0;
     void *var_s0;
 
-    func_80065C38(arg0, arg0);
+    unlinkObjects(arg0, arg0);
     var_s0 = M2C_FIELD(arg0, s32 **, 8);
     if (var_s0 != NULL) {
         do {
@@ -38,3 +38,4 @@ void func_8003CF88(void *arg0) {
     }
     unlinkTwoNextNodes((s32) arg0);
 }
+

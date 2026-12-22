@@ -1,5 +1,5 @@
-#include "common_local_source_201863463784.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x14];
     s16 x;
@@ -30,56 +30,57 @@ static inline void movePos(Spr *s, s32 dx, s32 dy) {
     s->y += dy;
 }
 
-void func_8004DD4C(Obj *arg0) {
-    s32 n;
-    s32 a;
+/* Advances the object's fade timeline: state 2 brightens the frame and child sprites, state 3 brightens the main sprite, state 4 fades it out, and the state wraps to 0 when done. Also drifts the main sprite down once fading. */ void func_8004DD4C(Obj *obj) {
+    s32 elapsed;
+    s32 level;
     u32 i;
 
-    arg0->timer++;
-    switch (arg0->state) {
+    obj->timer++;
+    switch (obj->state) {
     case 2:
-        n = arg0->timer;
-        a = n * 2 > 0x80 ? 0x80 : n * 2;
-        arg0->x30->r = a;
-        arg0->x30->g = a;
-        arg0->x30->b = a;
+        elapsed = obj->timer;
+        level = elapsed * 2 > 0x80 ? 0x80 : elapsed * 2;
+        obj->x30->r = level;
+        obj->x30->g = level;
+        obj->x30->b = level;
         for (i = 0; i < 16; i++) {
-            arg0->x34[i]->spr->r = a;
-            arg0->x34[i]->spr->g = a;
-            arg0->x34[i]->spr->b = a;
+            obj->x34[i]->spr->r = level;
+            obj->x34[i]->spr->g = level;
+            obj->x34[i]->spr->b = level;
         }
-        if (n >= 0x21C) {
-            arg0->state = 3;
+        if (elapsed >= 0x21C) {
+            obj->state = 3;
         }
         break;
     case 3:
-        n = arg0->timer - 0x21C;
-        a = n * 2 > 0x80 ? 0x80 : n * 2;
-        arg0->x2C->r = a;
-        arg0->x2C->g = a;
-        arg0->x2C->b = a;
-        if (n >= 0x2BC) {
-            arg0->state = 4;
+        elapsed = obj->timer - 0x21C;
+        level = elapsed * 2 > 0x80 ? 0x80 : elapsed * 2;
+        obj->x2C->r = level;
+        obj->x2C->g = level;
+        obj->x2C->b = level;
+        if (elapsed >= 0x2BC) {
+            obj->state = 4;
         }
         break;
     case 4:
-        n = arg0->timer - 0x4D8;
-        a = 0x80 - n * 2;
-        if (a < 0) {
-            a = 0;
+        elapsed = obj->timer - 0x4D8;
+        level = 0x80 - elapsed * 2;
+        if (level < 0) {
+            level = 0;
         }
-        arg0->x2C->r = a;
-        arg0->x2C->g = a;
-        arg0->x2C->b = a;
-        arg0->x30->r = a;
-        arg0->x30->g = a;
-        arg0->x30->b = a;
-        if (n >= 0xA0) {
-            arg0->state = 0;
+        obj->x2C->r = level;
+        obj->x2C->g = level;
+        obj->x2C->b = level;
+        obj->x30->r = level;
+        obj->x30->g = level;
+        obj->x30->b = level;
+        if (elapsed >= 0xA0) {
+            obj->state = 0;
         }
         break;
     }
-    if (arg0->state >= 3 && (n & 3) == 0) {
-        arg0->x2C->x += 0; arg0->x2C->y += 1;
+    if (obj->state >= 3 && (elapsed & 3) == 0) {
+        obj->x2C->x += 0; obj->x2C->y += 1;
     }
 }
+

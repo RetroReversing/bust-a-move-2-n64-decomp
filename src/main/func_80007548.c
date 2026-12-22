@@ -1,5 +1,5 @@
-#include "common_local_source_201863462947.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Vt { char pad0[0x14]; void (*unk14)(void *, s32); char pad18[8]; void (*unk20)(void *); void (*unk24)(void *, s32); } Vt;
 typedef struct { Vt *vt; } Base;
 typedef struct { Vt *vt; char pad4[0x26]; u16 unk2A; char pad2C[0x182]; s16 unk1AE; } A;
@@ -10,17 +10,17 @@ typedef struct { s32 unk0; u32 unk4; char pad8[0x10]; D *unk18; char pad1C[0xC];
 #define MOVE(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))
 extern s16 D_8007BA9A;
 extern s16 D_8007C200[];
-void func_80068218(s32, s32, s32);
+void playAudioCue(s32, s32, s32);
 void *func_80055510(D *);
 void func_8005558C(void *);
 void func_80065B80(void *);
-void func_80007548(Obj *arg0, s32 arg1) {
+/* Per-frame update: on confirm, plays the cue, hides the two child panels, and runs the countdown that ends the screen. */ void func_80007548(Obj *arg0, s32 arg1) {
     void *p;
 
     if (D_8007BA9A == 0) {
         arg0->unk4++;
         if (arg0->unk28->unk2A & 8) {
-            func_80068218(arg0->unk18->unk84, D_8007C200[arg0->unk28->unk1AE], 1);
+            playAudioCue(arg0->unk18->unk84, D_8007C200[arg0->unk28->unk1AE], 1);
             arg0->unk38->vt->unk20(arg0->unk38);
             arg0->unk28->unk2A = 0;
             if (arg0->unk30 != NULL) {
@@ -43,3 +43,4 @@ void func_80007548(Obj *arg0, s32 arg1) {
     }
     arg0->unk28->vt->unk14(arg0->unk28, arg1);
 }
+

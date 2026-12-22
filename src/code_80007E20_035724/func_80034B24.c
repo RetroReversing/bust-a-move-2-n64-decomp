@@ -1,6 +1,23 @@
-#include "common_local_source_201863463368.h"
+#include "decompdecomp_sync_29aaff8bcd3eaf5caf60.h"
+#line 1 "func.c"
+extern Vec2s D_8007E2D8[];
+extern u8 D_8007E2D0[], D_8007E2E0[];
+s32 nextRandom(void);
+void setSpriteAnimFrame(Ball *ball, s32 frameIndex, u8 *spriteData);
 
-typedef struct { s16 x,y; } V; typedef struct { u8*v; u8 p[0x18]; s32 x1C; u8 q[8]; V x28; u8 r[0x14]; s32 x40,x44,x48,x4C; s16 x50; } P;
-s32 func_8005CACC(void); void func_8000430C(P*,s32,u8*); extern V D_8007E2D8[]; extern u8 D_8007E2D0[],D_8007E2E0[];
+/* Starts a ball flying to its target slot: it glides horizontally over 20 frames and drops with a random y jitter over 6 frames. */
+void func_80034B24(Ball *ball, s32 animSet, Vec2s *origin, s16 targetIndex) {
+    s32 yDelta, jitter;
 
-void func_80034B24(P*p,s32 a,V*v,s16 i){ s32 t,r; p->v=D_8007E2E0; p->x28.x=v->x; p->x28.y=v->y; p->x1C=a; p->x40=p->x44=0; p->x48=((D_8007E2D8[i].x-v->x)<<16)/20; r=func_8005CACC()&7; t=D_8007E2D8[i].y-v->y-4; p->x4C=((t+r)<<16)/6; p->x50=i; func_8000430C(p,0,D_8007E2D0); }
+    ball->spriteData = D_8007E2E0;
+    ball->pos.x = origin->x;
+    ball->pos.y = origin->y;
+    ball->animSet = (void *)animSet;
+    ball->unk40 = ball->unk44 = 0;
+    ball->vx = ((D_8007E2D8[targetIndex].x - origin->x) << 16) / 20;
+    jitter = nextRandom() & 7;
+    yDelta = D_8007E2D8[targetIndex].y - origin->y - 4;
+    ball->vy = ((yDelta + jitter) << 16) / 6;
+    ball->targetIndex = targetIndex;
+    setSpriteAnimFrame(ball, 0, D_8007E2D0);
+}

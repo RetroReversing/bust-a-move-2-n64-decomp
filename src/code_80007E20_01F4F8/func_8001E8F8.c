@@ -1,5 +1,5 @@
-#include "common_local_source_201863463154.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct V { struct VT *vt; } V;
 struct VT { void *a, *b; void (*f8)(V *, s32); u8 pC[0x18]; void (*f24)(V *, s32); };
 typedef struct { u8 p0[0x46]; s16 x46; u8 p48[0x18]; s16 x60; u8 p62[6]; s32 x68; } Ball;
@@ -23,44 +23,47 @@ typedef struct {
     u8 xF4;
 } P;
 
-void func_8001E8F8(P *p) {
-    s32 i;
-    s16 r;
-    Ball *b;
+/* Scans the board for balls in the bottom danger row (game over) and in the warning
+   row (danger sound and flag), then updates the warning state to match. */
+void func_8001E8F8(P *board) {
+    s32 col;
+    s16 warnRow;
+    Ball *ball;
 
-    for (i = 0; i < p->xF4; i++) {
-        b = (p->xC0 + i)[11 * p->xF4].ball;
-        if (b != NULL && !(b->x68 & 0x10) && b->x46 == 0 && b->x60 != 10) {
-            p->x18->vt->f8(p->x18, 0x11);
-            p->x20->x48 |= 0x20;
-            p->x28 = 1;
+    for (col = 0; col < board->xF4; col++) {
+        ball = (board->xC0 + col)[11 * board->xF4].ball;
+        if (ball != NULL && !(ball->x68 & 0x10) && ball->x46 == 0 && ball->x60 != 10) {
+            board->x18->vt->f8(board->x18, 0x11);
+            board->x20->x48 |= 0x20;
+            board->x28 = 1;
             return;
         }
     }
-    r = p->x1C < 8 ? 8 : p->x1C;
-    for (i = 0; i < p->xF4; i++) {
-        b = (p->xC0 + i)[r * p->xF4].ball;
-        if (b != NULL && !(b->x68 & 0x10) && b->x46 == 0 && b->x60 != 10) {
-            if (!(p->x20->x48 & 1) && !(p->x20->x48 & 4) && !(p->x20->x48 & 0x10)) {
-                p->x20->x90->vt->f24(p->x20->x90, 4);
+    warnRow = board->x1C < 8 ? 8 : board->x1C;
+    for (col = 0; col < board->xF4; col++) {
+        ball = (board->xC0 + col)[warnRow * board->xF4].ball;
+        if (ball != NULL && !(ball->x68 & 0x10) && ball->x46 == 0 && ball->x60 != 10) {
+            if (!(board->x20->x48 & 1) && !(board->x20->x48 & 4) && !(board->x20->x48 & 0x10)) {
+                board->x20->x90->vt->f24(board->x20->x90, 4);
             }
-            p->x20->x48 |= 1;
-            p->x20->x48 &= ~0x40;
+            board->x20->x48 |= 1;
+            board->x20->x48 &= ~0x40;
             return;
         }
     }
-    p->x20->x48 &= ~1;
-    if (p->x32 != 0) {
-        if (p->xEE == 0) {
-            if (!(p->x20->x48 & 4) && !(p->x20->x48 & 0x10) && !(p->x20->x48 & 0x40)) {
-                p->x20->x48 |= 0x40;
-                p->x20->x90->vt->f24(p->x20->x90, 3);
+    board->x20->x48 &= ~1;
+    if (board->x32 != 0) {
+        if (board->xEE == 0) {
+            if (!(board->x20->x48 & 4) && !(board->x20->x48 & 0x10) && !(board->x20->x48 & 0x40)) {
+                board->x20->x48 |= 0x40;
+                board->x20->x90->vt->f24(board->x20->x90, 3);
             }
         }
     } else {
-        p->x20->x48 &= ~0x40;
+        board->x20->x48 &= ~0x40;
     }
-    if (p->x20->x48 == 0) {
-        p->x20->x90->vt->f24(p->x20->x90, 10);
+    if (board->x20->x48 == 0) {
+        board->x20->x90->vt->f24(board->x20->x90, 10);
     }
 }
+

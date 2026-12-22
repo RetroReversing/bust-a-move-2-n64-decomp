@@ -1,5 +1,5 @@
-#include "common_local_source_201863463942.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Partial candidate from function #73014445714 in project #17; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,30 +18,31 @@ typedef s32 M2C_UNK32;
 s32 osDisableInt();                                /* extern */
 M2C_UNK osRestoreInt(s32);                         /* extern */
 M2C_UNK piCopyBuffer(M2C_UNK, s32, u32);           /* extern */
-s32 func_800599A0(M2C_UNK, s32, u32, M2C_UNK);      /* extern */
+s32 dd64Command(M2C_UNK, s32, u32, M2C_UNK);      /* extern */
 
-s32 func_80059D10(s32 arg0, s32 buf, u32 left) {
-    s32 done;
-    s32 mask;
-    s32 n;
-    u32 chunk;
+/* Transfers data to or from the 64DD in chunks of up to 32 KB with interrupts off, stopping early on a short transfer, and returns the number of bytes moved. */ s32 func_80059D10(s32 sector, s32 buffer, u32 remaining) {
+    s32 total;
+    s32 intState;
+    s32 transferred;
+    u32 chunkSize;
 
-    mask = osDisableInt();
-    done = 0;
-    while (left != 0) {
-        chunk = left;
-        if (left > 0x8000) {
-            chunk = 0x8000;
+    intState = osDisableInt();
+    total = 0;
+    while (remaining != 0) {
+        chunkSize = remaining;
+        if (remaining > 0x8000) {
+            chunkSize = 0x8000;
         }
-        piCopyBuffer(0xB1FF0000, buf, chunk);
-        do { n = func_800599A0(0x606, arg0, chunk, 0); } while (0);
-        if (n == 0) {
-            osRestoreInt(mask); return done;
+        piCopyBuffer(0xB1FF0000, buffer, chunkSize);
+        do { transferred = dd64Command(0x606, sector, chunkSize, 0); } while (0);
+        if (transferred == 0) {
+            osRestoreInt(intState); return total;
         }
-        buf += n;
-        left -= n;
-        done += n;
+        buffer += transferred;
+        remaining -= transferred;
+        total += transferred;
     }
-    osRestoreInt(mask);
-    return done;
+    osRestoreInt(intState);
+    return total;
 }
+

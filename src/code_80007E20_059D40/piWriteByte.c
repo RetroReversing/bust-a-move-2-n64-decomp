@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80078EC0 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8000C230 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* identical to piWriteByte in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -17,13 +17,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058E18(s32, s32);                    /* extern */
-s32 func_80058E50(s32);                             /* extern */
+M2C_UNK piWriteWord(s32, s32);                    /* extern */
+s32 piReadRomWord(s32);                             /* extern */
 
 void piWriteByte(s32 arg0, u8 arg1) {
     s32 sh;
 
     sh = (~arg0 & 3) * 8;
     arg0 &= ~3;
-    func_80058E18(arg0, (func_80058E50(arg0) & ~(0xFF << sh)) | (arg1 << sh));
+    piWriteWord(arg0, (piReadRomWord(arg0) & ~(0xFF << sh)) | (arg1 << sh));
 }
+

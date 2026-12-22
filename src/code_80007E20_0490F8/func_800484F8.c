@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800488C4(void *); /* matched callee */
+void aiResetAim(void *); /* matched callee */
 void func_80049070(void *, s32); /* matched callee */
 extern M2C_UNK D_80080170;
 
@@ -28,5 +28,6 @@ void func_800484F8(void *arg0, s32 arg1, void *arg2) {
     M2C_FIELD(arg0, u16 *, 0x28) = (u16) M2C_FIELD(arg2, u16 *, 0);
     M2C_FIELD(arg0, u16 *, 0x2A) = (u16) M2C_FIELD(arg2, u16 *, 2);
     M2C_FIELD(arg0, u16 *, 0x2C) = (u16) M2C_FIELD(arg2, u16 *, 4);
-    func_800488C4(arg0);
+    aiResetAim(arg0);
 }
+

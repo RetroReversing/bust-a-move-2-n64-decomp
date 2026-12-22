@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A7F40 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDevMgrMain in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDevMgrMain in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,8 +18,8 @@ extern s32      osSendMesg(OSMesgQueue *, OSMesg, s32);
 extern s32      osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern void     __osSetGlobalIntMask(u32);
 extern void     __osResetGlobalIntMask(u32);
-extern s32 func_8007AB80 (struct OSPiHandle_s *, u32 , u32);
-extern s32 func_8007A9F0 (struct OSPiHandle_s *, u32 , u32 *);
+extern s32 piWriteDeviceWord (struct OSPiHandle_s *, u32 , u32);
+extern s32 piReadWord (struct OSPiHandle_s *, u32 , u32 *);
 
 typedef struct {
     u32      errStatus;
@@ -99,17 +99,17 @@ typedef struct {
 /* Device manager thread: takes PI requests off the command queue. 64DD (type 2) block
    transfers run here, with retries and the access-queue handshake; everything else goes
    through the dma/edma hooks of the device manager. Replies go to each request's queue. */
-/* Device manager thread: services PI requests from the command queue, running 64DD block transfers with retries and DMA/EDMA requests through the device hooks. */ void __osDevMgrMain(void* arg) {
+/* Device manager thread: takes PI requests off the command queue and services them, running 64DD block transfers with retries and DMA/EDMA through the device hooks. */ /* Device manager thread: services PI requests from the command queue, running 64DD block transfers with retries and DMA/EDMA requests through the device hooks. */ void __osDevMgrMain(void* threadArg) {
     OSIoMesg* io_msg;
     OSMesg event_msg;
     OSMesg acs_msg;
-    s32 result;
+    s32 ioResult;
     OSDevMgr* devmgr;
     s32 retry_read = 0;
 
-    devmgr = (OSDevMgr*)arg;
+    devmgr = (OSDevMgr*)threadArg;
     io_msg = 0;
-    result = 0;
+    ioResult = 0;
 
     while (1) {
         osRecvMesg(devmgr->cmdQueue, (OSMesg)&io_msg, 1);
@@ -135,7 +135,7 @@ typedef struct {
 
             osRecvMesg(devmgr->acsQueue, &acs_msg, 1);
             __osResetGlobalIntMask(LEO_INTR_MASK);
-            func_8007AB80(io_msg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
+            piWriteDeviceWord(io_msg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
 
         readblock1:
             osRecvMesg(devmgr->evtQueue, &event_msg, 1);
@@ -144,12 +144,12 @@ typedef struct {
 
             if (blockInfo->errStatus == LEO_ERR_SECTOR_SKIP) {
                 u32 piStat;
-                func_8007AB80(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_RESET);
-                func_8007AB80(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow);
-                func_8007A9F0(io_msg->piHandle, LEO_STATUS_REG, &piStat);
+                piWriteDeviceWord(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_RESET);
+                piWriteDeviceWord(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow);
+                piReadWord(io_msg->piHandle, LEO_STATUS_REG, &piStat);
 
                 if (piStat & LEO_BM_STAT_BUSY) {
-                    func_8007AB80(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_STOP);
+                    piWriteDeviceWord(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_STOP);
                 }
 
                 blockInfo->errStatus = 4;
@@ -172,30 +172,30 @@ typedef struct {
             switch (io_msg->hdr.type) {
                 case OS_MESG_TYPE_DMAREAD:
                     osRecvMesg(devmgr->acsQueue, &acs_msg, 1);
-                    result = devmgr->dma(0, io_msg->devAddr, io_msg->dramAddr, io_msg->size);
+                    ioResult = devmgr->dma(0, io_msg->devAddr, io_msg->dramAddr, io_msg->size);
                     break;
                 case OS_MESG_TYPE_DMAWRITE:
                     osRecvMesg(devmgr->acsQueue, &acs_msg, 1);
-                    result = devmgr->dma(1, io_msg->devAddr, io_msg->dramAddr, io_msg->size);
+                    ioResult = devmgr->dma(1, io_msg->devAddr, io_msg->dramAddr, io_msg->size);
                     break;
                 case OS_MESG_TYPE_EDMAREAD:
                     osRecvMesg(devmgr->acsQueue, &acs_msg, 1);
-                    result = devmgr->edma(io_msg->piHandle, 0, io_msg->devAddr, io_msg->dramAddr, io_msg->size);
+                    ioResult = devmgr->edma(io_msg->piHandle, 0, io_msg->devAddr, io_msg->dramAddr, io_msg->size);
                     break;
                 case OS_MESG_TYPE_EDMAWRITE:
                     osRecvMesg(devmgr->acsQueue, &acs_msg, 1);
-                    result = devmgr->edma(io_msg->piHandle, 1, io_msg->devAddr, io_msg->dramAddr, io_msg->size);
+                    ioResult = devmgr->edma(io_msg->piHandle, 1, io_msg->devAddr, io_msg->dramAddr, io_msg->size);
                     break;
                 case OS_MESG_TYPE_LOOPBACK:
                     osSendMesg(io_msg->hdr.retQueue, io_msg, 0);
-                    result = -1;
+                    ioResult = -1;
                     break;
                 default:
-                    result = -1;
+                    ioResult = -1;
                     break;
             }
 
-            if (result == 0) {
+            if (ioResult == 0) {
                 osRecvMesg(devmgr->evtQueue, &event_msg, 1);
                 osSendMesg(io_msg->hdr.retQueue, io_msg, 0);
                 osSendMesg(devmgr->acsQueue, 0, 0);
@@ -203,3 +203,4 @@ typedef struct {
         }
     }
 }
+

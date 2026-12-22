@@ -1,9 +1,9 @@
-#include "common_local_source_201863463009.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern s32 D_800EF348;
 extern u32 D_800F3218;
 
-void func_80003B10(void *, s32, s32, s32, s32);
+void initSpriteObject(void *, s32, s32, s32, s32);
 void *func_800334B0(s32, s32, s32);
 s32 func_80067490(void *);
 s32 func_80067580(s32, void *);
@@ -25,21 +25,22 @@ typedef struct {
     s16 x78;
 } Obj;
 
-void func_80015BC0(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *temp;
+/* Initializes obj, waits for a free slot in the pool, then creates its child sprite object. */ void func_80015BC0(Obj *obj, s32 kind, s32 variant, s32 mode) {
+    void *child;
 
-    func_80003B10(arg0, 0, 0, 0, 0);
-    arg0->x44 = arg1;
-    arg0->x70 = arg3;
-    arg0->x4C = 0;
-    arg0->x64 = func_80067490(&D_800F3218);
-    while (func_80067580(arg0->x64, &D_800F3218) != 0) {
+    initSpriteObject(obj, 0, 0, 0, 0);
+    obj->x44 = kind;
+    obj->x70 = mode;
+    obj->x4C = 0;
+    obj->x64 = func_80067490(&D_800F3218);
+    while (func_80067580(obj->x64, &D_800F3218) != 0) {
         func_80052CE4(D_800EF348);
     }
-    temp = func_800334B0(arg0->x64, arg1, arg2);
-    arg0->x68 = temp;
-    *(s16 *)(*(u8 **)((u8 *)temp + 0x18) + 0x28) = 0;
-    arg0->x6E = arg2;
-    arg0->x78 = 0x1000;
-    func_80015C98(arg0);
+    child = func_800334B0(obj->x64, kind, variant);
+    obj->x68 = child;
+    *(s16 *)(*(u8 **)((u8 *)child + 0x18) + 0x28) = 0;
+    obj->x6E = variant;
+    obj->x78 = 0x1000;
+    func_80015C98(obj);
 }
+

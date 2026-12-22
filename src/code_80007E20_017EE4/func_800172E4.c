@@ -1,5 +1,5 @@
-#include "common_local_source_201863463027.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Shot16 Shot16;
 typedef struct {
     u8 pad[8];
@@ -68,77 +68,80 @@ typedef struct {
     u32 x8C;
 } Pl16;
 
-extern u32 D_8007BA84[];
-extern Ang16 D_8007CD18;
+extern u32 fireButtonMasks[];
+extern Ang16 aimAngle;
 s32 func_80062700(s32, u32);
-s16 func_8005C9D0(s16);
-s16 func_8005C9F0(s16);
-void func_8001B45C(Gm16 *, s32, s32 *, s32 *);
+s16 lookupSinTable(s16);
+s16 lookupCosTable(s16);
+void lookupAimTableEntry(Gm16 *, s32, s32 *, s32 *);
 void func_800335CC(Snd16 *);
 
-static inline void fire17(Pl16 *o) {
-    o->x6C = 0;
-    o->x50 = 0;
-    o->x44->vt->f8(o->x44, 1);
-    o->x84->x44 = 1;
-    o->x84->x46 = 1;
-    o->x84->x40 = -func_8005C9D0(D_8007CD18.x2 = o->x80->x70 * 16 + 0x800);
-    o->x84->x42 = func_8005C9F0(D_8007CD18.x2);
-    o->x84->x48 = o->x84->x4C = 0;
-    func_8001B45C(o->x70, o->x80->x70, &o->x84->x80, &o->x84->x84);
-    o->x84->x4 = 0;
-    o->x68->x46 = 2;
-    func_800335CC(o->x68);
+static inline void firePlayerShot(Pl16 *player) {
+    player->x6C = 0;
+    player->x50 = 0;
+    player->x44->vt->f8(player->x44, 1);
+    player->x84->x44 = 1;
+    player->x84->x46 = 1;
+    player->x84->x40 = -lookupSinTable(aimAngle.x2 = player->x80->x70 * 16 + 0x800);
+    player->x84->x42 = lookupCosTable(aimAngle.x2);
+    player->x84->x48 = player->x84->x4C = 0;
+    lookupAimTableEntry(player->x70, player->x80->x70, &player->x84->x80, &player->x84->x84);
+    player->x84->x4 = 0;
+    player->x68->x46 = 2;
+    func_800335CC(player->x68);
 }
 
-void func_800172E4(Pl16 *o, u32 btn) {
-    u32 m;
+/* Per-frame aim update for one player: steers the aim angle from the pad (clamped to
+ * +/-60), and fires when a fire button is newly pressed or the shot timer runs out. */
+void func_800172E4(Pl16 *player, u32 buttons) {
+    u32 fireMask;
 
-    o->x80->x74 = o->x80->x70;
-    if ((btn & 0x900) == 0x900) {
-        o->x80->x70 += (o->x80->x70 != 60);
-    } else if ((btn & 0xA00) == 0xA00) {
-        o->x80->x70 -= (o->x80->x70 != -60);
-    } else if (btn & 0x300) {
-        o->x80->x70 += func_80062700(1, btn);
-        if (o->x80->x70 > 60) {
-            o->x80->x70 = 60;
+    player->x80->x74 = player->x80->x70;
+    if ((buttons & 0x900) == 0x900) {
+        player->x80->x70 += (player->x80->x70 != 60);
+    } else if ((buttons & 0xA00) == 0xA00) {
+        player->x80->x70 -= (player->x80->x70 != -60);
+    } else if (buttons & 0x300) {
+        player->x80->x70 += func_80062700(1, buttons);
+        if (player->x80->x70 > 60) {
+            player->x80->x70 = 60;
         }
-        if (o->x80->x70 < -60) {
-            o->x80->x70 = -60;
+        if (player->x80->x70 < -60) {
+            player->x80->x70 = -60;
         }
-    } else if ((btn & 0x400) && o->x80->x70 != 0) {
-        if (o->x80->x70 < 0) {
-            o->x80->x70 -= (o->x80->x70 != -60);
+    } else if ((buttons & 0x400) && player->x80->x70 != 0) {
+        if (player->x80->x70 < 0) {
+            player->x80->x70 -= (player->x80->x70 != -60);
         } else {
-            o->x80->x70 += (o->x80->x70 != 60);
+            player->x80->x70 += (player->x80->x70 != 60);
         }
-    } else if ((btn & 0x2024) && !(o->x8C & 0x2024)) {
-        o->x80->x70 -= (o->x80->x70 != -60);
-    } else if ((btn & 0x18) && !(o->x8C & 0x18)) {
-        o->x80->x70 += (o->x80->x70 != 60);
-    } else if (btn & 0x800) {
-        if (o->x80->x70 != 0) {
-            if (o->x80->x70 > 0) {
-                o->x80->x70--;
+    } else if ((buttons & 0x2024) && !(player->x8C & 0x2024)) {
+        player->x80->x70 -= (player->x80->x70 != -60);
+    } else if ((buttons & 0x18) && !(player->x8C & 0x18)) {
+        player->x80->x70 += (player->x80->x70 != 60);
+    } else if (buttons & 0x800) {
+        if (player->x80->x70 != 0) {
+            if (player->x80->x70 > 0) {
+                player->x80->x70--;
             } else {
-                o->x80->x70++;
+                player->x80->x70++;
             }
         }
     }
-    if (o->x84 != NULL) {
-        m = D_8007BA84[btn >> 16];
-        if ((btn & m) && o->x84->x44 == 0 && !(o->x8C & m) && o->x40 == 0 && o->x6C >= 3 &&
-            !(o->x48 & 0x20) && o->x70->x30 == 0) {
-            fire17(o);
+    if (player->x84 != NULL) {
+        fireMask = fireButtonMasks[buttons >> 16];
+        if ((buttons & fireMask) && player->x84->x44 == 0 && !(player->x8C & fireMask) && player->x40 == 0 && player->x6C >= 3 &&
+            !(player->x48 & 0x20) && player->x70->x30 == 0) {
+            firePlayerShot(player);
         }
     }
-    if (o->x50 > 0x300 && !(o->x48 & 0x20) && o->x6C >= 3) {
-        fire17(o);
+    if (player->x50 > 0x300 && !(player->x48 & 0x20) && player->x6C >= 3) {
+        firePlayerShot(player);
     }
-    if (o->x40 == 0 && !(o->x48 & 0x20)) {
-        o->x6C++;
-        o->x50++;
+    if (player->x40 == 0 && !(player->x48 & 0x20)) {
+        player->x6C++;
+        player->x50++;
     }
-    o->x8C = btn;
+    player->x8C = buttons;
 }
+

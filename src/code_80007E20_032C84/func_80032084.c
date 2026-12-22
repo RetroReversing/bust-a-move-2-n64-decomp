@@ -1,5 +1,5 @@
-#include "common_local_source_201863463309.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003B10(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
-void *func_8005A734(s32);                           /* extern */
+M2C_UNK initSpriteObject(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
+void *allocGameMemory(s32);                           /* extern */
 extern M2C_UNK D_8007DEE0;
 extern void *D_800B16D0;
 extern s32 D_800B16D4;
@@ -28,16 +28,17 @@ void func_80032084(s32 arg0) {
     s32 var_s1;
     void *var_s0;
 
-    var_s0 = func_8005A734(arg0 * 0x44);
+    var_s0 = allocGameMemory(arg0 * 0x44);
     var_s1 = 0;
     D_800B16D0 = var_s0;
     D_800B16D4 = arg0;
     if (arg0 > 0) {
         do {
-            func_80003B10(var_s0, 0, 0, &D_8007DEE0, 0);
+            initSpriteObject(var_s0, 0, 0, &D_8007DEE0, 0);
             var_s1 += 1;
             M2C_FIELD(var_s0, s16 *, 0x40) = 0;
             var_s0 += 0x44;
         } while (var_s1 < arg0);
     }
 }
+

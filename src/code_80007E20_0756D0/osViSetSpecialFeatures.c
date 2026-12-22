@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to osViSetSpecialFeatures in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetSpecialFeatures in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetSpecialFeatures in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -50,53 +50,54 @@ typedef struct {
     __OSViScale y;
 } __OSViContext;
 
-extern __OSViContext *D_800B07A4;
-u32 func_80069FB0(void);
-void func_80069FD0(u32);
+extern __OSViContext *__osViCurr;
+u32 __osDisableInt(void);
+void __osRestoreInt(u32);
 
 /* Turns VI special features on or off (bit set = on, bit clear = off) in the current
    VI context's control word, then marks the context as changed. Interrupts are
    disabled while the context is edited. */
-void osViSetSpecialFeatures(u32 features) {
-    register u32 saveMask;
+/* Turns VI special features on or off (bit set = on) in the current VI context's control word and marks the context as changed, with interrupts disabled. */ void osViSetSpecialFeatures(u32 features) {
+    register u32 prevIntState;
 
-    saveMask = func_80069FB0();
+    prevIntState = __osDisableInt();
 
     if ((features & 0x0001) != 0) {
-        D_800B07A4->control |= 0x00008;
+        __osViCurr->control |= 0x00008;
     }
 
     if ((features & 0x0002) != 0) {
-        D_800B07A4->control &= ~0x00008;
+        __osViCurr->control &= ~0x00008;
     }
 
     if ((features & 0x0004) != 0) {
-        D_800B07A4->control |= 0x00004;
+        __osViCurr->control |= 0x00004;
     }
 
     if ((features & 0x0008) != 0) {
-        D_800B07A4->control &= ~0x00004;
+        __osViCurr->control &= ~0x00004;
     }
 
     if ((features & 0x0010) != 0) {
-        D_800B07A4->control |= 0x00010;
+        __osViCurr->control |= 0x00010;
     }
 
     if ((features & 0x0020) != 0) {
-        D_800B07A4->control &= ~0x00010;
+        __osViCurr->control &= ~0x00010;
     }
 
     if ((features & 0x0040) != 0) {
-        D_800B07A4->control |= 0x10000;
-        D_800B07A4->control &= ~0x00300;
+        __osViCurr->control |= 0x10000;
+        __osViCurr->control &= ~0x00300;
     }
 
     if ((features & 0x0080) != 0) {
-        D_800B07A4->control &= ~0x10000;
-        D_800B07A4->control |= D_800B07A4->modep->comRegs.ctrl & 0x00300;
+        __osViCurr->control &= ~0x10000;
+        __osViCurr->control |= __osViCurr->modep->comRegs.ctrl & 0x00300;
     }
 
-    D_800B07A4->state |= 0x08;
+    __osViCurr->state |= 0x08;
 
-    func_80069FD0(saveMask);
+    __osRestoreInt(prevIntState);
 }
+

@@ -1,56 +1,93 @@
-#include "common_local_source_201863463216.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    void *p[9];
+    void (*f24)(void *, s32);
+} BallVT;
 
-typedef struct { u8 p0[0x28]; s16 x28; } Spr;
-typedef struct VT { void *p[9]; void (*f24)(void *, s32); } VT;
-typedef struct { VT *vt; u8 p4[0x14]; Spr *x18; u8 p1C[0xC]; s16 x28, x2A; u8 p2C[0x34]; s16 x60; u8 p62[2]; s16 x64, x66; s32 x68; } Ball;
-typedef struct { Ball *ball; s16 x4, x6; } Cell;
-typedef struct { u8 p0[0x14]; s32 x14; } Gfx;
-typedef struct { u8 p0[0xC]; s16 xC; } Rule;
+typedef struct {
+    u8 p0[0x28];
+    s16 x28;
+} Sprite;
+
+typedef struct {
+    BallVT *vt;
+    u8 p4[0x14];
+    Sprite *sprite;
+    u8 p1C[0xC];
+    s16 posX, posY;
+    u8 p2C[0x34];
+    s16 x60;
+    u8 p62[2];
+    s16 col, row;
+    s32 x68;
+} Ball;
+
+typedef struct {
+    Ball *ball;
+    s16 type;
+    s16 aux;
+} Cell;
+
+typedef struct {
+    u8 p0[0x14];
+    s32 id;
+} Gfx;
+
+typedef struct {
+    u8 p0[0xC];
+    s16 level;
+} TileMap;
+
 typedef struct {
     u8 p0[0x18];
-    Gfx *x18;
-    u16 x1C;
+    Gfx *gfx;
+    u16 rowPhase;
     u8 p1E[0xA2];
-    Cell *xC0;
+    Cell *cells;
     u8 pC4[0x2C];
-    Rule *xF0;
-    u8 xF4;
+    TileMap *tiles;
+    u8 cols;
     u8 pF5[0xB9];
-    s16 x1AE;
+    s16 levelId;
     u8 p1B0[0xC];
     s16 x1BC;
-} P;
-extern Ball *(*D_8007DA8C[])(s32, P *);
+} Playfield;
+
+extern Ball *(*ballSpawners[])(s32, Playfield *);
 extern s16 D_8007BAA4;
-void func_80031DD0(Rule *, Cell *, s32);
+void fillBoardCells(TileMap *tiles, Cell *cells, s32 flip);
 
-void func_80027ADC(P *p) {
-    s32 c;
-    s32 r;
+/* Rebuilds the board for the current level: clears every cell, fills them from the level's
+   tile map, then spawns a ball into each non-empty cell. */
+void func_80027ADC(Playfield *pf) {
+    s32 col;
+    s32 row;
 
-    for (c = 0; c < p->xF4; c++) {
-        for (r = 0; r < 13; r++) {
-            (p->xC0 + c)[r * p->xF4].ball = NULL;
-            (p->xC0 + c)[r * p->xF4].x4 = 0;
-            (p->xC0 + c)[r * p->xF4].x6 = 0;
+    for (col = 0; col < pf->cols; col++) {
+        for (row = 0; row < 13; row++) {
+            (pf->cells + col)[row * pf->cols].ball = NULL;
+            (pf->cells + col)[row * pf->cols].type = 0;
+            (pf->cells + col)[row * pf->cols].aux = 0;
         }
     }
-    p->xF0->xC = p->x1AE;
-    func_80031DD0(p->xF0, p->xC0, 1);
-    for (r = 0; r < 13; r++) {
-        for (c = 0; c < p->xF4; c++) {
-            if ((p->xC0 + c)[r * p->xF4].x4 != 0) {
-                (p->xC0 + c)[r * p->xF4].ball = D_8007DA8C[(p->xC0 + c)[r * p->xF4].x4](p->x18->x14, p);
-                (p->xC0 + c)[r * p->xF4].ball->x68 = 0x100;
-                (p->xC0 + c)[r * p->xF4].ball->x64 = c;
-                (p->xC0 + c)[r * p->xF4].ball->x66 = r;
-                (p->xC0 + c)[r * p->xF4].ball->x18->x28 = 4;
-                (p->xC0 + c)[r * p->xF4].ball->x28 = (s16)(((r + (p->x1C & 1)) & 1) * 8 + 8) - (p->xF4 / 17) * 72 + c * 16;
-                (p->xC0 + c)[r * p->xF4].ball->x2A = r * 14 - 0x58;
+    pf->tiles->level = pf->levelId;
+    fillBoardCells(pf->tiles, pf->cells, 1);
+    for (row = 0; row < 13; row++) {
+        for (col = 0; col < pf->cols; col++) {
+            if ((pf->cells + col)[row * pf->cols].type != 0) {
+                (pf->cells + col)[row * pf->cols].ball = ballSpawners[(pf->cells + col)[row * pf->cols].type](pf->gfx->id, pf);
+                (pf->cells + col)[row * pf->cols].ball->x68 = 0x100;
+                (pf->cells + col)[row * pf->cols].ball->col = col;
+                (pf->cells + col)[row * pf->cols].ball->row = row;
+                (pf->cells + col)[row * pf->cols].ball->sprite->x28 = 4;
+                (pf->cells + col)[row * pf->cols].ball->posX = (s16)(((row + (pf->rowPhase & 1)) & 1) * 8 + 8) - (pf->cols / 17) * 72 + col * 16;
+                (pf->cells + col)[row * pf->cols].ball->posY = row * 14 - 0x58;
                 if (D_8007BAA4 == 0) {
-                    (p->xC0 + c)[r * p->xF4].ball->vt->f24((p->xC0 + c)[r * p->xF4].ball, 6);
+                    (pf->cells + col)[row * pf->cols].ball->vt->f24((pf->cells + col)[row * pf->cols].ball, 6);
                 }
             }
         }
     }
 }
+

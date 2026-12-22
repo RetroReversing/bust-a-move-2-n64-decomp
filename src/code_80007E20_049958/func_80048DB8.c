@@ -1,5 +1,5 @@
-#include "common_local_source_201863463687.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[2]; s16 x2; } Slot;
 typedef struct { u8 p0[0x48]; u16 x48; } Ch;
 typedef struct { u8 p0[4]; Ch *x4; } Pl;
@@ -14,93 +14,94 @@ typedef struct {
     s16 x2A;
 } AI;
 extern s16 D_8007BA9A;
-extern s32 D_8007BA88[];
-void func_8001B528(void *, s32, Slot **, u8 **);
-s16 func_80049158(AI *, u8 *);
-void func_80049044(AI *);
-void func_800490A8(AI *, s32);
+extern s32 nameConfirmMasks[];
+void aiGetColumnCandidates(void *, s32, Slot **, u8 **);
+s16 aiScoreCell(AI *, u8 *);
+void aiResetSearch(AI *);
+void aiPushKeys(AI *, s32);
 
-void func_80048DB8(AI *o) {
-    Ch *ch;
-    s32 keys;
-    s32 t;
-    s16 tgt;
-    s16 n;
+/* Runs one CPU player frame: scans columns for the best placement, steers the cursor to it, and pushes the resulting button mask. */ /* Runs one frame of the CPU player: scans columns for the best shot, moves the cursor to that column, then fires; pushes the resulting button mask. */ void func_80048DB8(AI *ai) {
+    Ch *playerState;
+    s32 pressMask;
+    s32 timer;
+    s16 targetCol;
+    s16 score;
     s32 i;
-    u16 f;
+    u16 flags;
     s32 pad[4];
     Slot *slot;
     u8 *cell;
 
-    ch = o->x8->x4;
-    keys = 0x20000;
+    playerState = ai->x8->x4;
+    pressMask = 0x20000;
     if (D_8007BA9A != 0) {
         return;
     }
-    t = o->x4;
-    tgt = o->x18->x56;
-    switch (o->x26) {
+    timer = ai->x4;
+    targetCol = ai->x18->x56;
+    switch (ai->x26) {
     case 0:
-        f = ch->x48;
-        if (f & 0x20) {
+        flags = playerState->x48;
+        if (flags & 0x20) {
             break;
         }
-        if (f == 0) {
-            o->x2A = 6;
-        } else if (f & 1) {
-            o->x2A = 3;
+        if (flags == 0) {
+            ai->x2A = 6;
+        } else if (flags & 1) {
+            ai->x2A = 3;
         } else {
-            o->x2A = 4;
+            ai->x2A = 4;
         }
-        for (i = 0; i < o->x2A && o->x1C < 0x3D; i++) {
-            func_8001B528(o->x18->x44, o->x1C, &slot, &cell);
-            n = func_80049158(o, cell);
-            if (o->x1E < n) {
-                o->x1E = n;
-                o->x20 = cell[1];
-                o->x22 = slot->x2;
-                o->x24 = o->x1C;
-            } else if (n >= o->x1E) {
-                if (o->x20 >= cell[1]) {
-                    if (o->x20 == cell[1]) {
-                        if (o->x22 > slot->x2) {
-                            o->x22 = slot->x2;
-                            o->x24 = o->x1C;
+        for (i = 0; i < ai->x2A && ai->x1C < 0x3D; i++) {
+            aiGetColumnCandidates(ai->x18->x44, ai->x1C, &slot, &cell);
+            score = aiScoreCell(ai, cell);
+            if (ai->x1E < score) {
+                ai->x1E = score;
+                ai->x20 = cell[1];
+                ai->x22 = slot->x2;
+                ai->x24 = ai->x1C;
+            } else if (score >= ai->x1E) {
+                if (ai->x20 >= cell[1]) {
+                    if (ai->x20 == cell[1]) {
+                        if (ai->x22 > slot->x2) {
+                            ai->x22 = slot->x2;
+                            ai->x24 = ai->x1C;
                         }
                     } else {
-                        o->x20 = cell[1];
-                        o->x22 = slot->x2;
-                        o->x24 = o->x1C;
+                        ai->x20 = cell[1];
+                        ai->x22 = slot->x2;
+                        ai->x24 = ai->x1C;
                     }
                 }
             }
-            o->x1C++;
+            ai->x1C++;
         }
-        if (o->x24 > tgt) {
-            keys |= 0x100;
-        } else if (o->x24 < tgt) {
-            keys |= 0x200;
+        if (ai->x24 > targetCol) {
+            pressMask |= 0x100;
+        } else if (ai->x24 < targetCol) {
+            pressMask |= 0x200;
         }
-        if (o->x1C >= 0x3D) {
-            o->x26 = 1;
+        if (ai->x1C >= 0x3D) {
+            ai->x26 = 1;
         }
         break;
     case 1:
-        if (o->x24 == tgt) {
-            o->x26 = 2;
-            o->x4 = 0;
-            keys |= D_8007BA88[0] | D_8007BA88[1];
-        } else if (o->x24 < tgt) {
-            keys |= 0x200;
+        if (ai->x24 == targetCol) {
+            ai->x26 = 2;
+            ai->x4 = 0;
+            pressMask |= nameConfirmMasks[0] | nameConfirmMasks[1];
+        } else if (ai->x24 < targetCol) {
+            pressMask |= 0x200;
         } else {
-            keys |= 0x100;
+            pressMask |= 0x100;
         }
         break;
     case 2:
-        if (o->x22 < t * 2 && !(ch->x48 & 0xA0)) {
-            func_80049044(o);
+        if (ai->x22 < timer * 2 && !(playerState->x48 & 0xA0)) {
+            aiResetSearch(ai);
         }
         break;
     }
-    func_800490A8(o, keys);
+    aiPushKeys(ai, pressMask);
 }
+

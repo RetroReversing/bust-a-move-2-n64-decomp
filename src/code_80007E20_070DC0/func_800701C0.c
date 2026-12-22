@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_8009DC60 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060F50 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80037F50 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -7424,7 +7424,7 @@ extern s32 osMotorStart(OSPfs *);
 
 extern void     D_8019D790(const void *, void *, int);
 extern int      D_80073900(const void *, const void *, int);
-extern void     D_80001270(void *, int);
+extern void     medalText(void *, int);
 
  
 
@@ -7527,3 +7527,4 @@ void func_800701C0 (ALLowPass *lp)
 	lp->fcvec.fccoef[i] = (s16)(fcoef * 16384 );
     }
 }
+

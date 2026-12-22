@@ -1,34 +1,35 @@
-#include "common_local_source_201863464015.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern u8 D_80300000[];
-s32 *func_8005B0D4(s32 arg0) {
-    u8 *mem;
+/* Returns the address of the glyph data for one character: digits, capital letters, a few punctuation marks and W-Z in the extra table. Returns NULL for space and unknown characters. */
+s32 *func_8005B0D4(s32 ch) {
+    u8 *workBuf;
     u8 *p;
     u8 *base;
-    s32 n_1;
-    s32 n_2;
-    s32 n_3;
+    s32 digitIdx;
+    s32 letterIdx;
+    s32 wzIdx;
 
-    if (arg0 != ' ') {
-        mem = D_80300000;
-        p = mem + 0x380;
-        base = mem + 0x6380;
-        n_1 = arg0 - '0';
-        if ((u32) n_1 < 10) {
-            return (s32 *) (n_1 * 4 + (s32) base);
+    if (ch != ' ') {
+        workBuf = D_80300000;
+        p = workBuf + 0x380;
+        base = workBuf + 0x6380;
+        digitIdx = ch - '0';
+        if ((u32) digitIdx < 10) {
+            return (s32 *) (digitIdx * 4 + (s32) base);
         }
-        base = mem + 0x63A8;
-        n_2 = arg0 - 'A';
-        if ((u32) n_2 < 22) {
-            return (s32 *) (n_2 * 4 + (s32) base);
+        base = workBuf + 0x63A8;
+        letterIdx = ch - 'A';
+        if ((u32) letterIdx < 22) {
+            return (s32 *) (letterIdx * 4 + (s32) base);
         }
-        n_3 = arg0 - 'W';
-        if ((u32) n_3 < 4) {
+        wzIdx = ch - 'W';
+        if ((u32) wzIdx < 4) {
             base = p + 0xA000;
-            return (s32 *) (n_3 * 4 + (s32) base);
+            return (s32 *) (wzIdx * 4 + (s32) base);
         }
         base = p;
-        switch (arg0) {
+        switch (ch) {
         case 44: return (s32 *) (base + 0x2078);
         case 58: return (s32 *) (base + 0xA010);
         case 46: return (s32 *) (base + 0xA014);

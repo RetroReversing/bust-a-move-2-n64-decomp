@@ -1,5 +1,5 @@
-#include "common_local_source_201863463578.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     char s[8];
 } Str42;
@@ -60,26 +60,26 @@ typedef struct {
     s16 x10C;
 } Obj42;
 
-extern Str42 D_80001140;
-extern u32 D_8007BA88[];
-extern Lv42 D_8007FA78[];
-extern s32 D_800B1708;
-void func_80042EAC(Obj42 *, u32);
+extern Str42 stageLabelRect;
+extern u32 nameConfirmMasks[];
+extern Lv42 stageOffsets[];
+extern s32 stageIntroResult;
+void updateNameEntry(Obj42 *, u32);
 void func_800554D4(Spr42 *, s32);
-void func_8005B028(Str42 *, u16 *);
-void func_80065C38(Obj42 *, Ctl42 *);
+void copyTileRectData(Str42 *, u16 *);
+void unlinkObjects(Obj42 *, Ctl42 *);
 
-void func_80042A9C(Obj42 *o) {
-    Str42 s = D_80001140;
-    s32 i;
-    u16 t;
+/* Runs one frame of the stage-select screen: slides the stage panels, picks the next stage from the link table, and scrolls the label ticker. */ void func_80042A9C(Obj42 *o) {
+    Str42 s = stageLabelRect;
+    s32 k;
+    u16 lastChar;
 
     o->x4++;
     switch (o->x28) {
     case 1:
         if (o->x4 >= 0x259) {
-            o->xE8 &= ~(D_8007BA88[0] | 0x1000);
-            func_80042EAC(o, D_8007BA88[0] | 0x11000);
+            o->xE8 &= ~(nameConfirmMasks[0] | 0x1000);
+            updateNameEntry(o, nameConfirmMasks[0] | 0x11000);
         }
         break;
     case 2:
@@ -98,13 +98,13 @@ void func_80042A9C(Obj42 *o) {
         }
         if (o->x4 >= 0x38) {
             if (o->x106 > 0) {
-                o->x108 = D_8007FA78[o->x108].x4;
+                o->x108 = stageOffsets[o->x108].x4;
             } else {
-                o->x108 = D_8007FA78[o->x108].x6;
+                o->x108 = stageOffsets[o->x108].x6;
             }
             o->x28 = 3;
             o->x4 = 0;
-            D_800B1708 = o->x108 - 1;
+            stageIntroResult = o->x108 - 1;
         }
         break;
     case 3:
@@ -122,23 +122,23 @@ void func_80042A9C(Obj42 *o) {
         }
     }
     if ((o->x4 & 3) == 0) {
-        t = o->xEC[10];
-        for (i = 0; i < 10; i++) {
-            o->xEC[10 - i] = o->xEC[9 - i];
+        lastChar = o->xEC[10];
+        for (k = 0; k < 10; k++) {
+            o->xEC[10 - k] = o->xEC[9 - k];
         }
-        o->xEC[0] = t;
-        func_8005B028(&s, o->xEC);
+        o->xEC[0] = lastChar;
+        copyTileRectData(&s, o->xEC);
     }
     if (o->x28 == 4 && o->x6C->x52 == 0) {
-        for (i = 0; i < 2; i++) {
-            o->x4C[i]->r = 0x80;
-            o->x4C[i]->g = 0x80;
-            o->x4C[i]->b = 0x80;
+        for (k = 0; k < 2; k++) {
+            o->x4C[k]->r = 0x80;
+            o->x4C[k]->g = 0x80;
+            o->x4C[k]->b = 0x80;
         }
-        for (i = 0; i < 6; i++) {
-            o->x34[i]->r = 0x80;
-            o->x34[i]->g = 0x80;
-            o->x34[i]->b = 0x80;
+        for (k = 0; k < 6; k++) {
+            o->x34[k]->r = 0x80;
+            o->x34[k]->g = 0x80;
+            o->x34[k]->b = 0x80;
         }
         o->x30->r = 0x80;
         o->x30->g = 0x80;
@@ -161,8 +161,9 @@ void func_80042A9C(Obj42 *o) {
         o->x64->x18->r = 0x80;
         o->x64->x18->g = 0x80;
         o->x64->x18->b = 0x80;
-        func_80065C38(o, o->x6C);
+        unlinkObjects(o, o->x6C);
         o->x28 = 1;
         o->x4 = 0;
     }
 }
+

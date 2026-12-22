@@ -1,5 +1,5 @@
-#include "common_local_source_201863464092.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 pad0[3];
     s16 unk6;
@@ -7,10 +7,11 @@ typedef struct {
     s16 unkA;
     s16 unkC;
 } Unk800EE0F0;
-extern Unk800EE0F0 D_800EE0F0;
+extern Unk800EE0F0 transitionBg;
 
 void func_80062258(void) {
-    D_800EE0F0.unk6 = -0x3C;
-    D_800EE0F0.unkA = 0x78;
-    D_800EE0F0.unkC = 0x10;
+    transitionBg.unk6 = -0x3C;
+    transitionBg.unkA = 0x78;
+    transitionBg.unkC = 0x10;
 }
+

@@ -1,31 +1,50 @@
-#include "common_local_source_201863463916.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    s16 timer;        /* frames until the next target is picked */
+    s16 period;       /* frames to reach the current target */
+    s16 minDelay;
+    s16 delayRange;
+    s16 basePeriod;
+    s16 periodJitter; /* mask applied to a random value */
+    s32 offsetX;      /* output: position, integrated from posX */
+    s32 offsetY;
+    s32 posX;
+    s32 posY;
+    s32 velX;
+    s32 velY;
+    s32 targetMin;
+    s32 targetRange;
+} WobbleState;
 
-typedef struct { s16 x0, x2, x4, x6, x8, xA; s32 xC, x10, x14, x18, x1C, x20, x24, x28; } M2;
-s32 func_8005CACC(void);
+s32 nextRandom(void);
 
-void func_8005677C(M2 *m) {
-    s32 a, b;
+/* Advances a wobbling offset: the velocity is nudged toward a random target each
+   frame, and when the period runs out a new target and period are picked. */
+void func_8005677C(WobbleState *w) {
+    s32 targetX, targetY;
 
-    if (m->x0 > 0) {
-        if (--m->x0 == 0) {
-            if (m->x28 <= 0x7FFF) {
-                a = func_8005CACC() % m->x28 + m->x24;
-                b = func_8005CACC() % m->x28 + m->x24;
+    if (w->timer > 0) {
+        if (--w->timer == 0) {
+            if (w->targetRange <= 0x7FFF) {
+                targetX = nextRandom() % w->targetRange + w->targetMin;
+                targetY = nextRandom() % w->targetRange + w->targetMin;
             } else {
-                a = func_8005CACC() * (m->x28 / 0x8000) + m->x24;
-                b = func_8005CACC() * (m->x28 / 0x8000) + m->x24;
+                targetX = nextRandom() * (w->targetRange / 0x8000) + w->targetMin;
+                targetY = nextRandom() * (w->targetRange / 0x8000) + w->targetMin;
             }
-            m->x2 = m->x8 + (m->xA & func_8005CACC());
-            m->x1C = (a - m->x14) / m->x2;
-            m->x20 = (b - m->x18) / m->x2;
+            w->period = w->basePeriod + (w->periodJitter & nextRandom());
+            w->velX = (targetX - w->posX) / w->period;
+            w->velY = (targetY - w->posY) / w->period;
         }
     } else {
-        m->x14 += m->x1C;
-        m->x18 += m->x20;
-        if (--m->x2 <= 0) {
-            m->x0 = m->x4 + func_8005CACC() % m->x6;
+        w->posX += w->velX;
+        w->posY += w->velY;
+        if (--w->period <= 0) {
+            w->timer = w->minDelay + nextRandom() % w->delayRange;
         }
     }
-    m->xC += m->x14;
-    m->x10 += m->x18;
+    w->offsetX += w->posX;
+    w->offsetY += w->posY;
 }
+

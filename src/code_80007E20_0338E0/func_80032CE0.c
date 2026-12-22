@@ -1,63 +1,74 @@
-#include "common_local_source_201863463327.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { s16 x, y; } Vec2;
 
-typedef struct { s16 x, y; } V;
-typedef struct { u8 p0[4]; s16 x4, x6; u8 p8[6]; u8 xE, xF; } Spr;
+typedef struct {
+    u8 p0[4];
+    s16 posX, posY;
+    u8 p8[6];
+    u8 glyph, glyphRow;
+} Spr;
+
 typedef struct {
     s32 x0;
     Spr spr;
     u8 p14[0x14];
     s16 x28;
-    u16 x2A;
-    s32 x2C;
-} O;
-void func_8005D04C(Spr *, s32, u16);
+    u16 flags;
+    s32 frames;
+} TimerObj;
 
-static inline void func_80032CE0_step(O *o, s32 a, s32 d, Spr *p)
+void queueSprite(Spr *, s32, u16);
+
+/* Draws a two-digit field (tens, then units) at the current glyph position. */
+static inline void drawTwoDigits(TimerObj *obj, s32 sheet, s32 value, Spr *p)
 {
-  s32 q;
-  p->xF = 0x18;
-  p->x4 += 8;
-  q = d / 10;
-  p->xE = q * 8;
-  func_8005D04C(p, a, o->x2A);
-  p->xE = (d - q * 10) * 8;
-  p->x4 += 8;
-  func_8005D04C(p, a, o->x2A);
+  s32 tens;
+  p->glyphRow = 0x18;
+  p->posX += 8;
+  tens = value / 10;
+  p->glyph = tens * 8;
+  queueSprite(p, sheet, obj->flags);
+  p->glyph = (value - tens * 10) * 8;
+  p->posX += 8;
+  queueSprite(p, sheet, obj->flags);
 }
 
-void func_80032CE0(O *o, s32 a) {
-    V save;
-    s32 t;
-    s32 m;
-    s32 d;
-    s32 q;
+/* Draws the elapsed time as MM:SS.cc. The frame count is 60 per second, so 3600 per minute. */
+void func_80032CE0(TimerObj *obj, s32 sheet) {
+    Vec2 origin;
+    s32 frames;
+    s32 minutes;
+    s32 field;
+    s32 tens;
     Spr *p;
 
-    p = &o->spr;
-    t = o->x2C;
-    d = t / 3600;
-    save.x = o->x28;
-    save.y = o->spr.x6;
-    p->x4 = save.x;
-    q = d / 10;
-    p->xE = q * 8;
-    func_8005D04C(p, a, o->x2A);
-    p->xE = (d - q * 10) * 8;
-    p->x4 += 8;
-    func_8005D04C(p, a, o->x2A);
-    p->xE = 0x20;
-    p->xF = 0x28;
-    p->x4 += 8;
-    func_8005D04C(p, a, o->x2A);
-    m = d;
-    d = (t - m * 3600) / 60;
-    func_80032CE0_step(o, a, d, p);
-    p->xE = 0x30;
-    p->xF = 0x28;
-    p->x4 += 8;
-    func_8005D04C(p, a, o->x2A);
-    t -= m * 3600;
-    t -= t / 60 * 60;
-    d = t * 100 / 60;
-    func_80032CE0_step(o, a, d, p);
+    p = &obj->spr;
+    frames = obj->frames;
+    field = frames / 3600;
+    origin.x = obj->x28;
+    origin.y = obj->spr.posY;
+    p->posX = origin.x;
+    tens = field / 10;
+    p->glyph = tens * 8;
+    queueSprite(p, sheet, obj->flags);
+    p->glyph = (field - tens * 10) * 8;
+    p->posX += 8;
+    queueSprite(p, sheet, obj->flags);
+    p->glyph = 0x20;
+    p->glyphRow = 0x28;
+    p->posX += 8;
+    queueSprite(p, sheet, obj->flags);
+    minutes = field;
+    field = (frames - minutes * 3600) / 60;
+    drawTwoDigits(obj, sheet, field, p);
+    p->glyph = 0x30;
+    p->glyphRow = 0x28;
+    p->posX += 8;
+    queueSprite(p, sheet, obj->flags);
+    frames -= minutes * 3600;
+    frames -= frames / 60 * 60;
+    field = frames * 100 / 60;
+    drawTwoDigits(obj, sheet, field, p);
 }
+

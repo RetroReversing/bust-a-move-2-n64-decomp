@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __cosf in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __cosf in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __cosf in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -3442,7 +3442,7 @@ static const fu	zero = {0x00000000};
 
 
 
-/* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ float
+/* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ /* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ float
 __cosf ( float angle )
 {
 float	absAngle;
@@ -3450,20 +3450,20 @@ double	reduced;
 double	reducedSq;
 double	poly;
 double	quadrantFloat;
-int	quadrant;
+int	quadrantIndex;
 double	cosValue;
-int	bits;
-int	expBits;
+int	angleBits;
+int	exponentBits;
 
 
-	bits = *(int *)&angle;
-	expBits = (bits >> 22);
-	expBits &= 0x1ff;
+	angleBits = *(int *)&angle;
+	exponentBits = (angleBits >> 22);
+	exponentBits &= 0x1ff;
 
 	 
 
 
-	if ( expBits < 0x136 )
+	if ( exponentBits < 0x136 )
 	{
 		 
 
@@ -3476,8 +3476,8 @@ int	expBits;
 		reduced = absAngle;
 
 		quadrantFloat = reduced*rpi.d + 0.5;
-		quadrant = (int)((( quadrantFloat ) >= 0.0) ? (( quadrantFloat ) + 0.5) : (( quadrantFloat ) - 0.5)) ;
-		quadrantFloat = quadrant;
+		quadrantIndex = (int)((( quadrantFloat ) >= 0.0) ? (( quadrantFloat ) + 0.5) : (( quadrantFloat ) - 0.5)) ;
+		quadrantFloat = quadrantIndex;
 
 		quadrantFloat -= 0.5;
 
@@ -3492,7 +3492,7 @@ int	expBits;
 
 		 
 
-		if ( (quadrant & 1) == 0 )
+		if ( (quadrantIndex & 1) == 0 )
 			return ( (float)cosValue );
 
 		return ( -(float)cosValue );
@@ -3511,3 +3511,4 @@ int	expBits;
 
 	return ( zero.f );
 }
+

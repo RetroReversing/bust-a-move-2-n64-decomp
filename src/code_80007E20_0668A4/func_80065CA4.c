@@ -1,5 +1,5 @@
-#include "common_local_source_201863464171.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Link {
     struct Link *next;
     void *data;
@@ -49,3 +49,4 @@ void func_80065CA4(Obj *obj) {
     }
     obj->linksB = NULL;
 }
+

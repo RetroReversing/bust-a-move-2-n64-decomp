@@ -1,5 +1,5 @@
-#include "common_local_source_201863464038.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Node {
     s32 unk0;
     s32 pri;
@@ -7,19 +7,19 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-extern Node *D_800F6F90;
+extern Node *drawList;
 
 void func_8005CDCC(Node *arg0) {
-    Node *cur = D_800F6F90;
+    Node *cur = drawList;
     Node *prev = NULL;
 
     if (cur == NULL) {
-        D_800F6F90 = arg0;
+        drawList = arg0;
         return;
     }
     if (arg0->pri >= cur->pri) {
         arg0->next = cur;
-        D_800F6F90 = arg0;
+        drawList = arg0;
         return;
     }
     do {
@@ -37,3 +37,4 @@ void func_8005CDCC(Node *arg0) {
         prev->next = arg0;
     }
 }
+

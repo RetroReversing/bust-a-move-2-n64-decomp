@@ -1,5 +1,5 @@
-#include "common_local_source_201863463288.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u16 x, y;
     s16 w, h;
@@ -14,20 +14,20 @@ typedef struct {
     u8 p70[0x34];
     s32 xA4, xA8, xAC;
 } Obj;
-void func_80003B10(Obj *, s16, s16, u8 *, u8 *);
+void initSpriteObject(Obj *, s16, s16, u8 *, u8 *);
 s32 func_8005ACE8(void);
-s32 func_80066100(SprDef *);
-void func_80031314(Obj *);
+s32 createSpriteFromDesc(SprDef *);
+void resetTaskParts(Obj *);
 extern u8 D_8007DEA4[];
 
-void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
+/* Initialises an object with the sprite texture and creates its 13 sprites from SprDef templates, then calls the layout helper. */ void func_80030D08(Obj *obj, s32 slotA, s32 slotB, s32 slotC) {
     SprDef d;
 
-    func_80003B10(o, 0, 0, 0, 0);
-    o->vt = D_8007DEA4;
-    o->xA4 = arg1;
-    o->xA8 = arg2;
-    o->xAC = arg3;
+    initSpriteObject(obj, 0, 0, 0, 0);
+    obj->vt = D_8007DEA4;
+    obj->xA4 = slotA;
+    obj->xA8 = slotB;
+    obj->xAC = slotC;
     d.x = 0xFFD8;
     d.y = 0xFF64;
     d.w = 0x10;
@@ -40,7 +40,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x44 = func_80066100(&d);
+    obj->x44 = createSpriteFromDesc(&d);
     d.x = 0xFFE8;
     d.y = 0xFF64;
     d.w = 0x10;
@@ -53,7 +53,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x48 = func_80066100(&d);
+    obj->x48 = createSpriteFromDesc(&d);
     d.x = 0xFFF8;
     d.y = 0xFF64;
     d.w = 0x10;
@@ -66,7 +66,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x4C = func_80066100(&d);
+    obj->x4C = createSpriteFromDesc(&d);
     d.x = 0x8;
     d.y = 0xFF64;
     d.w = 0x10;
@@ -79,7 +79,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x50 = func_80066100(&d);
+    obj->x50 = createSpriteFromDesc(&d);
     d.x = 0x18;
     d.y = 0xFF64;
     d.w = 0x10;
@@ -92,7 +92,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x54 = func_80066100(&d);
+    obj->x54 = createSpriteFromDesc(&d);
     d.x = 0xFFE8;
     d.y = 0xFFEC;
     d.w = 0x30;
@@ -105,7 +105,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x58 = func_80066100(&d);
+    obj->x58 = createSpriteFromDesc(&d);
     d.x = 0xFFD8;
     d.y = 0xFFDC;
     d.w = 0x50;
@@ -118,7 +118,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x5C = func_80066100(&d);
+    obj->x5C = createSpriteFromDesc(&d);
     d.x = 0xFFD0;
     d.y = 0xFFDC;
     d.w = 0x60;
@@ -131,7 +131,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x60 = func_80066100(&d);
+    obj->x60 = createSpriteFromDesc(&d);
     d.x = 0xFFD0;
     d.y = 0xFFDC;
     d.w = 0x60;
@@ -144,7 +144,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x64 = func_80066100(&d);
+    obj->x64 = createSpriteFromDesc(&d);
     d.x = 0xFFD0;
     d.y = 0xFFDC;
     d.w = 0x60;
@@ -157,7 +157,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x68 = func_80066100(&d);
+    obj->x68 = createSpriteFromDesc(&d);
     d.x = 0xFFD8;
     d.y = 0xFFDC;
     d.w = 0x50;
@@ -170,6 +170,7 @@ void func_80030D08(Obj *o, s32 arg1, s32 arg2, s32 arg3) {
     d.e = 0;
     d.f = 0;
     d.g = 1;
-    o->x6C = func_80066100(&d);
-    func_80031314(o);
+    obj->x6C = createSpriteFromDesc(&d);
+    resetTaskParts(obj);
 }
+

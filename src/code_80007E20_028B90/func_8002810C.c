@@ -1,5 +1,5 @@
-#include "common_local_source_201863463222.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball23 Ball23;
 typedef struct Lst23 Lst23;
 typedef struct {
@@ -81,13 +81,13 @@ typedef struct {
     s16 x256;
 } Obj23;
 
-Ball23 *func_80034A90(void *, Pt23 *, s32);
-void func_80033750(Lst23 *, s32, s32);
+Ball23 *allocBall(void *, Pt23 *, s32);
+void spawnScorePopup(Lst23 *, s32, s32);
 
-void func_8002810C(Obj23 *o, Lst23 *l) {
+/* Pops every matched bubble on the grid (bottom up), spawns a flying bubble for each, then awards the score for the pop and updates the drop counter. */ void func_8002810C(Obj23 *o, Lst23 *list) {
     s32 i;
     s32 j;
-    s32 k;
+    s32 popped;
     s32 t;
     s32 q;
     s32 score;
@@ -97,7 +97,7 @@ void func_8002810C(Obj23 *o, Lst23 *l) {
     Pt23 pt;
     Ball23 *b;
 
-    k = 0;
+    popped = 0;
     o->xC4 = 0;
     for (j = 12; j >= 0; j--) {
         for (i = o->w - 1; i >= 0; i--) {
@@ -105,18 +105,18 @@ void func_8002810C(Obj23 *o, Lst23 *l) {
             o->x20->x90->vt->f24(o->x20->x90, 7);
             o->x20->x48 |= 0x10;
             (o->grid + i)[j * o->w].p->x68 = 1;
-            (o->grid + i)[j * o->w].p->x6E = k;
+            (o->grid + i)[j * o->w].p->x6E = popped;
             (o->grid + i)[j * o->w].p->x4 = 0;
             (o->grid + i)[j * o->w].p->x18->x28 = 1;
-            l->vt->f8(l, (o->grid + i)[j * o->w].p);
+            list->vt->f8(list, (o->grid + i)[j * o->w].p);
             pt.x = (o->grid + i)[j * o->w].p->x28;
             pt.y = (o->grid + i)[j * o->w].p->x2A;
-            b = func_80034A90(o->x250, &pt, 1);
+            b = allocBall(o->x250, &pt, 1);
             b->x18->x28 = 1;
-            l->vt->f8(l, b);
+            list->vt->f8(list, b);
             (o->grid + i)[j * o->w].p = NULL;
             (o->grid + i)[j * o->w].x4 = (o->grid + i)[j * o->w].x6 = 0;
-            k++;
+            popped++;
             o->xC4++;
             }
         }
@@ -146,7 +146,7 @@ skip:
         for (q = 0; q < lim; q++) {
             score <<= 1;
         }
-        func_80033750(l, score, 2);
+        spawnScorePopup(list, score, 2);
         o->x18->xA0[o->x20->x7A] += score;
         if (o->xC4 >= 4) {
             o->x20->x90->vt->f28(o->x20->x90, 1);
@@ -160,3 +160,4 @@ skip:
     }
     o->x34 = 0;
 }
+

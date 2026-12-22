@@ -1,5 +1,5 @@
-#include "common_local_source_201863463468.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     char s[4];
 } Name;
@@ -22,83 +22,86 @@ typedef struct {
     s32 unk0;
     s32 timer;
     u8 pad8[0x10];
-    Tbl *unk18;
+    Tbl *highScores;
     u8 pad1C[0xC];
     s16 state;
     u8 pad2A[0x32];
     s32 prev[2];
-    s16 unk64[2];
+    s16 saveSlot[2];
     s16 unk68;
-    s16 unk6A[2];
-    s16 unk6E[2];
-    s16 unk72[2];
-    s16 unk76[2];
+    s16 cursor[2];
+    s16 letter[2];
+    s16 repeat[2];
+    s16 active[2];
     Name name[2];
-} Obj;
-typedef struct { s32 score[2]; s16 lv[2]; } New;
-extern Name D_80000DD0;
+} NameEntryPort;
+typedef struct { s32 score[2]; s16 lv[2]; } NewScores;
+extern Name blankName;
 void func_8005AAAC(char *, char *);
-void func_80068218(s32, s32, s32);
-void func_8005AD70(s32, s32, u8 *);
-void func_8003CFF0(Obj *);
-void func_800683CC(s32);
+void playAudioCue(s32, s32, s32);
+void cdControl(s32, s32, u8 *);
+void stepScreen(NameEntryPort *);
+void stopAudioPlayer(s32);
 
-s32 func_80039AFC(Obj *o) {
-    New nw;
-    u8 st[8];
-    s32 p;
-    s32 i;
+// Ranks the two players' new scores into the high-score table and, if either made
+// it, runs the name-entry screen until it finishes. Returns 0.
+s32 func_80039AFC(NameEntryPort *entry) {
+    NewScores newScores;
+    u8 status[8];
+    s32 port;
+    s32 rank;
 
-    o->state = 1;
-    o->unk68 = 20;
-    o->prev[0] = o->prev[1] = 0xFFFF;
-    o->timer = 0;
-    o->unk6A[0] = o->unk6A[1] = 0;
-    o->unk6E[0] = o->unk6E[1] = 0;
-    o->unk72[0] = o->unk72[1] = 0;
-    o->name[0] = D_80000DD0;
-    o->name[1] = D_80000DD0;
-    nw.score[0] = o->unk18->xA0;
-    nw.score[1] = o->unk18->xA4;
-    nw.lv[0] = o->unk18->xA8;
-    nw.lv[1] = o->unk18->xAA;
-    for (p = 0; p < 2; p++) {
-        for (i = 0; i < 5; i++) {
-            if (nw.score[p] >= o->unk18->score[i]) {
+    entry->state = 1;
+    entry->unk68 = 20;
+    entry->prev[0] = entry->prev[1] = 0xFFFF;
+    entry->timer = 0;
+    entry->cursor[0] = entry->cursor[1] = 0;
+    entry->letter[0] = entry->letter[1] = 0;
+    entry->repeat[0] = entry->repeat[1] = 0;
+    entry->name[0] = blankName;
+    entry->name[1] = blankName;
+    newScores.score[0] = entry->highScores->xA0;
+    newScores.score[1] = entry->highScores->xA4;
+    newScores.lv[0] = entry->highScores->xA8;
+    newScores.lv[1] = entry->highScores->xAA;
+    for (port = 0; port < 2; port++) {
+        for (rank = 0; rank < 5; rank++) {
+            if (newScores.score[port] >= entry->highScores->score[rank]) {
                 break;
             }
         }
-        if (i < 5) {
-            o->unk64[p] = i;
-            for (i = 3; i >= o->unk64[p]; i--) {
-                o->unk18->score[i + 1] = o->unk18->score[i];
-                o->unk18->lv[i + 1] = o->unk18->lv[i];
-                func_8005AAAC(o->unk18->name[i + 1].s, o->unk18->name[i].s);
+        if (rank < 5) {
+            entry->saveSlot[port] = rank;
+            for (rank = 3; rank >= entry->saveSlot[port]; rank--) {
+                entry->highScores->score[rank + 1] = entry->highScores->score[rank];
+                entry->highScores->lv[rank + 1] = entry->highScores->lv[rank];
+                func_8005AAAC(entry->highScores->name[rank + 1].s, entry->highScores->name[rank].s);
             }
-            o->unk18->score[o->unk64[p]] = nw.score[p];
-            o->unk18->name[o->unk64[p]] = D_80000DD0;
-            o->unk18->lv[o->unk64[p]] = nw.lv[p];
-            o->unk76[p] = 1;
+            entry->highScores->score[entry->saveSlot[port]] = newScores.score[port];
+            entry->highScores->name[entry->saveSlot[port]] = blankName;
+            entry->highScores->lv[entry->saveSlot[port]] = newScores.lv[port];
+            entry->active[port] = 1;
         } else {
-            o->unk64[p] = -1;
-            o->unk76[p] = 0;
+            entry->saveSlot[port] = -1;
+            entry->active[port] = 0;
         }
     }
-    if (o->unk64[0] >= o->unk64[1] && o->unk64[0] >= 0 && o->unk64[1] >= 0) {
-        if (++o->unk64[0] >= 5) {
-            o->unk76[0] = 0;
+    if (entry->saveSlot[0] >= entry->saveSlot[1] && entry->saveSlot[0] >= 0 && entry->saveSlot[1] >= 0) {
+        if (++entry->saveSlot[0] >= 5) {
+            entry->active[0] = 0;
         }
     }
-    if (o->unk76[0] == 0 && o->unk76[1] == 0) {
+    if (entry->active[0] == 0 && entry->active[1] == 0) {
         return 0;
     }
-    func_80068218(o->unk18->x84, 13, 1);
+    playAudioCue(entry->highScores->x84, 13, 1);
     do {
-        func_8005AD70(1, 0, st);
-    } while (!(st[0] & 0x80));
-    while (o->state != 0) {
-        func_8003CFF0(o);
+        cdControl(1, 0, status);
+    } while (!(status[0] & 0x80));
+    while (entry->state != 0) {
+        stepScreen(entry);
     }
-    func_800683CC(o->unk18->x84);
+    stopAudioPlayer(entry->highScores->x84);
     return 0;
 }
+

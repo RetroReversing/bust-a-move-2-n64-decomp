@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to _pullSubFrame in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct ALFilter_s {
     struct ALFilter_s *source;
@@ -38,78 +38,82 @@ typedef struct { u32 w0; u32 w1; } Acmd;
 
 extern s32 osVirtualToPhysical(void *);
 extern void func_8006D160(void *, void *, s32);
-extern s16 _getRate(f64, f64, s32, u16 *);
+extern s16 computeRampRate(f64, f64, s32, u16 *);
 extern s16 D_800B05E0[];
 extern u8 D_800036C0[];
 extern u8 D_800036C4[];
 
-Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+// Writes the RSP envmixer commands for one sub-frame: runs the source filter, then
+// queues the stereo volume ramps (set up on the first frame) and the wet/dry mix.
+// Returns the advanced command pointer.
+Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *cmdList)
 {
-    ALEnvMixer *e = (ALEnvMixer *)filter;
-    ALFilter *source = e->filter.source;
-    Acmd *ptr = p;
+    ALEnvMixer *env = (ALEnvMixer *)filter;
+    ALFilter *srcFilter = env->filter.source;
+    Acmd *cmd = cmdList;
 
-    if (e->motion != 1 || !outCount) {
-        return ptr;
+    if (env->motion != 1 || !outCount) {
+        return cmd;
     }
-    if (!source) {
+    if (!srcFilter) {
         func_8006D160(D_800036C0, D_800036C4, 0x16F);
     }
-    ptr = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))source->handler)(source, inp, outCount, sampleOffset, ptr);
+    cmd = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))srcFilter->handler)(srcFilter, inp, outCount, sampleOffset, cmd);
 
     {
-        Acmd *c = ptr++;
+        Acmd *c = cmd++;
         c->w0 = 0x08000000 | (u16)*inp;
         c->w1 = ((u32)(*outp + 0x440) << 16) | ((outCount << 1) & 0xFFFF);
     }
     {
-        Acmd *c = ptr++;
+        Acmd *c = cmd++;
         c->w0 = 0x08080000 | ((*outp + 0x580) & 0xFFFF);
         c->w1 = ((u32)(*outp + 0x6C0) << 16) | ((*outp + 0x800) & 0xFFFF);
     }
 
-    if (e->first) {
-        e->first = 0;
-        e->ltgt = (e->volume * D_800B05E0[e->pan]) >> 15;
-        e->lratm = _getRate((f64)e->cvolL, (f64)e->ltgt, e->segEnd, &e->lratl);
-        e->rtgt = (e->volume * D_800B05E0[128 - e->pan - 1]) >> 15;
-        e->rratm = _getRate((f64)e->cvolR, (f64)e->rtgt, e->segEnd, &e->rratl);
+    if (env->first) {
+        env->first = 0;
+        env->ltgt = (env->volume * D_800B05E0[env->pan]) >> 15;
+        env->lratm = computeRampRate((f64)env->cvolL, (f64)env->ltgt, env->segEnd, &env->lratl);
+        env->rtgt = (env->volume * D_800B05E0[128 - env->pan - 1]) >> 15;
+        env->rratm = computeRampRate((f64)env->cvolR, (f64)env->rtgt, env->segEnd, &env->rratl);
         {
-            Acmd *c = ptr++;
-            c->w0 = 0x09060000 | (u16)e->cvolL;
+            Acmd *c = cmd++;
+            c->w0 = 0x09060000 | (u16)env->cvolL;
             c->w1 = 0;
         }
         {
-            Acmd *c = ptr++;
-            c->w0 = 0x09040000 | (u16)e->cvolR;
+            Acmd *c = cmd++;
+            c->w0 = 0x09040000 | (u16)env->cvolR;
             c->w1 = 0;
         }
         {
-            Acmd *c = ptr++;
-            c->w0 = 0x09020000 | (u16)e->ltgt;
-            c->w1 = ((u32)(u16)e->lratm << 16) | e->lratl;
+            Acmd *c = cmd++;
+            c->w0 = 0x09020000 | (u16)env->ltgt;
+            c->w1 = ((u32)(u16)env->lratm << 16) | env->lratl;
         }
         {
-            Acmd *c = ptr++;
-            c->w0 = 0x09000000 | (u16)e->rtgt;
-            c->w1 = ((u32)(u16)e->rratm << 16) | e->rratl;
+            Acmd *c = cmd++;
+            c->w0 = 0x09000000 | (u16)env->rtgt;
+            c->w1 = ((u32)(u16)env->rratm << 16) | env->rratl;
         }
         {
-            Acmd *c = ptr++;
-            c->w0 = 0x09080000 | (u16)e->dryamt;
-            c->w1 = (u16)e->wetamt;
+            Acmd *c = cmd++;
+            c->w0 = 0x09080000 | (u16)env->dryamt;
+            c->w1 = (u16)env->wetamt;
         }
         {
-            Acmd *c = ptr++;
+            Acmd *c = cmd++;
             c->w0 = 0x03090000;
-            c->w1 = osVirtualToPhysical(e->state);
+            c->w1 = osVirtualToPhysical(env->state);
         }
     } else {
-        Acmd *c = ptr++;
+        Acmd *c = cmd++;
         c->w0 = 0x03080000;
-        c->w1 = osVirtualToPhysical(e->state);
+        c->w1 = osVirtualToPhysical(env->state);
     }
     *inp += outCount << 1;
-    e->delta += outCount;
-    return ptr;
+    env->delta += outCount;
+    return cmd;
 }
+

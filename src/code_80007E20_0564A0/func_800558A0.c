@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008AC50 in ROCKETROBOTONWHEELS (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,13 +19,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005A734(M2C_UNK);                         /* extern */
-M2C_UNK func_800558D8(s32);                         /* extern */
+s32 allocGameMemory(M2C_UNK);                         /* extern */
+M2C_UNK initItemPoolObj(s32);                         /* extern */
 
 s32 func_800558A0(void) {
     s32 temp_v0;
 
-    temp_v0 = func_8005A734(0x98);
-    func_800558D8(temp_v0);
+    temp_v0 = allocGameMemory(0x98);
+    initItemPoolObj(temp_v0);
     return temp_v0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A1C10 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80074F40 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006B600 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ s32 __osSpSetPc(s32 pc) {
     }
     return ret;
 }
+

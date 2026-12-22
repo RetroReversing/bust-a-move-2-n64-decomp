@@ -1,39 +1,42 @@
-#include "common_local_source_201863463324.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s16 x, y; s16 w, h, pad; u8 u, v; } Rect;
-typedef struct { s32 unk0; Rect spr; char pad14[0x14]; s16 x; u16 unk2A; u8 *unk2C; } Obj;
+typedef struct { s32 unk0; Rect glyph; char pad14[0x14]; s16 x; u16 unk2A; u8 *text; } TextObj;
 typedef struct { s16 x, y; } Pos;
-#define SET(p, a, b) { s16 _x = (a); s16 _y = (b); (p)->x = _x; (p)->y = _y; }
-void func_8005D04C(Rect *, s32, s32);
-void func_80032A44(Obj *arg0, s32 arg1) {
-    Pos p;
-    Rect *spr = &arg0->spr;
-    u8 *s;
 
-    p.x = arg0->x;
-    p.y = arg0->spr.y;
-    spr->x = p.x;
-    for (s = arg0->unk2C; *s != 0; s++) {
-        if (*s != ' ') {
-            spr->v = 0x18;
-            if (*s - '9' <= 0) {
-                if (*s == '.') {
-                    spr->u = 0x28;
-                    spr->v += 0x10;
+void queueSprite(Rect *, s32, s32);
+
+/* Draws a string as a row of 8-pixel font cells from the sprite atlas: digits and letters index the atlas by character, '.' and ',' have their own cells, and spaces only advance the cursor. */
+void func_80032A44(TextObj *label, s32 arg1) {
+    Pos origin;
+    Rect *glyph = &label->glyph;
+    u8 *cursor;
+
+    origin.x = label->x;
+    origin.y = label->glyph.y;
+    glyph->x = origin.x;
+    for (cursor = label->text; *cursor != 0; cursor++) {
+        if (*cursor != ' ') {
+            glyph->v = 0x18;
+            if (*cursor - '9' <= 0) {
+                if (*cursor == '.') {
+                    glyph->u = 0x28;
+                    glyph->v += 0x10;
                 } else {
-                    if (*s == ',') {
-                        spr->u = 0xF0;
-                        spr->v = 8;
+                    if (*cursor == ',') {
+                        glyph->u = 0xF0;
+                        glyph->v = 8;
                     } else {
-                        spr->u = (*s - '0') * 8;
+                        glyph->u = (*cursor - '0') * 8;
                     }
                 }
             } else {
-                spr->u = (*s + 0xC9) * 8;
-                spr->v += ((*s - 0x37) >> 5) * 16;
+                glyph->u = (*cursor + 0xC9) * 8;
+                glyph->v += ((*cursor - 0x37) >> 5) * 16;
             }
-            func_8005D04C(spr, arg1, arg0->unk2A);
+            queueSprite(glyph, arg1, label->unk2A);
         }
-        spr->x += 8;
+        glyph->x += 8;
     }
 }
+

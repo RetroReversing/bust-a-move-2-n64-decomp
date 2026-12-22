@@ -1,8 +1,5 @@
-#include "common.h"
-
-/* identical to osJamMesg in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osJamMesg in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osJamMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef void *OSMesg;
 typedef s32 OSPri;
 
@@ -23,25 +20,25 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_800B0430;
-extern u32 func_80069FB0(void);
-extern void func_80069FD0(u32);
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
 extern void func_80069CC4(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
-/* Sends a message to the front of a queue, jamming it in ahead of others. If the queue is full, flag 1 blocks the current thread until there is room; otherwise returns -1. Wakes the first waiting receiver. */
-/* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */ s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 flag) {
+/* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */
+s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 flag) {
     register u32 savedInterruptMask;
 
-    savedInterruptMask = func_80069FB0();
+    savedInterruptMask = __osDisableInt();
 
     while (mq->validCount >= mq->msgCount) {
         if (flag == 1) {
-            D_800B0430->state = (1 << 3);
+            __osRunningThread->state = (1 << 3);
             func_80069CC4(&mq->fullqueue);
         } else {
-            func_80069FD0(savedInterruptMask);
+            __osRestoreInt(savedInterruptMask);
             return -1;
         }
     }
@@ -54,6 +51,6 @@ extern void osStartThread(OSThread *);
         osStartThread(__osPopThread(&mq->mtqueue));
     }
 
-    func_80069FD0(savedInterruptMask);
+    __osRestoreInt(savedInterruptMask);
     return 0;
 }

@@ -1,35 +1,40 @@
-#include "common_local_source_201863463487.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct MenuView MenuView;
+struct MenuViewVT { void *r[8]; void (*refresh)(MenuView *); };
+struct MenuView { struct MenuViewVT *vt; u8 pad04[0x1AA]; s16 selected; };
+typedef struct { s32 unk0; s32 stateTimer; u8 pad8[0x10]; s32 elementId; u8 padC[0xC]; s16 state; MenuView *view; u8 pad30[0x50]; s32 prevButtons; s16 cursor; s16 cursorCount; } MenuState;
 
-typedef struct V { struct VT *vt; u8 p[0x1AA]; s16 x1AE; } V;
-struct VT { void *r[8]; void (*f20)(V *); };
-typedef struct { s32 x0, x4; u8 p[0x10]; s32 x18; u8 q[0xC]; s16 x28; V *v; u8 r[0x50]; s32 x80; s16 x84, x86; } O;
-extern s32 D_8007BA84[];
-void func_80004ACC(s32, s32);
-void func_8003BD80(O *p, s32 k) {
-    s32 m;
+extern s32 fireButtonMasks[];
+void setMenuElementFrame(s32, s32);
 
-    if (p->x28 != 2) {
-        if (!(p->x80 & 0x200) && (k & 0x200)) {
-            func_80004ACC(p->x18, 3);
-            if (--p->x84 < 0) {
-                p->x84 = p->x86 - 1;
+/* Moves the menu cursor up or down on a new press, wrapping at the ends, and starts the select state on a new fire-button press; remembers the buttons for the next frame. */
+void func_8003BD80(MenuState *menu, s32 buttons) {
+    s32 pressMask;
+
+    if (menu->state != 2) {
+        if (!(menu->prevButtons & 0x200) && (buttons & 0x200)) {
+            setMenuElementFrame(menu->elementId, 3);
+            if (--menu->cursor < 0) {
+                menu->cursor = menu->cursorCount - 1;
             }
-            p->v->x1AE = p->x84;
-            p->v->vt->f20(p->v);
-        } else if (!(p->x80 & 0x100) && (k & 0x100)) {
-            func_80004ACC(p->x18, 3);
-            if (++p->x84 > p->x86 - 1) {
-                p->x84 = 0;
+            menu->view->selected = menu->cursor;
+            menu->view->vt->refresh(menu->view);
+        } else if (!(menu->prevButtons & 0x100) && (buttons & 0x100)) {
+            setMenuElementFrame(menu->elementId, 3);
+            if (++menu->cursor > menu->cursorCount - 1) {
+                menu->cursor = 0;
             }
-            p->v->x1AE = p->x84;
-            p->v->vt->f20(p->v);
+            menu->view->selected = menu->cursor;
+            menu->view->vt->refresh(menu->view);
         }
-        m = D_8007BA84[k >> 16] | 0x1000;
-        if (!(p->x80 & m) && (k & m)) {
-            func_80004ACC(p->x18, 0xB);
-            p->x4 = 0;
-            p->x28 = 2;
+        pressMask = fireButtonMasks[buttons >> 16] | 0x1000;
+        if (!(menu->prevButtons & pressMask) && (buttons & pressMask)) {
+            setMenuElementFrame(menu->elementId, 0xB);
+            menu->stateTimer = 0;
+            menu->state = 2;
         }
     }
-    p->x80 = k;
+    menu->prevButtons = buttons;
 }
+

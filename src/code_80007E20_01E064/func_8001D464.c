@@ -1,5 +1,5 @@
-#include "common_local_source_201863463151.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0xA]; s16 xA; u8 pC[0x1C]; s16 x28; u8 p2A[2]; s32 x2C; } Spr;
 typedef struct VT { u8 p0[0x1C]; void (*f1C)(); } VT;
 typedef struct { VT *vt; } Obj;
@@ -54,76 +54,76 @@ extern s16 D_8007BA98;
 extern s16 D_8007BAA0;
 extern u8 D_800AF1AA;
 extern s16 D_8007D738[];
-void func_80032A44(Spr *, s32, s32);
-void func_80032850(Spr *, s32, s32);
-void func_8006617C(Spr *, s32, s32);
-void func_80033148(Spr *, s32, s32);
+void drawTextString(Spr *, s32, s32);
+void drawNumber(Spr *, s32, s32);
+void drawSpriteObject(Spr *, s32, s32);
+void drawLargeTextString(Spr *, s32, s32);
 #define GFX(c) (c)->x1C[(c)->x2C], (c)->x2C
 
-void func_8001D464(O *o, Ctx *c) {
+/* Draws the play-field sprites for one frame: the bubble grid, the shooter and next-bubble sprites, the HUD, and the aiming guide when the board is live. */ void func_8001D464(O *scene, Ctx *c) {
     s32 i;
     s32 j;
     Obj *p;
 
-    if (o->xEE >= 2) {
+    if (scene->xEE >= 2) {
         for (i = 0; i < 13; i++) {
-            if (o->x12C[i].b != 0) {
-                func_80032A44(o->xF8[i], GFX(c));
+            if (scene->x12C[i].b != 0) {
+                drawTextString(scene->xF8[i], GFX(c));
             }
         }
-        if (o->xEE >= 5 && D_8007BAA4 == 0) {
-            switch (o->x1D8) {
+        if (scene->xEE >= 5 && D_8007BAA4 == 0) {
+            switch (scene->x1D8) {
             case 1:
-                func_80032A44(o->x1D4, GFX(c));
+                drawTextString(scene->x1D4, GFX(c));
                 break;
             case 0:
             default:
-                func_8006617C(o->x1C8, GFX(c));
-                func_80032850(o->x1CC, GFX(c));
+                drawSpriteObject(scene->x1C8, GFX(c));
+                drawNumber(scene->x1CC, GFX(c));
                 break;
             }
-            func_80032A44(o->x1C0, GFX(c));
-            func_80032A44(o->x1C4, GFX(c));
-            func_80032850(o->x1D0, GFX(c));
+            drawTextString(scene->x1C0, GFX(c));
+            drawTextString(scene->x1C4, GFX(c));
+            drawNumber(scene->x1D0, GFX(c));
         }
     }
-    if (o->x1C != 0) {
-        if (o->xF4 / 17 == 0) {
-            func_8006617C(o->x1E0[0], GFX(c));
+    if (scene->x1C != 0) {
+        if (scene->xF4 / 17 == 0) {
+            drawSpriteObject(scene->x1E0[0], GFX(c));
         } else {
-            func_8006617C(o->x1E0[1], GFX(c));
-            func_8006617C(o->x1E0[2], GFX(c));
+            drawSpriteObject(scene->x1E0[1], GFX(c));
+            drawSpriteObject(scene->x1E0[2], GFX(c));
         }
     }
-    if (o->x1C >= 2) {
-        for (i = 3; i < o->x1C * 2; i += 2) {
-            func_8006617C(o->x1E0[i], GFX(c));
-            func_8006617C(o->x1E0[i + 1], GFX(c));
+    if (scene->x1C >= 2) {
+        for (i = 3; i < scene->x1C * 2; i += 2) {
+            drawSpriteObject(scene->x1E0[i], GFX(c));
+            drawSpriteObject(scene->x1E0[i + 1], GFX(c));
         }
     }
-    if (o->xF4 / 17 != 0) {
-        func_8006617C(o->xBC, GFX(c));
+    if (scene->xF4 / 17 != 0) {
+        drawSpriteObject(scene->xBC, GFX(c));
     }
-    func_8006617C(o->xB8, GFX(c));
-    func_8006617C(o->xA8[o->xF4 / 17], GFX(c));
-    func_8006617C(o->xB0[o->xF4 / 17], GFX(c));
-    func_8006617C(o->x98, GFX(c));
-    func_8006617C(o->xA0, GFX(c));
-    if (o->xE4 != 0 && o->xEE == 0) {
-        if (o->xE4 >= 4) {
-            func_8006617C(o->xCC[(o->xE4 - 4) / 4], GFX(c));
+    drawSpriteObject(scene->xB8, GFX(c));
+    drawSpriteObject(scene->xA8[scene->xF4 / 17], GFX(c));
+    drawSpriteObject(scene->xB0[scene->xF4 / 17], GFX(c));
+    drawSpriteObject(scene->x98, GFX(c));
+    drawSpriteObject(scene->xA0, GFX(c));
+    if (scene->xE4 != 0 && scene->xEE == 0) {
+        if (scene->xE4 >= 4) {
+            drawSpriteObject(scene->xCC[(scene->xE4 - 4) / 4], GFX(c));
         }
-        if (!(++o->xE4 & 3)) {
-            if (o->xE4 == 28) {
-                o->xE4 = 0;
+        if (!(++scene->xE4 & 3)) {
+            if (scene->xE4 == 28) {
+                scene->xE4 = 0;
             }
         }
     }
     if (D_8007BA9A == 0) {
         D_800AF1AA = 1;
-        for (i = 0; i < o->xF4; i++) {
+        for (i = 0; i < scene->xF4; i++) {
             for (j = 0; j < 13; j++) {
-                p = (o->xC0 + i)[j * o->xF4].obj;
+                p = (scene->xC0 + i)[j * scene->xF4].obj;
                 if (p != NULL) {
                     p->vt->f1C(p, c);
                 }
@@ -131,16 +131,17 @@ void func_8001D464(O *o, Ctx *c) {
         }
         D_800AF1AA = 0;
     }
-    if (D_8007D738[o->x1BC] * 5 + (1 + o->x1AE) >= 30 && o->xEE >= 4) {
-        func_80033148(o->x23C, GFX(c));
+    if (D_8007D738[scene->x1BC] * 5 + (1 + scene->x1AE) >= 30 && scene->xEE >= 4) {
+        drawLargeTextString(scene->x23C, GFX(c));
     }
     if (D_8007BA98 == 0) {
-        o->x1B4->x28 = -0x1C;
-        o->x1B4->xA = D_8007BAA0;
-        o->x1B8->x28 = 0x19;
-        o->x1B8->xA = D_8007BAA0;
-        o->x1B8->x2C = D_8007D738[o->x1BC] * 5 + (1 + o->x1AE);
-        func_80032A44(o->x1B4, GFX(c));
-        func_80032850(o->x1B8, GFX(c));
+        scene->x1B4->x28 = -0x1C;
+        scene->x1B4->xA = D_8007BAA0;
+        scene->x1B8->x28 = 0x19;
+        scene->x1B8->xA = D_8007BAA0;
+        scene->x1B8->x2C = D_8007D738[scene->x1BC] * 5 + (1 + scene->x1AE);
+        drawTextString(scene->x1B4, GFX(c));
+        drawNumber(scene->x1B8, GFX(c));
     }
 }
+

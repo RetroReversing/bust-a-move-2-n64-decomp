@@ -1,5 +1,5 @@
-#include "common_local_source_201863463658.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x4];
     s32 u4;
@@ -45,19 +45,19 @@ typedef struct {
     s16 u19C;
 } Obj46C4C;
 
-void func_800619E4(void);
-void func_8000430C(Actor46C4C *arg0, s32 arg1, s32 arg2);
-void func_80068218(void *arg0, s32 arg1, s32 arg2);
-void func_8005AD70(s32 arg0, s32 arg1, u8 *arg2);
-void func_8003CFF0(Obj46C4C *arg0);
+void enableSpriteDraw(void);
+void setSpriteAnimFrame(Actor46C4C *arg0, s32 arg1, s32 arg2);
+void playAudioCue(void *arg0, s32 arg1, s32 arg2);
+void cdControl(s32 arg0, s32 arg1, u8 *arg2);
+void stepScreen(Obj46C4C *arg0);
 
-s32 func_80046C4C(Obj46C4C *obj, s32 side) {
+/* Sets up the message screen for one of two side layouts, waits for the CD and plays the cue, then runs the screen until its state clears. */ s32 func_80046C4C(Obj46C4C *obj, s32 side) {
     Actor46C4C *a;
     Actor46C4C *b;
     s32 i;
     u8 pad[8];
 
-    func_800619E4();
+    enableSpriteDraw();
     a = obj->u30;
     b = obj->u34;
     obj->u28 = 1;
@@ -80,7 +80,7 @@ s32 func_80046C4C(Obj46C4C *obj, s32 side) {
             obj->u9C[i].b = 0xFFE00000;
         }
         obj->u19C = 1;
-        func_8000430C(a, 0, 0);
+        setSpriteAnimFrame(a, 0, 0);
     } else {
         a->u28 = 0x52;
         a->u2A = -0x28;
@@ -99,14 +99,15 @@ s32 func_80046C4C(Obj46C4C *obj, s32 side) {
             obj->u9C[i].b = 0xFFE00000;
         }
         obj->u19C = -1;
-        func_8000430C(a, 6, 0);
+        setSpriteAnimFrame(a, 6, 0);
     }
-    func_80068218(obj->u18->u84, 4, 1);
+    playAudioCue(obj->u18->u84, 4, 1);
     do {
-        func_8005AD70(1, 0, pad);
+        cdControl(1, 0, pad);
     } while (!(pad[0] & 0x80));
     while (obj->u28 != 0) {
-        func_8003CFF0(obj);
+        stepScreen(obj);
     }
     return 0;
 }
+

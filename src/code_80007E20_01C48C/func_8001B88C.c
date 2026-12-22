@@ -1,21 +1,25 @@
-#include "common_local_source_201863463133.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { s32 ball; s32 b; } Cell;
+typedef struct { u8 p0[0x1C]; s16 floorRow; u8 p1[0xA2]; Cell *cells; u8 p2[0x30]; u8 cols; } Playfield;
+s32 traceShotPath(Playfield *, s32, s32);
 
-typedef struct { s32 a, b; } C;
-typedef struct { u8 p0[0x1C]; s16 f; u8 p1[0xA2]; C *cells; u8 p2[0x30]; u8 w; } G;
-s32 func_8001B96C(G *, s32, s32);
-void func_8001B88C(G *g) {
-    s32 i, j;
+/* Aims a shot at the lowest ball above the floor row. If there is none, it aims at the
+   first ball found in the floor row. */
+void func_8001B88C(Playfield *pf) {
+    s32 row, col;
     s16 found = 0;
-    for (i = 12; i >= g->f; i--) {
-        if (g->cells[i * g->w].a != 0) {
-            func_8001B96C(g, g->cells[i * g->w].a, 0);
+
+    for (row = 12; row >= pf->floorRow; row--) {
+        if (pf->cells[row * pf->cols].ball != 0) {
+            traceShotPath(pf, pf->cells[row * pf->cols].ball, 0);
             return;
         }
     }
     if (found == 0) {
-        for (j = 0; j < g->w; j++) {
-            if ((g->cells + j)[g->f * g->w].a != 0) {
-                func_8001B96C(g, (g->cells + j)[g->f * g->w].a, 1);
+        for (col = 0; col < pf->cols; col++) {
+            if ((pf->cells + col)[pf->floorRow * pf->cols].ball != 0) {
+                traceShotPath(pf, (pf->cells + col)[pf->floorRow * pf->cols].ball, 1);
                 return;
             }
         }

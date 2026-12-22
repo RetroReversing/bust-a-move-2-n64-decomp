@@ -1,5 +1,5 @@
-#include "common_local_source_201863464244.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,9 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005AD70(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK cdControl(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
 void func_800683CC(void *arg0) {
-    func_8005AD70(8, 0, 0);
+    cdControl(8, 0, 0);
     M2C_FIELD(arg0, s16 *, 0x14) = 0;
 }
+

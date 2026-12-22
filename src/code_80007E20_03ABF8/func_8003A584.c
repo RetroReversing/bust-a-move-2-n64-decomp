@@ -1,5 +1,5 @@
-#include "common_local_source_201863463474.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x; s16 y; } Vec2s;
 typedef struct { u8 pad0[8]; s16 x; s16 y; u8 padC[6]; u8 unk12; u8 unk13; s16 u; s16 v; u8 pad18[0x10]; s16 tx; s16 ty; s32 num; } Spr;
 typedef struct { u8 pad0[0x1C]; s32 unk1C[4]; s32 cur; } Gfx;
@@ -8,19 +8,19 @@ typedef struct {
     u8 pad0[0x18]; Save *save; u8 pad1C[0x10]; Spr *unk2C; Spr *unk30; Spr *unk34; Spr *unk38; Spr *unk3C; Spr *unk40; Spr *unk44; Spr *unk48;
     Spr *unk4C; Spr *unk50; Spr *unk54; Spr *unk58; Spr *unk5C; Spr *unk60; u8 pad64[8]; s16 unk6C; s16 unk6E; s16 unk70; s16 unk72; s16 unk74; s16 unk76; s16 unk78;
 } Obj;
-extern Vec2s D_8007E280[];
+extern Vec2s iconPositions[];
 extern Vec2s D_8007DF50[];
 extern u8 *D_8007F068[];
 extern s16 D_8007F0CE[];
 
 void func_80003D94(Spr *, Gfx *);
-void func_8000430C(Spr *, s32, void *);
-void func_80032668(Spr *, u8 *);
-void func_80032850(Spr *, s32, s32);
-void func_80032A44(Spr *, s32, s32);
-void func_80033148(Spr *, s32, s32);
-void func_800349A8(Spr *, s32, s32);
-void func_8006617C(Spr *, s32, s32);
+void setSpriteAnimFrame(Spr *, s32, void *);
+void setObjectText(Spr *, u8 *);
+void drawNumber(Spr *, s32, s32);
+void drawTextString(Spr *, s32, s32);
+void drawLargeTextString(Spr *, s32, s32);
+void drawCounterDigits(Spr *, s32, s32);
+void drawSpriteObject(Spr *, s32, s32);
 void func_800667D0(Spr *, s32, s32);
 #define MOVE(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))
 #define MOVET(p, dx, dy) ((p)->tx += (dx), (p)->y += (dy))
@@ -32,29 +32,29 @@ void func_8003A584(Obj *arg0, Gfx *arg1) {
     s32 stage;
 
     func_800667D0(arg0->unk2C, gfx, cur);
-    func_8006617C(arg0->unk30, gfx, cur);
-    func_80032A44(arg0->unk34, gfx, cur);
+    drawSpriteObject(arg0->unk30, gfx, cur);
+    drawTextString(arg0->unk34, gfx, cur);
     arg0->unk38->num = arg0->unk70 < 0 ? 0 : arg0->unk70;
-    func_80032850(arg0->unk38, gfx, cur);
+    drawNumber(arg0->unk38, gfx, cur);
     arg0->unk3C->tx = -0x88;
     arg0->unk3C->y = -0x58;
     arg0->unk40->tx = -0x78;
     arg0->unk40->y = -0x48;
     for (i = 0; i < 5; i++) {
         if (i == arg0->unk6C) {
-            arg0->unk3C->u = D_8007E280[0].x; arg0->unk3C->v = D_8007E280[0].y;
+            arg0->unk3C->u = iconPositions[0].x; arg0->unk3C->v = iconPositions[0].y;
             arg0->unk40->u = D_8007DF50[0].x; arg0->unk40->v = D_8007DF50[0].y;
         } else if (i == arg0->unk6E) {
-            arg0->unk3C->u = D_8007E280[1].x; arg0->unk3C->v = D_8007E280[1].y;
+            arg0->unk3C->u = iconPositions[1].x; arg0->unk3C->v = iconPositions[1].y;
             arg0->unk40->u = D_8007DF50[2].x; arg0->unk40->v = D_8007DF50[2].y;
         } else {
-            arg0->unk3C->u = D_8007E280[2].x; arg0->unk3C->v = D_8007E280[2].y;
+            arg0->unk3C->u = iconPositions[2].x; arg0->unk3C->v = iconPositions[2].y;
             arg0->unk40->u = D_8007DF50[3].x; arg0->unk40->v = D_8007DF50[3].y;
         }
         arg0->unk3C->num = i + 1;
-        func_800349A8(arg0->unk3C, gfx, cur);
-        func_80032668(arg0->unk40, D_8007F068[i]);
-        func_80032A44(arg0->unk40, gfx, cur);
+        drawCounterDigits(arg0->unk3C, gfx, cur);
+        setObjectText(arg0->unk40, D_8007F068[i]);
+        drawTextString(arg0->unk40, gfx, cur);
         MOVET(arg0->unk3C, 0, 0x28);
         MOVET(arg0->unk40, 0, 0x28);
     }
@@ -68,25 +68,25 @@ void func_8003A584(Obj *arg0, Gfx *arg1) {
     arg0->unk60->ty = -0x58;
     for (i = 0; i < 5; i++) {
         if (i == arg0->unk6C) {
-            arg0->unk3C->u = D_8007E280[0].x; arg0->unk3C->v = D_8007E280[0].y;
-            arg0->unk50->u = D_8007E280[0].x; arg0->unk50->v = D_8007E280[0].y;
+            arg0->unk3C->u = iconPositions[0].x; arg0->unk3C->v = iconPositions[0].y;
+            arg0->unk50->u = iconPositions[0].x; arg0->unk50->v = iconPositions[0].y;
             arg0->unk44->u = D_8007DF50[0].x; arg0->unk44->v = D_8007DF50[0].y;
         } else if (i == arg0->unk6E) {
-            arg0->unk3C->u = D_8007E280[1].x; arg0->unk3C->v = D_8007E280[1].y;
-            arg0->unk50->u = D_8007E280[1].x; arg0->unk50->v = D_8007E280[1].y;
+            arg0->unk3C->u = iconPositions[1].x; arg0->unk3C->v = iconPositions[1].y;
+            arg0->unk50->u = iconPositions[1].x; arg0->unk50->v = iconPositions[1].y;
             arg0->unk44->u = D_8007DF50[2].x; arg0->unk44->v = D_8007DF50[2].y;
         } else {
-            arg0->unk3C->u = D_8007E280[2].x; arg0->unk3C->v = D_8007E280[2].y;
-            arg0->unk50->u = D_8007E280[2].x; arg0->unk50->v = D_8007E280[2].y;
+            arg0->unk3C->u = iconPositions[2].x; arg0->unk3C->v = iconPositions[2].y;
+            arg0->unk50->u = iconPositions[2].x; arg0->unk50->v = iconPositions[2].y;
             arg0->unk44->u = D_8007DF50[3].x; arg0->unk44->v = D_8007DF50[3].y;
         }
         stage = arg0->save->stage[i];
         if (stage >= 13) {
             if (stage >= 14) {
                 stage -= 13;
-                if (stage >= 4) { func_80032668(arg0->unk50, "ALL"); func_80033148(arg0->unk50, gfx, cur); func_8000430C(arg0->unk60, arg0->save->unk8A[i] - 1, NULL); } else { arg0->unk3C->num = stage; func_800349A8(arg0->unk3C, gfx, cur); func_80032A44(arg0->unk44, gfx, cur); func_8000430C(arg0->unk60, D_8007F0CE[arg0->save->stage[i]], NULL); }
-            } else { func_80032668(arg0->unk50, "ALL"); func_80033148(arg0->unk50, gfx, cur); func_8000430C(arg0->unk60, arg0->save->unk8A[i] - 1, NULL); }
-        } else { arg0->unk3C->num = stage; func_800349A8(arg0->unk3C, gfx, cur); func_80032A44(arg0->unk44, gfx, cur); func_8000430C(arg0->unk60, D_8007F0CE[arg0->save->stage[i]], NULL); }
+                if (stage >= 4) { setObjectText(arg0->unk50, "ALL"); drawLargeTextString(arg0->unk50, gfx, cur); setSpriteAnimFrame(arg0->unk60, arg0->save->unk8A[i] - 1, NULL); } else { arg0->unk3C->num = stage; drawCounterDigits(arg0->unk3C, gfx, cur); drawTextString(arg0->unk44, gfx, cur); setSpriteAnimFrame(arg0->unk60, D_8007F0CE[arg0->save->stage[i]], NULL); }
+            } else { setObjectText(arg0->unk50, "ALL"); drawLargeTextString(arg0->unk50, gfx, cur); setSpriteAnimFrame(arg0->unk60, arg0->save->unk8A[i] - 1, NULL); }
+        } else { arg0->unk3C->num = stage; drawCounterDigits(arg0->unk3C, gfx, cur); drawTextString(arg0->unk44, gfx, cur); setSpriteAnimFrame(arg0->unk60, D_8007F0CE[arg0->save->stage[i]], NULL); }
         func_80003D94(arg0->unk60, arg1);
         MOVET(arg0->unk3C, 0, 0x28);
         MOVET(arg0->unk50, 0, 0x28);
@@ -113,8 +113,8 @@ void func_8003A584(Obj *arg0, Gfx *arg1) {
             arg0->unk4C->v = 0x1E4;
         }
         arg0->unk48->num = arg0->save->score[i];
-        func_80032850(arg0->unk48, gfx, cur);
-        func_8006617C(arg0->unk4C, gfx, cur);
+        drawNumber(arg0->unk48, gfx, cur);
+        drawSpriteObject(arg0->unk4C, gfx, cur);
         MOVET(arg0->unk48, 0, 0x28);
         MOVE(arg0->unk4C, 0, 0x28);
     }
@@ -122,7 +122,7 @@ void func_8003A584(Obj *arg0, Gfx *arg1) {
     arg0->unk50->y = -0x58;
     for (i = 0; i < 5; i++) {
         if (i == arg0->unk6C) {
-            arg0->unk50->u = D_8007E280[0].x; arg0->unk50->v = D_8007E280[0].y;
+            arg0->unk50->u = iconPositions[0].x; arg0->unk50->v = iconPositions[0].y;
             if (arg0->unk72 < 3) {
                 arg0->unk58->x = (arg0->unk72 << 4) + 0x50;
                 arg0->unk58->y = i * 40 - 0x58;
@@ -132,11 +132,11 @@ void func_8003A584(Obj *arg0, Gfx *arg1) {
                 arg0->unk58->unk13 = ROWV(arg0->unk76);
                 arg0->unk54->x = (arg0->unk72 << 4) + 0x50;
                 arg0->unk54->y = i * 40 - 0x3C;
-                func_8006617C(arg0->unk54, gfx, cur);
-                func_8006617C(arg0->unk58, gfx, cur);
+                drawSpriteObject(arg0->unk54, gfx, cur);
+                drawSpriteObject(arg0->unk58, gfx, cur);
             }
         } else if (i == arg0->unk6E) {
-            arg0->unk50->u = D_8007E280[1].x; arg0->unk50->v = D_8007E280[1].y;
+            arg0->unk50->u = iconPositions[1].x; arg0->unk50->v = iconPositions[1].y;
             if (arg0->unk74 < 3) {
                 arg0->unk58->x = (arg0->unk74 << 4) + 0x50;
                 arg0->unk58->y = i * 40 - 0x58;
@@ -146,14 +146,15 @@ void func_8003A584(Obj *arg0, Gfx *arg1) {
                 arg0->unk58->unk13 = ROWV(arg0->unk78);
                 arg0->unk54->x = (arg0->unk74 << 4) + 0x50;
                 arg0->unk54->y = i * 40 - 0x3C;
-                func_8006617C(arg0->unk54, gfx, cur);
-                func_8006617C(arg0->unk58, gfx, cur);
+                drawSpriteObject(arg0->unk54, gfx, cur);
+                drawSpriteObject(arg0->unk58, gfx, cur);
             }
         } else {
-            arg0->unk50->u = D_8007E280[2].x; arg0->unk50->v = D_8007E280[2].y;
+            arg0->unk50->u = iconPositions[2].x; arg0->unk50->v = iconPositions[2].y;
         }
-        func_80032668(arg0->unk50, arg0->save->name[i]);
-        func_80033148(arg0->unk50, gfx, cur);
+        setObjectText(arg0->unk50, arg0->save->name[i]);
+        drawLargeTextString(arg0->unk50, gfx, cur);
         MOVET(arg0->unk50, 0, 0x28);
     }
 }
+

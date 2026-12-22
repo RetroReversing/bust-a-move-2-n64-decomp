@@ -1,5 +1,5 @@
-#include "common_local_source_201863463579.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[4]; s32 x4; u16 x8, xA; u8 pC[0xC]; u8 r, g, b; } Spr;
 typedef struct { u8 p0[0x18]; Spr *x18; } Sub;
 typedef struct { u8 p0[0x52]; s16 x52; } Ply;
@@ -28,142 +28,143 @@ typedef struct {
     u8 pEC[0x1A];
     s16 x106, x108, x10A, x10C, x10E, x110;
 } O;
-extern void *D_800B1704;
-extern s32 D_800B1708;
+extern void *approachLabelId;
+extern s32 stageIntroResult;
 extern s32 D_800B170C;
-extern s32 D_8007BA84[];
+extern s32 fireButtonMasks[];
 extern s32 D_8007FBC8[];
-extern Off D_8007FA78[];
-void func_80032668(void *, u8 *);
+extern Off stageOffsets[];
+void setObjectText(void *, u8 *);
 void func_800554D4(void *, s32);
-void func_80004ACC(s32, s32);
-void func_80065BC0(O *, Ply *);
-void func_800519A0(Ply *, s32);
+void setMenuElementFrame(s32, s32);
+void linkObjects(O *, Ply *);
+void updateNameEntryInput(Ply *, s32);
 #define MOVE(p, dx, dy) ((p)->x8 += (dx), (p)->xA += (dy))
 
-void func_80042EAC(O *o, s32 k) {
-    u8 buf[2];
-    s32 m;
-    s32 v;
+/* Per-frame update for the name-entry screen: pad input moves the A-Z letter cursor, confirms or cancels, and runs the stage-select and list states. */ void func_80042EAC(O *screen, s32 pad) {
+    u8 text[2];
+    s32 buttonMask;
+    s32 letterIdx;
     s32 i;
 
-    if (o->x4 >= 0x3D || o->x28 != 1) {
-        if (o->x28 == 5) {
-            if (!(D_800B170C & 0x200) && (k & 0x200)) {
-                v = D_800B1708 - 1;
-                if (v < 0) {
-                    v = 0;
+    if (screen->x4 >= 0x3D || screen->x28 != 1) {
+        if (screen->x28 == 5) {
+            if (!(D_800B170C & 0x200) && (pad & 0x200)) {
+                letterIdx = stageIntroResult - 1;
+                if (letterIdx < 0) {
+                    letterIdx = 0;
                 }
-                D_800B1708 = v;
-            } else if (!(D_800B170C & 0x100) && (k & 0x100)) {
-                D_800B1708 = (D_800B1708 + 1 > 26) ? 26 : D_800B1708 + 1;
+                stageIntroResult = letterIdx;
+            } else if (!(D_800B170C & 0x100) && (pad & 0x100)) {
+                stageIntroResult = (stageIntroResult + 1 > 26) ? 26 : stageIntroResult + 1;
             }
-            if (D_800B1708 < 26) {
-                buf[0] = D_800B1708 + 'A';
+            if (stageIntroResult < 26) {
+                text[0] = stageIntroResult + 'A';
             } else {
-                buf[0] = '?';
+                text[0] = '?';
             }
-            buf[1] = 0;
-            func_80032668(D_800B1704, buf);
-            if (!(D_800B170C & (m = D_8007BA84[k >> 16] | 0x1000)) && (k & m)) {
-                o->x28 = 0;
+            text[1] = 0;
+            setObjectText(approachLabelId, text);
+            if (!(D_800B170C & (buttonMask = fireButtonMasks[pad >> 16] | 0x1000)) && (pad & buttonMask)) {
+                screen->x28 = 0;
             }
-        } else if (o->x28 == 1) {
-            if (k & 0x200) {
-                if (o->x106 < 0) {
-                    o->x106 = 1;
-                    o->x4C[0]->x4 = 0x800000;
-                    o->x4C[1]->x4 = 0x800000;
-                    MOVE(o->x4C[0], -0x30, 0);
-                    MOVE(o->x54, -0x70, 0);
-                    o->x64->x18->x4 = 0x800000;
-                    o->x10A = 7;
-                    func_800554D4(o->x64, o->x10C * 3 + 1);
-                    func_80004ACC(o->x18, 3);
+        } else if (screen->x28 == 1) {
+            if (pad & 0x200) {
+                if (screen->x106 < 0) {
+                    screen->x106 = 1;
+                    screen->x4C[0]->x4 = 0x800000;
+                    screen->x4C[1]->x4 = 0x800000;
+                    MOVE(screen->x4C[0], -0x30, 0);
+                    MOVE(screen->x54, -0x70, 0);
+                    screen->x64->x18->x4 = 0x800000;
+                    screen->x10A = 7;
+                    func_800554D4(screen->x64, screen->x10C * 3 + 1);
+                    setMenuElementFrame(screen->x18, 3);
                 }
-            } else if ((k & 0x100) && o->x106 > 0) {
-                o->x106 = -1;
-                o->x4C[0]->x4 = 0;
-                o->x4C[1]->x4 = 0;
-                MOVE(o->x4C[0], 0x30, 0);
-                MOVE(o->x54, 0x70, 0);
-                o->x64->x18->x4 = 0;
-                o->x10A = 7;
-                func_800554D4(o->x64, o->x10C * 3 + 1);
-                func_80004ACC(o->x18, 3);
+            } else if ((pad & 0x100) && screen->x106 > 0) {
+                screen->x106 = -1;
+                screen->x4C[0]->x4 = 0;
+                screen->x4C[1]->x4 = 0;
+                MOVE(screen->x4C[0], 0x30, 0);
+                MOVE(screen->x54, 0x70, 0);
+                screen->x64->x18->x4 = 0;
+                screen->x10A = 7;
+                func_800554D4(screen->x64, screen->x10C * 3 + 1);
+                setMenuElementFrame(screen->x18, 3);
             }
-            m = D_8007BA84[k >> 16] | 0x1000;
-            if (!(o->xE8 & m) && (k & m)) {
-                o->x4 = 0;
-                if (o->x10A != 0) {
-                    o->x10A = 1;
+            buttonMask = fireButtonMasks[pad >> 16] | 0x1000;
+            if (!(screen->xE8 & buttonMask) && (pad & buttonMask)) {
+                screen->x4 = 0;
+                if (screen->x10A != 0) {
+                    screen->x10A = 1;
                 }
-                func_800554D4(o->x64, o->x10C * 3 + 2);
-                o->x28 = 2;
+                func_800554D4(screen->x64, screen->x10C * 3 + 2);
+                screen->x28 = 2;
             }
-            if ((k & 0xFFFF) && o->xE8 != k) {
-                if (D_8007FBC8[o->x10E] & k) {
-                    if (++o->x10E >= 4) {
-                        o->x10E = 0;
-                        o->x110 = 1;
+            if ((pad & 0xFFFF) && screen->xE8 != pad) {
+                if (D_8007FBC8[screen->x10E] & pad) {
+                    if (++screen->x10E >= 4) {
+                        screen->x10E = 0;
+                        screen->x110 = 1;
                     }
                 } else {
-                    o->x10E = 0;
+                    screen->x10E = 0;
                 }
             }
-            if (o->x108 == 0 && o->x110 != 0 && (k & 0x30) == 0x30) {
+            if (screen->x108 == 0 && screen->x110 != 0 && (pad & 0x30) == 0x30) {
                 for (i = 0; i < 2; i++) {
-                    o->x4C[i]->r = 0x40;
-                    o->x4C[i]->g = 0x40;
-                    o->x4C[i]->b = 0x40;
+                    screen->x4C[i]->r = 0x40;
+                    screen->x4C[i]->g = 0x40;
+                    screen->x4C[i]->b = 0x40;
                 }
                 for (i = 0; i < 6; i++) {
-                    o->x34[i]->r = 0x40;
-                    o->x34[i]->g = 0x40;
-                    o->x34[i]->b = 0x40;
+                    screen->x34[i]->r = 0x40;
+                    screen->x34[i]->g = 0x40;
+                    screen->x34[i]->b = 0x40;
                 }
-                o->x30->r = 0x40;
-                o->x30->g = 0x40;
-                o->x30->b = 0x40;
-                o->x2C->r = 0x40;
-                o->x2C->g = 0x40;
-                o->x2C->b = 0x40;
-                o->x54->r = 0x40;
-                o->x54->g = 0x40;
-                o->x54->b = 0x40;
-                o->x58->r = 0x40;
-                o->x58->g = 0x40;
-                o->x58->b = 0x40;
-                o->x5C->r = 0x40;
-                o->x5C->g = 0x40;
-                o->x5C->b = 0x40;
-                o->x60->r = 0x40;
-                o->x60->g = 0x40;
-                o->x60->b = 0x40;
-                o->x64->x18->r = 0x40;
-                o->x64->x18->g = 0x40;
-                o->x64->x18->b = 0x40;
-                func_80065BC0(o, o->x6C);
-                o->x28 = 4;
-                o->x6C->x52 = 1;
+                screen->x30->r = 0x40;
+                screen->x30->g = 0x40;
+                screen->x30->b = 0x40;
+                screen->x2C->r = 0x40;
+                screen->x2C->g = 0x40;
+                screen->x2C->b = 0x40;
+                screen->x54->r = 0x40;
+                screen->x54->g = 0x40;
+                screen->x54->b = 0x40;
+                screen->x58->r = 0x40;
+                screen->x58->g = 0x40;
+                screen->x58->b = 0x40;
+                screen->x5C->r = 0x40;
+                screen->x5C->g = 0x40;
+                screen->x5C->b = 0x40;
+                screen->x60->r = 0x40;
+                screen->x60->g = 0x40;
+                screen->x60->b = 0x40;
+                screen->x64->x18->r = 0x40;
+                screen->x64->x18->g = 0x40;
+                screen->x64->x18->b = 0x40;
+                linkObjects(screen, screen->x6C);
+                screen->x28 = 4;
+                screen->x6C->x52 = 1;
             }
-        } else if (o->x28 == 2 || o->x28 == 3) {
-            m = D_8007BA84[k >> 16] | 0x1000;
-            if (!(o->xE8 & m) && (k & m)) {
-                if (o->x28 != 3) {
-                    if (o->x106 > 0) {
-                        o->x108 = D_8007FA78[o->x108].a;
+        } else if (screen->x28 == 2 || screen->x28 == 3) {
+            buttonMask = fireButtonMasks[pad >> 16] | 0x1000;
+            if (!(screen->xE8 & buttonMask) && (pad & buttonMask)) {
+                if (screen->x28 != 3) {
+                    if (screen->x106 > 0) {
+                        screen->x108 = stageOffsets[screen->x108].a;
                     } else {
-                        o->x108 = D_8007FA78[o->x108].b;
+                        screen->x108 = stageOffsets[screen->x108].b;
                     }
-                    D_800B1708 = o->x108 - 1;
+                    stageIntroResult = screen->x108 - 1;
                 }
-                o->x28 = 0;
+                screen->x28 = 0;
             }
-        } else if (o->x28 == 4) {
-            func_800519A0(o->x6C, k);
+        } else if (screen->x28 == 4) {
+            updateNameEntryInput(screen->x6C, pad);
         }
     }
-    o->xE8 = k;
-    D_800B170C = k;
+    screen->xE8 = pad;
+    D_800B170C = pad;
 }
+

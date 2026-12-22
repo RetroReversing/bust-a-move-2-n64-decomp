@@ -1,5 +1,5 @@
-#include "common_local_source_201863464217.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -53,9 +53,9 @@ typedef struct {
     s16 h;
 } Size;
 
-s32 func_80065E6C(Loader *ld, void *req);
+s32 cdStreamTick(Loader *ld, void *req);
 void func_80065E00(Loader *ld);
-void *func_8005A734(s32 size);
+void *allocGameMemory(s32 size);
 
 #define SET_TILE(tile)                                  \
     (tile)->hdr[3] = 9;                                 \
@@ -72,13 +72,13 @@ void *func_8005A734(s32 size);
     (tile)->hdr[5] = 0x80;                              \
     (tile)->hdr[6] = 0x80;
 
-s32 func_80066F84(Grid *g, void *req) {
+/* Loads the next piece of a tiled image: builds the corner offset table and the two tile lists for its grid, then releases the loader. */ s32 func_80066F84(Grid *g, void *req) {
     s32 ret;
     s32 n;
     s32 i;
     s32 j;
     u16 x;
-    Pt *off;
+    Pt *pt;
     Tile *t0;
     Tile *t1;
     Cell *cells;
@@ -89,7 +89,7 @@ s32 func_80066F84(Grid *g, void *req) {
     u8 *dims;
     u8 *cell;
 
-    ret = func_80065E6C(g->ld, req);
+    ret = cdStreamTick(g->ld, req);
     if (ret == 0) {
     dims = (u8 *)g->ld->hdr + g->ld->hdr->off8;
     g->w = dims[4];
@@ -99,19 +99,19 @@ s32 func_80066F84(Grid *g, void *req) {
     sz.h = cell[7];
     g->h *= sz.h;
     n = (g->w + 1) * (g->h + 2);
-    off = func_8005A734(n * 4);
-    g->offsets = off;
+    pt = allocGameMemory(n * 4);
+    g->offsets = pt;
     for (j = 0; j < g->h + 1; j++) {
         x = g->x0;
         for (i = 0; i < g->w + 1; i++) {
-            off->x = x;
-            off->y = g->y0;
-            off++;
+            pt->x = x;
+            pt->y = g->y0;
+            pt++;
             x += sz.w;
         }
         g->y0++;
     }
-    t0 = func_8005A734(n * 0x50);
+    t0 = allocGameMemory(n * 0x50);
     g->tiles[0] = t0;
     g->tiles[1] = t0 + n;
     t1 = g->tiles[1];
@@ -135,3 +135,4 @@ s32 func_80066F84(Grid *g, void *req) {
     }
     return ret;
 }
+

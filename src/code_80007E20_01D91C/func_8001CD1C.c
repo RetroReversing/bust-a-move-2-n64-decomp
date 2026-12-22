@@ -1,5 +1,5 @@
-#include "common_local_source_201863463148.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 x0;
     s16 x2;
@@ -90,77 +90,78 @@ extern s16 D_8007D71C[];
 extern s16 D_8007D7B4[];
 
 void func_8001ABA8(Obj1C *);
-void func_8001EF9C(Obj1C *);
-void func_80031EB4(Spr1C *, u8 *);
-void *func_8005A734(s32);
-void func_8001F0A8(Obj1C *);
+void freeBoardGrid(Obj1C *);
+void getFieldSize(Spr1C *, u8 *);
+void *allocGameMemory(s32);
+void spawnLevelBalls(Obj1C *);
 void func_80066084(void *, s32);
-void func_8005B028(Rect1C *, u16 *);
+void copyTileRectData(Rect1C *, u16 *);
 void func_8005CDC4(s32);
-void func_8001EB4C(Obj1C *);
+void refreshColorSet(Obj1C *);
 
-void func_8001CD1C(Obj1C *o) {
-    Rect1C r;
+/* Sets up the board for a new stage: allocates the cell grid, positions the sprites for the board width, and resets the per-round state. */ void func_8001CD1C(Obj1C *board) {
+    Rect1C clipRect;
     s32 i;
 
-    func_8001ABA8(o);
-    if (o->grid != NULL) {
-        func_8001EF9C(o);
+    func_8001ABA8(board);
+    if (board->grid != NULL) {
+        freeBoardGrid(board);
     }
-    o->xF0->xC = o->x1AE + o->x1BC * 5;
-    func_80031EB4(o->xF0, &o->w);
-    o->grid = func_8005A734(o->w * o->h * 8);
-    func_8001F0A8(o);
-    o->xB8->x8 = D_8007D79C[o->w / 17].a;
-    o->xB8->xA = D_8007D79C[o->w / 17].b;
+    board->xF0->xC = board->x1AE + board->x1BC * 5;
+    getFieldSize(board->xF0, &board->w);
+    board->grid = allocGameMemory(board->w * board->h * 8);
+    spawnLevelBalls(board);
+    board->xB8->x8 = D_8007D79C[board->w / 17].a;
+    board->xB8->xA = D_8007D79C[board->w / 17].b;
     for (i = 0; i < 23; i++) {
-        o->x1E0[i]->x14 = D_8007D7A4[o->w / 17].a;
-        o->x1E0[i]->x16 = D_8007D7A4[o->w / 17].b;
+        board->x1E0[i]->x14 = D_8007D7A4[board->w / 17].a;
+        board->x1E0[i]->x16 = D_8007D7A4[board->w / 17].b;
     }
-    o->x20->x74->x48 = (8 - D_8007D798[o->w / 17] / 2) << 12;
-    o->x20->x74->x4C = (D_8007D798[o->w / 17] / 2 - 8) << 12;
+    board->x20->x74->x48 = (8 - D_8007D798[board->w / 17] / 2) << 12;
+    board->x20->x74->x4C = (D_8007D798[board->w / 17] / 2 - 8) << 12;
     if (D_8007BAA4 == 0) {
-        func_80066084(o->x240, o->w / 17);
+        func_80066084(board->x240, board->w / 17);
     }
-    r.x0 = 0;
-    r.x2 = 0x1EE;
-    r.x4 = 0x10;
-    r.x6 = 1;
-    func_8005B028(&r, o->x244[o->w / 17]);
+    clipRect.x0 = 0;
+    clipRect.x2 = 0x1EE;
+    clipRect.x4 = 0x10;
+    clipRect.x6 = 1;
+    copyTileRectData(&clipRect, board->x244[board->w / 17]);
     func_8005CDC4(0);
-    o->x18->xA8[o->x20->x7A] = D_8007D738[o->x1BC] * 5 + (1 + o->x1AE);
-    o->x1E0[0]->x8 = -0x40;
-    o->x1E0[0]->xA = -0x58;
-    o->x1E0[1]->x8 = -0x88;
-    o->x1E0[1]->xA = -0x58;
-    o->x1E0[2]->x8 = 0x78;
-    o->x1E0[2]->xA = -0x58;
-    o->x1E0[3]->x8 = D_8007D7AC[o->w / 17];
-    o->x1E0[3]->xA = -0x58;
-    o->x1E0[4]->x8 = D_8007D7B0[o->w / 17];
-    o->x1E0[4]->xA = -0x58;
+    board->x18->xA8[board->x20->x7A] = D_8007D738[board->x1BC] * 5 + (1 + board->x1AE);
+    board->x1E0[0]->x8 = -0x40;
+    board->x1E0[0]->xA = -0x58;
+    board->x1E0[1]->x8 = -0x88;
+    board->x1E0[1]->xA = -0x58;
+    board->x1E0[2]->x8 = 0x78;
+    board->x1E0[2]->xA = -0x58;
+    board->x1E0[3]->x8 = D_8007D7AC[board->w / 17];
+    board->x1E0[3]->xA = -0x58;
+    board->x1E0[4]->x8 = D_8007D7B0[board->w / 17];
+    board->x1E0[4]->xA = -0x58;
     for (i = 5; i < 23; i += 2) {
-        o->x1E0[i]->x8 = D_8007D7AC[o->w / 17] + 0x10;
-        o->x1E0[i]->xA = -0x58;
-        o->x1E0[i + 1]->x8 = D_8007D7B0[o->w / 17] + 0x10;
-        o->x1E0[i + 1]->xA = -0x58;
+        board->x1E0[i]->x8 = D_8007D7AC[board->w / 17] + 0x10;
+        board->x1E0[i]->xA = -0x58;
+        board->x1E0[i + 1]->x8 = D_8007D7B0[board->w / 17] + 0x10;
+        board->x1E0[i + 1]->xA = -0x58;
     }
-    o->xC4 = 0;
-    o->xC8 = 0x34;
-    o->xE4 = 0;
-    o->xEC = 0;
-    o->xEE = 0;
-    o->x1D8 = 0;
-    o->xC6 = o->w;
+    board->xC4 = 0;
+    board->xC8 = 0x34;
+    board->xE4 = 0;
+    board->xEC = 0;
+    board->xEE = 0;
+    board->x1D8 = 0;
+    board->xC6 = board->w;
     for (i = 0; i < 13; i++) {
-        o->spr2[i]->x28 = 4;
-        o->spr2[i]->xA = 0x78;
-        o->p12C[i].a = 0;
-        o->p12C[i].b = 0;
-        o->x160[i] = D_8007D71C[i];
-        o->p17A[i].a = (D_8007D700[i] << 13) / 9;
-        o->p17A[i].b = 0x400;
+        board->spr2[i]->x28 = 4;
+        board->spr2[i]->xA = 0x78;
+        board->p12C[i].a = 0;
+        board->p12C[i].b = 0;
+        board->x160[i] = D_8007D71C[i];
+        board->p17A[i].a = (D_8007D700[i] << 13) / 9;
+        board->p17A[i].b = 0x400;
     }
-    func_8001EB4C(o);
-    o->x2C = o->x1DA + D_8007D7B4[o->x18->x83A];
+    refreshColorSet(board);
+    board->x2C = board->x1DA + D_8007D7B4[board->x18->x83A];
 }
+

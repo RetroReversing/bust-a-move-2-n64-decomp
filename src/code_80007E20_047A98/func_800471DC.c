@@ -1,5 +1,5 @@
-#include "common_local_source_201863463663.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[4];
     s32 x4;
@@ -55,58 +55,59 @@ typedef struct {
 extern Pos D_8007FFD0[];
 extern s16 D_80080010[];
 
-void func_8000430C(Spr *, s32, s32);
+void setSpriteAnimFrame(Spr *, s32, s32);
 void func_80048340(Ball *, s32);
 void func_80048310(Ball *);
-s32 func_8005CACC(void);
-void func_80068218(s32, s32, s32);
-void func_8005AD70(s32, s32, Cont *);
-void func_8003CFF0(Obj *);
+s32 nextRandom(void);
+void playAudioCue(s32, s32, s32);
+void cdControl(s32, s32, Cont *);
+void stepScreen(Obj *);
 
-s32 func_800471DC(Obj *arg0, s32 arg1) {
+/* Runs a slide scene: positions the two header sprites and sixteen balls for the given mode, plays the cue, waits for the CD stream to report done, then steps the screen until it finishes. */ s32 func_800471DC(Obj *scene, s32 mode) {
     Spr *a;
     Spr *b;
-    s32 i;
+    s32 idx;
     Cont c;
 
-    a = arg0->x30;
-    b = arg0->x34;
-    arg0->x28 = 1;
-    arg0->x4 = 0;
-    if (arg1 == 1) {
+    a = scene->x30;
+    b = scene->x34;
+    scene->x28 = 1;
+    scene->x4 = 0;
+    if (mode == 1) {
         a->x = -0x154;
         a->y = -0x28;
         a->x18->x4 = 0x40;
         b->x = -0x60;
         b->y = -0x28;
-        arg0->x84 = 1;
-        func_8000430C(a, 0, 0);
+        scene->x84 = 1;
+        setSpriteAnimFrame(a, 0, 0);
     } else {
         a->x = 0x54;
         a->y = -0x28;
         a->x18->x4 = 0x800040;
         b->x = -0xA0;
         b->y = -0x28;
-        for (i = 0; i < 16; i++) {
-            arg0->x44[i]->x50 = D_8007FFD0[i].x - 0x40;
-            arg0->x44[i]->x52 = D_8007FFD0[i].y;
+        for (idx = 0; idx < 16; idx++) {
+            scene->x44[idx]->x50 = D_8007FFD0[idx].x - 0x40;
+            scene->x44[idx]->x52 = D_8007FFD0[idx].y;
         }
-        arg0->x84 = -1;
-        func_8000430C(a, 4, 0);
+        scene->x84 = -1;
+        setSpriteAnimFrame(a, 4, 0);
     }
-    for (i = 0; i < 16; i++) {
-        arg0->x44[i]->x = -0x78;
-        arg0->x44[i]->y = -0x58;
-        func_80048340(arg0->x44[i], D_80080010[i]);
-        arg0->x44[i]->x54 = func_8005CACC() & 0x1F;
-        func_80048310(arg0->x44[i]);
+    for (idx = 0; idx < 16; idx++) {
+        scene->x44[idx]->x = -0x78;
+        scene->x44[idx]->y = -0x58;
+        func_80048340(scene->x44[idx], D_80080010[idx]);
+        scene->x44[idx]->x54 = nextRandom() & 0x1F;
+        func_80048310(scene->x44[idx]);
     }
-    func_80068218(arg0->x18->x84, 4, 1);
+    playAudioCue(scene->x18->x84, 4, 1);
     do {
-        func_8005AD70(1, 0, &c);
+        cdControl(1, 0, &c);
     } while (!(c.b[0] & 0x80));
-    while (arg0->x28 != 0) {
-        func_8003CFF0(arg0);
+    while (scene->x28 != 0) {
+        stepScreen(scene);
     }
     return 0;
 }
+

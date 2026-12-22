@@ -1,5 +1,5 @@
-#include "common_local_source_201863462921.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     char s[4];
 } Name;
@@ -54,7 +54,7 @@ typedef struct {
 extern Names D_80000524;
 extern Name D_80000530, D_80000534, D_80000538, D_8000053C, D_80000540;
 extern u8 D_8007C140[];
-extern s32 D_800EE280[];
+extern s32 saveSlots[];
 extern u8 D_800F1A30[];
 void func_8005AAAC(char *, char *);
 s32 func_80067B90(s32);
@@ -64,93 +64,94 @@ s32 func_80066AF0(void);
 s32 func_80067490(void *);
 s32 func_80067580(s32, void *);
 Spr43 *func_800356C0(s32);
-void func_8000430C(Spr43 *, s32, void *);
+void setSpriteAnimFrame(Spr43 *, s32, void *);
 
-void func_800043B8(O *o) {
-    Names names;
+/* Resets the save data to defaults: the five high-score entries, the 80 timed records, and the two sprite slots used by the high-score screen. */ void func_800043B8(O *saveData) {
+    Names defaultNames;
     s32 i;
     s32 j;
 
-    names = D_80000524;
-    o->vt = D_8007C140;
-    o->x58 = 0;
-    o->x18 = 0;
-    o->x1C[0] = 10000;
-    o->x1C[1] = 5000;
-    o->x1C[2] = 1000;
-    o->x1C[3] = 500;
-    o->x1C[4] = 100;
-    o->x30[0] = 10000;
-    o->x30[1] = 5000;
-    o->x30[2] = 1000;
-    o->x30[3] = 500;
-    o->x30[4] = 100;
-    o->x5A[0] = D_80000530;
-    o->x5A[1] = D_80000534;
-    o->x5A[2] = D_80000538;
-    o->x5A[3] = D_8000053C;
-    o->x5A[4] = D_80000540;
-    o->x6E[0] = D_80000530;
-    o->x6E[1] = D_80000534;
-    o->x6E[2] = D_80000538;
-    o->x6E[3] = D_8000053C;
-    o->x6E[4] = D_80000540;
-    o->x44[0] = 5;
-    o->x44[1] = 4;
-    o->x44[2] = 3;
-    o->x44[3] = 2;
-    o->x44[4] = 1;
-    o->x4E[0] = 5;
-    o->x4E[1] = 4;
-    o->x4E[2] = 3;
-    o->x4E[3] = 2;
-    o->x4E[4] = 1;
-    o->x88 = 2;
-    o->x8A[4] = 1;
-    o->x8A[3] = 1;
-    o->x8A[2] = 1;
-    o->x8A[1] = 1;
-    o->x8A[0] = 1;
-    o->xA4 = 0;
-    o->xA0 = 0;
-    o->xAA = 1;
-    o->xA8 = 1;
+    defaultNames = D_80000524;
+    saveData->vt = D_8007C140;
+    saveData->x58 = 0;
+    saveData->x18 = 0;
+    saveData->x1C[0] = 10000;
+    saveData->x1C[1] = 5000;
+    saveData->x1C[2] = 1000;
+    saveData->x1C[3] = 500;
+    saveData->x1C[4] = 100;
+    saveData->x30[0] = 10000;
+    saveData->x30[1] = 5000;
+    saveData->x30[2] = 1000;
+    saveData->x30[3] = 500;
+    saveData->x30[4] = 100;
+    saveData->x5A[0] = D_80000530;
+    saveData->x5A[1] = D_80000534;
+    saveData->x5A[2] = D_80000538;
+    saveData->x5A[3] = D_8000053C;
+    saveData->x5A[4] = D_80000540;
+    saveData->x6E[0] = D_80000530;
+    saveData->x6E[1] = D_80000534;
+    saveData->x6E[2] = D_80000538;
+    saveData->x6E[3] = D_8000053C;
+    saveData->x6E[4] = D_80000540;
+    saveData->x44[0] = 5;
+    saveData->x44[1] = 4;
+    saveData->x44[2] = 3;
+    saveData->x44[3] = 2;
+    saveData->x44[4] = 1;
+    saveData->x4E[0] = 5;
+    saveData->x4E[1] = 4;
+    saveData->x4E[2] = 3;
+    saveData->x4E[3] = 2;
+    saveData->x4E[4] = 1;
+    saveData->x88 = 2;
+    saveData->x8A[4] = 1;
+    saveData->x8A[3] = 1;
+    saveData->x8A[2] = 1;
+    saveData->x8A[1] = 1;
+    saveData->x8A[0] = 1;
+    saveData->xA4 = 0;
+    saveData->xA0 = 0;
+    saveData->xAA = 1;
+    saveData->xA8 = 1;
     for (i = 0; i < 80; i++) {
         for (j = 0; j < 3; j++) {
-            o->x470[i][j] = j * 1800 + 7200;
-            func_8005AAAC(o->xB0[i][j], names.s[j]);
+            saveData->x470[i][j] = j * 1800 + 7200;
+            func_8005AAAC(saveData->xB0[i][j], defaultNames.s[j]);
         }
     }
-    o->xAC = 3600;
-    o->x83A = 1;
-    o->x83C = 6;
-    o->x840 = 6;
-    o->x83E = 6;
-    o->x854 = 10;
-    o->x856 = 2;
-    o->x838 = 0;
-    o->x9E = 0;
-    o->x846 = 0;
-    o->x844 = 0;
-    o->x842 = 0;
-    o->x858 = 5;
-    o->x85A = 5;
-    D_800EE280[0] = func_80067B90(0);
-    D_800EE280[1] = func_80067B90(1);
-    o->x4 = func_800051E0();
-    o->x8 = func_800669F0();
-    o->xC = func_80066AF0();
-    o->x848 = func_80067490(D_800F1A30);
-    while (func_80067580(o->x848, D_800F1A30) != 0) {
+    saveData->xAC = 3600;
+    saveData->x83A = 1;
+    saveData->x83C = 6;
+    saveData->x840 = 6;
+    saveData->x83E = 6;
+    saveData->x854 = 10;
+    saveData->x856 = 2;
+    saveData->x838 = 0;
+    saveData->x9E = 0;
+    saveData->x846 = 0;
+    saveData->x844 = 0;
+    saveData->x842 = 0;
+    saveData->x858 = 5;
+    saveData->x85A = 5;
+    saveSlots[0] = func_80067B90(0);
+    saveSlots[1] = func_80067B90(1);
+    saveData->x4 = func_800051E0();
+    saveData->x8 = func_800669F0();
+    saveData->xC = func_80066AF0();
+    saveData->x848 = func_80067490(D_800F1A30);
+    while (func_80067580(saveData->x848, D_800F1A30) != 0) {
     }
-    o->x84C = func_800356C0(o->x848);
-    func_8000430C(o->x84C, 0, NULL);
-    o->x84C->x28 = -0x28;
-    o->x84C->x2A = -8;
-    o->x84C->x18->x28 = 0;
-    o->x850 = func_800356C0(o->x848);
-    func_8000430C(o->x850, 1, NULL);
-    o->x850->x28 = -0x64;
-    o->x850->x2A = 0x14;
-    o->x850->x18->x28 = 0;
+    saveData->x84C = func_800356C0(saveData->x848);
+    setSpriteAnimFrame(saveData->x84C, 0, NULL);
+    saveData->x84C->x28 = -0x28;
+    saveData->x84C->x2A = -8;
+    saveData->x84C->x18->x28 = 0;
+    saveData->x850 = func_800356C0(saveData->x848);
+    setSpriteAnimFrame(saveData->x850, 1, NULL);
+    saveData->x850->x28 = -0x64;
+    saveData->x850->x2A = 0x14;
+    saveData->x850->x18->x28 = 0;
 }
+

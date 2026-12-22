@@ -1,41 +1,54 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alCSeqNextEvent in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004019C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800384DC in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002D42C (matched), with its names changed by decompdecomp */
+typedef struct {
+    s32 unk00;
+    u32 trackMask;
+    s32 unk08;
+    s32 time;
+    s32 lastDelta;
+    s32 hasPrev;
+    u8 pad18[0xB8 - 0x18];
+    s32 trackDelta[16];
+} CSeq;
+
 s32 __readVarLen(void *, u32);
 void __alCSeqGetTrackEvent(void *, u32, void *);
 
-void alCSeqNextEvent(u8 *arg0, u8 *arg1) {
-    s32 temp_a2;
-    u32 temp_v1;
-    u32 var_a1;
-    u32 var_s1;
-    u32 var_s2;
+// Picks the enabled track whose next event is soonest, copies that event out
+// and advances the sequence clock and the track's delta.
+void alCSeqNextEvent(CSeq *seq, u8 *event) {
+    s32 lastDelta;
+    u32 delta;
+    u32 track;
+    u32 minDelta;
+    u32 bestTrack;
 
-    var_s1 = -1U;
-    temp_a2 = *(s32 *)(arg0 + 0x10);
-    var_a1 = 0;
+    minDelta = -1U;
+    lastDelta = seq->lastDelta;
+    track = 0;
     do {
-        if ((*(u32 *)(arg0 + 4) >> var_a1) & 1) {
-            if (*(s32 *)(arg0 + 0x14) != 0) {
-                ((s32 *)arg0)[var_a1 + 0x2E] = ((s32 *)arg0)[var_a1 + 0x2E] - temp_a2;
+        if ((seq->trackMask >> track) & 1) {
+            if (seq->hasPrev != 0) {
+                seq->trackDelta[track] = seq->trackDelta[track] - lastDelta;
             }
-            temp_v1 = ((u32 *)arg0)[var_a1 + 0x2E];
-            if (temp_v1 < var_s1) {
-                var_s1 = temp_v1;
-                var_s2 = var_a1;
+            delta = seq->trackDelta[track];
+            if (delta < minDelta) {
+                minDelta = delta;
+                bestTrack = track;
             }
         }
-        var_a1 += 1;
-    } while (var_a1 < 0x10U);
-    __alCSeqGetTrackEvent(arg0, var_s2, arg1);
-    *(u32 *)(arg1 + 4) = var_s1;
-    *(u32 *)(arg0 + 0x10) = var_s1;
-    *(s32 *)(arg0 + 0xC) = *(s32 *)(arg0 + 0xC) + var_s1;
-    if (*(s16 *)arg1 != 0x12) {
-        *(s32 *)(arg0 + 0xB8 + var_s2 * 4) += __readVarLen(arg0, var_s2);
+        track += 1;
+    } while (track < 0x10U);
+    __alCSeqGetTrackEvent(seq, bestTrack, event);
+    *(u32 *)(event + 4) = minDelta;
+    seq->lastDelta = minDelta;
+    seq->time = seq->time + minDelta;
+    if (*(s16 *)event != 0x12) {
+        seq->trackDelta[bestTrack] += __readVarLen(seq, bestTrack);
     }
-    *(s32 *)(arg0 + 0x14) = 1;
+    seq->hasPrev = 1;
 }

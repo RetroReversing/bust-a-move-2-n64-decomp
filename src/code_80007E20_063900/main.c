@@ -1,5 +1,5 @@
-#include "common_local_source_201863464115.h"
-
+#include "decompdecomp_sync_e631314279c1c2c19aef.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,12 @@ M2C_UNK osInitialize();                            /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_800B52C0;
-extern M2C_UNK D_800B5C70;
-extern M2C_UNK func_80062D60;
+extern M2C_UNK initThread;
+extern M2C_UNK bootThreadEntry;
 
 void main(void) {
     osInitialize();
-    osCreateThread(&D_800B52C0, 1, &func_80062D60, 0, &D_800B5C70, 0xA);
+    osCreateThread(&D_800B52C0, 1, &bootThreadEntry, 0, &initThread, 0xA);
     osStartThread(&D_800B52C0);
 }
+

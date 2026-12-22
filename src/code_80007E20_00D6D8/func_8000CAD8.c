@@ -1,5 +1,5 @@
-#include "common_local_source_201863462966.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } R;
 typedef struct {
     u8 p0[8];
@@ -97,18 +97,18 @@ extern s16 D_8007C62C[];
 extern s32 D_800B1650;
 extern Spr *D_800B1654;
 extern Spr *D_800B1658;
-void func_8006617C(Spr *, s32, s32);
+void drawSpriteObject(Spr *, s32, s32);
 void func_800662CC(Spr *, s32, s32);
 void func_800667D0(Spr *, s32, s32);
-void func_80032668(Spr *, char *);
-void func_800333CC(Spr *, s32, s32);
-void func_80033148(Spr *, s32, s32);
-void func_80032850(Spr *, s32, s32);
-void func_80032A44(Spr *, s32, s32);
-void func_8003256C(Spr *, s32, s32);
-void func_800322E0(Spr *, s32, s32);
+void setObjectText(Spr *, char *);
+void drawHudNumber(Spr *, s32, s32);
+void drawLargeTextString(Spr *, s32, s32);
+void drawNumber(Spr *, s32, s32);
+void drawTextString(Spr *, s32, s32);
+void drawPackedText(Spr *, s32, s32);
+void drawSignedNumber(Spr *, s32, s32);
 void func_80003D94(Spr *, R *);
-void func_800622B4(void);
+void drawHudSegments(void);
 s32 func_80062CA4(s32);
 
 #define GFX(r) (r)->x1C[(r)->x2C], (r)->x2C
@@ -120,22 +120,22 @@ void func_8000CAD8(O *o, R *r) {
     o->x28->vt->f1C(o->x28, r);
     o->x2C->vt->f1C(o->x2C, r);
     if ((o->x6C == 0xC || o->x6C == 0x10) && o->x28->x28 != 6 && o->x28->x28 >= 3 && o->x28->x28 < 8) {
-        func_80033148(o->xF4, GFX(r));
+        drawLargeTextString(o->xF4, GFX(r));
     }
     if (o->x28->x28 < 6 && o->x2C->x28 < 6) {
         if (o->x18->x82 == 1) {
-            func_80032668(o->x44, D_800006E4);
+            setObjectText(o->x44, D_800006E4);
             o->x54->x2C = o->x18->xA0;
         } else {
-            func_80032668(o->x48, D_800006F4);
+            setObjectText(o->x48, D_800006F4);
             o->xEC->x2C = o->x18->xA4;
         }
     } else if (o->x28->x28 == 8 || o->x2C->x28 == 8) {
         if (o->x18->x82 == 1) {
-            func_80032668(o->x44, D_80000714);
+            setObjectText(o->x44, D_80000714);
             o->x54->x2C = o->x28->x24;
         } else {
-            func_80032668(o->x48, D_80000714);
+            setObjectText(o->x48, D_80000714);
             o->xEC->x2C = o->x28->x24;
         }
     }
@@ -147,15 +147,15 @@ void func_8000CAD8(O *o, R *r) {
         }
         o->x60->xA = 0x20;
         if (o->x18->x82 == 1) {
-            func_80032668(o->x44, D_80000714);
+            setObjectText(o->x44, D_80000714);
             o->x54->x2C = o->x28->x24;
         } else {
             o->xEC->x2C = o->x28->x24;
-            func_80032668(o->x48, D_80000714);
+            setObjectText(o->x48, D_80000714);
         }
         o->x60->x2C = o->x28->x24;
-        func_800333CC(o->x60, GFX(r));
-        func_80033148(o->x64, GFX(r));
+        drawHudNumber(o->x60, GFX(r));
+        drawLargeTextString(o->x64, GFX(r));
     }
     if (D_8007BA98 == 0) {
         o->x54->x28 = -0x3C;
@@ -171,39 +171,39 @@ void func_8000CAD8(O *o, R *r) {
         o->x50->x28 = 0x36 - D_8007C626[o->x18->x82];
         o->x50->xA = D_8007BAA0;
         if (o->x18->x82 == 1) {
-            func_80032850(o->x54, GFX(r));
+            drawNumber(o->x54, GFX(r));
         } else {
-            func_80032850(o->xEC, GFX(r));
+            drawNumber(o->xEC, GFX(r));
         }
         if (o->x18->x82 == 1) {
-            func_80032A44(o->x44, GFX(r));
+            drawTextString(o->x44, GFX(r));
         } else {
-            func_80032A44(o->x48, GFX(r));
+            drawTextString(o->x48, GFX(r));
         }
         if ((o->x4 & 0x3F) > 0x20) {
             if (o->x18->x58 != 0) {
                 if (D_8007C92C != 0) {
                     if (o->x18->x82 == 1) {
-                        func_80032A44(o->x48, GFX(r));
+                        drawTextString(o->x48, GFX(r));
                     } else {
-                        func_80032A44(o->x44, GFX(r));
+                        drawTextString(o->x44, GFX(r));
                     }
                 } else if (o->x28->x28 == 0 && o->x28->xEE == 0 && o->x2C->x28 == 0 && o->x2C->xEE == 0) {
-                    func_80032A44(o->x50, GFX(r));
+                    drawTextString(o->x50, GFX(r));
                 } else {
-                    func_80032A44(o->x4C, GFX(r));
+                    drawTextString(o->x4C, GFX(r));
                 }
             } else if (D_8007C92C != 0) {
                 if (o->x18->x82 == 1) {
-                    func_80032A44(o->x48, GFX(r));
+                    drawTextString(o->x48, GFX(r));
                 } else {
-                    func_80032A44(o->x44, GFX(r));
+                    drawTextString(o->x44, GFX(r));
                 }
             } else {
                 if (o->x18->x82 == 1) {
-                    func_80032A44(o->x48, GFX(r));
+                    drawTextString(o->x48, GFX(r));
                 } else {
-                    func_80032A44(o->x44, GFX(r));
+                    drawTextString(o->x44, GFX(r));
                 }
             }
         }
@@ -213,10 +213,10 @@ void func_8000CAD8(O *o, R *r) {
     }
     if (o->xAC != 0 && o->xAC < 0x256) {
         for (i = 0; i < 4; i++) {
-            func_8006617C(o->x7C[i], GFX(r));
+            drawSpriteObject(o->x7C[i], GFX(r));
         }
         for (i = 0; i < 4; i++) {
-            func_8006617C(o->x8C[i], GFX(r));
+            drawSpriteObject(o->x8C[i], GFX(r));
         }
     }
     if (o->xAE != 0) {
@@ -229,25 +229,26 @@ void func_8000CAD8(O *o, R *r) {
         func_800667D0(o->x40, GFX(r));
     }
     if (D_8007BA9A != 0) {
-        func_8003256C(D_800B1658, GFX(r));
+        drawPackedText(D_800B1658, GFX(r));
         func_80003D94((Spr *)o->x18->x84C, r);
         if (D_8007BA9C != 0) {
-            func_800622B4();
+            drawHudSegments();
             func_80003D94(o->x18->x850, r);
         }
         if (D_8007BAA6 != 0) {
             func_80003D94(o->x138, r);
-            func_8003256C(o->x13C, GFX(r));
-            func_8003256C(o->x140, GFX(r));
+            drawPackedText(o->x13C, GFX(r));
+            drawPackedText(o->x140, GFX(r));
             func_80003D94(o->x134, r);
         }
     }
     func_80003D94(o->xFC, r);
     func_80003D94(o->x100, r);
     if (func_80062CA4(D_800B1650) == 0) {
-        func_8003256C(D_800B1654, GFX(r));
+        drawPackedText(D_800B1654, GFX(r));
     }
     o->x130->x2C = o->x18->x58;
-    func_8003256C(o->x12C, GFX(r));
-    func_800322E0(o->x130, GFX(r));
+    drawPackedText(o->x12C, GFX(r));
+    drawSignedNumber(o->x130, GFX(r));
 }
+

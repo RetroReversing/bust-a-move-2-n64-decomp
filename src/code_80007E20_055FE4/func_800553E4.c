@@ -1,5 +1,5 @@
-#include "common_local_source_201863463888.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,17 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003CFF0(void *);                      /* extern */
-M2C_UNK func_800683CC(s32);                         /* extern */
+M2C_UNK stepScreen(void *);                      /* extern */
+M2C_UNK stopAudioPlayer(s32);                         /* extern */
 
 s32 func_800553E4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s16 *, 0x28) = 1;
-    func_800683CC(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), s32 *, 0x84));
+    stopAudioPlayer(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), s32 *, 0x84));
     if (M2C_FIELD(arg0, s16 *, 0x28) != 0) {
         do {
-            func_8003CFF0(arg0);
+            stepScreen(arg0);
         } while (M2C_FIELD(arg0, s16 *, 0x28) != 0);
     }
     return 0;
 }
+

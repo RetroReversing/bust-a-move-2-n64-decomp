@@ -1,44 +1,45 @@
-#include "common_local_source_201863463956.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+extern const s32 heapSize;
+extern char *heapBase;
+extern s32 heapFreeBytes;
 
-extern const s32 D_800F5D68;
-extern char *D_800F5F7C;
-extern s32 D_800F62CC;
-
+/* Merges each free heap block with the free block right after it, then recounts the free bytes. Block headers hold the size, with bit 31 set when the block is in use. */
 void func_8005A8C4(void) {
-    char *p;
-    s32 total;
-    s32 v;
-    s32 w;
+    char *block;
+    s32 walked;
+    s32 header;
+    s32 next;
 
-    p = D_800F5F7C;
-    total = 0;
-    if (D_800F5D68 > 0) {
+    block = heapBase;
+    walked = 0;
+    if (heapSize > 0) {
         do {
-            v = *(s32 *) p;
-            if (!(v & 0x80000000) && (total + v) <= 0x177FFF) {
-                w = *(s32 *) (p + (v & 0x7FFFFFFF));
-                if (!(w & 0x80000000)) {
-                    *(s32 *) p = v + w;
+            header = *(s32 *) block;
+            if (!(header & 0x80000000) && (walked + header) <= 0x177FFF) {
+                next = *(s32 *) (block + (header & 0x7FFFFFFF));
+                if (!(next & 0x80000000)) {
+                    *(s32 *) block = header + next;
                 }
             }
-            total += *(s32 *) p & 0x7FFFFFFF;
-            if (total > 0x178000) {
+            walked += *(s32 *) block & 0x7FFFFFFF;
+            if (walked > 0x178000) {
                 for (;;) {}
             }
-            p += *(s32 *) p & 0x7FFFFFFF;
-        } while (total < D_800F5D68);
+            block += *(s32 *) block & 0x7FFFFFFF;
+        } while (walked < heapSize);
     }
-    total = 0;
-    p = D_800F5F7C;
-    D_800F62CC = 0;
-    if (D_800F5D68 > 0) {
+    walked = 0;
+    block = heapBase;
+    heapFreeBytes = 0;
+    if (heapSize > 0) {
         do {
-            w = *(s32 *) p;
-            if (!(w & 0x80000000)) {
-                D_800F62CC += w & 0x7FFFFFFF;
+            next = *(s32 *) block;
+            if (!(next & 0x80000000)) {
+                heapFreeBytes += next & 0x7FFFFFFF;
             }
-            total += *(s32 *) p & 0x7FFFFFFF;
-            p += *(s32 *) p & 0x7FFFFFFF;
-        } while (total < D_800F5D68);
+            walked += *(s32 *) block & 0x7FFFFFFF;
+            block += *(s32 *) block & 0x7FFFFFFF;
+        } while (walked < heapSize);
     }
 }

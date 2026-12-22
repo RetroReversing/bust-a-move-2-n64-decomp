@@ -1,5 +1,5 @@
-#include "common_local_source_201863463289.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[8]; s16 x; s16 y; } Part;
 typedef struct { s16 x; s16 y; } Vel;
 typedef struct {
@@ -7,24 +7,25 @@ typedef struct {
     Part *part[5]; Part *part2[6]; s32 v[5];
     s16 unk84[5]; s16 unk8E[5]; s16 state; s16 unk9A; s16 unk9C; s16 pad9E; s32 unkA0;
 } Task;
-extern Vel D_8007DE78[];
-extern Vel D_8007DE8C[];
+extern Vel partRestPos[];
+extern Vel partRestPos2[];
 
-void func_80031314(Task *arg0) {
+/* Puts the task's two groups of parts back at their rest positions and clears their motion state. */ void func_80031314(Task *task) {
     s32 i;
 
-    arg0->unk4 = 0;
+    task->unk4 = 0;
     for (i = 0; i < 5; i++) {
-        arg0->part[i]->x = D_8007DE78[i].x;
-        arg0->part[i]->y = D_8007DE78[i].y;
+        task->part[i]->x = partRestPos[i].x;
+        task->part[i]->y = partRestPos[i].y;
     }
     for (i = 0; i < 6; i++) {
-        arg0->part2[i]->x = D_8007DE8C[i].x;
-        arg0->part2[i]->y = D_8007DE8C[i].y;
+        task->part2[i]->x = partRestPos2[i].x;
+        task->part2[i]->y = partRestPos2[i].y;
     }
-    arg0->v[0] = arg0->v[1] = arg0->v[2] = arg0->v[3] = arg0->v[4] = 0x1000;
-    arg0->unk8E[0] = arg0->unk8E[1] = arg0->unk8E[2] = arg0->unk8E[3] = arg0->unk8E[4] =
-    arg0->unk84[0] = arg0->unk84[1] = arg0->unk84[2] = arg0->unk84[3] = arg0->unk84[4] =
-    arg0->state = arg0->unk9A = arg0->unk9C = 0;
-    arg0->unkA0 = 0xFFFF;
+    task->v[0] = task->v[1] = task->v[2] = task->v[3] = task->v[4] = 0x1000;
+    task->unk8E[0] = task->unk8E[1] = task->unk8E[2] = task->unk8E[3] = task->unk8E[4] =
+    task->unk84[0] = task->unk84[1] = task->unk84[2] = task->unk84[3] = task->unk84[4] =
+    task->state = task->unk9A = task->unk9C = 0;
+    task->unkA0 = 0xFFFF;
 }
+

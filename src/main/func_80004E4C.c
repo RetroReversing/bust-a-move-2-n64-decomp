@@ -1,5 +1,5 @@
-#include "common_local_source_201863462926.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, w, h; } Rect;
 typedef struct {
     u8 x0, x1, x2, x3;
@@ -46,82 +46,83 @@ typedef struct {
     u8 p856[4];
     s16 x85A;
 } O;
-extern Slot *D_800EE280[];
+extern Slot *saveSlots[];
 extern s32 D_8007C138[];
 extern s16 D_8007BA9E, D_8007BAA0, D_8007BAA2;
 char *strcpy(char *, const char *);
-void *func_8005A734(s32);
-void func_8005AF84(Rect *, void *);
+void *allocGameMemory(s32);
+void copyTileRect(Rect *, void *);
 void func_8005CDC4(s32);
-s32 func_80067F44(Slot *, s32, Save *, s32);
-void func_8005A9DC(Save *);
+s32 writeSaveToPak(Slot *, s32, Save *, s32);
+void freeGameMemory(Save *);
 
-s32 func_80004E4C(O *o, s16 slot) {
-    Save *b;
-    s32 r;
+/* Packs the current game state into a save buffer with the "SC" header, checksums it and writes it to the given slot. */ s32 func_80004E4C(O *state, s16 slot) {
+    Save *save;
+    s32 result;
     s32 i;
     s32 j;
     s16 *p;
-    Rect rc;
+    Rect tileRect;
 
-    b = func_8005A734(0x980);
+    save = allocGameMemory(0x980);
     for (i = 0; i < 0x4C0U; i++) {
-        ((s16 *)b)[i] = 0;
+        ((s16 *)save)[i] = 0;
     }
-    rc.x = 0xB0;
-    rc.y = 0x1EE;
-    rc.w = 0x10;
-    rc.h = 1;
-    func_8005AF84(&rc, b->x60);
-    rc.x = 0x22C;
-    rc.y = 0x40;
-    rc.w = 4;
-    rc.h = 0x10;
-    func_8005AF84(&rc, b->x80);
+    tileRect.x = 0xB0;
+    tileRect.y = 0x1EE;
+    tileRect.w = 0x10;
+    tileRect.h = 1;
+    copyTileRect(&tileRect, save->x60);
+    tileRect.x = 0x22C;
+    tileRect.y = 0x40;
+    tileRect.w = 4;
+    tileRect.h = 0x10;
+    copyTileRect(&tileRect, save->x80);
     func_8005CDC4(0);
-    b->x0 = 'S';
-    b->x1 = 'C';
-    b->x2 = 0x11;
-    b->x3 = 1;
-    strcpy(b->x4, "\x82\x61\x82\x95\x82\x93\x82\x94\x81\x7c\x82\x60\x81\x7c\x82\x6c\x82\x8f\x82\x96\x82\x85\x81\x40\x82\x51");
-    b->x104 = o->x83A;
-    b->x106 = o->x83C;
-    b->x108 = o->x88;
-    b->x10A = o->x83E;
-    b->x10C = o->x840;
-    b->x10E = o->x842;
-    b->x110 = o->xAC;
-    b->x114 = o->x844;
-    b->x116 = o->x846;
+    save->x0 = 'S';
+    save->x1 = 'C';
+    save->x2 = 0x11;
+    save->x3 = 1;
+    strcpy(save->x4, "\x82\x61\x82\x95\x82\x93\x82\x94\x81\x7c\x82\x60\x81\x7c\x82\x6c\x82\x8f\x82\x96\x82\x85\x81\x40\x82\x51");
+    save->x104 = state->x83A;
+    save->x106 = state->x83C;
+    save->x108 = state->x88;
+    save->x10A = state->x83E;
+    save->x10C = state->x840;
+    save->x10E = state->x842;
+    save->x110 = state->xAC;
+    save->x114 = state->x844;
+    save->x116 = state->x846;
     for (i = 0; i < 5; i++) {
-        b->x118[i] = o->x1C[i];
-        b->x12C[i] = o->x44[i];
-        strcpy(b->x136[i], o->x5A[i]);
-        b->x14C[i] = o->x30[i];
-        b->x160[i] = o->x4E[i];
-        strcpy(b->x16A[i], o->x6E[i]);
-        b->x17E[i] = o->x8A[i];
+        save->x118[i] = state->x1C[i];
+        save->x12C[i] = state->x44[i];
+        strcpy(save->x136[i], state->x5A[i]);
+        save->x14C[i] = state->x30[i];
+        save->x160[i] = state->x4E[i];
+        strcpy(save->x16A[i], state->x6E[i]);
+        save->x17E[i] = state->x8A[i];
     }
     for (i = 0; i < 80; i++) {
         for (j = 0; j < 3; j++) {
-            b->x188[i][j] = o->x470[i][j];
-            strcpy(b->x548[i][j], o->xB0[i][j]);
+            save->x188[i][j] = state->x470[i][j];
+            strcpy(save->x548[i][j], state->xB0[i][j]);
         }
     }
-    b->x908 = o->x854;
-    b->x90A = o->x85A;
-    b->x90C = D_8007BA9E;
-    b->x90E = D_8007BAA0;
-    b->x910 = D_8007BAA2;
-    p = &b->x104;
+    save->x908 = state->x854;
+    save->x90A = state->x85A;
+    save->x90C = D_8007BA9E;
+    save->x90E = D_8007BAA0;
+    save->x910 = D_8007BAA2;
+    p = &save->x104;
     for (i = 0; i < 0x3BEU; i++) {
-        b->sum ^= *p++;
+        save->sum ^= *p++;
     }
-    r = func_80067F44(D_800EE280[slot], D_8007C138[slot], b, 0x980);
-    if (D_800EE280[slot]->x4 != 0) {
-        func_8005A9DC(D_800EE280[slot]->x4);
+    result = writeSaveToPak(saveSlots[slot], D_8007C138[slot], save, 0x980);
+    if (saveSlots[slot]->x4 != 0) {
+        freeGameMemory(saveSlots[slot]->x4);
     }
-    D_800EE280[slot]->x4 = 0;
-    func_8005A9DC(b);
-    return r;
+    saveSlots[slot]->x4 = 0;
+    freeGameMemory(save);
+    return result;
 }
+

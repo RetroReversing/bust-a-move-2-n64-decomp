@@ -1,6 +1,5 @@
-#include "common_local_source_201863463485.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,28 +12,44 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+typedef struct {
+    u8 pad0[0x30];
+    s32 gameBlockPairA[2];
+    s32 gameBlockPairB[2];
+    u8 pad40[0x1C];
+    s32 spriteA;
+    s32 spriteB;
+    s32 spriteC;
+    s32 gameBlockC;
+    s32 spriteD;
+    s32 gameBlockD;
+    s32 spriteE;
+    s32 spriteF;
+    s32 spriteG;
+} GameSession;
 
-M2C_UNK func_8003252C(s32);                         /* extern */
-M2C_UNK func_8003576C(s32);                         /* extern */
-M2C_UNK func_8003CF88(void *);                      /* extern */
-M2C_UNK func_80065B60(s32);                         /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+M2C_UNK freeSpriteObject(s32);
+M2C_UNK releaseObject(s32);
+M2C_UNK destroyLinkedObject(void *);
+M2C_UNK freeGameBlock(s32);
+M2C_UNK func_8006750C(s32);
 
-void func_8003BC14(void *arg0) {
+/* Frees everything a game session allocated (sprites, game blocks, and the linked object), in reverse order of allocation. */
+void func_8003BC14(GameSession *session) {
     s32 i;
 
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x7C));
-    func_8006750C(M2C_FIELD(arg0, s32 *, 0x78));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x74));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x70));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x6C));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x68));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x64));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x60));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x5C));
+    releaseObject(session->spriteG);
+    func_8006750C(session->spriteF);
+    freeSpriteObject(session->spriteE);
+    freeGameBlock(session->gameBlockD);
+    freeSpriteObject(session->spriteD);
+    freeGameBlock(session->gameBlockC);
+    freeSpriteObject(session->spriteC);
+    freeSpriteObject(session->spriteB);
+    freeSpriteObject(session->spriteA);
     for (i = 0; i < 2; i++) {
-        func_80065B60(((s32 *)((s8 *)arg0 + 0x38))[i]);
-        func_80065B60(((s32 *)((s8 *)arg0 + 0x30))[i]);
+        freeGameBlock(session->gameBlockPairB[i]);
+        freeGameBlock(session->gameBlockPairA[i]);
     }
-    func_8003CF88(arg0);
+    destroyLinkedObject(session);
 }

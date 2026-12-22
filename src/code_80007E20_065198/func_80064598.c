@@ -1,54 +1,55 @@
-#include "common_local_source_201863464136.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+extern u16 *fbDrawPtr;
+extern u16 *fontGlyphs;
+extern u8 invalidTextFallback[];
 
-extern u16 *D_800F3D60;
-extern u16 *D_800EDCE0;
-extern u8 D_800B0138[];
+/* Draws a string of font glyphs at fbDrawPtr: foreground pixels in fgColor, a one-pixel shadow in bgColor; code 1 skips 5 pixels, and unknown characters use glyph 0x3B. */ /* Draws a string of font glyphs at fbDrawPtr: foreground pixels in fg, a one-pixel shadow in bg; code 1 skips 5 pixels, and unknown characters become '?'. */ void func_80064598(u8 *text, s32 maxLen, u16 fgColor, u16 bgColor) {
+    s32 hasInvalid = 0;
+    s32 i;
+    s32 ch;
+    s32 y;
+    s32 col;
+    u16 *glyphRows;
+    u16 *pixel;
 
-void func_80064598(u8 *str, s32 len, u16 fg, u16 bg) {
-    s32 bad = 0;
-    s32 n;
-    s32 c;
-    s32 row;
-    s32 bit;
-    u16 *glyph;
-    u16 *dst;
-
-    for (n = len - 1; n != -1; n--) {
-        if (*str == 0) {
+    for (i = maxLen - 1; i != -1; i--) {
+        if (*text == 0) {
             break;
         }
-        if (*str < 0xF || *str > 0x41) {
-            bad = 1;
+        if (*text < 0xF || *text > 0x41) {
+            hasInvalid = 1;
         }
     }
-    if (bad) {
-        str = D_800B0138;
+    if (hasInvalid) {
+        text = invalidTextFallback;
     }
-    for (len--; len != -1; len--) {
-        if (*str == 0) {
+    for (maxLen--; maxLen != -1; maxLen--) {
+        if (*text == 0) {
             break;
         }
-        c = *str++;
-        if (c == 1) {
-            D_800F3D60 += 5;
+        ch = *text++;
+        if (ch == 1) {
+            fbDrawPtr += 5;
         } else {
-            if (c < 0xF || c > 0x41) {
-                c = 0x3B;
+            if (ch < 0xF || ch > 0x41) {
+                ch = 0x3B;
             }
-            glyph = D_800EDCE0 + (c - 0xF) * 16;
-            dst = D_800F3D60;
-            for (row = 0; row < 16; row++) {
-                for (bit = 15; bit >= 0; bit--) {
-                    if ((*glyph >> bit) & 1) {
-                        dst[0] = fg;
-                        dst[0x281] = bg;
+            glyphRows = fontGlyphs + (ch - 0xF) * 16;
+            pixel = fbDrawPtr;
+            for (y = 0; y < 16; y++) {
+                for (col = 15; col >= 0; col--) {
+                    if ((*glyphRows >> col) & 1) {
+                        pixel[0] = fgColor;
+                        pixel[0x281] = bgColor;
                     }
-                    dst++;
+                    pixel++;
                 }
-                dst += 0x270;
-                glyph++;
+                pixel += 0x270;
+                glyphRows++;
             }
-            D_800F3D60 += 0x10;
+            fbDrawPtr += 0x10;
         }
     }
 }
+

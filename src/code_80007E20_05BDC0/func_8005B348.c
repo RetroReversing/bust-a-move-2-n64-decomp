@@ -1,5 +1,5 @@
-#include "common_local_source_201863464018.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,18 +19,19 @@ extern f32 m2c_fbits;
 #endif
 
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
-extern s32 D_800B20E0;
-extern M2C_UNK D_800EE158;
+extern s32 sStreamPendingDma;
+extern M2C_UNK sStreamDmaQueue;
 
 void func_8005B348(void) {
     M2C_UNK sp10;
     s32 temp_v0;
 
-    if (D_800B20E0 > 0) {
+    if (sStreamPendingDma > 0) {
         do {
-            osRecvMesg(&D_800EE158, &sp10, 1);
-            temp_v0 = D_800B20E0 - 1;
-            D_800B20E0 = temp_v0;
+            osRecvMesg(&sStreamDmaQueue, &sp10, 1);
+            temp_v0 = sStreamPendingDma - 1;
+            sStreamPendingDma = temp_v0;
         } while (temp_v0 > 0);
     }
 }
+

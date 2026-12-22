@@ -1,13 +1,12 @@
-#include "common.h"
-
-/* identical to guRotate in TWINE (local match library) (matched), with its names changed by decompdecomp */
-f32 __cosf(f32);
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { f32 m[4][4]; } Mtx;
 extern f32 D_800B03D0;
 void guNormalize(f32 *,f32 *,f32 *);
 void guMtxIdentF(f32 [4][4]);
 void guMtxF2L(f32 [4][4],Mtx *);
-f32 func_800691F0(f32); f32 __cosf(f32);
+f32 sinf(f32);
+f32 __cosf(f32);
 
 /* Builds a rotation matrix of angle (in degrees) about the axis (x, y, z) and stores it in m. */
 void guRotate(Mtx *m, f32 angleDeg, f32 axisX, f32 axisY, f32 axisZ) {
@@ -29,7 +28,7 @@ void guRotate(Mtx *m, f32 angleDeg, f32 axisX, f32 axisY, f32 axisZ) {
     axisZn = axisZ;
     guNormalize(&axisXn, &axisYn, &axisZn);
     angleDeg = angleDeg * D_800B03D0;
-    sine = func_800691F0(angleDeg);
+    sine = sinf(angleDeg);
     cosine = __cosf(angleDeg);
     t = 1.0f - cosine;
     xyOneMinusCos = (axisXn * axisYn) * t;
@@ -51,3 +50,4 @@ void guRotate(Mtx *m, f32 angleDeg, f32 axisX, f32 axisY, f32 axisZ) {
     r[0][1] = xyOneMinusCos + (axisZn * sine);
     guMtxF2L(r, m);
 }
+

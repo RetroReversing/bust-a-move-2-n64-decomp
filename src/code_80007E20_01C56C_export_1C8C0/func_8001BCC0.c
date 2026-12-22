@@ -1,12 +1,13 @@
-#include "common.h"
-
-extern s32 func_8001BD18(s32, s32, s32);
-extern s32 func_8005A734(s32);
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+extern s32 initStreamedActor(s32, s32, s32);
+extern s32 allocGameMemory(s32);
 
 s32 func_8001BCC0(s32 arg0, s32 arg1) {
     s32 r;
 
-    r = func_8005A734(0x48);
-    func_8001BD18(r, arg0, arg1);
+    r = allocGameMemory(0x48);
+    initStreamedActor(r, arg0, arg1);
     return r;
 }
+

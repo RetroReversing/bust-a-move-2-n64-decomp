@@ -1,5 +1,5 @@
-#include "common_local_source_201863462936.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 p0[0x2A];
     u16 x2A;
@@ -53,43 +53,43 @@ extern s16 D_800F14AC;
 extern s16 D_800F6F8A;
 extern s16 D_800AF1C6;
 extern s16 D_800AF1C8;
-extern s16 D_800AF200;
-extern s16 D_800AF202;
+extern s16 pakFormatPending;
+extern s16 pakReady;
 extern s32 D_800EE134;
 Sel *func_8003FEE0(Game *);
-void func_80065BC0(s32, void *);
-void func_80065C38(s32, void *);
-void func_800410C8(Sel *);
-void func_800402A4(Sel *);
+void linkObjects(s32, void *);
+void unlinkObjects(s32, void *);
+void runSelectScreen(Sel *);
+void destroyScreenObjects(Sel *);
 s32 func_80015490(Game *);
-void func_80015768(s32);
+void runSceneUntilDone(s32);
 void func_8001570C(s32);
 Scene *func_80005E60(Game *);
 void func_80006448(Scene *);
-void func_80006320(Scene *);
+void releaseActorResources(Scene *);
 Scene *func_8000B2C0(Game *);
 void func_8000BF54(Scene *);
-void func_8000BCE4(Scene *);
+void freeSceneResources(Scene *);
 Scene *func_80007E20(Game *);
 void func_80008A70(Scene *);
-void func_800087F0(Scene *);
+void freeScreenState(Scene *);
 Scene *func_8000ECA0(Game *);
-void func_8000F998(Scene *);
-void func_8000F6E4(Scene *);
+void runGameSession(Scene *);
+void destroyGameObjects(Scene *);
 Scene *func_80011D90(Game *);
 void func_80012988(Scene *);
-void func_80012720(Scene *);
+void freeScreenStateAlt(Scene *);
 Scene *func_80055230(Game *);
 void func_800553E4(void *);
 void func_800552EC(void *);
 Scene *func_80038C30(Game *);
-void func_80039AFC(void *);
-void func_80038E04(void *);
+void runHighScoreEntry(void *);
+void freeObjectBlocks(void *);
 Scene *func_80039DF0(Game *);
-void func_8003ADD4(void *);
-void func_80039FF8(void *);
-s32 func_80004E4C(Game *, s32);
-s32 func_800512C4(s32, s16, s32);
+void insertHighScores(void *);
+void destroyHighScoreScene(void *);
+s32 writeSaveSlot(Game *, s32);
+s32 runStringScreen(s32, s16, s32);
 void func_80062CF4(void);
 
 void func_800056AC(Top *top, s16 mode) {
@@ -109,17 +109,17 @@ void func_800056AC(Top *top, s16 mode) {
     if (mode < 3) {
         sel = func_8003FEE0(g);
         if (g->x82 == 1) {
-            func_80065BC0(g->x8, sel);
-            func_800410C8(sel);
-            func_80065C38(g->x8, sel);
+            linkObjects(g->x8, sel);
+            runSelectScreen(sel);
+            unlinkObjects(g->x8, sel);
         } else {
-            func_80065BC0(g->xC, sel);
-            func_800410C8(sel);
-            func_80065C38(g->xC, sel);
+            linkObjects(g->xC, sel);
+            runSelectScreen(sel);
+            unlinkObjects(g->xC, sel);
         }
         g->u.s.x9C = state = sel->xB8;
         g->u.s.x9E = sel->xBA;
-        func_800402A4(sel);
+        destroyScreenObjects(sel);
     } else {
         state = mode;
         g->u.s.x9C = mode;
@@ -151,14 +151,14 @@ void func_800056AC(Top *top, s16 mode) {
                         quit = 1;
                     } else {
                         t = func_80038C30(g);
-                        func_80065BC0(g->x8, t);
-                        func_80065BC0(g->xC, t);
-                        func_80039AFC(t);
-                        func_80038E04(t);
+                        linkObjects(g->x8, t);
+                        linkObjects(g->xC, t);
+                        runHighScoreEntry(t);
+                        freeObjectBlocks(t);
                     }
                     ret = 0;
                 }
-                func_80006320(sc);
+                releaseActorResources(sc);
                 break;
             case 1:
                 sc = func_8000B2C0(g);
@@ -181,14 +181,14 @@ void func_800056AC(Top *top, s16 mode) {
                         quit = 1;
                     } else {
                         t = func_80039DF0(g);
-                        func_80065BC0(g->x8, t);
-                        func_80065BC0(g->xC, t);
-                        func_8003ADD4(t);
-                        func_80039FF8(t);
+                        linkObjects(g->x8, t);
+                        linkObjects(g->xC, t);
+                        insertHighScores(t);
+                        destroyHighScoreScene(t);
                     }
                     ret = 0;
                 }
-                func_8000BCE4(sc);
+                freeSceneResources(sc);
                 if (g->u.s.x9E > 0) {
                     g->x85A = (g->x85A < g->xA8) ? g->xA8 : g->x85A;
                     g->x85A = (g->x85A < g->xAA) ? g->xAA : g->x85A;
@@ -214,12 +214,12 @@ void func_800056AC(Top *top, s16 mode) {
                     }
                     ret = 0;
                 }
-                func_800087F0(t);
+                freeScreenState(t);
                 break;
             case 3:
                 g->u.s.x9E = 1;
                 sc = func_8000ECA0(g);
-                func_8000F998(sc);
+                runGameSession(sc);
                 if (D_800F6F7C != 0) {
                     if (D_800F6F7C == 1) {
                         ret = 1;
@@ -231,16 +231,16 @@ void func_800056AC(Top *top, s16 mode) {
                         n = 0;
                         for (i = n; i < 2; i++) {
                             if (D_800AF1C6 == 1) {
-                                func_800512C4(D_800EE134, 0x12, -1);
+                                runStringScreen(D_800EE134, 0x12, -1);
                             }
                             if (D_800AF1C6 == -1) {
-                                func_800512C4(D_800EE134, 0x13, -1);
+                                runStringScreen(D_800EE134, 0x13, -1);
                             }
-                            r = func_80004E4C(g, i);
+                            r = writeSaveSlot(g, i);
                             if (r != -2) {
                                 if (r > -1) {
                                     i = 2;
-                                } else if (func_800512C4(D_800EE134, -r, -1) > 0) {
+                                } else if (runStringScreen(D_800EE134, -r, -1) > 0) {
                                     i = -1;
                                 } else {
                                     i = 2;
@@ -249,9 +249,9 @@ void func_800056AC(Top *top, s16 mode) {
                                 n++;
                             }
                         }
-                        } while (n == 2 && D_800AF202 != 0 && func_800512C4(D_800EE134, 0x11, -1) == 0);
-                        if (D_800AF1C8 != 0 && D_800AF200 != 0 && D_800AF202 != 0) {
-                            func_800512C4(D_800EE134, 0x10, -1);
+                        } while (n == 2 && pakReady != 0 && runStringScreen(D_800EE134, 0x11, -1) == 0);
+                        if (D_800AF1C8 != 0 && pakFormatPending != 0 && pakReady != 0) {
+                            runStringScreen(D_800EE134, 0x10, -1);
                         }
                         func_80062CF4();
                     } else {
@@ -266,7 +266,7 @@ void func_800056AC(Top *top, s16 mode) {
                     }
                     ret = 0;
                 }
-                func_8000F6E4(sc);
+                destroyGameObjects(sc);
                 break;
             case 4:
                 g->u.s.x9E = 1;
@@ -275,13 +275,14 @@ void func_800056AC(Top *top, s16 mode) {
                 if (t->x28->x2A & 0x4000) {
                     quit = 1;
                 }
-                func_80012720(t);
+                freeScreenStateAlt(t);
                 ret = 0;
                 break;
         }
     } while (ret);
     if (!quit) {
-        func_80015768(h);
+        runSceneUntilDone(h);
     }
     func_8001570C(h);
 }
+

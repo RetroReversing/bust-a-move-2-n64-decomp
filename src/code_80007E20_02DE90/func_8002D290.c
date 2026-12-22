@@ -1,5 +1,5 @@
-#include "common_local_source_201863463254.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad[8]; s16 x; s16 y; u8 padC[0x1C]; s16 x28; } Spr2D;
 typedef struct { u8 pad[0xA8]; u16 xA8[0x3C9]; s16 x83A; } Ctx2D;
 typedef struct { u8 pad[0x48]; s32 x48; s32 x4C; } Cam2D;
@@ -50,23 +50,25 @@ extern s16 D_8007DC9C[];
 extern s16 D_8007DD34[];
 
 void func_8001ABA8(Obj2D *);
-void func_8002EE34(Obj2D *);
-void func_80031EB4(Anim2D *, u8 *);
-void *func_8005A734(s32);
-void func_8002EF40(Obj2D *);
-void func_8002EA3C(Obj2D *);
+void freeBoardGridAlt(Obj2D *);
+void getFieldSize(Anim2D *, u8 *);
+void *allocGameMemory(s32);
+void spawnInitialBalls(Obj2D *);
+void refreshColorSetForPlayfield(Obj2D *);
 
+// Sets up a playfield for a board of width w: allocates its cell buffer, places
+// the sprites and camera for the board size, and resets the per-slot state.
 void func_8002D290(Obj2D *o) {
     s32 i;
 
     func_8001ABA8(o);
     if (o->cells != NULL) {
-        func_8002EE34(o);
+        freeBoardGridAlt(o);
     }
     o->anim->xC = o->x1AE;
-    func_80031EB4(o->anim, &o->w);
-    o->cells = func_8005A734(o->w * o->h * 8);
-    func_8002EF40(o);
+    getFieldSize(o->anim, &o->w);
+    o->cells = allocGameMemory(o->w * o->h * 8);
+    spawnInitialBalls(o);
     o->plr->cam->x48 = (8 - D_8007DD18[o->w / 17] / 2) << 12;
     o->plr->cam->x4C = (D_8007DD18[o->w / 17] / 2 - 8) << 12;
     o->ctx->xA8[o->plr->x7A] = D_8007DCB8[o->x1BC] * 5 + 1 + o->x1AE;
@@ -102,6 +104,7 @@ void func_8002D290(Obj2D *o) {
         o->q[i].a = (D_8007DC80[i] << 13) / 9;
         o->q[i].b = 0x400;
     }
-    func_8002EA3C(o);
+    refreshColorSetForPlayfield(o);
     o->x2C = o->x1DA + D_8007DD34[o->ctx->x83A];
 }
+

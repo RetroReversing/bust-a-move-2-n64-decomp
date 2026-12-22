@@ -1,5 +1,5 @@
-#include "common_local_source_201863464240.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,51 +18,52 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005B198(s32 *); /* matched callee */
+s32 fillOffsetTable(s32 *); /* matched callee */
 void func_80065E40(void *, s32); /* matched callee */
 u8 * memcpy(u8 *, u8 *, s32); /* matched callee */
-s32 *func_8005A734(s32);                            /* extern */
-M2C_UNK func_8005AD60(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_80065A34(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+s32 *allocGameMemory(s32);
+M2C_UNK func_8005AD60(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK func_80065A34(M2C_UNK, M2C_UNK, M2C_UNK);
 extern void *D_800B03A0;
 extern M2C_UNK D_800B03A4;
 
 typedef struct {
-    void *m0;
+    void *base;
     char pad4[0x8];
-    void *mC;
-    s32 m10;
-    s16 m14;
-    s16 m16;
-    s16 m18;
-} Rec_func_800680F8_arg0;
+    void *table;
+    s32 tableCount;
+    s16 unk14;
+    s16 unk16;
+    s16 unk18;
+} Record;
 
-void func_800680F8(void *arg0, s32 arg1) {
-    s32 *temp_v0;
-    s32 *temp_v0_3;
-    s32 *temp_v0_4;
-    s32 temp_v0_2;
+/* Initialises a record: sets its base, builds its offset table (a copy of the 16-entry default when tableSize is negative, else a table of tableSize entries), clears its counters, and makes the first record initialised the global default. */
+void func_800680F8(Record *rec, s32 tableSize) {
+    s32 *scratch;
+    s32 *table;
+    s32 count;
+    s32 *newTable;
 
-    func_80065E40(arg0, 0);
-    (((Rec_func_800680F8_arg0 *) arg0)->m0) = &D_800B03A4;
+    func_80065E40(rec, 0);
+    rec->base = &D_800B03A4;
     func_8005AD60(0, 0, 1);
     func_80065A34(0, 0x7F, 0x7F);
-    if (arg1 < 0) {
-        temp_v0 = func_8005A734(0x190);
-        temp_v0_2 = func_8005B198(temp_v0);
-        (((Rec_func_800680F8_arg0 *) arg0)->m10) = temp_v0_2;
-        temp_v0_3 = func_8005A734((temp_v0_2 + 1) * 4);
-        (((Rec_func_800680F8_arg0 *) arg0)->mC) = temp_v0_3;
-        memcpy((u8 *) temp_v0_3, (u8 *) temp_v0, ((((Rec_func_800680F8_arg0 *) arg0)->m10) + 1) * 4);
+    if (tableSize < 0) {
+        scratch = allocGameMemory(0x190);
+        count = fillOffsetTable(scratch);
+        rec->tableCount = count;
+        table = allocGameMemory((count + 1) * 4);
+        rec->table = table;
+        memcpy((u8 *) table, (u8 *) scratch, (rec->tableCount + 1) * 4);
     } else {
-        temp_v0_4 = func_8005A734(arg1 * 4);
-        (((Rec_func_800680F8_arg0 *) arg0)->mC) = temp_v0_4;
-        (((Rec_func_800680F8_arg0 *) arg0)->m10) = func_8005B198(temp_v0_4);
+        newTable = allocGameMemory(tableSize * 4);
+        rec->table = newTable;
+        rec->tableCount = fillOffsetTable(newTable);
     }
-    (((Rec_func_800680F8_arg0 *) arg0)->m14) = 0;
-    (((Rec_func_800680F8_arg0 *) arg0)->m16) = 0;
-    (((Rec_func_800680F8_arg0 *) arg0)->m18) = 0;
+    rec->unk14 = 0;
+    rec->unk16 = 0;
+    rec->unk18 = 0;
     if (D_800B03A0 == NULL) {
-        D_800B03A0 = arg0;
+        D_800B03A0 = rec;
     }
 }

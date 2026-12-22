@@ -1,6 +1,27 @@
-#include "common_local_source_201863463523.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { u8 p[0x1C]; s32 a[4]; s32 index; } DrawState;
+typedef struct { u8 p[0x2C]; s32 slot; u8 q[0x30]; s32 *parts; s32 x64; s32 x68; s32 sprite; s32 text0; s32 text1; s32 x78; u16 flags; } Obj;
+void drawSpriteObject(s32, s32, s32);
+void func_8006645C(s32, s32, s32);
+void func_8006694C(s32, s32, s32);
+void drawPackedText(s32, s32, s32);
 
-typedef struct { u8 p[0x1C]; s32 a[4]; s32 x2C; } Q; typedef struct { u8 p[0x2C]; s32 x2C; u8 q[0x30]; s32*x60; s32 x64,x68,x6C,x70,x74,x78; u16 x7C; } P;
-void func_8006617C(s32,s32,s32); void func_8006645C(s32,s32,s32); void func_8006694C(s32,s32,s32); void func_8003256C(s32,s32,s32);
+/* Draws an object's four part sprites, then its sprite and packed text overlays when
+   the matching bits are set in flags. */
+void func_8003E46C(Obj *obj, DrawState *state) {
+    s32 i;
+    s32 value = state->a[state->index];
+    s32 index = state->index;
+    s32 *parts = obj->parts;
 
-void func_8003E46C(P*p,Q*q){ s32 i; s32 b=q->a[q->x2C]; s32 n=q->x2C; s32 *l=p->x60; for(i=0;i<4;i++) func_8006645C(l[i],b,n); if (p->x7C&1){ func_8006694C(p->x2C,b,n); func_8006617C(p->x6C,b,n);} if (p->x7C&2){ func_8003256C(p->x70,b,n); func_8003256C(p->x74,b,n);} }
+    for (i = 0; i < 4; i++) func_8006645C(parts[i], value, index);
+    if (obj->flags & 1) {
+        func_8006694C(obj->slot, value, index);
+        drawSpriteObject(obj->sprite, value, index);
+    }
+    if (obj->flags & 2) {
+        drawPackedText(obj->text0, value, index);
+        drawPackedText(obj->text1, value, index);
+    }
+}

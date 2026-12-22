@@ -1,30 +1,31 @@
-#include "common_local_source_201863462958.h"
-
-typedef struct { char pad0[8]; s16 unk8; s16 unkA; } Pos;
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { char pad0[8]; s16 x; s16 y; } Pos;
 typedef struct {
-    char pad0[0x7C]; Pos *unk7C[29]; s16 unkF0; s16 unkF2; s16 unkF4[4]; s32 unkFC[4]; s32 unk10C[4];
+    char pad0[0x7C]; Pos *reelSprite[29]; s16 scrollIndex; s16 unkF2; s16 stopDelay[4]; s32 speed[4]; s32 offset[4];
 } Wheel;
-extern s16 D_8007C450[];
+extern s16 reelBaseX[];
 
-void func_8000AF98(Wheel *arg0) {
+/* Spins the four reels: counts down each stop delay, then advances and wraps each reel's offset, and places its sprite. */
+void func_8000AF98(Wheel *wheel) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (arg0->unkF4[i] != 0) {
-            arg0->unkF4[i]--;
+        if (wheel->stopDelay[i] != 0) {
+            wheel->stopDelay[i]--;
         } else {
-            arg0->unkFC[i] += 0x2000;
-            arg0->unk10C[i] += arg0->unkFC[i];
-            if (arg0->unk10C[i] > 0x620000) {
-                arg0->unkFC[i] -= arg0->unkFC[i] >> 2;
-                if (arg0->unkFC[i] < 0x4000) {
-                    arg0->unkFC[i] = -0x58000;
+            wheel->speed[i] += 0x2000;
+            wheel->offset[i] += wheel->speed[i];
+            if (wheel->offset[i] > 0x620000) {
+                wheel->speed[i] -= wheel->speed[i] >> 2;
+                if (wheel->speed[i] < 0x4000) {
+                    wheel->speed[i] = -0x58000;
                 }
-                arg0->unk10C[i] = 0x620000;
-                arg0->unkFC[i] = -arg0->unkFC[i];
+                wheel->offset[i] = 0x620000;
+                wheel->speed[i] = -wheel->speed[i];
             }
         }
-        { Pos *p = arg0->unk7C[i]; s32 x = i * 0x25 - 0x87; p->unk8 = D_8007C450[arg0->unkF0] + x; }
-        arg0->unk7C[i]->unkA = (arg0->unk10C[i] >> 16) - 0x78;
+        { Pos *p = wheel->reelSprite[i]; s32 x = i * 0x25 - 0x87; p->x = reelBaseX[wheel->scrollIndex] + x; }
+        wheel->reelSprite[i]->y = (wheel->offset[i] >> 16) - 0x78;
     }
 }

@@ -1,27 +1,33 @@
-#include "common_local_source_201863463897.h"
-
-#define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef void (*Fn)(void *, void *);
-typedef void (*FnI)(void *, s32);
-void func_800054A4(void *, void *);
+typedef struct ObjVT { void *unk0; void *unk4; Fn init; void *unk0C; void *unk10; Fn update; } ObjVT;
+typedef struct GameObj { ObjVT *vt; } GameObj;
+typedef struct ListNode { struct ListNode *next; GameObj *obj; } ListNode;
+typedef struct SceneParts { void *unk0; void *frame; GameObj *partA; GameObj *partB; } SceneParts;
+typedef struct Scene { ObjVT *vt; char pad4[4]; ListNode *list; char pad0C[0xC]; SceneParts *parts; char pad1C[0xC]; s32 done; } Scene;
+void runSceneFrame(void *, void *);
 void func_80066A7C(void *, void *);
 void func_80066B7C(void *, void *);
-void func_80055680(void *arg0) {
-    void *node;
-    void *a = F(void *, F(void *, arg0, 0x18), 8);
-    void *b = F(void *, F(void *, arg0, 0x18), 0xC);
-    F(Fn, F(void *, arg0, 0), 8)(arg0, arg0);
-    F(Fn, F(void *, a, 0), 8)(a, arg0);
-    F(Fn, F(void *, b, 0), 8)(b, arg0);
-    while (F(s32, arg0, 0x28) == 0) {
-        func_80066A7C(a, arg0);
-        func_80066B7C(b, arg0);
-        node = F(void *, arg0, 8);
+
+/* Runs a scene until its done flag is set: initializes the scene and its two parts, then each frame updates both parts, every listed object, and the scene's frame. */
+void func_80055680(Scene *scene) {
+    ListNode *node;
+    GameObj *partA = scene->parts->partA;
+    GameObj *partB = scene->parts->partB;
+
+    scene->vt->init(scene, scene);
+    partA->vt->init(partA, scene);
+    partB->vt->init(partB, scene);
+    while (scene->done == 0) {
+        func_80066A7C(partA, scene);
+        func_80066B7C(partB, scene);
+        node = scene->list;
         while (node != NULL) {
-            void *obj = F(void *, node, 4);
-            node = F(void *, node, 0);
-            F(Fn, F(void *, obj, 0), 0x14)(obj, arg0);
+            GameObj *obj = node->obj;
+            node = node->next;
+            obj->vt->update(obj, scene);
         }
-        func_800054A4(F(void *, F(void *, arg0, 0x18), 4), arg0);
+        runSceneFrame(scene->parts->frame, scene);
     }
 }

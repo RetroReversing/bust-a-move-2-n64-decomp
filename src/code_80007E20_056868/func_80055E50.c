@@ -1,5 +1,5 @@
-#include "common_local_source_201863463912.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 m[3][3];
     s32 t[3];
@@ -59,45 +59,45 @@ typedef struct {
     s16 xC0;
 } Obj55;
 
-void func_80056300(void *);
-void func_8005677C(void *);
-void func_80056540(void *);
+void updateWanderMotion(void *);
+void updateWobble(void *);
+void updateRandomSway(void *);
 void func_8005CA18(Sv55 *, Mtx55 *);
 void func_8005CA20(Mtx55 *, Mtx55 *, Mtx55 *);
 void func_8005CA28(Mtx55 *, Vec55 *, Vec55 *);
-s32 func_800569E8(Rgb55 *, s16, s32, s16);
+s32 hsvToRgb(Rgb55 *, s16, s32, s16);
 
-void func_80055E50(Obj55 *o) {
-    Mtx55 m0;
-    Mtx55 m1;
+/* Advances each frame of a spinning quad effect and writes its projected, shaded quad into the quad ring buffer. */ void func_80055E50(Obj55 *o) {
+    Mtx55 rot;
+    Mtx55 view;
     Sv55 sv;
     Vec55 v[4];
     Vec55 out;
     s16 xs[4];
     s16 ys[28];
-    Rgb55 col;
-    s16 n;
+    Rgb55 shade;
+    s16 frames;
     s16 i;
     s16 z;
-    s16 sum;
+    s16 depthSum;
     Quad55 *q;
 
-    func_80056300(o->x40);
-    func_8005677C(o->x88);
-    for (n = o->x6A; n > 0; n--) {
-        func_80056540(o->x68);
+    updateWanderMotion(o->x40);
+    updateWobble(o->x88);
+    for (frames = o->x6A; frames > 0; frames--) {
+        updateRandomSway(o->x68);
         if (++o->xB4 >= 0xC0) {
             o->xB4 = 0;
         }
         sv.x = 0;
         sv.y = 0;
         sv.z = o->x7C / 4096;
-        func_8005CA18(&sv, &m1);
+        func_8005CA18(&sv, &view);
         sv.x = o->x94 / 4096;
         sv.y = o->x98 / 4096;
         sv.z = 0;
-        func_8005CA18(&sv, &m0);
-        func_8005CA20(&m0, &m1, &m0);
+        func_8005CA18(&sv, &rot);
+        func_8005CA20(&rot, &view, &rot);
         v[0].x = o->x4C / 4096;
         v[0].y = -10;
         v[0].z = -10;
@@ -110,20 +110,20 @@ void func_80055E50(Obj55 *o) {
         v[3].x = o->x4C / 4096;
         v[3].y = 10;
         v[3].z = 10;
-        for (sum = 0, i = 0; i < 4; i++) {
-            func_8005CA28(&m0, &v[i], &out);
+        for (depthSum = 0, i = 0; i < 4; i++) {
+            func_8005CA28(&rot, &v[i], &out);
             z = out.z + 200;
             if (z != 0) {
                 xs[i] = out.x * 200 / z;
                 ys[i] = out.y * 200 / z;
             }
-            sum += z;
+            depthSum += z;
         }
-        func_800569E8(&col, o->xB4, 0xE0, 0xFF);
+        hsvToRgb(&shade, o->xB4, 0xE0, 0xFF);
         if ((xs[1] - xs[0]) * (ys[2] - ys[0]) - (ys[1] - ys[0]) * (xs[2] - xs[0]) < 0) {
-            col.r /= 2;
-            col.g /= 2;
-            col.b /= 2;
+            shade.r /= 2;
+            shade.g /= 2;
+            shade.b /= 2;
         }
         o->xBC->x0 = xs[0];
         o->xBC->y0 = ys[0];
@@ -133,10 +133,10 @@ void func_80055E50(Obj55 *o) {
         o->xBC->y2 = ys[2];
         o->xBC->x3 = xs[3];
         o->xBC->y3 = ys[3];
-        o->xBC->z = sum / 4 * 27;
-        o->xBC->r = col.r;
-        o->xBC->g = col.g;
-        o->xBC->b = col.b;
+        o->xBC->z = depthSum / 4 * 27;
+        o->xBC->r = shade.r;
+        o->xBC->g = shade.g;
+        o->xBC->b = shade.b;
         o->xBC++;
         if (++o->xC0 >= 0x40) {
             o->xC0 = 0;
@@ -144,3 +144,4 @@ void func_80055E50(Obj55 *o) {
         }
     }
 }
+

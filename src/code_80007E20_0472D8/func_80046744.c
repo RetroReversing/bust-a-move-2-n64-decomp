@@ -1,5 +1,5 @@
-#include "common_local_source_201863463656.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -49,40 +49,40 @@ typedef struct {
     s16 x19C;
 } Obj46;
 
-void func_8000430C(Spr46 *, s32, s32);
-s32 func_8005CACC(void);
-void func_80003C84(Spr46 *, s32);
-s32 func_8005C9D0(s32);
+void setSpriteAnimFrame(Spr46 *, s32, s32);
+s32 nextRandom(void);
+void advanceSpriteAnim(Spr46 *, s32);
+s32 lookupSinTable(s32);
 
-void func_80046744(Obj46 *o, s32 arg1) {
+/* Runs one frame of the intro animation state machine: slides the two sprites in, then bursts the particles and updates the bounce. */ void func_80046744(Obj46 *o, s32 arg1) {
     Spr46 *a;
     Spr46 *b;
-    s32 t;
-    s32 i;
-    s16 v;
+    s32 frame;
+    s32 k;
+    s16 scale;
     Pt46 p;
 
     a = o->x30;
     b = o->x34;
-    t = ++o->x4;
+    frame = ++o->x4;
     switch (o->x28) {
     case 1:
-        if (t < 0x3D) {
+        if (frame < 0x3D) {
             a->pos.x += o->x19C * 3;
             a->pos.y += 0;
         }
-        if (t >= 0x38) {
-            func_8000430C(b, 1, 0);
-            func_8000430C(o->x44, 2, 0);
+        if (frame >= 0x38) {
+            setSpriteAnimFrame(b, 1, 0);
+            setSpriteAnimFrame(o->x44, 2, 0);
             o->x28 = 2;
         }
         break;
     case 2:
-        if (t < 0x3D) {
+        if (frame < 0x3D) {
             a->pos.x += o->x19C * 3;
             a->pos.y += 0;
         }
-        if (t < 0x72) {
+        if (frame < 0x72) {
             b->pos.x -= o->x19C * 3;
             b->pos.y -= 0;
             o->x8C -= (o->x19C * 3) << 16;
@@ -109,35 +109,35 @@ void func_80046744(Obj46 *o, s32 arg1) {
         b->pos.y = o->x90 >> 16;
         o->x44->pos.x = o->x8C >> 16;
         o->x44->pos.y = -0x2C;
-        v = 0x1000 - (-0x48 - (o->x90 >> 16)) * 32;
-        o->x44->x2C = v;
+        scale = 0x1000 - (-0x48 - (o->x90 >> 16)) * 32;
+        o->x44->x2C = scale;
         o->x44->x2E = 0x1000;
-        o->x44->x18->x20 = v;
+        o->x44->x18->x20 = scale;
         o->x44->x18->x22 = 0x1000;
-        if (t >= 0x105) {
-            for (i = 0; i < 16; i++) {
-                func_8000430C(o->x48[i], func_8005CACC() % 3 + 3, 0);
-                o->x11C[i].x = ((func_8005CACC() & 0xFF) - 0x80) << 9;
-                o->x11C[i].y = -((func_8005CACC() & 0xFF) << 11);
+        if (frame >= 0x105) {
+            for (k = 0; k < 16; k++) {
+                setSpriteAnimFrame(o->x48[k], nextRandom() % 3 + 3, 0);
+                o->x11C[k].x = ((nextRandom() & 0xFF) - 0x80) << 9;
+                o->x11C[k].y = -((nextRandom() & 0xFF) << 11);
             }
             o->x28 = 4;
         }
         break;
     case 4:
-        for (i = 0; i < 16; i++) {
-            o->x9C[i].x += o->x11C[i].x;
-            o->x9C[i].y += o->x11C[i].y;
-            o->x11C[i].y += 0x4000;
-            o->x48[i]->pos.x = o->x9C[i].x >> 16;
-            o->x48[i]->pos.y = o->x9C[i].y >> 16;
+        for (k = 0; k < 16; k++) {
+            o->x9C[k].x += o->x11C[k].x;
+            o->x9C[k].y += o->x11C[k].y;
+            o->x11C[k].y += 0x4000;
+            o->x48[k]->pos.x = o->x9C[k].x >> 16;
+            o->x48[k]->pos.y = o->x9C[k].y >> 16;
         }
         if (a->x34 == 0) {
             o->x28 = 0;
         }
         break;
     }
-    func_80003C84(a, arg1);
-    func_80003C84(b, arg1);
+    advanceSpriteAnim(a, arg1);
+    advanceSpriteAnim(b, arg1);
     if (o->x28 != 3) {
         s16 px = b->pos.x;
         s16 py = b->pos.y;
@@ -145,10 +145,11 @@ void func_80046744(Obj46 *o, s32 arg1) {
         p.x = px;
         p.y = py;
         b->pos.x = p.x;
-        b->pos.y = (func_8005C9D0(t << 6) >> 11) - 0x48;
+        b->pos.y = (lookupSinTable(frame << 6) >> 11) - 0x48;
     }
-    if (t % 6 == 0) {
+    if (frame % 6 == 0) {
         o->x88->x14++;
         o->x88->x16 += 0;
     }
 }
+

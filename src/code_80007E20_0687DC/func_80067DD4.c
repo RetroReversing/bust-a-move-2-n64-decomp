@@ -1,5 +1,5 @@
-#include "common_local_source_201863464234.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,15 +18,16 @@ M2C_UNK func_8005AC70();                            /* extern */
 M2C_UNK func_8005AC78();                            /* extern */
 M2C_UNK func_8005ACE0(s32);                         /* extern */
 M2C_UNK func_80065E00(s32);                         /* extern */
-extern u16 D_800B0384;
+extern u16 soundInitCount;
 extern M2C_UNK D_800E86B0;
 extern M2C_UNK D_800E86C0;
 
+/* Drops one sound init reference; at zero, shuts down the sound tables and the sound driver. */
 void func_80067DD4(s32 arg0) {
     u16 temp_v0;
 
-    temp_v0 = D_800B0384 - 1;
-    D_800B0384 = temp_v0;
+    temp_v0 = soundInitCount - 1;
+    soundInitCount = temp_v0;
     if ((temp_v0 << 0x10) == 0) {
         func_8005AC70();
         func_8005ACE0(M2C_FIELD(&D_800E86B0, s32 *, 0));

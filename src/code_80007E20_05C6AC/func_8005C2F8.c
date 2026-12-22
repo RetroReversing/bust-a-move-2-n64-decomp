@@ -1,33 +1,33 @@
-#include "common_local_source_201863464024.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[8]; s32 idx; u32 pos; u32 end; } Stream;
-extern Stream *D_800B422C;
-extern u8 *D_800EDCB0[];
+extern Stream *lzhufSourcePtr;
+extern u8 *sStreamBufs[];
 extern u16 D_800B4226;
 extern u8 D_800B4228;
-extern u16 D_800B3D40[];
-extern u16 D_800B30F0[];
-extern s16 D_800B35E0[];
+extern u16 lzhufSon[];
+extern u16 lzhufFreq[];
+extern s16 lzhufPrnt[];
 extern u8 D_800AEFA0[];
 extern u8 D_800AF0A0[];
-extern u8 D_800B4240[];
-extern s16 D_800B4230;
-extern s16 D_800B4232;
-extern s16 D_800B4234;
-extern s16 D_800B4236;
-s32 func_8005B1C0(Stream *);
-void func_8005B83C(void);
+extern u8 sTextBuf[];
+extern s16 sMatchPos;
+extern s16 sMatchLen;
+extern s16 sMatchIdx;
+extern s16 sTextPos;
+s32 streamReadByte(Stream *);
+void reconstructHuffmanTree(void);
 
 #define N 4096
 #define T 627
 #define R (T - 1)
 
 static inline s32 rd(void) {
-    Stream *s_ = D_800B422C;
+    Stream *s_ = lzhufSourcePtr;
     if (s_->pos >= s_->end) {
-        return func_8005B1C0(s_);
+        return streamReadByte(s_);
     }
-    return D_800EDCB0[s_->idx][s_->pos++];
+    return sStreamBufs[s_->idx][s_->pos++];
 }
 
 #define FILL()                                                            \
@@ -77,42 +77,42 @@ static inline s32 GetByte(void) {
 static inline void update(s16 c) {
     s16 i, j, k, l;
 
-    if (D_800B30F0[R] == 0x8000) {
-        func_8005B83C();
+    if (lzhufFreq[R] == 0x8000) {
+        reconstructHuffmanTree();
     }
-    c = D_800B35E0[c + T];
+    c = lzhufPrnt[c + T];
     do {
-        k = ++D_800B30F0[c];
-        if (k > D_800B30F0[l = c + 1]) {
-            while (k > D_800B30F0[++l]) {
+        k = ++lzhufFreq[c];
+        if (k > lzhufFreq[l = c + 1]) {
+            while (k > lzhufFreq[++l]) {
             }
             l--;
-            D_800B30F0[c] = D_800B30F0[l];
-            D_800B30F0[l] = k;
-            i = D_800B3D40[c];
-            D_800B35E0[i] = l;
+            lzhufFreq[c] = lzhufFreq[l];
+            lzhufFreq[l] = k;
+            i = lzhufSon[c];
+            lzhufPrnt[i] = l;
             if (i < T) {
-                D_800B35E0[i + 1] = l;
+                lzhufPrnt[i + 1] = l;
             }
-            j = D_800B3D40[l];
-            D_800B3D40[l] = i;
-            D_800B35E0[j] = c;
+            j = lzhufSon[l];
+            lzhufSon[l] = i;
+            lzhufPrnt[j] = c;
             if (j < T) {
-                D_800B35E0[j + 1] = c;
+                lzhufPrnt[j + 1] = c;
             }
-            D_800B3D40[c] = j;
+            lzhufSon[c] = j;
             c = l;
         }
-    } while ((c = D_800B35E0[c]) != 0);
+    } while ((c = lzhufPrnt[c]) != 0);
 }
 
 static inline s16 DecodeChar(void) {
     u16 c;
 
-    c = D_800B3D40[R];
+    c = lzhufSon[R];
     while (c < T) {
         c += GetBit();
-        c = D_800B3D40[c];
+        c = lzhufSon[c];
     }
     c -= T;
     update(c);
@@ -132,26 +132,27 @@ static inline s16 DecodePosition(void) {
     return c | (i & 0x3F);
 }
 
-s16 func_8005C2F8(void) {
+/* LZHUF decoder: returns the next decompressed byte, decoding a new code word when the current match is used up. */ s16 func_8005C2F8(void) {
     s16 c = 0;
     s16 pos;
 
-    if (D_800B4234 == D_800B4232) {
+    if (sMatchIdx == sMatchLen) {
         c = DecodeChar();
         if (c < 256) {
-            D_800B4240[D_800B4236++] = c;
-            D_800B4236 &= N - 1;
+            sTextBuf[sTextPos++] = c;
+            sTextPos &= N - 1;
         } else {
-            D_800B4230 = (D_800B4236 - DecodePosition() - 1) & (N - 1);
-            D_800B4232 = c - 255 + 2;
-            D_800B4234 = 0;
+            sMatchPos = (sTextPos - DecodePosition() - 1) & (N - 1);
+            sMatchLen = c - 255 + 2;
+            sMatchIdx = 0;
         }
     }
-    if (D_800B4234 < D_800B4232) {
-        c = D_800B4240[(D_800B4230 + D_800B4234) & (N - 1)];
-        D_800B4240[D_800B4236++] = c;
-        D_800B4236 &= N - 1;
-        D_800B4234++;
+    if (sMatchIdx < sMatchLen) {
+        c = sTextBuf[(sMatchPos + sMatchIdx) & (N - 1)];
+        sTextBuf[sTextPos++] = c;
+        sTextPos &= N - 1;
+        sMatchIdx++;
     }
     return c;
 }
+

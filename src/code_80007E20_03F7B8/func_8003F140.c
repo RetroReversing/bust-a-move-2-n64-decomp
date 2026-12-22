@@ -1,5 +1,5 @@
-#include "common_local_source_201863463534.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x2C];
     s32 x2C;
@@ -23,40 +23,41 @@ typedef struct {
     s32 idx;
 } Ctx;
 
-void func_80032A44(Sprite *, s32, s32);
-void func_80032850(Sprite *, s32, s32);
+void drawTextString(Sprite *, s32, s32);
+void drawNumber(Sprite *, s32, s32);
 
-void func_8003F140(Obj *arg0, Ctx *arg1) {
+/* Draws the score table: two columns of five rows (label, number and marker per row), then the footer strings of each column, all using the context's current table value. */ void func_8003F140(Obj *panel, Ctx *ctx) {
     s32 i;
     s32 j;
     s32 idx;
-    s32 v;
-    s32 k;
+    s32 value;
+    s32 rowCode;
 
-    v = arg1->tbl[arg1->idx];
-    idx = arg1->idx;
+    value = ctx->tbl[ctx->idx];
+    idx = ctx->idx;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 5; j++) {
-            func_80032A44(arg0->g[i][j], v, idx);
-            func_80032850(arg0->b[i][j], v, idx);
-            func_80032850(arg0->a[i][j], v, idx);
+            drawTextString(panel->g[i][j], value, idx);
+            drawNumber(panel->b[i][j], value, idx);
+            drawNumber(panel->a[i][j], value, idx);
             if (i == 0) {
-                if (arg0->c[0][j]->x2C >= 0x1F) {
-                    func_80032A44(arg0->h[0][j], v, idx);
+                if (panel->c[0][j]->x2C >= 0x1F) {
+                    drawTextString(panel->h[0][j], value, idx);
                 } else {
-                    func_80032850(arg0->c[0][j], v, idx);
+                    drawNumber(panel->c[0][j], value, idx);
                 }
             } else {
-                k = arg0->c[1][j]->x2C;
-                if (k == 0xD || k == 0x11) {
-                    func_80032A44(arg0->h[1][j], v, idx);
+                rowCode = panel->c[1][j]->x2C;
+                if (rowCode == 0xD || rowCode == 0x11) {
+                    drawTextString(panel->h[1][j], value, idx);
                 } else {
-                    func_80032850(arg0->c[1][j], v, idx);
+                    drawNumber(panel->c[1][j], value, idx);
                 }
             }
         }
-        func_80032A44(arg0->f[i], v, idx);
-        func_80032A44(arg0->e[i], v, idx);
-        func_80032A44(arg0->d[i], v, idx);
+        drawTextString(panel->f[i], value, idx);
+        drawTextString(panel->e[i], value, idx);
+        drawTextString(panel->d[i], value, idx);
     }
 }
+

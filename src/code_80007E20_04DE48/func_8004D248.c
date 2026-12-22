@@ -1,26 +1,28 @@
-#include "common_local_source_201863463770.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; } Sub;
 typedef struct { void *vt; u8 pad4[0x14]; Sub *unk18; u8 pad1C[0xC]; s16 x; s16 y; u8 pad2C[0x14]; s32 unk40; s32 unk44; s32 unk48; s32 unk4C; } Obj;
 extern u8 D_80080B30[];
 extern u8 D_80080B38[];
-s32 func_8005CACC(void);
-s32 func_8005C9F0(s32);
-s32 func_8005C9D0(s32);
+s32 nextRandom(void);
+s32 lookupCosTable(s32);
+s32 lookupSinTable(s32);
 void func_80035708(Obj *, s32);
-void func_8000430C(Obj *, s32, void *);
+void setSpriteAnimFrame(Obj *, s32, void *);
 
-void func_8004D248(Obj *arg0, s32 arg1) {
-    s32 v;
+/* Spawns a sprite at the left edge at a random height and gives it a random drift
+   velocity: a fixed 0x200 angle's cosine and sine, scaled by 20, with a random sign. */
+void func_8004D248(Obj *obj, s32 slot) {
+    s32 speed;
 
-    func_80035708(arg0, arg1);
-    arg0->vt = D_80080B38;
-    arg0->unk40 = arg0->unk44 = 0;
-    v = func_8005C9F0(0x200);
-    arg0->unk48 = (func_8005CACC() & 0xFF) - 0x80 < 0 ? -(v * 20) : v * 20;
-    v = func_8005C9D0(0x200);
-    arg0->unk4C = (func_8005CACC() & 0xFF) - 0x80 < 0 ? -(v * 20) : v * 20;
-    arg0->unk18->unk4 = 0x800000;    arg0->x = -0x128 - (func_8005CACC() & 7) * 8;
-    arg0->y = func_8005CACC() % 192 - 0xE0;
-    func_8000430C(arg0, 2, D_80080B30);
+    func_80035708(obj, slot);
+    obj->vt = D_80080B38;
+    obj->unk40 = obj->unk44 = 0;
+    speed = lookupCosTable(0x200);
+    obj->unk48 = (nextRandom() & 0xFF) - 0x80 < 0 ? -(speed * 20) : speed * 20;
+    speed = lookupSinTable(0x200);
+    obj->unk4C = (nextRandom() & 0xFF) - 0x80 < 0 ? -(speed * 20) : speed * 20;
+    obj->unk18->unk4 = 0x800000;    obj->x = -0x128 - (nextRandom() & 7) * 8;
+    obj->y = nextRandom() % 192 - 0xE0;
+    setSpriteAnimFrame(obj, 2, D_80080B30);
 }

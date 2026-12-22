@@ -1,5 +1,5 @@
-#include "common_local_source_201863463126.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s8 x;
     s8 y;
@@ -36,50 +36,54 @@ extern s32 *D_800A1890[];
 extern s32 *D_800ADAD4[];
 extern s32 *D_800ADCD0[];
 
-void func_8001B528(Obj *arg0, s32 arg1, Rec **arg2, s32 **arg3) {
-    Rec *r;
-    s32 *p;
-    s32 min;
-    s16 lvl;
-    Cell *c;
+/**
+ * Name AI candidate lookup parameters and locals
+ */
+void func_8001B528(Obj *obj, s32 column, Rec **outRecs, s32 **outScores) {
+    Rec *cand;
+    s32 *score;
+    s32 minRow;
+    s16 level;
+    Cell *cell;
 
-    arg1 += 0x3F;
-    if (arg0->w == 8) {
-        if (arg0->x1C & 1) {
-            r = D_8008B470[(s16)arg1];
-            p = D_800A1890[(s16)arg1];
+    column += 0x3F;
+    if (obj->w == 8) {
+        if (obj->x1C & 1) {
+            cand = D_8008B470[(s16)column];
+            score = D_800A1890[(s16)column];
         } else {
-            r = D_8008B274[(s16)arg1];
-            p = D_800A1694[(s16)arg1];
+            cand = D_8008B274[(s16)column];
+            score = D_800A1694[(s16)column];
         }
     } else {
-        if (arg0->x1C & 1) {
-            r = D_800978B0[(s16)arg1];
-            p = D_800ADCD0[(s16)arg1];
+        if (obj->x1C & 1) {
+            cand = D_800978B0[(s16)column];
+            score = D_800ADCD0[(s16)column];
         } else {
-            r = D_800976B4[(s16)arg1];
-            p = D_800ADAD4[(s16)arg1];
+            cand = D_800976B4[(s16)column];
+            score = D_800ADAD4[(s16)column];
         }
     }
-    lvl = arg0->sub->x9C;
-    if (lvl == 0 || lvl == 3) {
-        min = arg0->x1C;
+    level = obj->sub->x9C;
+    if (level == 0 || level == 3) {
+        minRow = obj->x1C;
     } else {
-        min = 0;
+        minRow = 0;
     }
-    while (r->x >= 0) {
-        arg1 = r->y;
-        if (arg1 < min) {
+    while (cand->x >= 0) {
+        column = cand->y;
+        if (column < minRow) {
             break;
         }
-        c = arg0->grid + r->x;
-        c += arg1 * arg0->w;
-        if (c->w0 != 0) {
+        cell = obj->grid + cand->x;
+        cell += column * obj->w;
+        if (cell->w0 != 0) {
             break;
         }
-        r++;
-        p++;
+        cand++;
+        score++;
     }
-    *arg3 = p;
-    *arg2 = r;
+    *outScores = score;
+    *outRecs = cand;
 }
+

@@ -1,16 +1,22 @@
-#include "common_local_source_201863463864.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
-    char s[8];
-} Str53;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} Rect16;
+
 typedef struct {
     u8 pad[0x54];
     s16 x54;
 } Sub53;
+
 typedef struct {
     u8 pad[0x28];
     s16 x28;
 } Spr53b;
+
 typedef struct {
     u8 pad[4];
     s32 x4;
@@ -20,6 +26,7 @@ typedef struct {
     s16 x28;
     s16 x2A;
 } Spr53;
+
 typedef struct {
     u8 pad[0x40];
     s16 x40;
@@ -30,6 +37,7 @@ typedef struct {
     u8 pad50[0x24];
     Sub53 *x74;
 } Pl53;
+
 typedef struct {
     u8 pad[0x20];
     Pl53 *x20;
@@ -40,11 +48,13 @@ typedef struct {
     u8 pad1B0[0xC];
     s16 x1BC;
 } Bd53;
+
 typedef struct {
     u8 pad[0x14];
     s16 x14;
     s16 x16;
 } Win53;
+
 typedef struct {
     u8 pad[0x14];
     s32 x14;
@@ -52,6 +62,7 @@ typedef struct {
     s32 x98;
     s16 x9C;
 } Gm53;
+
 typedef struct {
     void *vt;
     u8 pad4[0x24];
@@ -72,7 +83,7 @@ typedef struct {
     Spr53 *x5C[2];
 } Obj53;
 
-extern Str53 D_80002CF0;
+extern Rect16 demoTitleRect;
 extern u8 D_80002CF8[];
 extern u8 D_800AE010[];
 extern u8 D_800F2FA8[];
@@ -83,92 +94,95 @@ extern u8 D_800ADFF0[];
 
 void func_8003CF50(Obj53 *, Gm53 *);
 s32 func_80031B40(void *);
-s32 func_80065E6C(s32, void *);
+s32 cdStreamTick(s32, void *);
 void func_80052CE4(s32);
 Bd53 *func_80020050(Gm53 *, s32);
 Bd53 *func_800246D0(Gm53 *, s32);
-Pl53 *func_80015D00(Obj53 *, s32, s32, Bd53 *);
+Pl53 *createActor(Obj53 *, s32, s32, Bd53 *);
 Pl53 *func_800169F0(Obj53 *, s32, s32, Bd53 *);
-void func_80020994(Bd53 *);
-void func_80025088(Bd53 *);
+void resetBoardState(Bd53 *);
+void setupBoard(Bd53 *);
 void func_80015ED0(Pl53 *, Obj53 *);
 void func_80016BBC(Pl53 *, Obj53 *);
 void *func_800484A0(Sub53 *, void *);
-void func_80065BC0(void *, Pl53 *);
+void linkObjects(void *, Pl53 *);
 Win53 *func_80066670(void *, s32, s32, s32);
-s32 func_800664F8(Win53 *, void *);
-Spr53 *func_80032910(s32, s32, s32, void *, s32);
+s32 updateSpriteStreamLoad(Win53 *, void *);
+Spr53 *createTextObj(s32, s32, s32, void *, s32);
 s32 func_80067490(void *);
 s32 func_80067580(s32, void *);
 s32 func_80034390(s32, Gm53 *, s32);
 Spr53 *func_800356C0(s32);
-void func_8000430C(Spr53 *, s32, s32);
-void func_8005AF48(Str53 *, s32, s32);
-void func_800619E4(void);
+void setSpriteAnimFrame(Spr53 *, s32, s32);
+void func_8005AF48(Rect16 *, s32, s32);
+void enableSpriteDraw(void);
 
-void func_80053860(Obj53 *o, Gm53 *g, s16 a, s16 b) {
-    Str53 s = D_80002CF0;
+/* Sets up a battle screen: two boards with their players, the demo title, the
+ * score window and sprite slots. Board pick and player art depend on row/col. */
+void func_80053860(Obj53 *screen, Gm53 *g, s16 row, s16 col) {
+    Rect16 title = demoTitleRect;
     s32 i;
 
-    func_8003CF50(o, g);
-    o->vt = D_800AE010;
+    func_8003CF50(screen, g);
+    screen->vt = D_800AE010;
     g->x14 = g->x98;
     g->x9C = 1;
-    o->x34 = func_80031B40((D_800F2FA8 + 0xB88));
-    while (func_80065E6C(o->x34, (D_800F2FA8 + 0xB88)) != 0) {
+    screen->x34 = func_80031B40((D_800F2FA8 + 0xB88));
+    while (cdStreamTick(screen->x34, (D_800F2FA8 + 0xB88)) != 0) {
         func_80052CE4(D_800EF348);
     }
-    o->x2C = func_80020050(g, 1);
-    o->x2C->xF0 = o->x34;
-    o->x30 = func_800246D0(g, 2);
-    o->x30->xF0 = o->x34;
-    o->x38 = func_80015D00(o, 0, 1, o->x2C);
-    o->x38->x4C = o->x34;
-    o->x2C->x20 = o->x38;
-    o->x38->x74->x54 = 0;
-    o->x3C = func_800169F0(o, D_800ADFF8[a][b], 2, o->x30);
-    o->x3C->x4C = o->x34;
-    o->x30->x20 = o->x3C;
-    o->x3C->x74->x54 = 0;
-    o->x2C->x1AE = (D_800ADFF8[a][b] == 1) ? 0x56 : 0x55;
-    o->x30->x1AE = (D_800ADFF8[a][b] == 1) ? 0x57 : 0x55;
-    o->x2C->x1BC = 0;
-    o->x30->x1BC = 0;
-    func_80020994(o->x2C);
-    func_80025088(o->x30);
-    func_80015ED0(o->x38, o);
-    func_80016BBC(o->x3C, o);
-    o->x38->x40 = 0;
-    o->x3C->x40 = 0;
-    o->x38->x48 = 0;
-    o->x3C->x48 = 0;
-    func_80065BC0(o->x40 = func_800484A0(o->x38->x74, D_800ADFF0), o->x38);
-    func_80065BC0(o->x44 = func_800484A0(o->x3C->x74, D_800ADFF0), o->x3C);
-    o->x48 = func_80066670(D_800F2FA8, 0, 0, 6);
-    while (func_800664F8(o->x48, D_800F2FA8) != 0) {
+    screen->x2C = func_80020050(g, 1);
+    screen->x2C->xF0 = screen->x34;
+    screen->x30 = func_800246D0(g, 2);
+    screen->x30->xF0 = screen->x34;
+    screen->x38 = createActor(screen, 0, 1, screen->x2C);
+    screen->x38->x4C = screen->x34;
+    screen->x2C->x20 = screen->x38;
+    screen->x38->x74->x54 = 0;
+    screen->x3C = func_800169F0(screen, D_800ADFF8[row][col], 2, screen->x30);
+    screen->x3C->x4C = screen->x34;
+    screen->x30->x20 = screen->x3C;
+    screen->x3C->x74->x54 = 0;
+    screen->x2C->x1AE = (D_800ADFF8[row][col] == 1) ? 0x56 : 0x55;
+    screen->x30->x1AE = (D_800ADFF8[row][col] == 1) ? 0x57 : 0x55;
+    screen->x2C->x1BC = 0;
+    screen->x30->x1BC = 0;
+    resetBoardState(screen->x2C);
+    setupBoard(screen->x30);
+    func_80015ED0(screen->x38, screen);
+    func_80016BBC(screen->x3C, screen);
+    screen->x38->x40 = 0;
+    screen->x3C->x40 = 0;
+    screen->x38->x48 = 0;
+    screen->x3C->x48 = 0;
+    linkObjects(screen->x40 = func_800484A0(screen->x38->x74, D_800ADFF0), screen->x38);
+    linkObjects(screen->x44 = func_800484A0(screen->x3C->x74, D_800ADFF0), screen->x3C);
+    screen->x48 = func_80066670(D_800F2FA8, 0, 0, 6);
+    while (updateSpriteStreamLoad(screen->x48, D_800F2FA8) != 0) {
         func_80052CE4(D_800EF348);
     }
-    o->x48->x14 = 0;
-    o->x48->x16 = 10;
-    o->x4C = func_80032910(-0x34, 0, 0, D_80002CF8, 0);
-    o->x4C->x4 = 0x70000000;
-    o->x50 = func_80067490((D_800F2FA8 + 0x4C8));
-    while (func_80067580(o->x50, (D_800F2FA8 + 0x4C8)) != 0) {
+    screen->x48->x14 = 0;
+    screen->x48->x16 = 10;
+    screen->x4C = createTextObj(-0x34, 0, 0, D_80002CF8, 0);
+    screen->x4C->x4 = 0x70000000;
+    screen->x50 = func_80067490((D_800F2FA8 + 0x4C8));
+    while (func_80067580(screen->x50, (D_800F2FA8 + 0x4C8)) != 0) {
         func_80052CE4(D_800EF348);
     }
-    o->x54 = func_80034390(o->x50, g, 1);
-    o->x58 = func_80067490(D_800F2FA8 + 0x300);
-    while (func_80067580(o->x58, D_800F32A8) != 0) {
+    screen->x54 = func_80034390(screen->x50, g, 1);
+    screen->x58 = func_80067490(D_800F2FA8 + 0x300);
+    while (func_80067580(screen->x58, D_800F32A8) != 0) {
         func_80052CE4(D_800EF348);
     }
     for (i = 0; i < 2; i++) {
-        o->x5C[i] = func_800356C0(o->x58);
-        func_8000430C(o->x5C[i], 0, 0);
-        o->x5C[i]->x28 = -0xB0;
-        o->x5C[i]->x2A = -0x70;
-        o->x5C[i]->x18->x28 = 5;
+        screen->x5C[i] = func_800356C0(screen->x58);
+        setSpriteAnimFrame(screen->x5C[i], 0, 0);
+        screen->x5C[i]->x28 = -0xB0;
+        screen->x5C[i]->x2A = -0x70;
+        screen->x5C[i]->x18->x28 = 5;
     }
-    o->x28 = 1;
-    func_8005AF48(&s, 0, 0x1EE);
-    func_800619E4();
+    screen->x28 = 1;
+    func_8005AF48(&title, 0, 0x1EE);
+    enableSpriteDraw();
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463652.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006617C(void *, s32, s32);
+void drawSpriteObject(void *, s32, s32);
 M2C_UNK func_80003D94();                 /* extern */
 
 void func_80046558(void *arg0, void *arg1) {
@@ -31,6 +31,7 @@ void func_80046558(void *arg0, void *arg1) {
     func_80003D94(M2C_FIELD(arg0, s32 *, 0x30));
     func_80003D94(M2C_FIELD(arg0, s32 *, 0x34), arg1);
     for (i = 0; i < 2; i++) {
-        func_8006617C(((void **)((s8 *)arg0 + 0x38))[i], val, idx);
+        drawSpriteObject(((void **)((s8 *)arg0 + 0x38))[i], val, idx);
     }
 }
+

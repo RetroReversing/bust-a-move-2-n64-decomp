@@ -1,5 +1,5 @@
-#include "common_local_source_201863462981.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 struct Obj;
 typedef struct {
     u8 p0[8];
@@ -81,11 +81,11 @@ extern s32 D_8007CA08;
 extern s32 D_8007CA0C;
 extern s32 D_800B1660;
 extern s16 D_800F6F7C;
-extern u16 D_800AF1C2;
-extern u32 D_8007BA84[];
+extern u16 connectedPadCount;
+extern u32 fireButtonMasks[];
 s32 func_80062CB4(s32);
-void func_800682E0(s32);
-void func_800683CC(s32);
+void updateCdRequest(s32);
+void stopAudioPlayer(s32);
 
 #define PREV (*(u32 *)((s32)o + ((pad >> 16) << 2) + 0x1C))
 #define TRIG(m) ((pad & (m)) && !(PREV & (m)))
@@ -108,7 +108,7 @@ void func_80011184(O *o, u32 pad) {
     }
     if (TRIG(0x1000) && !(o->x28->x20->x48 & 0x20) && o->x28->xEE == 0 && !(pad & 0x4000) && D_8007BAA6 == 0) {
         D_8007BA9A ^= 1;
-        func_800682E0(o->x18->x84);
+        updateCdRequest(o->x18->x84);
         if (D_8007BA9A != 0) {
             if (o->x18->x82 == 1) {
                 D_8007CA08 = o->x18->x8->x8;
@@ -129,7 +129,7 @@ void func_80011184(O *o, u32 pad) {
             }
         }
     }
-    if (TRIG(D_8007BA84[pad >> 16])) {
+    if (TRIG(fireButtonMasks[pad >> 16])) {
         if (o->x28->x28 == 8 && o->x28->x24 != 0 && (o->x28->x20->x48 & 0x20)) {
             o->x28->xEC = 0;
             o->x28->x24--;
@@ -192,7 +192,7 @@ void func_80011184(O *o, u32 pad) {
         } else if (TRIG(0x400)) {
             o->x18->vt->f8(o->x18, 3);
             o->x134 = (o->x134 + 1) & 3;
-        } else if (TRIG(D_8007BA84[pad >> 16] | 0x1000)) {
+        } else if (TRIG(fireButtonMasks[pad >> 16] | 0x1000)) {
             switch (o->x134) {
                 case 0:
                     D_8007BAA6 = 0;
@@ -201,7 +201,7 @@ void func_80011184(O *o, u32 pad) {
                 case 1:
                     o->x28->x2A = 0x4000;
                     o->x18->vt->f8(o->x18, 0xB);
-                    func_800683CC(o->x18->x84);
+                    stopAudioPlayer(o->x18->x84);
                     D_8007BAA6 = 0;
                     D_8007BA9A = 0;
                     break;
@@ -213,7 +213,7 @@ void func_80011184(O *o, u32 pad) {
                     D_8007BA9A = 0;
                     break;
                 case 3:
-                    if (D_800AF1C2 == 2) {
+                    if (connectedPadCount == 2) {
                         o->x28->x2A = -0x8000;
                         o->x18->vt->f8(o->x18, 0xB);
                         D_800F6F7C = 1;
@@ -231,3 +231,4 @@ void func_80011184(O *o, u32 pad) {
 end:
     PREV = pad;
 }
+

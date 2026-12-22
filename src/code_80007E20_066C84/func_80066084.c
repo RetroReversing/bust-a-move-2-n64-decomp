@@ -1,5 +1,5 @@
-#include "common_local_source_201863464181.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8005AE8C(s32, void *);                 /* extern */
 M2C_UNK func_8005AEBC(M2C_UNK *);                   /* extern */
-M2C_UNK func_8005B028(s32, s32);                    /* extern */
+M2C_UNK copyTileRectData(s32, s32);                    /* extern */
 M2C_UNK func_8005CDC4(M2C_UNK);                     /* extern */
 
 void func_80066084(void *arg0, s32 arg1) {
@@ -33,10 +33,11 @@ void func_80066084(void *arg0, s32 arg1) {
     func_8005AE8C(temp_v0 + M2C_FIELD(temp_a1, s32 *, 8), temp_a1);
     func_8005AEBC(sp10);
     if (sp10[2] != 0) {
-        func_8005B028(sp10[1], sp10[2]);
+        copyTileRectData(sp10[1], sp10[2]);
     }
     if (sp10[4] != 0) {
-        func_8005B028(sp10[3], sp10[4]);
+        copyTileRectData(sp10[3], sp10[4]);
     }
     func_8005CDC4(0);
 }
+

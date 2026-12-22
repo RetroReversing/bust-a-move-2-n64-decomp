@@ -1,5 +1,5 @@
-#include "common_local_source_201863463040.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80031FF8(s32);                         /* extern */
 M2C_UNK func_80043B10(s32);                         /* extern */
-M2C_UNK func_80065CA4(void *);                      /* extern */
+M2C_UNK clearBallLinks(void *);                      /* extern */
 
 void func_80018370(void *arg0) {
     s32 temp_a0;
@@ -31,6 +31,7 @@ void func_80018370(void *arg0) {
     if (temp_a0_2 != 0) {
         func_80043B10(temp_a0_2);
     }
-    func_80065CA4(arg0);
+    clearBallLinks(arg0);
     M2C_FIELD(arg0, s16 *, 0x88) = 0;
 }
+

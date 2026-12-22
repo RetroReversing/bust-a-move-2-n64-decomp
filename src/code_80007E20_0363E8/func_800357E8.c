@@ -1,45 +1,47 @@
-#include "common_local_source_201863463384.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; } SpriteInfo;
 typedef struct {
     s32 *unk0; char pad4[0x14]; SpriteInfo *unk18; char pad1C[0xC]; s16 unk28; s16 unk2A; char pad2C[0x14];
     s32 unk40; s16 unk44; s16 unk46;
 } Actor;
-s32 func_80003B10();
+s32 initSpriteObject();
 s32 func_80035A44();
 s32 func_80052CE4();
 s32 func_80065E00();
-s32 func_80065E6C();
-s32 func_80065F60();
-s32 func_80065FE0();
+s32 cdStreamTick();
+s32 cdStreamOpen();
+s32 cdStreamApply();
 s32 func_80067770();
-s32 func_80067878();
+s32 cdStreamUpdate();
 extern s16 D_8007E5A0[];
 extern s32 D_8007E62C[];
 extern s32 D_800EF348;
 extern u8 D_800F2B40[];
 extern u8 D_800F34E8[];
 
-void func_800357E8(Actor *arg0, s32 arg1, s32 arg2) {
-    s32 request;
+/* Lite variant of loadActorStreamed: sets up an actor for the given type and streams a smaller resource from CD. */
+void func_800357E8(Actor *actor, s32 typeIndex, s32 keepSpriteFlags) {
+    s32 streamHandle;
 
-    func_80003B10(arg0, 0, 0, 0, D_800F34E8);
-    arg0->unk0 = D_8007E62C;
-    if (arg2 == 0) {
-        arg0->unk18->unk4 = 0x800040;
+    initSpriteObject(actor, 0, 0, 0, D_800F34E8);
+    actor->unk0 = D_8007E62C;
+    if (keepSpriteFlags == 0) {
+        actor->unk18->unk4 = 0x800040;
     }
-    arg0->unk28 = D_8007E5A0[arg1];
-    arg0->unk2A = -15;
-    func_80035A44(arg0, 1);
-    arg0->unk40 = func_80067770(D_800F34E8 + 0x3A8, D_800F34E8 + 0x420);
-    while (func_80067878(arg0->unk40, D_800F34E8 + 0x3A8, D_800F34E8 + 0x420) != 0) {
+    actor->unk28 = D_8007E5A0[typeIndex];
+    actor->unk2A = -15;
+    func_80035A44(actor, 1);
+    actor->unk40 = func_80067770(D_800F34E8 + 0x3A8, D_800F34E8 + 0x420);
+    while (cdStreamUpdate(actor->unk40, D_800F34E8 + 0x3A8, D_800F34E8 + 0x420) != 0) {
         func_80052CE4(D_800EF348);
     }
-    arg0->unk44 = arg1;
-    request = func_80065F60(D_800F34E8 - 0x9A8);
-    while (func_80065E6C(request, D_800F2B40) != 0) {
+    actor->unk44 = typeIndex;
+    streamHandle = cdStreamOpen(D_800F34E8 - 0x9A8);
+    while (cdStreamTick(streamHandle, D_800F2B40) != 0) {
         func_80052CE4(D_800EF348);
     }
-    func_80065FE0(request);
-    func_80065E00(request);
+    cdStreamApply(streamHandle);
+    func_80065E00(streamHandle);
 }
+

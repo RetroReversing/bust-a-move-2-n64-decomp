@@ -1,5 +1,5 @@
-#include "common_local_source_201863464248.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 cmd;
     u8 pad1;
@@ -25,82 +25,83 @@ extern s32 D_800EE150;
 extern s32 D_800EE180;
 extern s32 D_800EE1B8;
 
-void func_8005AD70(s32 cmd, void *arg1, void *arg2);
+void cdControl(s32 cmd, void *arg1, void *arg2);
 void func_8005AD08(void *callback);
 
 #define BCD(x) (((x) >> 4) * 10 + ((x) & 0xF))
 
-void func_8006853C(u8 event, u8 *rtc) {
-    Seq *s;
-    Seq *p;
-    Req req;
-    s32 i;
-    u32 t;
+/* CD callback: on read-complete (event 4) it steps the sector sequence in D_800B03A0; when the RTC flag bit is set in rtc it copies the clock from BCD into the clock globals. */ void func_8006853C(u8 cdEvent, u8 *rtcBcd) {
+    Seq *seq;
+    Seq *curSeq;
+    Req cdReq;
+    s32 sectorIdx;
+    u32 rtcSec;
 
-    if (event == 4) {
-        s = D_800B03A0;
-        switch (s->state) {
+    if (cdEvent == 4) {
+        seq = D_800B03A0;
+        switch (seq->state) {
             case 0:
-                if (s->idx < s->count) {
-                    Seq *q;
-                    s32 next;
-                    next = s->idx + 1;
-                    req.val = 0;
-                    req.cmd = 7;
-                    func_8005AD70(0xE, &req, NULL);
+                if (seq->idx < seq->count) {
+                    Seq *seqAlias;
+                    s32 nextIdx;
+                    nextIdx = seq->idx + 1;
+                    cdReq.val = 0;
+                    cdReq.cmd = 7;
+                    cdControl(0xE, &cdReq, NULL);
                     func_8005AD08(func_8006853C);
-                    q = s;
-                    switch (s->sub) {
+                    seqAlias = seq;
+                    switch (seq->sub) {
                         case 0:
                         case 1:
-                            func_8005AD70(8, NULL, NULL);
-                            func_8005AD70(3, s->buf + next, &req.val);
-                            s->idx = next;
+                            cdControl(8, NULL, NULL);
+                            cdControl(3, seq->buf + nextIdx, &cdReq.val);
+                            seq->idx = nextIdx;
                             break;
                         case 2:
-                            func_8005AD70(3, NULL, NULL);
+                            cdControl(3, NULL, NULL);
                             break;
                     }
-                    q->state = req.val;
-                    q->sub = 1;
+                    seqAlias->state = cdReq.val;
+                    seqAlias->sub = 1;
                 }
                 break;
             case 1:
-                req.val = 1;
-                req.cmd = 7;
-                i = s->idx;
-                func_8005AD70(0xE, &req, NULL);
+                cdReq.val = 1;
+                cdReq.cmd = 7;
+                sectorIdx = seq->idx;
+                cdControl(0xE, &cdReq, NULL);
                 func_8005AD08(func_8006853C);
-                p = s;
-                switch (s->sub) {
+                curSeq = seq;
+                switch (seq->sub) {
                     case 0:
                     case 1:
-                        func_8005AD70(8, NULL, NULL);
-                        func_8005AD70(3, s->buf + i, &req.val);
-                        s->idx = i;
+                        cdControl(8, NULL, NULL);
+                        cdControl(3, seq->buf + sectorIdx, &cdReq.val);
+                        seq->idx = sectorIdx;
                         break;
                     case 2:
-                        func_8005AD70(3, NULL, NULL);
+                        cdControl(3, NULL, NULL);
                         break;
                 }
-                p->state = req.val;
-                p->sub = 1;
+                curSeq->state = cdReq.val;
+                curSeq->sub = 1;
                 break;
             case 2:
-                func_8005AD70(8, NULL, NULL);
-                s->sub = 0;
+                cdControl(8, NULL, NULL);
+                seq->sub = 0;
                 break;
         }
     }
-    if (rtc[4] & 0x80) {
-        D_800EE270 = rtc[0];
-        D_800EDCD8 = BCD(rtc[1]);
-        D_800EDCE4 = BCD(rtc[2]);
-        D_800F5FE4 = BCD(rtc[3]);
-        t = rtc[4] & 0x7F;
-        D_800F5F98 = BCD(t);
-        D_800EE150 = BCD(rtc[5]);
-        D_800EE180 = BCD(rtc[6]);
-        D_800EE1B8 = BCD(rtc[7]);
+    if (rtcBcd[4] & 0x80) {
+        D_800EE270 = rtcBcd[0];
+        D_800EDCD8 = BCD(rtcBcd[1]);
+        D_800EDCE4 = BCD(rtcBcd[2]);
+        D_800F5FE4 = BCD(rtcBcd[3]);
+        rtcSec = rtcBcd[4] & 0x7F;
+        D_800F5F98 = BCD(rtcSec);
+        D_800EE150 = BCD(rtcBcd[5]);
+        D_800EE180 = BCD(rtcBcd[6]);
+        D_800EE1B8 = BCD(rtcBcd[7]);
     }
 }
+

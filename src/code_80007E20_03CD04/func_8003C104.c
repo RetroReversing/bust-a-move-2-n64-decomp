@@ -1,20 +1,44 @@
-#include "common_local_source_201863463489.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+s32 stepScreen(void *);
+s32 cdControl(s32, u8 *, u8 *);
+void playAudioCue(s32, s32, s32);
 
-s32 func_8003CFF0(void *); s32 func_8005AD70(s32, u8 *, u8 *); void func_80068218(s32, s32, s32);
-typedef struct V { struct VT *vt; u8 p[0x1AA]; u16 f1AE; u8 q[0xC]; s16 f1BC; } V; struct VT { void *r[8]; void (*f20)(V *); };
-typedef struct { u8 p[0x84]; s32 f84; u8 q[0x7CC]; s16 y854; } G;
-typedef struct { s32 f0, f4; u8 p[0x10]; G *g; u8 q[0xC]; s16 f28; V *v; u8 r[0x50]; s32 f80; s16 f84, f86; } O;
+struct HudVT { void *reserved[8]; void (*refresh)(struct Hud *); };
+typedef struct Hud { struct HudVT *vt; u8 p[0x1AA]; u16 unk1AE; u8 q[0xC]; s16 unk1BC; } Hud;
+typedef struct Game { u8 p[0x84]; s32 audioHandle; u8 q[0x7CC]; s16 loadDelay; } Game;
+typedef struct LoadingScreen {
+    s32 unk0; s32 frame; u8 p[0x10]; Game *game; u8 q[0xC]; s16 running; Hud *hud; u8 r[0x50];
+    s32 timeout; s16 result; s16 duration;
+} LoadingScreen;
+
 extern s16 D_8007BA98, D_8007BAA4;
-s16 func_8003C104(O *o) {
-    u8 res[8];
-    o->f4 = 0; o->f28 = 1; o->f84 = 0; o->v->f1BC = 0; o->v->f1AE = o->f84;
-    o->v->vt->f20(o->v);
-    o->f80 = 0xFFFF;
-    o->f86 = o->g->y854; o->f86 = o->f86 > 0x50 ? 0x50 : o->f86;
-    D_8007BA98 = 1; D_8007BAA4 = 1;
-    func_80068218(o->g->f84, 3, 1);
-    do { func_8005AD70(1, 0, res); } while (!(res[0] & 0x80));
-    while (o->f28) func_8003CFF0(o);
-    D_8007BA98 = 0; D_8007BAA4 = 0;
-    return o->f84;
+
+/* Runs the CD loading screen: resets the HUD, plays the loading cue, waits for the CD drive to report
+ * ready, then steps the screen until it finishes. Returns the final result value. */
+s16 func_8003C104(LoadingScreen *screen) {
+    u8 status[8];
+
+    screen->frame = 0;
+    screen->running = 1;
+    screen->result = 0;
+    screen->hud->unk1BC = 0;
+    screen->hud->unk1AE = screen->result;
+    screen->hud->vt->refresh(screen->hud);
+    screen->timeout = 0xFFFF;
+    screen->duration = screen->game->loadDelay;
+    screen->duration = screen->duration > 0x50 ? 0x50 : screen->duration;
+    D_8007BA98 = 1;
+    D_8007BAA4 = 1;
+    playAudioCue(screen->game->audioHandle, 3, 1);
+    do {
+        cdControl(1, 0, status);
+    } while (!(status[0] & 0x80));
+    while (screen->running) {
+        stepScreen(screen);
+    }
+    D_8007BA98 = 0;
+    D_8007BAA4 = 0;
+    return screen->result;
 }
+

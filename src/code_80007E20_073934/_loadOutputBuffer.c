@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A07D4 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80047D58 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to runMessageScreen in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -8184,61 +8184,47 @@ f32 _doModFunc(ALDelay *d, s32 count);
 
 
 
-Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
+/* Loads one block of input into the output command list. When a resampler is active, loads at the resampled count and emits the resample command; otherwise loads the input straight through. Returns the advanced command pointer. */ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
 {
-    Acmd        *ptr = p;
-    s32         ratio, count, rbuff = 640 ;
-    s16         *out_ptr;
-    f32         fincount, fratio, delta;
-    s32         ramalign = 0, length;
-    static f32  val=0.0, lastval=-10.0;
-    static f32  blob=0;
- 
-
-
+    Acmd *ptr = p;
+    s32 ratio, count, rbuff = 640;
+    s16 *out_ptr;
+    f32 fincount, fratio, delta;
+    s32 ramalign = 0, length;
+    static f32 val = 0.0, lastval = -10.0;
+    static f32 blob = 0;
 
     if (d->rs) {
         length = d->output - d->input;
-        delta = _doModFunc(d, incount);  
-         
-
-
-
-        delta /= length;   
-        delta = (s32)(delta * 0x8000 );  
-        delta = delta / 0x8000 ;
-        fratio = 1.0 - delta;   
-
-         
-
-
+        delta = _doModFunc(d, incount);
+        delta /= length;
+        delta = (s32)(delta * 0x8000);
+        delta = delta / 0x8000;
+        fratio = 1.0 - delta;
 
         fincount = d->rs->delta + (fratio * (f32)incount);
-        count = (s32) fincount;  
-        d->rs->delta = fincount - (f32)count;  
-
-         
-
-
-
-
+        count = (s32)fincount;
+        d->rs->delta = fincount - (f32)count;
 
         out_ptr = &r->input[-(d->output - d->rsdelta)];
-        ramalign = ((s32)out_ptr & 0x7) >> 1;  
-
-
-         
+        ramalign = ((s32)out_ptr & 0x7) >> 1;
 
         ptr = _loadBuffer(r, out_ptr - ramalign, rbuff, count + ramalign, ptr);
 
-         
-        ratio = (s32)(fratio * 0x8000 );
-         
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   rbuff + (ramalign<<1)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   buff  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   incount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   d->rs->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   ratio  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  osVirtualToPhysical(d->rs->state) );	} ;
+        ratio = (s32)(fratio * 0x8000);
+        {
+            Acmd *_a = (Acmd *)ptr++;
+            _a->words.w0 = ((u32)8 << 24) | ((u32)0 << 16) | ((u32)(rbuff + (ramalign << 1)) & 0xFFFF);
+            _a->words.w1 = ((u32)buff & 0xFFFF) << 16 | ((u32)(incount << 1) & 0xFFFF);
+        }
+        {
+            Acmd *_a = (Acmd *)ptr++;
+            _a->words.w0 = ((u32)5 << 24) | (((u32)d->rs->first & 0xFF) << 16) | ((u32)ratio & 0xFFFF);
+            _a->words.w1 = (u32)osVirtualToPhysical(d->rs->state);
+        }
 
-        d->rs->first = 0;  
-        d->rsdelta += count - incount;  
+        d->rs->first = 0;
+        d->rsdelta += count - incount;
     } else {
         out_ptr = &r->input[-d->output];
         ptr = _loadBuffer(r, out_ptr, buff, incount, ptr);
@@ -8246,3 +8232,4 @@ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
 
     return ptr;
 }
+

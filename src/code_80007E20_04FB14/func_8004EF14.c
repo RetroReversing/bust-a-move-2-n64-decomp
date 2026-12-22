@@ -1,5 +1,5 @@
-#include "common_local_source_201863463803.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003C28(void *);                      /* extern */
+M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK func_8004EDFC(s32);                         /* extern */
 
 void func_8004EF14(void *arg0) {
@@ -31,5 +31,6 @@ void func_8004EF14(void *arg0) {
         func_8004EDFC(temp_a0);
     } while (var_s1 < 0xE);
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    func_80003C28(arg0);
+    destroyObject(arg0);
 }
+

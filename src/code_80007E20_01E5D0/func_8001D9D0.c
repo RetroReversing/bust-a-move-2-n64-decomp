@@ -1,5 +1,5 @@
-#include "common_local_source_201863463152.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { void (*f[16])(); } VT;
 typedef struct Ball {
     VT *vt;
@@ -92,13 +92,13 @@ extern u16 D_8007D7B4[];
 extern s32 D_8007D848;
 
 void func_80015ED0(Ctl *, Arg *);
-void func_8001CD1C(Pl *);
-void func_8001E604(Pl *);
-void func_8001E8F8(Pl *);
-void func_8001EE8C(Pl *, Arg *);
-void func_8001FB2C(Pl *);
-void func_80068218(s32, s32, s32);
-void func_800683CC(s32);
+void initBoardLayout(Pl *);
+void stepBoardReveal(Pl *);
+void updateDangerState(Pl *);
+void checkBoardCleared(Pl *, Arg *);
+void updateDroppingBalls(Pl *);
+void playAudioCue(s32, s32, s32);
+void stopAudioPlayer(s32);
 
 
 static inline s32 lvl(Pl *p) {
@@ -121,13 +121,13 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
     case 0:
         break;
     case 1:
-        func_8001E604(p);
+        stepBoardReveal(p);
         p->x20->x48 |= 0x20;
         p->xEC = 0;
         break;
     case 2:
         if (++p->xEC == 0x80) {
-            func_80068218(p->x18->x84, 0xC, 1);
+            playAudioCue(p->x18->x84, 0xC, 1);
             p->xEC = 0;
             if (p->x18->x58 != 0) {
                 p->x28 = 3;
@@ -135,7 +135,7 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
                 p->x28 = 4;
                 p->x26 = 0;
                 p->x2A |= 1;
-                func_800683CC(p->x18->x84);
+                stopAudioPlayer(p->x18->x84);
                 return;
             }
         }
@@ -152,7 +152,7 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
             p->x28 = 4;
             p->x26 = 0;
             p->x2A |= 1;
-            func_800683CC(p->x18->x84);
+            stopAudioPlayer(p->x18->x84);
         }
         break;
     }
@@ -168,7 +168,7 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
         p->x20->x48 = 4;
         D_8007BA9A = 0;
         p->x20->x90->vt->f[9](p->x20->x90, 8);
-        func_800683CC(p->x18->x84);
+        stopAudioPlayer(p->x18->x84);
         p->xEC = 0;
         p->xEE = 3;
         p->x1D0->x2C = (s16)(arg1->x3E / 60);
@@ -188,7 +188,7 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
     case 3:
         if (++p->xEC >= 31) {
             if (lvl(p) + p->x1AE >= 30) {
-                func_80068218(p->x18->x84, 10, 2);
+                playAudioCue(p->x18->x84, 10, 2);
                 p->x20->x48 |= 0x20;
             } else {
                 p->x18->vt->f[2](p->x18, 0x1A);
@@ -198,7 +198,7 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
         }
         break;
     case 4:
-        func_8001FB2C(p);
+        updateDroppingBalls(p);
         break;
     case 5:
         if (p->xEC == 0) {
@@ -228,7 +228,7 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
                 p->x2A |= 4;
                 p->x20->x48 |= 0x20;
             } else {
-                func_8001CD1C(p);
+                initBoardLayout(p);
                 func_80015ED0(p->x20, arg1);
                 p->xEE = 0;
                 p->x2A |= 8;
@@ -248,10 +248,10 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
         }
     }
     if (p->x28 == 0 && cnt == 0 && !(p->x20->x48 & 0x20)) {
-        func_8001E8F8(p);
+        updateDangerState(p);
     }
     if (!(p->x2A & 4) && p->xEE < 2) {
-        func_8001EE8C(p, arg1);
+        checkBoardCleared(p, arg1);
     }
     if (p->x2A & 2) {
         if (p->x18->x82 == 1) {
@@ -260,7 +260,7 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
             p->x18->xA0[1] = 0;
         }
         p->x18->vt->f[2](p->x18, 0xB);
-        func_8001CD1C(p);
+        initBoardLayout(p);
         func_80015ED0(p->x20, arg1);
         p->xEE = 0;
         p->x2A |= 8;
@@ -340,3 +340,4 @@ void func_8001D9D0(Pl *p, Arg *arg1) {
         arg1->x3E++;
     }
 }
+

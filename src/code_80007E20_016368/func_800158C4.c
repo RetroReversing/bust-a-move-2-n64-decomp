@@ -1,5 +1,5 @@
-#include "common_local_source_201863463004.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 pad0;
     s32 counter;
@@ -10,28 +10,29 @@ typedef struct {
 } Task;
 void func_800159C8(Task *, s32);
 void func_800159F8(Task *, s32);
-void func_80015A88(Task *, s32);
+void tickTimerSlot(Task *, s32);
 void func_80015B44(Task *, s32);
 
-void func_800158C4(Task *t) {
-    s32 i;
+/* Advances both slots of a task by one frame according to their state (0-3), then counts down the task timer. */ void func_800158C4(Task *task) {
+    s32 slot;
 
-    t->counter++;
-    for (i = 0; i < 2; i++) {
-        switch (t->state[i]) {
+    task->counter++;
+    for (slot = 0; slot < 2; slot++) {
+        switch (task->state[slot]) {
         case 0:
-            func_800159C8(t, i);
+            func_800159C8(task, slot);
             break;
         case 1:
-            func_800159F8(t, i);
+            func_800159F8(task, slot);
             break;
         case 2:
-            func_80015A88(t, i);
+            tickTimerSlot(task, slot);
             break;
         case 3:
-            func_80015B44(t, i);
+            func_80015B44(task, slot);
             break;
         }
     }
-    t->timer--;
+    task->timer--;
 }
+

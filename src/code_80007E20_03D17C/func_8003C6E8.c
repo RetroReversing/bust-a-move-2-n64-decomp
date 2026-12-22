@@ -1,5 +1,5 @@
-#include "common_local_source_201863463500.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,18 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003C84(s32);                         /* extern */
-M2C_UNK func_8003D880(s32, M2C_UNK);                /* extern */
+M2C_UNK advanceSpriteAnim(s32);                         /* extern */
+M2C_UNK updateSaveMenu(s32, M2C_UNK);                /* extern */
 extern s16 D_8007F4C4;
-extern u16 D_800AF1C2;
+extern u16 connectedPadCount;
 
 void func_8003C6E8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
     if (M2C_FIELD(arg0, s16 *, 0x4C) != 0) {
-        func_80003C84(M2C_FIELD(arg0, s32 *, 0x34));
+        advanceSpriteAnim(M2C_FIELD(arg0, s32 *, 0x34));
     }
-    if ((D_8007F4C4 == 0) && (D_800AF1C2 != 0)) {
-        func_8003D880(M2C_FIELD(arg0, s32 *, 0x18), 1);
+    if ((D_8007F4C4 == 0) && (connectedPadCount != 0)) {
+        updateSaveMenu(M2C_FIELD(arg0, s32 *, 0x18), 1);
     }
-    D_8007F4C4 = (s16) D_800AF1C2;
+    D_8007F4C4 = (s16) connectedPadCount;
 }
+

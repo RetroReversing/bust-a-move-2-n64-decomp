@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A0F40 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAddPlayer in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80048460 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@ void alSynAddPlayer(void *arg0, void *arg1) {
     *(void **)((char *)arg0 + 0) = arg1;
     func_80069FF0(temp_v0);
 }
+

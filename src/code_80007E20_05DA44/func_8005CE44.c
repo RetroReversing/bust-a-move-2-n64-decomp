@@ -1,74 +1,78 @@
-#include "common_local_source_201863464039.h"
-
-typedef struct Node {
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct DrawNode {
     s32 kind;
     s32 pri;
     s32 data;
-    struct Node *next;
-} Node;
+    struct DrawNode *next;
+} DrawNode;
 
-extern s32 D_800EE264;
-extern Node *D_800EE268;
-typedef struct { Node *head; } List;
-extern List D_800F6F90;
+extern s32 drawDataCursor;
+extern DrawNode *drawNodeCursor;
+typedef struct { DrawNode *head; } DrawList;
+extern DrawList drawList;
 
-void func_8005ABD8(s32, s32, s32);
+void copyWords(s32, s32, s32);
 
-static inline void insert(Node *arg0) {
-    Node *cur = D_800F6F90.head;
-    Node *prev = NULL;
+/* Inserts a list node into drawList, ordered by descending pri. */
+static inline void insertDrawNode(DrawNode *node) {
+    DrawNode *cur = drawList.head;
+    DrawNode *prev = NULL;
 
     if (cur == NULL) {
-        D_800F6F90.head = arg0;
+        drawList.head = node;
         return;
     }
-    if (arg0->pri >= cur->pri) {
-        arg0->next = cur;
-        D_800F6F90.head = arg0;
+    if (node->pri >= cur->pri) {
+        node->next = cur;
+        drawList.head = node;
         return;
     }
     do {
-        if (arg0->pri >= cur->pri) {
+        if (node->pri >= cur->pri) {
             if (prev != NULL) {
-                prev->next = arg0;
+                prev->next = node;
             }
-            arg0->next = cur;
+            node->next = cur;
             return;
         }
         prev = cur;
         cur = cur->next;
     } while (cur != NULL);
     if (prev != NULL) {
-        prev->next = arg0;
+        prev->next = node;
     }
 }
 
-void func_8005CE44(s32 arg0, s32 arg1, s32 arg2) {
-    D_800EE268->kind = arg0;
-    D_800EE268->pri = arg1;
-    D_800EE268->next = NULL;
-    switch (arg0) {
+/* Adds a draw node of the given kind and priority. Kinds 1-4 and 6 copy their payload into the data pool,
+   kind 5 has none. The node's data pointer is then inserted into drawList. */
+void func_8005CE44(s32 kind, s32 pri, s32 payload) {
+    drawNodeCursor->kind = kind;
+    drawNodeCursor->pri = pri;
+    drawNodeCursor->next = NULL;
+    switch (kind) {
     case 1:
     case 2:
-        func_8005ABD8(D_800EE264, arg2, 0x24);
-        arg2 = D_800EE264;
-        D_800EE264 += 0x24;
+        copyWords(drawDataCursor, payload, 0x24);
+        payload = drawDataCursor;
+        drawDataCursor += 0x24;
         break;
     case 3:
     case 4:
-        func_8005ABD8(D_800EE264, arg2, 0x24);
-        arg2 = D_800EE264;
-        D_800EE264 += 0x24;
+        copyWords(drawDataCursor, payload, 0x24);
+        payload = drawDataCursor;
+        drawDataCursor += 0x24;
         break;
     case 5:
         break;
     case 6:
-        func_8005ABD8(D_800EE264, arg2, 0x10);
-        arg2 = D_800EE264;
-        D_800EE264 += 0x10;
+        copyWords(drawDataCursor, payload, 0x10);
+        payload = drawDataCursor;
+        drawDataCursor += 0x10;
         break;
     }
-    D_800EE268->data = arg2;
-    insert(D_800EE268);
-    D_800EE268++;
+    drawNodeCursor->data = payload;
+    insertDrawNode(drawNodeCursor);
+    drawNodeCursor++;
 }
+

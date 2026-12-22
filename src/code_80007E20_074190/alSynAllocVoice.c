@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A1030 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocVoice in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80048550 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -8125,27 +8125,21 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
     ALParam *param;
     s32 stolen;
 
-
-
     voice->priority     = config->priority;
     voice->unityPitch   = config->unityPitch;
     voice->table        = 0;
     voice->fxBus        = config->fxBus;
-    voice->state        = 0 ;
+    voice->state        = 0;
     voice->pvoice       = 0;
 
     stolen = _allocatePVoice(synth, &pvoice, config->priority);
 
-    if (pvoice) {     
-
+    if (pvoice) {
         filter = pvoice->channelKnob;
 
         if (stolen) {
-
             pvoice->offset = 512;
-            pvoice->vvoice->pvoice = 0;  
-
-
+            pvoice->vvoice->pvoice = 0;
 
             param = __allocParam();
             param->delta      = synth->paramSamples;
@@ -8154,26 +8148,21 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
             param->moredata.i = pvoice->offset - 64;
             (*filter->setParam)(filter, AL_FILTER_ADD_UPDATE, param);
 
-
-
             param = __allocParam();
             if (param) {
                 param->delta  = synth->paramSamples + pvoice->offset;
                 param->type   = AL_FILTER_STOP_VOICE;
                 param->next   = 0;
                 (*filter->setParam)(filter, AL_FILTER_ADD_UPDATE, param);
-            } else {
-
             }
-
         } else {
             pvoice->offset = 0;
         }
 
-        pvoice->vvoice = voice;      
+        pvoice->vvoice = voice;
         voice->pvoice  = pvoice;
-
     }
 
     return (pvoice != 0);
 }
+

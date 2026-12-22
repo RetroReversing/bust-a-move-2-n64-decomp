@@ -1,27 +1,28 @@
-#include "common_local_source_201863463915.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x0, x2, x4, x6, x8, xA, xC, xE, x10, pad12; s32 x14, x18, x1C; } W;
-s32 func_8005CACC(void);
+s32 nextRandom(void);
 
-void func_80056540(W *w) {
-    s32 r, h, t;
+/* Advances a random sway: counts down a hold timer, then picks a new amplitude, period and target angle and eases the angle toward it. */
+void func_80056540(W *sway) {
+    s32 rnd, half, target;
 
-    if (w->x6 > 0) {
-        if (--w->x6 == 0) {
-            if (!(func_8005CACC() & 1)) {
-                w->x2 = func_8005CACC() % w->x4 + 1;
+    if (sway->x6 > 0) {
+        if (--sway->x6 == 0) {
+            if (!(nextRandom() & 1)) {
+                sway->x2 = nextRandom() % sway->x4 + 1;
             }
-            r = func_8005CACC();
-            h = 0x1000 / w->x0;
-            t = ((r % (h * 2) - h + 0x1000) << 12) / w->x2;
-            w->x8 = ((func_8005CACC() & w->x10) + w->xE) * w->x2;
-            w->x1C = (t - w->x18) / w->x8;
+            rnd = nextRandom();
+            half = 0x1000 / sway->x0;
+            target = ((rnd % (half * 2) - half + 0x1000) << 12) / sway->x2;
+            sway->x8 = ((nextRandom() & sway->x10) + sway->xE) * sway->x2;
+            sway->x1C = (target - sway->x18) / sway->x8;
         }
     } else {
-        w->x18 += w->x1C;
-        if (--w->x8 <= 0) {
-            w->x6 = (func_8005CACC() % w->xC + w->xA) * w->x2;
+        sway->x18 += sway->x1C;
+        if (--sway->x8 <= 0) {
+            sway->x6 = (nextRandom() % sway->xC + sway->xA) * sway->x2;
         }
     }
-    w->x14 += w->x18;
+    sway->x14 += sway->x18;
 }

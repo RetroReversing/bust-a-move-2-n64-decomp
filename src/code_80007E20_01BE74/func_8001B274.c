@@ -1,84 +1,85 @@
-#include "common_local_source_201863463124.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } P;
 typedef struct { u8 p0[0x60]; s16 kind; s16 p62; P pos; } B;
 typedef struct { u8 p0[0x90]; P p90; } G;
-B *func_8001B664(G *, P *);
-B *func_8001B6A4(G *, P *);
-B *func_8001B710(G *, P *);
-B *func_8001B77C(G *, P *);
-B *func_8001B7B8(G *, P *);
-B *func_8001B820(G *, P *);
+B *getNeighborRight(G *, P *);
+B *getNeighborDownRight(G *, P *);
+B *getNeighborDownLeft(G *, P *);
+B *getNeighborLeft(G *, P *);
+B *getNeighborUpLeft(G *, P *);
+B *getNeighborUpRight(G *, P *);
 static inline void set(P *p, s16 x, s16 y) { p->x = x; p->y = y; }
 static inline void sy(P *p, s16 y) { p->y = y; }
 static inline void sx(P *p, s16 x) { p->x = x; }
 static inline void sety(P *p, s16 x, s16 y) { p->y = y; p->x = x; }
 
-void func_8001B274(G *g, B *b) {
-    B *n;
+/* Looks for a neighbour of the ball in the six grid directions that is not of kind 10 or 12, and stores its position as the snap target on the board; sets (-1,-1) when none is found. */ void func_8001B274(G *board, B *ball) {
+    B *neighbour;
     P t;
     s16 x;
     s16 y;
 
-    n = func_8001B664(g, &b->pos);
-    if (n != NULL && n->kind != 12 && n->kind != 10) {
-        y = n->pos.y;
-        x = n->pos.x;
+    neighbour = getNeighborRight(board, &ball->pos);
+    if (neighbour != NULL && neighbour->kind != 12 && neighbour->kind != 10) {
+        y = neighbour->pos.y;
+        x = neighbour->pos.x;
         t.y = y;
-        g->p90.x = x;
+        board->p90.x = x;
         t.x = x;
-        g->p90.y = t.y;
+        board->p90.y = t.y;
         return;
     }
-    n = func_8001B6A4(g, &b->pos);
-    if (n != NULL && n->kind != 12 && n->kind != 10) {
-        y = n->pos.y;
-        x = n->pos.x;
+    neighbour = getNeighborDownRight(board, &ball->pos);
+    if (neighbour != NULL && neighbour->kind != 12 && neighbour->kind != 10) {
+        y = neighbour->pos.y;
+        x = neighbour->pos.x;
         t.y = y;
-        g->p90.x = x;
+        board->p90.x = x;
         t.x = x;
-        g->p90.y = t.y;
+        board->p90.y = t.y;
         return;
     }
-    n = func_8001B710(g, &b->pos);
-    if (n != NULL && n->kind != 12 && n->kind != 10) {
-        y = n->pos.y;
-        x = n->pos.x;
+    neighbour = getNeighborDownLeft(board, &ball->pos);
+    if (neighbour != NULL && neighbour->kind != 12 && neighbour->kind != 10) {
+        y = neighbour->pos.y;
+        x = neighbour->pos.x;
         t.y = y;
-        g->p90.x = x;
+        board->p90.x = x;
         t.x = x;
-        g->p90.y = t.y;
+        board->p90.y = t.y;
         return;
     }
-    n = func_8001B77C(g, &b->pos);
-    if (n != NULL && n->kind != 12 && n->kind != 10) {
-        y = n->pos.y;
-        x = n->pos.x;
+    neighbour = getNeighborLeft(board, &ball->pos);
+    if (neighbour != NULL && neighbour->kind != 12 && neighbour->kind != 10) {
+        y = neighbour->pos.y;
+        x = neighbour->pos.x;
         t.y = y;
-        g->p90.x = x;
+        board->p90.x = x;
         t.x = x;
-        g->p90.y = t.y;
+        board->p90.y = t.y;
         return;
     }
-    n = func_8001B7B8(g, &b->pos);
-    if (n != NULL && n->kind != 12 && n->kind != 10) {
-        y = n->pos.y;
-        x = n->pos.x;
+    neighbour = getNeighborUpLeft(board, &ball->pos);
+    if (neighbour != NULL && neighbour->kind != 12 && neighbour->kind != 10) {
+        y = neighbour->pos.y;
+        x = neighbour->pos.x;
         t.y = y;
-        g->p90.x = x;
+        board->p90.x = x;
         t.x = x;
-        g->p90.y = t.y;
+        board->p90.y = t.y;
         return;
     }
-    n = func_8001B820(g, &b->pos);
-    if (n != NULL && n->kind != 12 && n->kind != 10) {
-        y = n->pos.y;
-        x = n->pos.x;
+    neighbour = getNeighborUpRight(board, &ball->pos);
+    if (neighbour != NULL && neighbour->kind != 12 && neighbour->kind != 10) {
+        y = neighbour->pos.y;
+        x = neighbour->pos.x;
         t.y = y;
-        g->p90.x = x;
+        board->p90.x = x;
         t.x = x;
-        g->p90.y = t.y;
+        board->p90.y = t.y;
         return;
     }
-    set(&g->p90, -1, -1);
+    set(&board->p90, -1, -1);
 }
+

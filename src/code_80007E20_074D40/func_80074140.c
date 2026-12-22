@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_8027FE98 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D8C0 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801CE730 in Glover (local match library) (matched), with its names changed by decompdecomp */
@@ -54,3 +54,4 @@
 s32 func_80074140(void) {
     return (*(volatile s32 *)0xA4040010 & 0x1C) != 0;
 }
+

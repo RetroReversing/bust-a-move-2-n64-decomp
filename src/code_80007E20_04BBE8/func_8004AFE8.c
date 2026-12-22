@@ -1,5 +1,5 @@
-#include "common_local_source_201863463736.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 a;
     s16 b;
@@ -67,9 +67,9 @@ extern s32 D_80080830[];
 extern s32 D_80080848[];
 extern Mk4A D_800808B4[];
 extern u8 D_800F3128[];
-extern u8 D_80001778[];
-extern u8 D_80001788[];
-extern Rect4A D_800808DC;
+extern u8 scoreLabelText[];
+extern u8 ptsLabelText[];
+extern Rect4A scoreRect;
 extern u8 D_800808F4[];
 extern u8 D_8008090C[];
 
@@ -80,41 +80,43 @@ s32 func_80067490(void *);
 s32 func_80067580(s32, void *);
 void func_80052CE4(s32);
 Ld4A *func_80066880(s32, s32, s32, s32);
-s32 func_800664F8(void *, s32);
-s32 func_80065F60(s32);
-s32 func_80065E6C(s32, s32);
-void func_80065FE0(s32);
+s32 updateSpriteStreamLoad(void *, s32);
+s32 cdStreamOpen(s32);
+s32 cdStreamTick(s32, s32);
+void cdStreamApply(s32);
 void func_80065E00(s32);
-void func_80065BC0(Obj4A *, void *);
+void linkObjects(Obj4A *, void *);
 Spr4A *func_800356C0(s32);
-void func_8000430C(Spr4A *, s32, void *);
-Spr4A *func_80066250(Rect4A *);
-Spr4A *func_80066100(void *);
+void setSpriteAnimFrame(Spr4A *, s32, void *);
+Spr4A *allocSpriteFromDesc(Rect4A *);
+Spr4A *createSpriteFromDesc(void *);
 
-void func_8004AFE8(Obj4A *o, s32 arg1, Ent4A *cfg, s32 arg3, s16 mode) {
+/* Sets up the score/result screen: the score and points labels, the rank sprites
+ * and the score window. mode 1 is the left-aligned layout, anything else the right one. */
+void func_8004AFE8(Obj4A *screen, s32 stage, Ent4A *cfg, s32 value, s16 mode) {
     u32 i;
     s32 k;
     s32 n;
     s32 h;
 
-    func_8003CF50(o, arg1);
-    o->vt = D_80080924;
+    func_8003CF50(screen, stage);
+    screen->vt = D_80080924;
     for (i = 0; i < 84; i++) {
-        o->x2C[i] = func_8004D8E0(D_80080440[i].a, D_80080440[i].b, 1, D_80080440[i].d, D_80080440[i].c);
+        screen->x2C[i] = func_8004D8E0(D_80080440[i].a, D_80080440[i].b, 1, D_80080440[i].d, D_80080440[i].c);
     }
-    o->x194 = func_80067490(D_800F32D8);
-    while (func_80067580(o->x194, D_800F32D8) != 0) {
+    screen->x194 = func_80067490(D_800F32D8);
+    while (func_80067580(screen->x194, D_800F32D8) != 0) {
         func_80052CE4(D_800EF348);
     }
     for (k = 0; k < 6; k++) {
-        o->x198[k] = func_80066880(D_80080830[k], 0, 8, 2);
-        while (func_800664F8(o->x198[k], D_80080830[k]) != 0) {
+        screen->x198[k] = func_80066880(D_80080830[k], 0, 8, 2);
+        while (updateSpriteStreamLoad(screen->x198[k], D_80080830[k]) != 0) {
             func_80052CE4(D_800EF348);
         }
-        o->x198[k]->x8 = 0x1000000;
+        screen->x198[k]->x8 = 0x1000000;
     }
-    o->x1FC = 6;
-    h = func_80065F60(0);
+    screen->x1FC = 6;
+    h = cdStreamOpen(0);
     cfg++;
     for (n = 0, k = 0; k < 6; n++, cfg++, k++) {
         for (; n < 27; n++, cfg++) {
@@ -123,43 +125,44 @@ void func_8004AFE8(Obj4A *o, s32 arg1, Ent4A *cfg, s32 arg3, s16 mode) {
             }
         }
         if (n < 27) {
-            func_80065E6C(h, D_80080848[n]);
-            while (func_80065E6C(h, D_80080848[n]) != 0) {
+            cdStreamTick(h, D_80080848[n]);
+            while (cdStreamTick(h, D_80080848[n]) != 0) {
                 func_80052CE4(D_800EF348);
             }
-            func_80065FE0(h);
+            cdStreamApply(h);
         }
     }
     func_80065E00(h);
     for (k = 0; k < 10; k++) {
-        func_80065BC0(o, o->x1B0[k] = D_800808B4[k](o->x194));
+        linkObjects(screen, screen->x1B0[k] = D_800808B4[k](screen->x194));
     }
-    o->x1D8 = func_800356C0(o->x194);
-    func_8000430C(o->x1D8, 0x12, NULL);
-    o->x1D8->x28 = -0xA0;
-    o->x1D8->x2A = 0x68;
-    o->x1D8->x18->x28 = 1;
-    o->x1DC = (s32)func_80066880((s32)D_800F3128, 0, 0, 0);
-    while (func_800664F8((void *)o->x1DC, (s32)D_800F3128) != 0) {
+    screen->x1D8 = func_800356C0(screen->x194);
+    setSpriteAnimFrame(screen->x1D8, 0x12, NULL);
+    screen->x1D8->x28 = -0xA0;
+    screen->x1D8->x2A = 0x68;
+    screen->x1D8->x18->x28 = 1;
+    screen->x1DC = (s32)func_80066880((s32)D_800F3128, 0, 0, 0);
+    while (updateSpriteStreamLoad((void *)screen->x1DC, (s32)D_800F3128) != 0) {
         func_80052CE4(D_800EF348);
     }
-    o->x1E0 = func_8004D8E0(-0x50, -0x40, 0, D_80001778, 0);
-    o->x1E4 = func_8004D8E0(0x2C, -0x28, 0, D_80001788, 0);
-    o->x1E8 = func_8004D6F0(0x1C, -0x28, 0, arg3);
+    screen->x1E0 = func_8004D8E0(-0x50, -0x40, 0, scoreLabelText, 0);
+    screen->x1E4 = func_8004D8E0(0x2C, -0x28, 0, ptsLabelText, 0);
+    screen->x1E8 = func_8004D6F0(0x1C, -0x28, 0, value);
     if (mode == 1) {
-        D_800808DC.xC = 0x30;
-        D_800808DC.xE = 0x1E7;
-        o->x1EC = func_80066250(&D_800808DC);
-        o->x1EC->x4 = 0;
+        scoreRect.xC = 0x30;
+        scoreRect.xE = 0x1E7;
+        screen->x1EC = allocSpriteFromDesc(&scoreRect);
+        screen->x1EC->x4 = 0;
     } else {
-        D_800808DC.xC = 0x70;
-        D_800808DC.xE = 0x1E0;
-        o->x1EC = func_80066250(&D_800808DC);
-        o->x1EC->x4 = 0x800000;
+        scoreRect.xC = 0x70;
+        scoreRect.xE = 0x1E0;
+        screen->x1EC = allocSpriteFromDesc(&scoreRect);
+        screen->x1EC->x4 = 0x800000;
     }
-    o->x1F0 = func_80066100(D_800808F4);
-    o->x1F0->x4 = 0;
-    o->x1F4 = func_80066100(D_8008090C);
-    o->x1F4->x4 = 0;
-    o->x28 = 1;
+    screen->x1F0 = createSpriteFromDesc(D_800808F4);
+    screen->x1F0->x4 = 0;
+    screen->x1F4 = createSpriteFromDesc(D_8008090C);
+    screen->x1F4->x4 = 0;
+    screen->x28 = 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_80032680 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to rspStartTask in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80039820 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -32,11 +32,12 @@ s32 __osSpSetPc(u32);
 s32 __osSpRawStartDma(s32, u32, void *, u32);
 s32 func_80074140(void);
 
-/* Copies the RSP task into the global work block, converts its pointers to physical addresses and boots the RSP. */ void osSpTaskLoad(RspTask *arg0) {
+/* Copies the RSP task into the global work block, converts its pointers to physical addresses and boots the RSP. */
+void osSpTaskLoad(RspTask *srcTask) {
     RspTask *task;
 
     task = &D_800E86D0;
-    bcopy(arg0, task, 0x40);
+    bcopy(srcTask, task, 0x40);
     if (task->ucode) {
         task->ucode = osVirtualToPhysical((void *)task->ucode);
     }
@@ -61,9 +62,9 @@ s32 func_80074140(void);
     if (task->flags & 1) {
         task->data = task->yield;
         task->dataSize = task->yieldSize;
-        arg0->flags &= ~1;
+        srcTask->flags &= ~1;
         if (task->flags & 4) {
-            task->ucode = *(u32 *)((arg0->yield + 0xBFC) | 0xA0000000);
+            task->ucode = *(u32 *)((srcTask->yield + 0xBFC) | 0xA0000000);
         }
     }
     osWritebackDCache(task, 0x40);

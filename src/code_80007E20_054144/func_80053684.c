@@ -1,5 +1,5 @@
-#include "common_local_source_201863463862.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80016594(s32, void *);                 /* extern */
-M2C_UNK func_8001D464(s32);                         /* extern */
-M2C_UNK func_80032A44(void *, s32, s32);            /* extern */
+M2C_UNK drawGameScreen(s32);                         /* extern */
+M2C_UNK drawTextString(void *, s32, s32);            /* extern */
 M2C_UNK func_800667D0(s32, s32, s32);               /* extern */
 
 void func_80053684(void *arg0, void *arg1) {
@@ -29,11 +29,12 @@ void func_80053684(void *arg0, void *arg1) {
 
     temp_s1 = M2C_FIELD(arg1, s32 *, 0x2C);
     temp_s3 = M2C_FIELD(((temp_s1 * 4) + arg1), s32 *, 0x1C);
-    func_8001D464(M2C_FIELD(arg0, s32 *, 0x2C));
+    drawGameScreen(M2C_FIELD(arg0, s32 *, 0x2C));
     func_80016594(M2C_FIELD(arg0, s32 *, 0x34), arg1);
     func_800667D0(M2C_FIELD(arg0, s32 *, 0x3C), temp_s3, temp_s1);
     if (M2C_FIELD(arg0, s32 *, 4) & 0x20) {
-        func_80032A44(M2C_FIELD(arg0, M2C_UNK **, 0x40), temp_s3, temp_s1);
+        drawTextString(M2C_FIELD(arg0, M2C_UNK **, 0x40), temp_s3, temp_s1);
     }
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x40), s32 *, 4) = 0x70000000;
 }
+

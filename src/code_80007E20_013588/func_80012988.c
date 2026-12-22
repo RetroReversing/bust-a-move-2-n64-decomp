@@ -1,5 +1,5 @@
-#include "common_local_source_201863462990.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { u8 p0[8]; void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); } VT;
 typedef struct { VT *vt; } Any;
 typedef struct Node { struct Node *next; Any *obj; } Node;
@@ -47,31 +47,31 @@ extern u8 *D_8007CA38;
 extern u8 *D_8007CA68;
 extern s32 D_800EF348;
 extern s16 D_800EE24A[];
-s32 func_80065F60(u8 *);
-s32 func_80065E6C(s32, u8 *);
+s32 cdStreamOpen(u8 *);
+s32 cdStreamTick(s32, u8 *);
 void func_80052CE4(s32);
-void func_80065FE0(s32);
+void cdStreamApply(s32);
 void func_80065E00(s32);
 void func_80066084(s32, s32);
 void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
 s32 func_80031B40(u8 *);
-Brd *func_80015D00(O *, s32, s32, Game *);
+Brd *createActor(O *, s32, s32, Game *);
 Brd *func_800169F0(O *, s32, s32, Game *);
 s32 func_80052180(Ctx *, s32);
-void func_80052B00(s32, s32);
+void runSceneTransition(s32, s32);
 void func_8005237C(s32);
 s32 func_8003B100(Ctx *, s32);
-void func_8003B844(s32);
+void runCursorScreen(s32);
 void func_8003B358(s32);
-s32 func_8005CACC(void);
-void func_80029834(Game *);
-void func_8002D290(Game *);
+s32 nextRandom(void);
+void initGameState(Game *);
+void initPlayfield(Game *);
 void func_80015ED0(Brd *, O *);
 void func_80016BBC(Brd *, O *);
 void func_80066A7C(Any *, O *);
 void func_80066B7C(Any *, O *);
-void func_800054A4(Any *, O *);
+void runSceneFrame(Any *, O *);
 void func_80016240(Brd *);
 void func_80016F34(Brd *);
 
@@ -86,24 +86,24 @@ s16 func_80012988(O *o) {
     s16 v;
     Node *node;
 
-    h = func_80065F60(D_800F1A30);
-    while (func_80065E6C(h, D_800F1A30) != 0) {
+    h = cdStreamOpen(D_800F1A30);
+    while (cdStreamTick(h, D_800F1A30) != 0) {
         func_80052CE4(D_800EF348);
     }
-    func_80065FE0(h);
+    cdStreamApply(h);
     func_80065E00(h);
-    o->x28->x20 = o->x30 = func_80015D00(o, 0, 1, o->x28);
+    o->x28->x20 = o->x30 = createActor(o, 0, 1, o->x28);
     o->vt->f8(o, o->x30);
     o->x2C->x20 = o->x34 = func_800169F0(o, 1, 2, o->x2C);
     o->vt->f8(o, o->x34);
     while (!DONE(o)) {
         o->vt->f8(o, o);
-        h = func_80065F60(D_8007CA38);
-        while (func_80065E6C(h, D_8007CA38) != 0) {
+        h = cdStreamOpen(D_8007CA38);
+        while (cdStreamTick(h, D_8007CA38) != 0) {
             func_80052CE4(D_800EF348);
         }
-        func_80065FE0(h);
-        while (func_80065E6C(h, D_8007CA68) != 0) {
+        cdStreamApply(h);
+        while (cdStreamTick(h, D_8007CA68) != 0) {
             func_80052CE4(D_800EF348);
         }
         func_80066084(h, 1);
@@ -111,7 +111,7 @@ s16 func_80012988(O *o) {
         func_80065E00(h);
         func_8005CDC4(0);
         o->x68 = func_80031B40(D_800F3B30);
-        while (func_80065E6C(o->x68, D_800F3B30) != 0) {
+        while (cdStreamTick(o->x68, D_800F3B30) != 0) {
             func_80052CE4(D_800EF348);
         }
         if (n == 0) {
@@ -119,12 +119,12 @@ s16 func_80012988(O *o) {
             s = func_80052180(o->x18, o->x40);
             o->x18->x8->vt->f8(o->x18->x8, s);
             o->x18->xC->vt->f8(o->x18->xC, s);
-            func_80052B00(s, 3);
+            runSceneTransition(s, 3);
             func_8005237C(s);
             s = func_8003B100(o->x18, o->x40);
             o->x18->x8->vt->f8(o->x18->x8, s);
             o->x18->xC->vt->f8(o->x18->xC, s);
-            func_8003B844(s);
+            runCursorScreen(s);
             func_8003B358(s);
         }
         o->x18->x8->vt->f8(o->x18->x8, o->x30);
@@ -139,11 +139,11 @@ s16 func_80012988(O *o) {
         o->x2C->x1BC = o->x6C - 1;
         o->x30->x4C = o->x68;
         o->x34->x4C = o->x68;
-        o->x28->x1AE = o->x2C->x1AE = func_8005CACC() % (o->x18->x854 - 1);
+        o->x28->x1AE = o->x2C->x1AE = nextRandom() % (o->x18->x854 - 1);
         o->x28->xF0 = o->x68;
-        func_80029834(o->x28);
+        initGameState(o->x28);
         o->x2C->xF0 = o->x68;
-        func_8002D290(o->x2C);
+        initPlayfield(o->x2C);
         func_80015ED0(o->x30, o);
         func_80016BBC(o->x34, o);
         o->x30->x40 = 1;
@@ -161,7 +161,7 @@ s16 func_80012988(O *o) {
                 node = node->next;
                 obj->vt->f14(obj, o);
             }
-            func_800054A4(o->x18->x4, o);
+            runSceneFrame(o->x18->x4, o);
         }
         o->x18->x8->vt->fC(o->x18->x8, o->x30);
         o->x18->x8->vt->fC(o->x18->x8, o->x38);
@@ -181,3 +181,4 @@ s16 func_80012988(O *o) {
     D_800EE24A[0] = 0x78;
     return o->x28->x26;
 }
+

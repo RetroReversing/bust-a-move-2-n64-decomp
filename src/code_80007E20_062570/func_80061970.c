@@ -1,5 +1,5 @@
-#include "common_local_source_201863464083.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,12 +19,13 @@ M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); 
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_800EDCDC;
 extern M2C_UNK D_800EE118;
-extern M2C_UNK D_800F5D68;
+extern M2C_UNK heapSize;
 extern M2C_UNK D_800F6B50;
-extern M2C_UNK func_80061800;
+extern M2C_UNK audioThreadMain;
 
 void func_80061970(void) {
     osCreateMesgQueue(&D_800EE118, &D_800EDCDC, 1);
-    osCreateThread(&D_800F6B50, 0, &func_80061800, 0, &D_800F5D68, 0xB);
+    osCreateThread(&D_800F6B50, 0, &audioThreadMain, 0, &heapSize, 0xB);
     osStartThread(&D_800F6B50);
 }
+

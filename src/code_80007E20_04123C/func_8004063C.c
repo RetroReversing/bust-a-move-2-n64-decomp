@@ -1,5 +1,5 @@
-#include "common_local_source_201863463547.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0xC]; s16 xC, xE; u8 p10[4]; s16 x14, x16; } Lyr;
 typedef struct { u8 p0[8]; s16 x8, xA; u8 pC[0x1C]; s16 x28, x2A; } Spr;
 typedef struct { u8 p0[0x28]; s16 x28, x2A; u8 p2C[0x14]; Lyr *x40; Lyr *x44; u8 p48[8]; s16 x50, x52, x54; } Win;
@@ -28,133 +28,134 @@ typedef struct {
     s32 xB4;
     s16 xB8, xBA, xBC, xBE;
 } O;
-extern s32 D_8007BA84[];
+extern s32 fireButtonMasks[];
 extern s32 D_8007BA8C[];
-extern u16 D_800AF1C2;
+extern u16 connectedPadCount;
 s32 func_80062C8C(void);
 void func_80042480(Spr *, s32);
-void func_80004ACC(Snd *, s32);
+void setMenuElementFrame(Snd *, s32);
 
 #define MOVE(p, dx, dy) ((p)->xC += (dx), (p)->xE += (dy))
 #define MOVEA(p, dx, dy) ((p)->x28 += (dx), (p)->xA += (dy))
 #define MOVEB(p, dx, dy) ((p)->x28 += (dx), (p)->x2A += (dy))
 
-void func_8004063C(O *o, s32 arg1) {
-    s32 m;
+/* Per-frame update for the select menu: reads pad input, moves the cursor and slides the panels, and advances the menu state. */ void func_8004063C(O *menu, s32 padInput) {
+    s32 buttonMask;
     s32 i;
     s32 j;
-    s32 d = 4;
+    s32 scrollDir = 4;
 
-    arg1 |= func_80062C8C();
-    switch (o->state) {
+    padInput |= func_80062C8C();
+    switch (menu->state) {
         case 1:
-            if (!(o->xB4 & 0x200) && (arg1 & 0x200)) {
-                func_80042480(o->xA0[o->xB8], 0);
-                if (o->xB8 > 0) {
-                    o->xB8--;
-                    MOVE(o->x7C->x40, -0x60, 0);
-                } else if (D_800AF1C2 != 2) {
-                    func_80004ACC(o->x18, 8);
+            if (!(menu->xB4 & 0x200) && (padInput & 0x200)) {
+                func_80042480(menu->xA0[menu->xB8], 0);
+                if (menu->xB8 > 0) {
+                    menu->xB8--;
+                    MOVE(menu->x7C->x40, -0x60, 0);
+                } else if (connectedPadCount != 2) {
+                    setMenuElementFrame(menu->x18, 8);
                 } else {
-                    o->xB8 = 2;
-                    MOVE(o->x7C->x40, 0xC0, 0);
+                    menu->xB8 = 2;
+                    MOVE(menu->x7C->x40, 0xC0, 0);
                 }
-                func_80042480(o->xA0[o->xB8], 1);
-            } else if (!(o->xB4 & 0x100) && (arg1 & 0x100)) {
-                func_80042480(o->xA0[o->xB8], 0);
-                if (o->xB8 < 2) {
-                    if (o->xB8 == 1 && D_800AF1C2 != 2) {
-                        func_80004ACC(o->x18, 8);
+                func_80042480(menu->xA0[menu->xB8], 1);
+            } else if (!(menu->xB4 & 0x100) && (padInput & 0x100)) {
+                func_80042480(menu->xA0[menu->xB8], 0);
+                if (menu->xB8 < 2) {
+                    if (menu->xB8 == 1 && connectedPadCount != 2) {
+                        setMenuElementFrame(menu->x18, 8);
                     } else {
-                        o->xB8++;
-                        MOVE(o->x7C->x40, 0x60, 0);
+                        menu->xB8++;
+                        MOVE(menu->x7C->x40, 0x60, 0);
                     }
                 } else {
-                    o->xB8 = 0;
-                    MOVE(o->x7C->x40, -0xC0, 0);
+                    menu->xB8 = 0;
+                    MOVE(menu->x7C->x40, -0xC0, 0);
                 }
-                func_80042480(o->xA0[o->xB8], 1);
+                func_80042480(menu->xA0[menu->xB8], 1);
             }
-            if (!(o->xB4 & (m = D_8007BA84[arg1 >> 16] | 0x1000)) && (arg1 & m)) {
-                if (o->xB8 != 0) {
-                    o->state = 2;
-                    o->xBE = 0;
-                    o->xBA = 1;
-                    o->x7C->x44->xC = -0x10;
-                    o->x7C->x44->xE = 0xF8;
-                    o->x7C->x50 = -0xEE;
-                    o->x7C->x52 = -0x78;
-                    func_80004ACC(o->x18, 10);
+            if (!(menu->xB4 & (buttonMask = fireButtonMasks[padInput >> 16] | 0x1000)) && (padInput & buttonMask)) {
+                if (menu->xB8 != 0) {
+                    menu->state = 2;
+                    menu->xBE = 0;
+                    menu->xBA = 1;
+                    menu->x7C->x44->xC = -0x10;
+                    menu->x7C->x44->xE = 0xF8;
+                    menu->x7C->x50 = -0xEE;
+                    menu->x7C->x52 = -0x78;
+                    setMenuElementFrame(menu->x18, 10);
                 } else {
-                    o->xBE = 0;
-                    func_80004ACC(o->x18, 11);
-                    o->state = 5;
-                    o->x18->x58 = o->x18->x83C - 1;
+                    menu->xBE = 0;
+                    setMenuElementFrame(menu->x18, 11);
+                    menu->state = 5;
+                    menu->x18->x58 = menu->x18->x83C - 1;
                 }
             }
             break;
         case 2:
-            d = -4;
+            scrollDir = -4;
         case 3:
-            MOVE(o->x30, 0, d);
+            MOVE(menu->x30, 0, scrollDir);
             for (i = 0; i < 3; i++) {
                 for (j = 0; j < 3; j++) {
-                    MOVEA(o->x38[i][j], 0, d);
+                    MOVEA(menu->x38[i][j], 0, scrollDir);
                 }
             }
-            MOVE(o->x34, 0, d);
+            MOVE(menu->x34, 0, scrollDir);
             for (i = 0; i < 3; i++) {
-                MOVEA(o->x38[o->xB8 + 2][i], 0, d);
+                MOVEA(menu->x38[menu->xB8 + 2][i], 0, scrollDir);
             }
-            MOVE(o->x7C->x40, 0, d);
-            MOVE(o->x7C->x44, 0, d);
+            MOVE(menu->x7C->x40, 0, scrollDir);
+            MOVE(menu->x7C->x44, 0, scrollDir);
             for (i = 0; i < 3; i++) {
-                MOVEB(o->xA0[i], 0, d);
+                MOVEB(menu->xA0[i], 0, scrollDir);
             }
-            MOVEA(o->x94, 0, d);
-            MOVEA(o->x98, 0, d);
-            MOVEA(o->x9C, 0, d);
-            MOVEA(o->xAC, 0, d);
-            if (++o->xBE >= 60) {
-                o->xBC = 0x30C;
-                if (o->state == 2) {
-                    o->state = 4;
+            MOVEA(menu->x94, 0, scrollDir);
+            MOVEA(menu->x98, 0, scrollDir);
+            MOVEA(menu->x9C, 0, scrollDir);
+            MOVEA(menu->xAC, 0, scrollDir);
+            if (++menu->xBE >= 60) {
+                menu->xBC = 0x30C;
+                if (menu->state == 2) {
+                    menu->state = 4;
                 } else {
-                    o->state = 1;
+                    menu->state = 1;
                 }
             }
             break;
         case 4:
-            if (!(o->xB4 & 0x800) && (arg1 & 0x800)) {
-                if (o->xBA > 0) {
-                    o->xBA--;
-                    MOVE(o->x7C->x44, 0, -0x40);
+            if (!(menu->xB4 & 0x800) && (padInput & 0x800)) {
+                if (menu->xBA > 0) {
+                    menu->xBA--;
+                    MOVE(menu->x7C->x44, 0, -0x40);
                 } else {
-                    o->xBA = 2;
-                    MOVE(o->x7C->x44, 0, 0x80);
+                    menu->xBA = 2;
+                    MOVE(menu->x7C->x44, 0, 0x80);
                 }
-            } else if (!(o->xB4 & 0x400) && (arg1 & 0x400)) {
-                if (o->xBA < 2) {
-                    o->xBA++;
-                    MOVE(o->x7C->x44, 0, 0x40);
+            } else if (!(menu->xB4 & 0x400) && (padInput & 0x400)) {
+                if (menu->xBA < 2) {
+                    menu->xBA++;
+                    MOVE(menu->x7C->x44, 0, 0x40);
                 } else {
-                    o->xBA = 0;
-                    MOVE(o->x7C->x44, 0, -0x80);
+                    menu->xBA = 0;
+                    MOVE(menu->x7C->x44, 0, -0x80);
                 }
             }
-            if (!(o->xB4 & (m = D_8007BA84[arg1 >> 16] | 0x1000)) && (arg1 & m)) {
-                o->xBE = 0;
-                func_80004ACC(o->x18, 11);
-                o->state = 6;
-                o->x18->x58 = o->x18->x83C - 1;
+            if (!(menu->xB4 & (buttonMask = fireButtonMasks[padInput >> 16] | 0x1000)) && (padInput & buttonMask)) {
+                menu->xBE = 0;
+                setMenuElementFrame(menu->x18, 11);
+                menu->state = 6;
+                menu->x18->x58 = menu->x18->x83C - 1;
             }
-            if (!(o->xB4 & D_8007BA8C[arg1 >> 16]) && (arg1 & D_8007BA8C[arg1 >> 16])) {
-                o->xBE = 0;
-                o->state = 3;
-                o->x7C->x50 = o->xB8 * 0x60 - 0xE0;
-                o->x7C->x52 = -0xBC;
+            if (!(menu->xB4 & D_8007BA8C[padInput >> 16]) && (padInput & D_8007BA8C[padInput >> 16])) {
+                menu->xBE = 0;
+                menu->state = 3;
+                menu->x7C->x50 = menu->xB8 * 0x60 - 0xE0;
+                menu->x7C->x52 = -0xBC;
             }
             break;
     }
-    o->xB4 = arg1;
+    menu->xB4 = padInput;
 }
+

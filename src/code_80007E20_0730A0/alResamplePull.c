@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_8009FF70 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -7435,7 +7435,7 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 s32 alResampleParam(void *filter, s32 paramID, void *param);
-Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd *p)
+/* Pulls resampled audio: runs the upstream filter for the input it needs, then emits the RSP commands that resample it into outp. */ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd *p)
 {
     ALResampler *f = (ALResampler *)filter;
     Acmd        *ptr = p;
@@ -7499,3 +7499,4 @@ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd
 
     return ptr;
 }
+

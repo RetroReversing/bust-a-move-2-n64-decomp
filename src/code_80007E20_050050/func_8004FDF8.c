@@ -1,5 +1,5 @@
-#include "common_local_source_201863463811.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } R;
 typedef struct {
     u8 p0[0xA];
@@ -40,10 +40,10 @@ typedef struct {
     s16 xF8;
 } O;
 void func_80003D94(Spr *, R *);
-void func_8000430C(Spr *, s32, void *);
-void func_8003256C(Spr *, s32, s32);
-void func_800322E0(Spr *, s32, s32);
-void func_80032850(Spr *, s32, s32);
+void setSpriteAnimFrame(Spr *, s32, void *);
+void drawPackedText(Spr *, s32, s32);
+void drawSignedNumber(Spr *, s32, s32);
+void drawNumber(Spr *, s32, s32);
 void func_800667D0(Spr *, s32, s32);
 
 #define RGB(s, x, y, z) ((s)->r = (x), (s)->g = (y), (s)->b = (z))
@@ -76,7 +76,7 @@ void func_8004FDF8(O *o, R *r) {
                     }
                 }
                 RGB(o->x40[i], r1, g1, b1);
-                func_8003256C(o->x40[i], gfx, cur);
+                drawPackedText(o->x40[i], gfx, cur);
             }
             for (i = 0; i < 9; i++) {
                 if (o->xD8 == i) {
@@ -94,7 +94,7 @@ void func_8004FDF8(O *o, R *r) {
                             } else {
                                 RGB(o->x6C[j], r2, g2, b2);
                             }
-                            func_8003256C(o->x6C[j], gfx, cur);
+                            drawPackedText(o->x6C[j], gfx, cur);
                         }
                         break;
                     case 1:
@@ -107,7 +107,7 @@ void func_8004FDF8(O *o, R *r) {
                             o->xA8->x28 = j * 32;
                             o->xA8->xA = -0x30;
                             o->xA8->x2C = (j + 1) * 3;
-                            func_800322E0(o->xA8, gfx, cur);
+                            drawSignedNumber(o->xA8, gfx, cur);
                         }
                         break;
                     case 2:
@@ -120,7 +120,7 @@ void func_8004FDF8(O *o, R *r) {
                             o->xA8->x28 = j * 32;
                             o->xA8->xA = -0x20;
                             o->xA8->x2C = j + 1;
-                            func_800322E0(o->xA8, gfx, cur);
+                            drawSignedNumber(o->xA8, gfx, cur);
                         }
                         break;
                     case 3:
@@ -133,7 +133,7 @@ void func_8004FDF8(O *o, R *r) {
                             o->xA8->x28 = j * 16;
                             o->xA8->xA = -0x10;
                             o->xA8->x2C = j;
-                            func_800322E0(o->xA8, gfx, cur);
+                            drawSignedNumber(o->xA8, gfx, cur);
                         }
                         break;
                     case 4:
@@ -146,7 +146,7 @@ void func_8004FDF8(O *o, R *r) {
                             o->xA8->x28 = j * 16;
                             o->xA8->xA = 0;
                             o->xA8->x2C = j;
-                            func_800322E0(o->xA8, gfx, cur);
+                            drawSignedNumber(o->xA8, gfx, cur);
                         }
                         break;
                     case 5:
@@ -156,7 +156,7 @@ void func_8004FDF8(O *o, R *r) {
                             } else {
                                 RGB(o->x78[j], r2, g2, b2);
                             }
-                            func_8003256C(o->x78[j], gfx, cur);
+                            drawPackedText(o->x78[j], gfx, cur);
                         }
                         break;
                     case 6:
@@ -164,35 +164,35 @@ void func_8004FDF8(O *o, R *r) {
                         o->xA8->x28 = 0x20;
                         o->xA8->xA = 0x20;
                         o->xA8->x2C = o->xDA[i];
-                        func_800322E0(o->xA8, gfx, cur);
+                        drawSignedNumber(o->xA8, gfx, cur);
                         break;
                     case 7:
                         RGB(o->xA8, r1, g1, b1);
                         o->xA8->x28 = 0x20;
                         o->xA8->xA = 0x30;
                         o->xA8->x2C = o->xDA[i];
-                        func_800322E0(o->xA8, gfx, cur);
+                        drawSignedNumber(o->xA8, gfx, cur);
                         break;
                     case 8:
                         RGB(o->x80[o->xDA[i]], r1, g1, b1);
-                        func_8003256C(o->x80[o->xDA[i]], gfx, cur);
+                        drawPackedText(o->x80[o->xDA[i]], gfx, cur);
                         break;
                 }
             }
             break;
         case 2:
-            func_8003256C(o->x40[9], gfx, cur);
+            drawPackedText(o->x40[9], gfx, cur);
             RGB(o->x90[o->xEC], 0x80, 0x78, 0);
-            func_8003256C(o->x90[o->xEC], gfx, cur);
+            drawPackedText(o->x90[o->xEC], gfx, cur);
             RGB(o->x9C[o->xEE], 0x80, 0x78, 0);
-            func_8003256C(o->x9C[o->xEE], gfx, cur);
+            drawPackedText(o->x9C[o->xEE], gfx, cur);
             o->x3C->x28 = 0;
             o->x3C->x2A = -0x28;
-            func_8000430C(o->x3C, o->xEE + 5, 0);
+            setSpriteAnimFrame(o->x3C, o->xEE + 5, 0);
             func_80003D94(o->x3C, r);
             o->x3C->x28 = -0x88;
             o->x3C->x2A = -0x28;
-            func_8000430C(o->x3C, o->xEC + 5, 0);
+            setSpriteAnimFrame(o->x3C, o->xEC + 5, 0);
             func_80003D94(o->x3C, r);
             o->x38->x28 = -0x98;
             o->x38->x2A = -0x80;
@@ -200,8 +200,9 @@ void func_8004FDF8(O *o, R *r) {
     }
     if (o->xF8 >= 0) {
         o->xCC->x2C = o->xF8;
-        func_80032850(o->xCC, gfx, cur);
+        drawNumber(o->xCC, gfx, cur);
     }
     func_80003D94(o->x38, r);
     func_800667D0(o->x2C, gfx, cur);
 }
+

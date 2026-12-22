@@ -1,5 +1,5 @@
-#include "common_local_source_201863464230.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,12 +19,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8005AD58(s32);                   /* extern */
-M2C_UNK func_80065AD0(M2C_UNK);                /* extern */
+M2C_UNK requestSfxMute(M2C_UNK);                /* extern */
 
 void func_80067A64(s32 arg0, s16 arg1) {
     if (arg1 < 0) {
-        func_80065AD0(0);
+        requestSfxMute(0);
         return;
     }
     func_8005AD58(arg1);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463278.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[8]; s16 x; s16 y; } Part;
 typedef struct { s16 x; s16 y; } Vel;
 typedef struct {
@@ -7,24 +7,25 @@ typedef struct {
     Part *part[5]; Part *part2[6]; s32 v[5];
     s16 unk84[5]; s16 unk8E[5]; s16 state; s16 unk9A; s16 unk9C; s16 pad9E; s32 unkA0;
 } Task;
-extern Vel D_8007DDF8[];
-extern Vel D_8007DE0C[];
+extern Vel hudPartOffsetsA[];
+extern Vel hudPartOffsetsB[];
 
-void func_800304F4(Task *arg0) {
+/* Resets a HUD object's sprite parts: copies the default offsets into the 5 and 6 part slots, clears the animation state, and sets the scale values to 1.0 (0x1000). */ void func_800304F4(Task *hud) {
     s32 i;
 
-    arg0->unk4 = 0;
+    hud->unk4 = 0;
     for (i = 0; i < 5; i++) {
-        arg0->part[i]->x = D_8007DDF8[i].x;
-        arg0->part[i]->y = D_8007DDF8[i].y;
+        hud->part[i]->x = hudPartOffsetsA[i].x;
+        hud->part[i]->y = hudPartOffsetsA[i].y;
     }
     for (i = 0; i < 6; i++) {
-        arg0->part2[i]->x = D_8007DE0C[i].x;
-        arg0->part2[i]->y = D_8007DE0C[i].y;
+        hud->part2[i]->x = hudPartOffsetsB[i].x;
+        hud->part2[i]->y = hudPartOffsetsB[i].y;
     }
-    arg0->v[0] = arg0->v[1] = arg0->v[2] = arg0->v[3] = arg0->v[4] = 0x1000;
-    arg0->unk8E[0] = arg0->unk8E[1] = arg0->unk8E[2] = arg0->unk8E[3] = arg0->unk8E[4] =
-    arg0->unk84[0] = arg0->unk84[1] = arg0->unk84[2] = arg0->unk84[3] = arg0->unk84[4] =
-    arg0->state = arg0->unk9A = arg0->unk9C = 0;
-    arg0->unkA0 = 0xFFFF;
+    hud->v[0] = hud->v[1] = hud->v[2] = hud->v[3] = hud->v[4] = 0x1000;
+    hud->unk8E[0] = hud->unk8E[1] = hud->unk8E[2] = hud->unk8E[3] = hud->unk8E[4] =
+    hud->unk84[0] = hud->unk84[1] = hud->unk84[2] = hud->unk84[3] = hud->unk84[4] =
+    hud->state = hud->unk9A = hud->unk9C = 0;
+    hud->unkA0 = 0xFFFF;
 }
+

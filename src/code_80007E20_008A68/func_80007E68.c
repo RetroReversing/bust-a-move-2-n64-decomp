@@ -1,5 +1,5 @@
-#include "common_local_source_201863462949.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Spr { u16 x, y, w, h; s16 a; u8 u, v; s16 c, d, e, f, g; } Spr;
 typedef struct Pos2 { u8 pad[0x14]; s16 x14; u16 x16; } Pos2;
 typedef struct Img { u8 pad[0x20]; s16 x20; s16 x22; } Img;
@@ -76,7 +76,7 @@ extern u16 D_8007BA9E[];
 extern u16 D_8007BAA2[];
 extern s16 D_8007BAA8;
 extern u8 D_8007C584[];
-extern s16 D_800AF1EC;
+extern s16 stickScaleEnableMask;
 extern s32 D_800B1640;
 extern s32 D_800B1644;
 extern u16 D_800EE24A;
@@ -85,16 +85,16 @@ extern u8 D_800F2FA8[];
 typedef struct Rec18 { u8 b[0x18]; } Rec18;
 extern Rec18 D_800F32A8[];
 
-void func_8000430C(void *arg0, s32 arg1, void *arg2);
+void setSpriteAnimFrame(void *arg0, s32 arg1, void *arg2);
 void func_80005DB8(void *arg0);
 void func_80008774(Obj *p);
 s32 func_80020050(s32 arg0, s16 arg1);
 s32 func_800246D0(s32 arg0, s16 arg1);
 s32 func_80030CA0(s32, s32, s32);
 s32 func_800321A0(s32, s32, s32, s16);
-s32 func_800323E0(s32, s32, s32, u8 *);
-s32 func_80032700(s32, s32, s32, s32, s32);
-s32 func_80032910(s32, s32, s32, u8 *, s32);
+s32 createTextObject(s32, s32, s32, u8 *);
+s32 createNumberObj(s32, s32, s32, s32, s32);
+s32 createTextObj(s32, s32, s32, u8 *, s32);
 s32 func_80032FD0(s32, s32, s32, u8 *, s32);
 s32 func_80033280(s32, s32, s32, s32, s32);
 s32 func_80034390(s32, Par *, s32);
@@ -102,9 +102,9 @@ Ch *func_80034550(s32, Par *, s32, s32);
 Ch *func_800356C0(s32);
 void func_80052CE4(s32);
 s32 func_8005ACE8(void);
-s32 func_80066100(Spr *);
-Img *func_80066250(Spr *);
-s32 func_800664F8(Pos2 *, u8 *);
+s32 createSpriteFromDesc(Spr *);
+Img *allocSpriteFromDesc(Spr *);
+s32 updateSpriteStreamLoad(Pos2 *, u8 *);
 Pos2 *func_80066670(u8 *, s32, s32, s32);
 s32 func_80067490(u8 *);
 s32 func_80067580(s32, u8 *);
@@ -116,26 +116,26 @@ void func_80007E68(Obj *o, Par *p) {
 
     func_80005DB8(o);
     D_8007BA9C = 0;
-    D_800AF1EC = 3;
+    stickScaleEnableMask = 3;
     p->x14 = p->x98;
     o->vt = D_8007C584;
     o->x40 = func_80066670(D_800F2FA8, 0, 0, 7);
-    while (func_800664F8(o->x40, D_800F2FA8) != 0) {
+    while (updateSpriteStreamLoad(o->x40, D_800F2FA8) != 0) {
         func_80052CE4(D_800EF348);
     }
     o->x40->x14 = 0;
     o->x40->x16 = D_8007BAA2[0];
     D_800EE24A = D_8007BA9E[0];
-    D_800B1640 = func_800323E0(0, 0, 0, D_80000610);
-    D_800B1644 = func_800323E0(-0x68, 0x5C, 0, D_80000620);
-    o->x128 = func_800323E0(0x45, 0x68, 0, D_8000063C);
+    D_800B1640 = createTextObject(0, 0, 0, D_80000610);
+    D_800B1644 = createTextObject(-0x68, 0x5C, 0, D_80000620);
+    o->x128 = createTextObject(0x45, 0x68, 0, D_8000063C);
     o->x12C = func_800321A0(0x8D, 0x68, 0, p->x58);
-    o->x44 = func_80032910(-0x82, -0x6E, 0, D_80000648, 0);
-    o->x54 = func_80032700(-0x3C, -0x6E, 0, 0, 0);
-    o->xEC = func_80032700(0x8C, -0x6E, 0, 0, 0);
-    o->x48 = func_80032910(0x36, -0x6E, 0, D_8000064C, 0);
-    o->x4C = func_80032910(0x36, -0x6E, 0, D_80000650, 0);
-    o->x50 = func_80032910(0x36, -0x6E, 0, D_8000065C, 0);
+    o->x44 = createTextObj(-0x82, -0x6E, 0, D_80000648, 0);
+    o->x54 = createNumberObj(-0x3C, -0x6E, 0, 0, 0);
+    o->xEC = createNumberObj(0x8C, -0x6E, 0, 0, 0);
+    o->x48 = createTextObj(0x36, -0x6E, 0, D_8000064C, 0);
+    o->x4C = createTextObj(0x36, -0x6E, 0, D_80000650, 0);
+    o->x50 = createTextObj(0x36, -0x6E, 0, D_8000065C, 0);
     o->x64 = func_80032FD0(-0x40, -8, 0, D_80000668, 3);
     o->x60 = func_80033280(-0x10, 0x20, 0, 0xA, 0);
     o->x68 = 0;
@@ -158,7 +158,7 @@ void func_80007E68(Obj *o, Par *p) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 1;
-    o->x74 = func_80066100(&spr);
+    o->x74 = createSpriteFromDesc(&spr);
 
     spr.x = -8;
     spr.y = -0x64;
@@ -175,7 +175,7 @@ void func_80007E68(Obj *o, Par *p) {
     spr.e = 0;
     spr.f = 0;
     spr.g = 0;
-    o->x78 = func_80066100(&spr);
+    o->x78 = createSpriteFromDesc(&spr);
 
     for (i = 0; i < 4; i++) {
         spr.x = i * 0x28 - 0x50;
@@ -193,7 +193,7 @@ void func_80007E68(Obj *o, Par *p) {
         spr.e = 0;
         spr.f = 0;
         spr.g = 0;
-        o->x7C[i] = func_80066100(&spr);
+        o->x7C[i] = createSpriteFromDesc(&spr);
     }
     for (i = 0; i < 4; i++) {
         spr.x = i * 0x28 - 0x50;
@@ -211,7 +211,7 @@ void func_80007E68(Obj *o, Par *p) {
         spr.e = 0;
         spr.f = 0;
         spr.g = 0;
-        o->x8C[i] = func_80066100(&spr);
+        o->x8C[i] = createSpriteFromDesc(&spr);
     }
 
     spr.x = 0;
@@ -229,7 +229,7 @@ void func_80007E68(Obj *o, Par *p) {
     spr.e = 0x60;
     spr.f = 0x18;
     spr.g = 0;
-    o->x9C = func_80066250(&spr);
+    o->x9C = allocSpriteFromDesc(&spr);
     o->x9C->x20 = 0;
     o->x9C->x22 = 0;
 
@@ -248,7 +248,7 @@ void func_80007E68(Obj *o, Par *p) {
     spr.e = 0x44;
     spr.f = 0x20;
     spr.g = 0;
-    o->xA0 = func_80066250(&spr);
+    o->xA0 = allocSpriteFromDesc(&spr);
     o->xA0->x20 += 0;
     o->xA0->x22 += 0;
 
@@ -268,7 +268,7 @@ void func_80007E68(Obj *o, Par *p) {
         spr.e = -0x23;
         spr.f = 0x20;
         spr.g = 0;
-        o->xA4[i] = func_80066250(&spr);
+        o->xA4[i] = allocSpriteFromDesc(&spr);
         o->xA4[i]->x20 += 0;
         o->xA4[i]->x22 += 0;
     }
@@ -292,8 +292,8 @@ void func_80007E68(Obj *o, Par *p) {
     o->xD4 = 0;
     o->xDA = 0;
     o->xD8 = 0;
-    o->xDC = func_80032700(-0x10, 0x68, 0, 0, 0);
-    o->xE0 = func_80032700(0x10, 0x68, 0, 0, 0);
+    o->xDC = createNumberObj(-0x10, 0x68, 0, 0, 0);
+    o->xE0 = createNumberObj(0x10, 0x68, 0, 0, 0);
     p->xA4 = 0;
     p->xA0 = 0;
     o->x6C = 0;
@@ -302,29 +302,30 @@ void func_80007E68(Obj *o, Par *p) {
         func_80052CE4(D_800EF348);
     }
     o->x120 = func_800356C0(o->x11C);
-    func_8000430C(o->x120, 0, 0);
+    setSpriteAnimFrame(o->x120, 0, 0);
     o->x120->x28 = -0xB0;
     o->x120->x2A = -0x70;
     o->x120->x18->x28 = 5;
     o->x124 = func_800356C0(o->x11C);
-    func_8000430C(o->x124, 1, 0);
+    setSpriteAnimFrame(o->x124, 1, 0);
     o->x124->x28 = -0xB0;
     o->x124->x2A = -0x70;
     o->x124->x18->x28 = 5;
     o->x130 = func_800356C0(p->x848);
-    func_8000430C(o->x130, 3, 0);
+    setSpriteAnimFrame(o->x130, 3, 0);
     o->x130->x28 = -0x33;
     o->x130->x2A = -0x40;
     o->x130->x18->x28 = 0;
     o->x134 = func_800356C0(p->x848);
-    func_8000430C(o->x134, 5, 0);
+    setSpriteAnimFrame(o->x134, 5, 0);
     o->x134->x28 = -0x2F;
     o->x134->x2A = -0x40;
     o->x134->x18->x28 = 0;
-    o->x138 = func_800323E0(-0x1E, -0x30, 0, D_80000674);
-    o->x13C = func_800323E0(-0x1E, -0x20, 0, D_8000067C);
+    o->x138 = createTextObject(-0x1E, -0x30, 0, D_80000674);
+    o->x13C = createTextObject(-0x1E, -0x20, 0, D_8000067C);
     o->x140 = 0;
     D_8007BAA8 = 0;
     o->xF2 = o->x18->xAE;
     func_80008774(o);
 }
+

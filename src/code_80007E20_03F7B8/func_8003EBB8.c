@@ -1,5 +1,5 @@
-#include "common_local_source_201863463531.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 p0[0x1C];
     s32 x1C[5];
@@ -38,50 +38,51 @@ extern char D_80000FFC[];
 extern char D_80001008[];
 extern char D_80001014[];
 void func_8003CF50(O *, Tbl *);
-s32 func_8005CACC(void);
+s32 nextRandom(void);
 s32 func_80041DB0(s32, s16, s16, s32);
-void func_80065BC0(O *, s32);
-s32 func_80032700(s32, s32, s32, s32, s32);
-s32 func_80032910(s32, s32, s32, char *, s32);
+void linkObjects(O *, s32);
+s32 createNumberObj(s32, s32, s32, s32, s32);
+s32 createTextObj(s32, s32, s32, char *, s32);
 
-void func_8003EBB8(O *o, Tbl *t) {
+/* Sets up the ranking screen: a 64-object background field with random kinds and speeds, then the five rank rows (value, round, name and labels) from the table. */ void func_8003EBB8(O *screen, Tbl *rankTbl) {
     s32 i;
     s32 j;
-    s32 a;
-    s32 b;
-    s32 v;
+    s32 kind;
+    s32 speed;
+    s32 rankVal;
 
-    func_8003CF50(o, t);
-    o->vt = D_8007F65C;
+    func_8003CF50(screen, rankTbl);
+    screen->vt = D_8007F65C;
     for (i = 0; i < 64; i++) {
-        a = func_8005CACC() & 7;
-        b = (s16)((func_8005CACC() % 6 + 1) * 16);
-        func_80065BC0(o, func_80041DB0(a, i * 64, b, func_8005CACC() & 3));
+        kind = nextRandom() & 7;
+        speed = (s16)((nextRandom() % 6 + 1) * 16);
+        linkObjects(screen, func_80041DB0(kind, i * 64, speed, nextRandom() & 3));
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 5; j++) {
-            o->x2C[i][j] = func_80032700(0, 0, 0, j + 1, 0);
+            screen->x2C[i][j] = createNumberObj(0, 0, 0, j + 1, 0);
         }
     }
     for (i = 0; i < 5; i++) {
-        o->x54[i] = func_80032700(0, 0, 0, t->x1C[i], 0);
-        o->x68[i] = func_80032700(0, 0, 0, t->x30[i], 0);
-        o->x7C[i] = func_80032700(0, 0, 0, t->x44[i], 0);
-        v = t->x4E[i];
-        if (v >= 14 && v < 17) {
-            v -= 13;
+        screen->x54[i] = createNumberObj(0, 0, 0, rankTbl->x1C[i], 0);
+        screen->x68[i] = createNumberObj(0, 0, 0, rankTbl->x30[i], 0);
+        screen->x7C[i] = createNumberObj(0, 0, 0, rankTbl->x44[i], 0);
+        rankVal = rankTbl->x4E[i];
+        if (rankVal >= 14 && rankVal < 17) {
+            rankVal -= 13;
         }
-        o->x90[i] = func_80032700(0, 0, 0, v, 0);
-        o->xBC[i] = func_80032910(0, 0, 0, t->x5A[i], 0);
-        o->xD0[i] = func_80032910(0, 0, 0, t->x6E[i], 0);
-        o->xE4[i] = func_80032910(0, 0, 0, D_80000FF0, 0);
-        o->xF8[i] = func_80032910(0, 0, 0, D_80000FF0, 0);
+        screen->x90[i] = createNumberObj(0, 0, 0, rankVal, 0);
+        screen->xBC[i] = createTextObj(0, 0, 0, rankTbl->x5A[i], 0);
+        screen->xD0[i] = createTextObj(0, 0, 0, rankTbl->x6E[i], 0);
+        screen->xE4[i] = createTextObj(0, 0, 0, D_80000FF0, 0);
+        screen->xF8[i] = createTextObj(0, 0, 0, D_80000FF0, 0);
     }
-    o->xA4 = func_80032910(0, 0, 0, D_80000FF4, 0);
-    o->xA8 = func_80032910(0, 0, 0, D_80000FF4, 0);
-    o->xAC = func_80032910(0, 0, 0, D_80000FFC, 1);
-    o->xB0 = func_80032910(0, 0, 0, D_80001008, 1);
-    o->xB4 = func_80032910(0, 0, 0, D_80001014, 2);
-    o->xB8 = func_80032910(0, 0, 0, D_80001014, 2);
-    o->x28 = 1;
+    screen->xA4 = createTextObj(0, 0, 0, D_80000FF4, 0);
+    screen->xA8 = createTextObj(0, 0, 0, D_80000FF4, 0);
+    screen->xAC = createTextObj(0, 0, 0, D_80000FFC, 1);
+    screen->xB0 = createTextObj(0, 0, 0, D_80001008, 1);
+    screen->xB4 = createTextObj(0, 0, 0, D_80001014, 2);
+    screen->xB8 = createTextObj(0, 0, 0, D_80001014, 2);
+    screen->x28 = 1;
 }
+

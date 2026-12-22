@@ -1,5 +1,5 @@
-#include "common_local_source_201863463511.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003CFF0(void *);                      /* extern */
+M2C_UNK stepScreen(void *);                      /* extern */
 M2C_UNK func_80065AF0();                            /* extern */
-extern s16 D_8007C150;
+extern s16 transitionDone;
 extern s16 D_8007F498;
 
 typedef struct {
@@ -39,16 +39,17 @@ s32 func_8003D800(void *arg0) {
     if ((((Rec_func_8003D800_arg0 *) arg0)->m28) == 1) {
         (((Rec_func_8003D800_arg0 *) arg0)->m4) = 0;
         if (D_8007F498 == 0) {
-            D_8007C150 = 0;
+            transitionDone = 0;
             var_v0 = 0xC;
         } else {
             var_v0 = 8;
         }
         (((Rec_func_8003D800_arg0 *) arg0)->m28) = var_v0;
     }
-    func_8003CFF0(arg0);
+    stepScreen(arg0);
     if ((((Rec_func_8003D800_arg0 *) arg0)->m28) == 0) {
         var_s1 = 1;
     }
     return var_s1;
 }
+

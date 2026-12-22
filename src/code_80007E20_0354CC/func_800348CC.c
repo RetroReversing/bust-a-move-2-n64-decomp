@@ -1,16 +1,21 @@
-#include "common_local_source_201863463365.h"
-
-void func_8003221C(void *, s16, s16, s16, s32);
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { u16 x, y; } Pos;
+typedef struct { u8 p[8]; u16 w, h; u16 c; u8 q[2]; u16 x, y; u8 r[4]; u16 cx, cy; } Sprite;
+typedef struct { void *vt; Sprite s; } Icon;
+void setupSpriteObject(void *, s16, s16, s16, s32);
 s32 func_8005ACE8(void);
-typedef struct { u16 x, y; } V; extern V D_8007E280[]; extern u8 D_8007E2BC[];
-typedef struct { u8 p[8]; u16 w, h; u16 c; u8 q[2]; u16 x, y; u8 r[4]; u16 cx, cy; } S;
-typedef struct { void *vt; S s; } O;
-void func_800348CC(O *o, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s16 arg5) {
-    S *s;
-    func_8003221C(o, arg1, arg2, arg3, arg4);
-    o->vt = D_8007E2BC;
+extern Pos iconPositions[];
+extern u8 iconVTable[];
+
+/* Sets up an icon sprite: runs the base sprite init, sizes it 16x32 around its center,
+   picks its color from the current state, and places it at iconPositions[iconIndex]. */
+void func_800348CC(Icon *o, s16 x, s16 y, s16 z, s32 flags, s16 iconIndex) {
+    Sprite *s;
+    setupSpriteObject(o, x, y, z, flags);
+    o->vt = iconVTable;
     s = &o->s;
     s->w = 0x10; s->h = 0x20; s->cx = s->w >> 1; s->cy = s->h >> 1;
     s->c = (func_8005ACE8() == 1 || func_8005ACE8() == 2) ? 0x2F : 0x1F;
-    s->x = D_8007E280[arg5].x; s->y = D_8007E280[arg5].y;
+    s->x = iconPositions[iconIndex].x; s->y = iconPositions[iconIndex].y;
 }

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463212.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct V { struct VT *vt; } V;
 struct VT { void *a, *b; void (*f8)(V *, s32); u8 pC[0x18]; void (*f24)(V *, s32); };
 typedef struct { u8 p0[0x46]; s16 x46; u8 p48[0x18]; s16 x60; u8 p62[6]; s32 x68; } Ball;
@@ -29,48 +29,49 @@ typedef struct {
 typedef struct { u8 p0[0x30]; Ch *x30; } Q;
 extern s16 D_8007BAA4;
 
-void func_8002741C(P *p, Q *q) {
+/* Checks the bottom and danger rows for balls: a ball in the bottom row ends the round, a ball in row 8 turns on the warning state, otherwise the warning is cleared. */ void func_8002741C(P *board, Q *ctx) {
     s32 i;
     s16 r;
     Ball *b;
 
-    for (i = 0; i < p->xF4; i++) {
-        b = (p->xC0 + i)[11 * p->xF4].ball;
+    for (i = 0; i < board->xF4; i++) {
+        b = (board->xC0 + i)[11 * board->xF4].ball;
         if (b != NULL && !(b->x68 & 0x10) && b->x46 == 0 && b->x60 != 10) {
-            p->x18->vt->f8(p->x18, 0x11);
-            p->x28 = 1;
-            p->x2A |= 0x420;
-            p->x20->x68->x46 |= 2;
-            func_800335CC(p->x20->x68);
-            p->x20->x48 |= 0x20;
+            board->x18->vt->f8(board->x18, 0x11);
+            board->x28 = 1;
+            board->x2A |= 0x420;
+            board->x20->x68->x46 |= 2;
+            func_800335CC(board->x20->x68);
+            board->x20->x48 |= 0x20;
             return;
         }
     }
     r = 8;
-    for (i = 0; i < p->xF4; i++) {
-        b = (p->xC0 + i)[r * p->xF4].ball;
+    for (i = 0; i < board->xF4; i++) {
+        b = (board->xC0 + i)[r * board->xF4].ball;
         if (b != NULL && !(b->x68 & 0x10) && b->x46 == 0 && b->x60 != 10) {
-            if (!(p->x20->x48 & 1) && !(p->x20->x48 & 4) && !(p->x20->x48 & 0x10)) {
-                p->x20->x90->vt->f24(p->x20->x90, 4);
+            if (!(board->x20->x48 & 1) && !(board->x20->x48 & 4) && !(board->x20->x48 & 0x10)) {
+                board->x20->x90->vt->f24(board->x20->x90, 4);
             }
-            p->x20->x48 &= 0xFEFF;
-            p->x20->x48 |= 1;
-            p->x20->x48 &= 0xFFBF;
+            board->x20->x48 &= 0xFEFF;
+            board->x20->x48 |= 1;
+            board->x20->x48 &= 0xFFBF;
             return;
         }
     }
-    p->x20->x48 &= 0xFFFE;
-    if (D_8007BAA4 == 0 && (p->x32 != 0 || (q->x30->x48 & 1))) {
-        if (p->xEE == 0 && !(p->x20->x48 & 0x54)) {
-            p->x20->x48 |= 0x40;
-            p->x20->x48 &= 0xFEFF;
-            p->x20->x90->vt->f24(p->x20->x90, 3);
+    board->x20->x48 &= 0xFFFE;
+    if (D_8007BAA4 == 0 && (board->x32 != 0 || (ctx->x30->x48 & 1))) {
+        if (board->xEE == 0 && !(board->x20->x48 & 0x54)) {
+            board->x20->x48 |= 0x40;
+            board->x20->x48 &= 0xFEFF;
+            board->x20->x90->vt->f24(board->x20->x90, 3);
         }
     } else {
-        p->x20->x48 &= 0xFFBF;
+        board->x20->x48 &= 0xFFBF;
     }
-    if (!(p->x20->x48 & 0x150)) {
-        p->x20->x90->vt->f24(p->x20->x90, 1);
-        p->x20->x48 = 0x100;
+    if (!(board->x20->x48 & 0x150)) {
+        board->x20->x90->vt->f24(board->x20->x90, 1);
+        board->x20->x48 = 0x100;
     }
 }
+

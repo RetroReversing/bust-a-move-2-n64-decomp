@@ -1,5 +1,5 @@
-#include "common_local_source_201863462928.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 n;
     void *buf;
@@ -43,7 +43,7 @@ typedef struct {
 extern u8 D_8007C154[];
 
 void func_80065BB0(Obj *);
-void *func_8005A734(s32);
+void *allocGameMemory(s32);
 void func_8005AC60(void);
 void func_8005AC58(s32);
 void func_8006275C(s32);
@@ -59,17 +59,17 @@ void func_80061344(void);
 void func_8006134C(void);
 void *func_800321A0(s32, s32, s32, s32);
 
-void func_80005218(Obj *arg0) {
+/* Sets up the scene's render state: two small buffers, a 320x240 viewport, three lights, fog, and the background sprite. */ void func_80005218(Obj *scene) {
     Light l;
     Fog f;
     Rect r;
 
-    func_80065BB0(arg0);
-    arg0->vtbl = D_8007C154;
-    arg0->x1C = func_8005A734(0x14);
-    arg0->x20 = func_8005A734(0x14);
-    arg0->x24 = func_8005A734(0x17700);
-    arg0->x28 = func_8005A734(0x17700);
+    func_80065BB0(scene);
+    scene->vtbl = D_8007C154;
+    scene->x1C = allocGameMemory(0x14);
+    scene->x20 = allocGameMemory(0x14);
+    scene->x24 = allocGameMemory(0x17700);
+    scene->x28 = allocGameMemory(0x17700);
     func_8005AC60();
     func_8005AC58(0);
     func_8006275C(0);
@@ -81,11 +81,11 @@ void func_80005218(Obj *arg0) {
     r.h = 0x200;
     func_8005B0CC(&r, 0, 0, 0);
     func_8005CDC4(0);
-    arg0->x2C = 0;
-    arg0->x1C->buf = func_8005A734(0x20);
-    arg0->x1C->n = 3;
-    arg0->x20->buf = func_8005A734(0x20);
-    arg0->x20->n = 3;
+    scene->x2C = 0;
+    scene->x1C->buf = allocGameMemory(0x20);
+    scene->x1C->n = 3;
+    scene->x20->buf = allocGameMemory(0x20);
+    scene->x20->n = 3;
     l.y = 1;
     l.z = -1;
     l.x = 1;
@@ -117,5 +117,6 @@ void func_80005218(Obj *arg0) {
     func_8006133C(1);
     func_80061344();
     func_8006134C();
-    arg0->x30 = func_800321A0(0x91, -0x69, 0, 0);
+    scene->x30 = func_800321A0(0x91, -0x69, 0, 0);
 }
+

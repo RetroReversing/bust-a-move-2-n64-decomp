@@ -1,5 +1,5 @@
-#include "common_local_source_201863463717.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003CFF0(void *);                      /* extern */
+M2C_UNK stepScreen(void *);                      /* extern */
 
 s32 func_8004A398(void *arg0) {
     s32 var_s1;
@@ -30,9 +30,10 @@ s32 func_8004A398(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), s8 *, 0x19) = 0;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), s8 *, 0x1A) = 0;
     }
-    func_8003CFF0(arg0);
+    stepScreen(arg0);
     if (M2C_FIELD(arg0, s16 *, 0x28) == 0) {
         var_s1 = 1;
     }
     return var_s1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __CSPHandleMetaMsg in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80042048 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __CSPHandleMetaMsg in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -14,68 +14,69 @@ void __CSPRepostEvent(void *, void *);
 void alLink(void *, void *);
 void alUnlink(void *);
 void __n_setUsptFromTempo(void *, f32);
-void __CSPHandleMetaMsg(void *arg0, void *arg1)
+/* Handles a meta event in a CSP sequence: on a set-tempo (0x51) event it updates the tempo and rescales the delta times of queued events to the new tempo before reposting them. */ void __CSPHandleMetaMsg(void *seqp, void *event)
 {
-  char *a = arg0;
-  u8 *m = arg1;
-  s32 total;
-  CSPNode *matched;
-  s32 div;
-  CSPNode *node;
+  char *base = seqp;
+  u8 *meta = event;
+  s32 runningTotal;
+  CSPNode *matchedList;
+  s32 division;
+  CSPNode *cur;
   CSPNode *next;
-  s32 tmp;
-  s32 v;
+  s32 savedTotal;
+  s32 delta;
   s32 pad[4];
-  total = 0;
- do { matched = NULL; } while (0);
-  if ((m[8] == 0xFF) && (m[9] == 0x51))
+  runningTotal = 0;
+ do { matchedList = NULL; } while (0);
+  if ((meta[8] == 0xFF) && (meta[9] == 0x51))
   {
-    div = *((s32 *) (arg0 + 0x24));
-    __n_setUsptFromTempo(arg0, (f32) (((m[0xB] << 16) | (m[0xC] << 8)) | m[0xD]));
-    node = *((CSPNode **) (arg0 + 0x50));
-    if (node != NULL)
+    division = *((s32 *) (seqp + 0x24));
+    __n_setUsptFromTempo(seqp, (f32) (((meta[0xB] << 16) | (meta[0xC] << 8)) | meta[0xD]));
+    cur = *((CSPNode **) (seqp + 0x50));
+    if (cur != NULL)
     {
       do
       {
-        next = node->next;
-        total += node->f8;
-        if (node->fC == 0x15)
+        next = cur->next;
+        runningTotal += cur->f8;
+        if (cur->fC == 0x15)
         {
-          alUnlink(node);
-          if (matched != NULL)
+          alUnlink(cur);
+          if (matchedList != NULL)
           {
-            alLink(node, matched);
+            alLink(cur, matchedList);
           }
           else
           {
-            matched = node;
-            node->next = NULL;
-            node->f4 = 0;
+            matchedList = cur;
+            cur->next = NULL;
+            cur->f4 = 0;
           }
-          tmp = total;
+          savedTotal = runningTotal;
           if (next != NULL)
           {
-            v = node->f8;
-            total = tmp - v;
-            next->f8 += v;
+            delta = cur->f8;
+            runningTotal = savedTotal - delta;
+            next->f8 += delta;
           }
-          node->f8 = tmp;
+          cur->f8 = savedTotal;
         }
-        node = next;
+        cur = next;
       }
-      while (node != NULL);
+      while (cur != NULL);
     }
-    node = matched;
-    if (node != NULL)
+    cur = matchedList;
+    if (cur != NULL)
     {
       do
       {
-        next = node->next;
-        node->f8 = (node->f8 / div) * (*((s32 *) (arg0 + 0x24)));
-        __CSPRepostEvent(arg0 + 0x48, node);
-        node = next;
+        next = cur->next;
+        cur->f8 = (cur->f8 / division) * (*((s32 *) (seqp + 0x24)));
+        __CSPRepostEvent(seqp + 0x48, cur);
+        cur = next;
       }
-      while (node != NULL);
+      while (cur != NULL);
     }
   }
 }
+

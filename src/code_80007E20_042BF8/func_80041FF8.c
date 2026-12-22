@@ -1,23 +1,25 @@
-#include "common_local_source_201863463566.h"
-
-typedef struct { char unk0[0x18]; } Rec;
-typedef struct { void *unk0; char pad4[0x3C]; void *unk40; void *unk44; } Obj;
-void func_80003B10(Obj *, s16, s16, s32, void *);
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { char unk0[0x18]; } StreamDesc;
+typedef struct { void *vt; char pad4[0x3C]; void *stream40; void *stream44; } Obj;
+void initSpriteObject(Obj *, s16, s16, s32, void *);
 void *func_80066880(void *, s16, s16, s16);
-s32 func_800664F8(void *, void *);
+s32 updateSpriteStreamLoad(void *, void *);
 void func_80052CE4(s32);
-extern Rec D_800F2F18[];
+extern StreamDesc spriteStreamDescs[];
 extern s32 D_8007F9D8[];
 extern s32 D_800EF348;
-void func_80041FF8(Obj *arg0) {
-    func_80003B10(arg0, 0, 0, 0, &D_800F2F18[28]);
-    arg0->unk0 = D_8007F9D8;
-    arg0->unk40 = func_80066880(&D_800F2F18[0], 0, 8, 1);
-    while (func_800664F8(arg0->unk40, &D_800F2F18[0]) != 0) {
+
+/* Sets up a sprite object whose two sprites are streamed in from the descriptor table: waits for each stream to finish loading before creating its sprite. */
+void func_80041FF8(Obj *obj) {
+    initSpriteObject(obj, 0, 0, 0, &spriteStreamDescs[28]);
+    obj->vt = D_8007F9D8;
+    obj->stream40 = func_80066880(&spriteStreamDescs[0], 0, 8, 1);
+    while (updateSpriteStreamLoad(obj->stream40, &spriteStreamDescs[0]) != 0) {
         func_80052CE4(D_800EF348);
     }
-    arg0->unk44 = func_80066880(&D_800F2F18[1], 0, 8, 1);
-    while (func_800664F8(arg0->unk44, &D_800F2F18[1]) != 0) {
+    obj->stream44 = func_80066880(&spriteStreamDescs[1], 0, 8, 1);
+    while (updateSpriteStreamLoad(obj->stream44, &spriteStreamDescs[1]) != 0) {
         func_80052CE4(D_800EF348);
     }
 }

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463545.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,41 +18,42 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800402A4(void *arg0) {
-    s32 i;
-    s32 j;
-    s8 *p;
-    s32 *q;
+/* Frees every object a screen owns: its sprites, text and number objects, and the child lists, then the screen itself. */ void func_800402A4(void *screen) {
+    s32 index;
+    s32 slot;
+    s8 *cursor;
+    s32 *row;
 
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0xAC));
-    for (i = 0; i < 3; i++) {
-        func_80042460(((s32 *)((s8 *)arg0 + 0xA0))[i]);
+    freeSpriteObject(M2C_FIELD(screen, s32 *, 0xAC));
+    for (index = 0; index < 3; index++) {
+        func_80042460(((s32 *)((s8 *)screen + 0xA0))[index]);
     }
-    func_8006750C(M2C_FIELD(arg0, s32 *, 0xB0));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x9C));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x98));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x94));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x90));
-    for (i = 0; i < 4; i++) {
-        func_80065B60(((s32 *)((s8 *)arg0 + 0x80))[i]);
+    func_8006750C(M2C_FIELD(screen, s32 *, 0xB0));
+    freeSpriteObject(M2C_FIELD(screen, s32 *, 0x9C));
+    freeSpriteObject(M2C_FIELD(screen, s32 *, 0x98));
+    freeSpriteObject(M2C_FIELD(screen, s32 *, 0x94));
+    freeGameBlock(M2C_FIELD(screen, s32 *, 0x90));
+    for (index = 0; index < 4; index++) {
+        freeGameBlock(((s32 *)((s8 *)screen + 0x80))[index]);
     }
-    func_800420E0(M2C_FIELD(arg0, s32 *, 0x7C));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x78));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x74));
-    for (i = 0, p = arg0; i < 2; i++, p += 0xC) {
-        q = (s32 *)(p + 0x5C);
-        for (j = 0; j < 3; j++) {
-            func_8003252C(q[j]);
+    func_800420E0(M2C_FIELD(screen, s32 *, 0x7C));
+    freeGameBlock(M2C_FIELD(screen, s32 *, 0x78));
+    freeGameBlock(M2C_FIELD(screen, s32 *, 0x74));
+    for (index = 0, cursor = screen; index < 2; index++, cursor += 0xC) {
+        row = (s32 *)(cursor + 0x5C);
+        for (slot = 0; slot < 3; slot++) {
+            freeSpriteObject(row[slot]);
         }
     }
-    for (i = 0, p = arg0; i < 3; i++, p += 0xC) {
-        q = (s32 *)(p + 0x38);
-        for (j = 0; j < 3; j++) {
-            func_8003252C(q[j]);
+    for (index = 0, cursor = screen; index < 3; index++, cursor += 0xC) {
+        row = (s32 *)(cursor + 0x38);
+        for (slot = 0; slot < 3; slot++) {
+            freeSpriteObject(row[slot]);
         }
     }
-    func_80066424(M2C_FIELD(arg0, s32 *, 0x34));
-    func_80066424(M2C_FIELD(arg0, s32 *, 0x30));
-    func_80066798(M2C_FIELD(arg0, s32 *, 0x2C));
-    func_8003CF88(arg0);
+    func_80066424(M2C_FIELD(screen, s32 *, 0x34));
+    func_80066424(M2C_FIELD(screen, s32 *, 0x30));
+    func_80066798(M2C_FIELD(screen, s32 *, 0x2C));
+    destroyLinkedObject(screen);
 }
+

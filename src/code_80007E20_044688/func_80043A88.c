@@ -1,5 +1,5 @@
-#include "common_local_source_201863463583.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,15 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005CACC();                                /* extern */
+s32 nextRandom();                                /* extern */
 extern M2C_UNK D_8007FC18;
 
 void func_80043A88(void *arg0, s16 arg1, s32 arg2) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_8007FC18;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (((func_8005CACC() & 0x3FF) << 7) + 0xFFFF0040);
-    M2C_FIELD(arg0, s32 *, 0x50) = (s32) (((func_8005CACC() & 0x3FF) * 0x10) - 0x3FF0);
+    M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (((nextRandom() & 0x3FF) << 7) + 0xFFFF0040);
+    M2C_FIELD(arg0, s32 *, 0x50) = (s32) (((nextRandom() & 0x3FF) * 0x10) - 0x3FF0);
     M2C_FIELD(arg0, s16 *, 0x54) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
 }
+

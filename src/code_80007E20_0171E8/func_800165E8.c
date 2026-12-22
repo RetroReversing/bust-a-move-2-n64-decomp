@@ -1,5 +1,5 @@
-#include "common_local_source_201863463019.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Shot16 Shot16;
 typedef struct {
     u8 pad[8];
@@ -68,12 +68,12 @@ typedef struct {
     u32 x8C;
 } Pl16;
 
-extern u32 D_8007BA84[];
+extern u32 fireButtonMasks[];
 extern Ang16 D_8007CC10;
 s32 func_80062700(s32, u32);
-s16 func_8005C9D0(s16);
-s16 func_8005C9F0(s16);
-void func_8001B45C(Gm16 *, s32, s32 *, s32 *);
+s16 lookupSinTable(s16);
+s16 lookupCosTable(s16);
+void lookupAimTableEntry(Gm16 *, s32, s32 *, s32 *);
 void func_800335CC(Snd16 *);
 
 static inline void fire16(Pl16 *o) {
@@ -82,17 +82,17 @@ static inline void fire16(Pl16 *o) {
     o->x44->vt->f8(o->x44, 1);
     o->x84->x44 = 1;
     o->x84->x46 = 1;
-    o->x84->x40 = -func_8005C9D0(D_8007CC10.x2 = o->x80->x70 * 16 + 0x800);
-    o->x84->x42 = func_8005C9F0(D_8007CC10.x2);
+    o->x84->x40 = -lookupSinTable(D_8007CC10.x2 = o->x80->x70 * 16 + 0x800);
+    o->x84->x42 = lookupCosTable(D_8007CC10.x2);
     o->x84->x48 = o->x84->x4C = 0;
-    func_8001B45C(o->x70, o->x80->x70, &o->x84->x80, &o->x84->x84);
+    lookupAimTableEntry(o->x70, o->x80->x70, &o->x84->x80, &o->x84->x84);
     o->x84->x4 = 0;
     o->x68->x46 = 2;
     func_800335CC(o->x68);
 }
 
-void func_800165E8(Pl16 *o, u32 btn) {
-    u32 m;
+/* Reads the pad for one frame: steers the launcher angle (clamped to ±60), fires the loaded ball on a button press or when the timer runs out, and remembers the buttons for the next frame. */ void func_800165E8(Pl16 *o, u32 btn) {
+    u32 fireMask;
 
     o->x80->x74 = o->x80->x70;
     if ((btn & 0x900) == 0x900) {
@@ -127,8 +127,8 @@ void func_800165E8(Pl16 *o, u32 btn) {
         }
     }
     if (o->x84 != NULL) {
-        m = D_8007BA84[btn >> 16];
-        if ((btn & m) && o->x84->x44 == 0 && !(o->x8C & m) && o->x40 == 0 && o->x6C >= 3 &&
+        fireMask = fireButtonMasks[btn >> 16];
+        if ((btn & fireMask) && o->x84->x44 == 0 && !(o->x8C & fireMask) && o->x40 == 0 && o->x6C >= 3 &&
             !(o->x48 & 0x20) && o->x70->x30 == 0) {
             fire16(o);
         }
@@ -144,3 +144,4 @@ void func_800165E8(Pl16 *o, u32 btn) {
     }
     o->x8C = btn;
 }
+

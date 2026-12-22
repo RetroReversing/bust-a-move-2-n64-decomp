@@ -1,5 +1,5 @@
-#include "common_local_source_201863463877.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 b[0x16];
 } Desc;
@@ -49,46 +49,47 @@ extern u8 D_800AE1C0[];
 extern Desc D_8007F95C[];
 
 void func_8003CF50(Obj *, s32);
-s32 func_8005CACC(void);
-Spr *func_80066100(Desc *);
+s32 nextRandom(void);
+Spr *createSpriteFromDesc(Desc *);
 Child *func_800356C0(s32);
-s32 func_8005C9D0(s32);
-s32 func_8005C9F0(s32);
+s32 lookupSinTable(s32);
+s32 lookupCosTable(s32);
 
 static inline void setX(Spr *s, s16 x) {
     s->x8 = x - 8;
 }
 
-void func_80054BE8(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Sets up a field of 128 sprites scrolling across the screen and 8 child objects that orbit the centre, with random speeds and frames. */ void func_80054BE8(Obj *obj, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
-    s32 fx;
-    s32 step;
+    s32 spriteX;
+    s32 spriteXStep;
 
-    func_8003CF50(arg0, arg1);
-    arg0->vtbl = D_800AE1C0;
-    step = 0x28000;
-    fx = 0;
+    func_8003CF50(obj, arg1);
+    obj->vtbl = D_800AE1C0;
+    spriteXStep = 0x28000;
+    spriteX = 0;
     for (i = 0; i < 0x80; i++) {
-        arg0->spr[i] = func_80066100(&D_8007F95C[func_8005CACC() & 1]);
-        arg0->spr[i]->x14 = 0x10;
-        arg0->spr[i]->x16 = 0x1E1;
-        setX(arg0->spr[i], (fx >> 16) + ((func_8005CACC() & 0xF) - 0xA0));
-        fx += step;
-        arg0->spr[i]->xA = (func_8005CACC() & 0xF) - 0xF8;
-        arg0->x24C[i] = ((func_8005CACC() & 0x3F) + 0x18) << 10;
-        arg0->x44C[i] = 0;
-        arg0->spr[i]->x28 = func_8005CACC() & 3;
+        obj->spr[i] = createSpriteFromDesc(&D_8007F95C[nextRandom() & 1]);
+        obj->spr[i]->x14 = 0x10;
+        obj->spr[i]->x16 = 0x1E1;
+        setX(obj->spr[i], (spriteX >> 16) + ((nextRandom() & 0xF) - 0xA0));
+        spriteX += spriteXStep;
+        obj->spr[i]->xA = (nextRandom() & 0xF) - 0xF8;
+        obj->x24C[i] = ((nextRandom() & 0x3F) + 0x18) << 10;
+        obj->x44C[i] = 0;
+        obj->spr[i]->x28 = nextRandom() & 3;
     }
     for (i = 0; i < 8; i++) {
-        arg0->child[i] = func_800356C0((i & 4) ? arg2 : arg3);
-        arg0->child[i]->x18->x28 = 1;
+        obj->child[i] = func_800356C0((i & 4) ? arg2 : arg3);
+        obj->child[i]->x18->x28 = 1;
         if (i & 1) {
-            arg0->child[i]->x18->x4 = 0x800040;
+            obj->child[i]->x18->x4 = 0x800040;
         }
-        arg0->x64C[i].x = -func_8005C9D0(i * 0x200 + 0x80) << 2;
-        arg0->x64C[i].y = func_8005C9F0(i * 0x200 + 0x80) << 2;
-        arg0->x68C[i].x = ((func_8005CACC() & 0xF) - 8) << 19;
-        arg0->x68C[i].y = ((func_8005CACC() & 0xF) - 8) << 19;
+        obj->x64C[i].x = -lookupSinTable(i * 0x200 + 0x80) << 2;
+        obj->x64C[i].y = lookupCosTable(i * 0x200 + 0x80) << 2;
+        obj->x68C[i].x = ((nextRandom() & 0xF) - 8) << 19;
+        obj->x68C[i].y = ((nextRandom() & 0xF) - 8) << 19;
     }
-    arg0->x28 = 1;
+    obj->x28 = 1;
 }
+

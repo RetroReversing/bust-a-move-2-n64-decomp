@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_8003B680 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to si_read_word in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80074FE0 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ s32 func_80074FE0(s32 addr, s32 *out) {
     *out = val;
     return 0;
 }
+

@@ -1,57 +1,59 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __lookupSoundQuick in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800319F4 in PENNY RACERS (matched), with its names changed by decompdecomp */
 extern char D_80003550[];
 extern char D_80003554[];
 extern void func_8006D160();
-inline static char *inline_fn(char *arg0, s32 arg1)
+inline static char *inline_fn(char *table, s32 index)
 {
-  return arg0 + (arg1 * 4);
+  return table + (index * 4);
 }
 
-void *__lookupSoundQuick(char *arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3)
+/* Binary-searches a sound's table of key ranges for the entry whose two key ranges contain
+   key1 and key2. The table is picked from the bank at seq+0x60 by index. Returns NULL if none match. */
+void *__lookupSoundQuick(char *seq, unsigned char key1, unsigned char key2, unsigned char index)
 {
   char *entry;
-  char *tbl;
-  char *elem;
-  unsigned char *rec;
-  s32 lo;
-  s32 hi;
+  char *table;
+  char *element;
+  unsigned char *range;
+  s32 low;
+  s32 high;
   s32 mid;
   u32 k1;
   u32 k2;
-  entry = (*((char **) (arg0 + 0x60))) + (arg3 * 16);
-  tbl = *((char **) ((*((char **) (arg0 + 0x60))) + (arg3 * 16)));
-  hi = *((s16 *) (tbl + 0xE));
-  lo = 1;
-  if (tbl == NULL)
+  entry = (*((char **) (seq + 0x60))) + (index * 16);
+  table = *((char **) ((*((char **) (seq + 0x60))) + (index * 16)));
+  high = *((s16 *) (table + 0xE));
+  low = 1;
+  if (table == NULL)
   {
-    func_8006D160(D_80003550, D_80003554, 886, (*((char **) (arg0 + 0x60))) + (arg3 * 16));
+    func_8006D160(D_80003550, D_80003554, 886, (*((char **) (seq + 0x60))) + (index * 16));
   }
-  if (hi > 0)
+  if (high > 0)
   {
-    k1 = arg1 & 0xFF;
-    k2 = arg2 & 0xFF;
+    k1 = key1 & 0xFF;
+    k2 = key2 & 0xFF;
     do
     {
-      mid = (lo + hi) / 2;
-      elem = *((char **) (inline_fn(tbl, mid) + 0xC));
-      rec = *((unsigned char **) (elem + 4));
-      if ((((k1 >= rec[2]) && (k1 <= rec[3])) && (k2 >= rec[0])) && (k2 <= rec[1]))
+      mid = (low + high) / 2;
+      element = *((char **) (inline_fn(table, mid) + 0xC));
+      range = *((unsigned char **) (element + 4));
+      if ((((k1 >= range[2]) && (k1 <= range[3])) && (k2 >= range[0])) && (k2 <= range[1]))
       {
-        return elem;
+        return element;
       }
-      if ((k1 < rec[2]) || ((k2 < rec[0]) && (k1 <= rec[3])))
+      if ((k1 < range[2]) || ((k2 < range[0]) && (k1 <= range[3])))
       {
-        hi = mid - 1;
+        high = mid - 1;
       }
       else
       {
-        lo = mid + 1;
+        low = mid + 1;
       }
     }
-    while (lo <= hi);
+    while (low <= high);
   }
   return NULL;
 }

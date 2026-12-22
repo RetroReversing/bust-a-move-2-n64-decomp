@@ -1,5 +1,5 @@
-#include "common_local_source_201863462993.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xB0];
     u8 names[80][3][4];
@@ -25,25 +25,26 @@ typedef struct {
 
 void strcpy(u8 *arg0, u8 *arg1);
 
-void func_800146D4(Obj10F58 *obj, s16 player) {
-    obj->rank = 0;
-    if (obj->save->scores[obj->mode->u1AE][0] >= obj->score) {
-        obj->save->scores[obj->mode->u1AE][2] = obj->save->scores[obj->mode->u1AE][1];
-        obj->save->scores[obj->mode->u1AE][1] = obj->save->scores[obj->mode->u1AE][0];
-        obj->save->scores[obj->mode->u1AE][0] = obj->score;
-        strcpy(obj->save->names[obj->mode->u1AE][2], obj->save->names[obj->mode->u1AE][1]);
-        strcpy(obj->save->names[obj->mode->u1AE][1], obj->save->names[obj->mode->u1AE][0]);
-        strcpy(obj->save->names[obj->mode->u1AE][0], obj->save->player[player]);
-        obj->rank = 1;
-    } else if (obj->save->scores[obj->mode->u1AE][1] >= obj->score) {
-        obj->save->scores[obj->mode->u1AE][2] = obj->save->scores[obj->mode->u1AE][1];
-        obj->save->scores[obj->mode->u1AE][1] = obj->score;
-        strcpy(obj->save->names[obj->mode->u1AE][2], obj->save->names[obj->mode->u1AE][1]);
-        strcpy(obj->save->names[obj->mode->u1AE][1], obj->save->player[player]);
-        obj->rank = 2;
-    } else if (obj->save->scores[obj->mode->u1AE][2] >= obj->score) {
-        obj->save->scores[obj->mode->u1AE][2] = obj->score;
-        strcpy(obj->save->names[obj->mode->u1AE][2], obj->save->player[player]);
-        obj->rank = 3;
+/* Inserts the current score into the top-three table for the current mode, shifting lower entries down with their names, and sets the rank (0 if not placed). */ void func_800146D4(Obj10F58 *game, s16 player) {
+    game->rank = 0;
+    if (game->save->scores[game->mode->u1AE][0] >= game->score) {
+        game->save->scores[game->mode->u1AE][2] = game->save->scores[game->mode->u1AE][1];
+        game->save->scores[game->mode->u1AE][1] = game->save->scores[game->mode->u1AE][0];
+        game->save->scores[game->mode->u1AE][0] = game->score;
+        strcpy(game->save->names[game->mode->u1AE][2], game->save->names[game->mode->u1AE][1]);
+        strcpy(game->save->names[game->mode->u1AE][1], game->save->names[game->mode->u1AE][0]);
+        strcpy(game->save->names[game->mode->u1AE][0], game->save->player[player]);
+        game->rank = 1;
+    } else if (game->save->scores[game->mode->u1AE][1] >= game->score) {
+        game->save->scores[game->mode->u1AE][2] = game->save->scores[game->mode->u1AE][1];
+        game->save->scores[game->mode->u1AE][1] = game->score;
+        strcpy(game->save->names[game->mode->u1AE][2], game->save->names[game->mode->u1AE][1]);
+        strcpy(game->save->names[game->mode->u1AE][1], game->save->player[player]);
+        game->rank = 2;
+    } else if (game->save->scores[game->mode->u1AE][2] >= game->score) {
+        game->save->scores[game->mode->u1AE][2] = game->score;
+        strcpy(game->save->names[game->mode->u1AE][2], game->save->player[player]);
+        game->rank = 3;
     }
 }
+

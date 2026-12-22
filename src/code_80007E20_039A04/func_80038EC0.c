@@ -1,5 +1,5 @@
-#include "common_local_source_201863463465.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     char s[4];
 } Name;
@@ -22,31 +22,32 @@ typedef struct {
 } Obj80038EC0;
 
 void strcpy(u8 *arg0, u8 *arg1);
-s32 func_8005AB08(u8 *arg0, u8 *arg1);
-extern u8 D_80000DC0[];
-extern u8 D_80000DC4[];
-extern Name D_80000DC8;
-extern u8 D_8007F07C[];
+s32 compareNameStrings(u8 *arg0, u8 *arg1);
+extern u8 blockedNameSex2[];
+extern u8 blockedNameKkk2[];
+extern Name defaultName2;
+extern u8 nameLetterChars[];
 
+/* Name-entry timer: every 60 frames the countdown drops; at -1 the chosen letters are committed to the score table and the entry resets. */
 void func_80038EC0(Obj80038EC0 *obj) {
-    s32 t;
-    s32 i;
+    s32 frame;
+    s32 slot;
 
-    t = ++obj->timer;
-    if (obj->state != 2 && t % 60 == 0) {
+    frame = ++obj->timer;
+    if (obj->state != 2 && frame % 60 == 0) {
         obj->unk68--;
     }
     if (obj->unk68 == -1) {
-        for (i = 0; i < 2; i++) {
-            if (obj->unk76[i] != 0) {
-                obj->name[i].s[obj->unk6A[i]] = D_8007F07C[obj->unk6E[i]];
-                if (func_8005AB08(obj->name[i].s, D_80000DC0) == 0 || func_8005AB08(obj->name[i].s, D_80000DC4) == 0) {
-                    obj->name[i] = D_80000DC8;
+        for (slot = 0; slot < 2; slot++) {
+            if (obj->unk76[slot] != 0) {
+                obj->name[slot].s[obj->unk6A[slot]] = nameLetterChars[obj->unk6E[slot]];
+                if (compareNameStrings(obj->name[slot].s, blockedNameSex2) == 0 || compareNameStrings(obj->name[slot].s, blockedNameKkk2) == 0) {
+                    obj->name[slot] = defaultName2;
                 }
-                strcpy(&obj->unk18[obj->unk64[i] * 4 + 0x5A], obj->name[i].s);
+                strcpy(&obj->unk18[obj->unk64[slot] * 4 + 0x5A], obj->name[slot].s);
             }
         }
-        t = 0;
+        frame = 0;
         obj->unk6A[1] = 3;
         obj->unk6A[0] = 3;
         obj->unk76[1] = 0;
@@ -55,7 +56,7 @@ void func_80038EC0(Obj80038EC0 *obj) {
         obj->timer = 0;
         obj->unk68--;
     }
-    if (obj->state == 2 && t > 0x5A) {
+    if (obj->state == 2 && frame > 0x5A) {
         obj->state = 0;
     }
 }

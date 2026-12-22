@@ -1,5 +1,5 @@
-#include "common_local_source_201863463225.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Pos;
 typedef struct Obj {
     struct Vt { u8 pad0[8]; void (*f8)(struct Obj *, struct Obj *); u8 padC[0x18]; void (*f24)(struct Obj *, s32); } *vt;
@@ -7,16 +7,17 @@ typedef struct Obj {
 } Obj;
 typedef struct { Obj *obj; s16 x4; } Cell;
 typedef struct { u8 p0[0x34]; s16 x34; u8 p36[0x8A]; Cell *grid; u8 pC4[0x30]; u8 w; u8 pF5[0x15B]; s32 x250; } Board;
-Obj *func_80034A90(s32, Pos *, s16);
-extern Obj *D_800F6AD8[];
-#define CELL (p->grid + j)[i * p->w]
-void func_800286FC(Board *p, Obj *q) {
-    s16 n = 0;
+Obj *allocBall(s32, Pos *, s16);
+extern Obj *droppedBalls[];
+#define CELL (board->grid + j)[i * board->w]
+/* Alt of dropDetachedBalls: sends each detached ball on the grid falling. Below stage 4 the ball is queued in droppedBalls; from stage 4 a bonus ball is spawned in its place (with flag 1). Each falling ball is handed to ballHandler. */
+void func_800286FC(Board *board, Obj *ballHandler) {
+    s16 droppedCount = 0;
     s32 i, j;
-    Pos t;
-    Obj *o;
+    Pos spawnPos;
+    Obj *bonusBall;
 
-    for (j = 0; j < p->w; j++) {
+    for (j = 0; j < board->w; j++) {
         for (i = 0; i < 13; i++) {
             if (CELL.obj != NULL && CELL.obj->x62 != 0) {
                 CELL.obj->x28 -= 0x10;
@@ -24,15 +25,15 @@ void func_800286FC(Board *p, Obj *q) {
                 CELL.obj->vt->f24(CELL.obj, 2);
                 CELL.obj->x68 = 0x10;
                 CELL.obj->x4 = 0;
-                q->vt->f8(q, CELL.obj);
-                if (p->x34 >= 4) {
-                    t.x = CELL.obj->x28 + 0x10;
-                    t.y = CELL.obj->x2A + 0x10;
-                    o = func_80034A90(p->x250, &t, 1);
-                    o->x18->x28 = 1;
-                    q->vt->f8(q, o);
+                ballHandler->vt->f8(ballHandler, CELL.obj);
+                if (board->x34 >= 4) {
+                    spawnPos.x = CELL.obj->x28 + 0x10;
+                    spawnPos.y = CELL.obj->x2A + 0x10;
+                    bonusBall = allocBall(board->x250, &spawnPos, 1);
+                    bonusBall->x18->x28 = 1;
+                    ballHandler->vt->f8(ballHandler, bonusBall);
                 } else {
-                    D_800F6AD8[n++] = CELL.obj;
+                    droppedBalls[droppedCount++] = CELL.obj;
                 }
                 CELL.obj->x62 = 0;
                 CELL.obj = (Obj *) (s32) (CELL.x4 = 0);

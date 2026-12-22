@@ -1,5 +1,5 @@
-#include "common_local_source_201863462944.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,37 +16,38 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80005DF8(void *);                      /* extern */
 M2C_UNK func_800305C8(s32);                         /* extern */
-M2C_UNK func_8003252C(s32);                         /* extern */
-M2C_UNK func_8003576C(s32);                         /* extern */
-M2C_UNK func_80065B60(s32);                         /* extern */
+M2C_UNK freeSpriteObject(s32);                         /* extern */
+M2C_UNK releaseObject(s32);                         /* extern */
+M2C_UNK freeGameBlock(s32);                         /* extern */
 M2C_UNK func_80066798(s32);                         /* extern */
-extern s16 D_800AF1EC;
+extern s16 stickScaleEnableMask;
 extern s32 D_800B1634;
 extern s32 D_800B1638;
 
-void func_80006320(void *arg0) {
-    void **temp_a0;
+/* Frees the sprite objects, child resources and sound handles owned by an actor, clears the stick scale mask and then calls func_80005DF8 on the actor. */ void func_80006320(void *actor) {
+    void **owner;
 
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x28);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 4)(temp_a0);
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x7C));
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x80));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x84));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x88));
-    func_800305C8(M2C_FIELD(arg0, s32 *, 0x38));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x60));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x64));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x54));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x44));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x48));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x4C));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x50));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x90));
-    func_8003252C(D_800B1638);
-    func_8003252C(D_800B1634);
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x74));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x78));
-    func_80066798(M2C_FIELD(arg0, s32 *, 0x40));
-    D_800AF1EC = 0;
-    func_80005DF8(arg0);
+    owner = M2C_FIELD(actor, void ***, 0x28);
+    M2C_FIELD(*owner, M2C_UNK (**)(void **), 4)(owner);
+    releaseObject(M2C_FIELD(actor, s32 *, 0x7C));
+    releaseObject(M2C_FIELD(actor, s32 *, 0x80));
+    freeSpriteObject(M2C_FIELD(actor, s32 *, 0x84));
+    freeSpriteObject(M2C_FIELD(actor, s32 *, 0x88));
+    func_800305C8(M2C_FIELD(actor, s32 *, 0x38));
+    freeGameBlock(M2C_FIELD(actor, s32 *, 0x60));
+    freeSpriteObject(M2C_FIELD(actor, s32 *, 0x64));
+    freeGameBlock(M2C_FIELD(actor, s32 *, 0x54));
+    freeSpriteObject(M2C_FIELD(actor, s32 *, 0x44));
+    freeSpriteObject(M2C_FIELD(actor, s32 *, 0x48));
+    freeSpriteObject(M2C_FIELD(actor, s32 *, 0x4C));
+    freeSpriteObject(M2C_FIELD(actor, s32 *, 0x50));
+    freeSpriteObject(M2C_FIELD(actor, s32 *, 0x90));
+    freeSpriteObject(D_800B1638);
+    freeSpriteObject(D_800B1634);
+    freeSpriteObject(M2C_FIELD(actor, s32 *, 0x74));
+    freeGameBlock(M2C_FIELD(actor, s32 *, 0x78));
+    func_80066798(M2C_FIELD(actor, s32 *, 0x40));
+    stickScaleEnableMask = 0;
+    func_80005DF8(actor);
 }
+

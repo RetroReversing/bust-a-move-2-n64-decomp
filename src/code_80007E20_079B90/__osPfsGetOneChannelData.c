@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __osPfsGetOneChannelData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern u8 D_800E95E6[];
 
@@ -22,3 +22,4 @@ void __osPfsGetOneChannelData(s32 channel, u8 *out) {
         out[2] = entry.b[5];
     }
 }
+

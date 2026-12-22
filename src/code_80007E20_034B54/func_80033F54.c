@@ -1,5 +1,5 @@
-#include "common_local_source_201863463348.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u16 x, y; } Pair;
 extern s16 D_8007BA9A;
 extern Pair D_8007E118[];
@@ -21,18 +21,18 @@ typedef struct {
     s16 mode;
 } Obj;
 
-void func_80033F54(Obj *o) {
-    s32 c;
+/* Moves the sprite along the offset path table: steps through it by frame in mode 0, otherwise cycles the 8-entry index table. Does nothing while D_8007BA9A is set. */
+void func_80033F54(Obj *obj) {
+    s32 step;
 
     if (D_8007BA9A == 0) {
-        c = ++o->counter;
-        if (o->mode != 0 || o->frame >= 8) {
-            
-            o->spr->x = D_8007E118[D_8007E13C[c % 8]].x;
-            o->spr->y = D_8007E118[D_8007E13C[c % 8]].y;
+        step = ++obj->counter;
+        if (obj->mode != 0 || obj->frame >= 8) {
+            obj->spr->x = D_8007E118[D_8007E13C[step % 8]].x;
+            obj->spr->y = D_8007E118[D_8007E13C[step % 8]].y;
         } else {
-            o->spr->x = D_8007E118[o->frame].x;
-            o->spr->y = D_8007E118[o->frame].y;
+            obj->spr->x = D_8007E118[obj->frame].x;
+            obj->spr->y = D_8007E118[obj->frame].y;
         }
     }
 }

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463192.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball23 Ball23;
 typedef struct Lst23 Lst23;
 typedef struct {
@@ -81,82 +81,83 @@ typedef struct {
     s16 x256;
 } Obj23;
 
-Ball23 *func_80034A90(void *, Pt23 *, s32);
-void func_80033750(Lst23 *, s32, s32);
+Ball23 *allocBall(void *, Pt23 *, s32);
+void spawnScorePopup(Lst23 *, s32, s32);
 
-void func_80023A90(Obj23 *o, Lst23 *l) {
-    s32 i;
-    s32 j;
-    s32 k;
+/* Pops every resting ball on the grid (bottom row first), staggers its fall, replaces it with a new ball, then awards the chain score. */ void func_80023A90(Obj23 *board, Lst23 *list) {
+    s32 col;
+    s32 row;
+    s32 popIndex;
     s32 t;
-    s32 q;
-    s32 score;
-    s16 m;
-    s16 r;
-    s16 lim;
-    Pt23 pt;
-    Ball23 *b;
+    s32 shift;
+    s32 chainScore;
+    s16 mode;
+    s16 dropRows;
+    s16 maxShift;
+    Pt23 spawnPos;
+    Ball23 *spawned;
 
-    k = 0;
-    o->xC4 = 0;
-    for (j = 12; j >= 0; j--) {
-        for (i = o->w - 1; i >= 0; i--) {
-            if ((o->grid + i)[j * o->w].p != NULL && (o->grid + i)[j * o->w].x6 == 0) {
-            o->x20->x90->vt->f24(o->x20->x90, 7);
-            o->x20->x48 |= 0x10;
-            (o->grid + i)[j * o->w].p->x68 = 1;
-            (o->grid + i)[j * o->w].p->x6E = k;
-            (o->grid + i)[j * o->w].p->x4 = 0;
-            (o->grid + i)[j * o->w].p->x18->x28 = 1;
-            l->vt->f8(l, (o->grid + i)[j * o->w].p);
-            pt.x = (o->grid + i)[j * o->w].p->x28;
-            pt.y = (o->grid + i)[j * o->w].p->x2A;
-            b = func_80034A90(o->x250, &pt, 0);
-            b->x18->x28 = 1;
-            l->vt->f8(l, b);
-            (o->grid + i)[j * o->w].p = NULL;
-            (o->grid + i)[j * o->w].x4 = (o->grid + i)[j * o->w].x6 = 0;
-            k++;
-            o->xC4++;
+    popIndex = 0;
+    board->xC4 = 0;
+    for (row = 12; row >= 0; row--) {
+        for (col = board->w - 1; col >= 0; col--) {
+            if ((board->grid + col)[row * board->w].p != NULL && (board->grid + col)[row * board->w].x6 == 0) {
+            board->x20->x90->vt->f24(board->x20->x90, 7);
+            board->x20->x48 |= 0x10;
+            (board->grid + col)[row * board->w].p->x68 = 1;
+            (board->grid + col)[row * board->w].p->x6E = popIndex;
+            (board->grid + col)[row * board->w].p->x4 = 0;
+            (board->grid + col)[row * board->w].p->x18->x28 = 1;
+            list->vt->f8(list, (board->grid + col)[row * board->w].p);
+            spawnPos.x = (board->grid + col)[row * board->w].p->x28;
+            spawnPos.y = (board->grid + col)[row * board->w].p->x2A;
+            spawned = allocBall(board->x250, &spawnPos, 0);
+            spawned->x18->x28 = 1;
+            list->vt->f8(list, spawned);
+            (board->grid + col)[row * board->w].p = NULL;
+            (board->grid + col)[row * board->w].x4 = (board->grid + col)[row * board->w].x6 = 0;
+            popIndex++;
+            board->xC4++;
             }
         }
     }
-    r = o->x34;
-    if (r == -1) {
-        if (o->xC4 >= 3) {
-            o->x36 = ((o->xC4 - 3) * 0x1800 + o->x256) / 4096;
-            o->x256 = (o->x256 + ((o->xC4 - 3) * 0x1800) % 4096) & 0xFFF;
+    dropRows = board->x34;
+    if (dropRows == -1) {
+        if (board->xC4 >= 3) {
+            board->x36 = ((board->xC4 - 3) * 0x1800 + board->x256) / 4096;
+            board->x256 = (board->x256 + ((board->xC4 - 3) * 0x1800) % 4096) & 0xFFF;
         } else {
-            o->x36 = 0;
+            board->x36 = 0;
             goto skip;
         }
     } else {
-        o->x36 = ((r + o->xC4 - 3) * 0x1800 + o->x256) / 4096;
-        o->x256 = (o->x256 + ((r + o->xC4 - 3) * 0x1800) % 4096) & 0xFFF;
+        board->x36 = ((dropRows + board->xC4 - 3) * 0x1800 + board->x256) / 4096;
+        board->x256 = (board->x256 + ((dropRows + board->xC4 - 3) * 0x1800) % 4096) & 0xFFF;
     }
 skip:
-    m = (o->x34 != -1) ? o->x34 : 4;
-    if (o->xC4 != 0) {
-        score = 10;
-        if (m == 3) {
-            lim = (o->xC4 > 20) ? 20 : o->xC4;
+    mode = (board->x34 != -1) ? board->x34 : 4;
+    if (board->xC4 != 0) {
+        chainScore = 10;
+        if (mode == 3) {
+            maxShift = (board->xC4 > 20) ? 20 : board->xC4;
         } else {
-            lim = (o->xC4 > 17) ? 17 : o->xC4;
+            maxShift = (board->xC4 > 17) ? 17 : board->xC4;
         }
-        for (q = 0; q < lim; q++) {
-            score <<= 1;
+        for (shift = 0; shift < maxShift; shift++) {
+            chainScore <<= 1;
         }
-        func_80033750(l, score, 1);
-        o->x18->xA0[o->x20->x7A] += score;
-        if (o->xC4 >= 4) {
-            o->x20->x90->vt->f28(o->x20->x90, 1);
+        spawnScorePopup(list, chainScore, 1);
+        board->x18->xA0[board->x20->x7A] += chainScore;
+        if (board->xC4 >= 4) {
+            board->x20->x90->vt->f28(board->x20->x90, 1);
         } else {
-            o->x20->x90->vt->f28(o->x20->x90, 0);
+            board->x20->x90->vt->f28(board->x20->x90, 0);
         }
-        o->x18->vt->f8(o->x18, 5);
+        board->x18->vt->f8(board->x18, 5);
     } else {
-        o->x18->vt->f8(o->x18, 9);
-        o->x18->vt->f8(o->x18, 4);
+        board->x18->vt->f8(board->x18, 9);
+        board->x18->vt->f8(board->x18, 4);
     }
-    o->x34 = 0;
+    board->x34 = 0;
 }
+

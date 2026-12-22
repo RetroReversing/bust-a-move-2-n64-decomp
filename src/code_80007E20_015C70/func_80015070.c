@@ -1,30 +1,31 @@
-#include "common_local_source_201863462995.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0xAC]; s16 xAC, xAE, xB0, xB2, xB4, xB6; } Obj;
-void func_8001533C(Obj *);
-void func_80015164(Obj *);
-void func_80015234(Obj *);
-s32 func_80015070(Obj *p) {
-    if (p->xB0 == 1 || p->xB0 == 2) {
-        if (--p->xAE == 0x118) {
-            p->xAC = 0x118;
-            p->xB0 = 2;
+void updateScalePulse(Obj *);
+void updateWheelSwingSecond(Obj *);
+void layoutWheelItemsSecond(Obj *);
+/* Advances the wheel animation one frame: state 1 or 2 counts down a timer and calls updateScalePulse; state 0 or 2 scrolls the position counter and relayouts the wheel items; returns 1 when the timer finishes. */ s32 func_80015070(Obj *wheel) {
+    if (wheel->xB0 == 1 || wheel->xB0 == 2) {
+        if (--wheel->xAE == 0x118) {
+            wheel->xAC = 0x118;
+            wheel->xB0 = 2;
         }
-        if (p->xAE == 0) {
-            p->xB0 = 3;
-            return p->xB6 = 1;
+        if (wheel->xAE == 0) {
+            wheel->xB0 = 3;
+            return wheel->xB6 = 1;
         }
-        func_8001533C(p);
+        updateScalePulse(wheel);
     }
-    if (p->xB0 == 0 || p->xB0 == 2) {
-        p->xAC = (p->xAC == 0 && p->xB0 == 0) ? 0xF0 : p->xAC - 1;
-        if (p->xAC == 0 && p->xB0 == 0) {
-            p->xAE = 0x190;
-            p->xB0 = 1;
+    if (wheel->xB0 == 0 || wheel->xB0 == 2) {
+        wheel->xAC = (wheel->xAC == 0 && wheel->xB0 == 0) ? 0xF0 : wheel->xAC - 1;
+        if (wheel->xAC == 0 && wheel->xB0 == 0) {
+            wheel->xAE = 0x190;
+            wheel->xB0 = 1;
         } else {
-            func_80015164(p);
-            func_80015234(p);
+            updateWheelSwingSecond(wheel);
+            layoutWheelItemsSecond(wheel);
         }
     }
     return 0;
 }
+

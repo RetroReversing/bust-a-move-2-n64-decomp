@@ -1,5 +1,5 @@
-#include "common_local_source_201863464097.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,8 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osContStartReadData(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800EE138;
+extern M2C_UNK contMsgQueue;
 
 void func_800624E8(void) {
-    osContStartReadData(&D_800EE138);
+    osContStartReadData(&contMsgQueue);
 }
+

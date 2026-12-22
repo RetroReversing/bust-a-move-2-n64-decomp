@@ -1,43 +1,43 @@
-#include "common_local_source_201863463934.h"
-
-void func_80058E18(s32 *, s32);
-s32 func_80058E50(s32 *);
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+void piWriteWord(s32 *, s32);
+s32 piReadRomWord(s32 *);
 void func_80058E8C(s32);
 void func_800593E4(s32);
-void func_80059594(void);
+void loadCartBlockToRam(void);
 s32 func_80059FA4(void);
 void func_80059FB0(s32);
 extern u8 D_800B1A60;
 extern u8 D_800B1A62;
 extern s32 D_800B18B8;
 
-void func_80059760(void) {
-    s32 cmd;
-    s32 cont;
+/* Runs the host mailbox loop: waits for a command, acknowledges it, dispatches it to the matching handler, and repeats until a quit command or an idle host. */ void func_80059760(void) {
+    s32 command;
+    s32 keepRunning;
 
     do {
-        cont = 1;
-        while ((cmd = func_80058E50((s32 *)0xB1FFFFF0)) == 0) {
+        keepRunning = 1;
+        while ((command = piReadRomWord((s32 *)0xB1FFFFF0)) == 0) {
             func_80058E8C(1000);
         }
-        if (cmd == 2) {
-            func_80058E18((s32 *)0xB1FFFFFC, 0);
+        if (command == 2) {
+            piWriteWord((s32 *)0xB1FFFFFC, 0);
             func_80058E8C(1000);
             continue;
         }
-        func_80058E18((s32 *)0xB1FFFFFC, 0x101);
-        while (func_80058E50((s32 *)0xB1FFFFF0) == cmd) {
+        piWriteWord((s32 *)0xB1FFFFFC, 0x101);
+        while (piReadRomWord((s32 *)0xB1FFFFF0) == command) {
             func_80058E8C(500);
         }
-        if (func_80058E50((s32 *)0xB1FFFFF0) == 2) {
-            func_80058E18((s32 *)0xB1FFFFFC, 0);
+        if (piReadRomWord((s32 *)0xB1FFFFF0) == 2) {
+            piWriteWord((s32 *)0xB1FFFFFC, 0);
             continue;
         }
-        switch (cmd) {
+        switch (command) {
         case 0x10:
             break;
         case 0x11:
-            cont = 0;
+            keepRunning = 0;
             break;
         case 0x12:
             D_800B1A60 = 0;
@@ -56,7 +56,7 @@ void func_80059760(void) {
             D_800B1A62 = 0;
             break;
         case 0x16:
-            func_80058E18((s32 *)0xB1FE0000, (D_800B1A62 << 24) | (D_800B1A60 << 16));
+            piWriteWord((s32 *)0xB1FE0000, (D_800B1A62 << 24) | (D_800B1A60 << 16));
             break;
         case 0x17:
             func_800593E4(2);
@@ -65,12 +65,13 @@ void func_80059760(void) {
             func_800593E4(1);
             break;
         case 0x19:
-            func_80059594();
+            loadCartBlockToRam();
             break;
         }
-        func_80058E18((s32 *)0xB1FFFFFC, 0);
-        while (func_80058E50((s32 *)0xB1FFFFF0) == 1) {
+        piWriteWord((s32 *)0xB1FFFFFC, 0);
+        while (piReadRomWord((s32 *)0xB1FFFFF0) == 1) {
             func_80058E8C(500);
         }
-    } while (cont || D_800B1A62 == 0);
+    } while (keepRunning || D_800B1A62 == 0);
 }
+

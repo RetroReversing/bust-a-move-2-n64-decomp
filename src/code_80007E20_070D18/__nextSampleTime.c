@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __nextSampleTime in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __nextSampleTime in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __nextSampleTime in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ s32 __nextSampleTime(void *arg0, void **arg1) {
     }
     return M2C_FIELD(*arg1, s32 *, 0x10);
 }
+

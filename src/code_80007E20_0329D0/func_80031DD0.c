@@ -1,30 +1,33 @@
-#include "common.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { u8 p0[0xC]; s16 level; u16 tiles[8][13]; } TileMap;
+typedef struct { void *ball; s16 type; s16 aux; } Cell;
 
-typedef struct { u8 p[0xE]; u16 t[8][13]; } Src;
-typedef struct { s32 x0; u16 x4; u16 x6; } Dst;
-void func_80031DD0(Src *s, Dst *d, s16 flip) {
-    s32 i, j;
+/* Copies a level's tile map into the cell grid, row by row (13 rows of 8 cells).
+   Odd rows are staggered, so their last cell stays empty. With flip set, columns are mirrored. */
+void func_80031DD0(TileMap *tiles, Cell *cells, s16 flip) {
+    s32 col, row;
 
     if (flip) {
-        for (j = 0; j < 13; j++) {
-            for (i = 0; i < 8; i++) {
-                if (j & 1) {
-                    if (i != 7) d->x4 = s->t[6 - i][j];
+        for (row = 0; row < 13; row++) {
+            for (col = 0; col < 8; col++) {
+                if (row & 1) {
+                    if (col != 7) cells->type = tiles->tiles[6 - col][row];
                 } else {
-                    d->x4 = s->t[7 - i][j];
+                    cells->type = tiles->tiles[7 - col][row];
                 }
-                d++;
+                cells++;
             }
         }
     } else {
-        for (j = 0; j < 13; j++) {
-            for (i = 0; i < 8; i++) {
-                if (j & 1) {
-                    if (i != 7) d->x4 = s->t[i][j];
+        for (row = 0; row < 13; row++) {
+            for (col = 0; col < 8; col++) {
+                if (row & 1) {
+                    if (col != 7) cells->type = tiles->tiles[col][row];
                 } else {
-                    d->x4 = s->t[i][j];
+                    cells->type = tiles->tiles[col][row];
                 }
-                d++;
+                cells++;
             }
         }
     }

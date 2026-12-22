@@ -1,5 +1,5 @@
-#include "common_local_source_201863464091.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,32 +19,33 @@ extern f32 m2c_fbits;
 #endif
 
 void _memset(s8 *, s8, s32); /* matched callee */
-s32 func_8005A734(M2C_UNK);                         /* extern */
-M2C_UNK func_8005A9DC(s32);                         /* extern */
-M2C_UNK func_8005B028(s16 *, s32);                  /* extern */
-M2C_UNK func_8005C8FC(M2C_UNK, s32, M2C_UNK);       /* extern */
-extern s8 D_800EE0F0;
+s32 allocGameMemory(M2C_UNK);                         /* extern */
+M2C_UNK freeGameMemory(s32);                         /* extern */
+M2C_UNK copyTileRectData(s16 *, s32);                  /* extern */
+M2C_UNK loadStreamedBlock(M2C_UNK, s32, M2C_UNK);       /* extern */
+extern s8 transitionBg;
 
-void func_80062174(void) {
-    s16 sp10[4];
-    s32 temp_v0;
+/* Loads the two transition background blocks through one temporary buffer, copies each into its screen rect, then resets the transitionBg display state. */ void func_80062174(void) {
+    s16 rect[4];
+    s32 buf;
 
-    temp_v0 = func_8005A734(0x25800);
-    func_8005C8FC(0x163, temp_v0, 0);
-    sp10[1] = 0;
-    sp10[0] = 0;
-    sp10[2] = 0x140;
-    sp10[3] = 0xF0;
-    func_8005B028(sp10, temp_v0);
-    func_8005C8FC(0x164, temp_v0, 0);
-    sp10[1] = 0x100;
-    sp10[0] = 0;
-    sp10[2] = 0x140;
-    sp10[3] = 0x78;
-    func_8005B028(sp10, temp_v0);
-    _memset(&D_800EE0F0, 0, 0x24);
-    func_8005A9DC(temp_v0);
-    M2C_FIELD(&D_800EE0F0, s32 *, 0) = 0x02000000;
-    M2C_FIELD(&D_800EE0F0, s16 *, 8) = 0x140;
-    M2C_FIELD(&D_800EE0F0, s16 *, 4) = -0xA0;
+    buf = allocGameMemory(0x25800);
+    loadStreamedBlock(0x163, buf, 0);
+    rect[1] = 0;
+    rect[0] = 0;
+    rect[2] = 0x140;
+    rect[3] = 0xF0;
+    copyTileRectData(rect, buf);
+    loadStreamedBlock(0x164, buf, 0);
+    rect[1] = 0x100;
+    rect[0] = 0;
+    rect[2] = 0x140;
+    rect[3] = 0x78;
+    copyTileRectData(rect, buf);
+    _memset(&transitionBg, 0, 0x24);
+    freeGameMemory(buf);
+    M2C_FIELD(&transitionBg, s32 *, 0) = 0x02000000;
+    M2C_FIELD(&transitionBg, s16 *, 8) = 0x140;
+    M2C_FIELD(&transitionBg, s16 *, 4) = -0xA0;
 }
+

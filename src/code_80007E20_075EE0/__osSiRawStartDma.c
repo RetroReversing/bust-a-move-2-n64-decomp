@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_801CF710 in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B780 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80019A90 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
@@ -81,3 +81,13 @@ s32 func_8029D588(void *, void *, s32);
 s32 func_8029DC78(void *, void *, s32);
 
 void func_8029C5A4(void) ;
+             
+
+                          
+                       
+                                                            
+                                         
+     
+                                         
+ 
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463144.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006795C();
+s32 drawMenuElementFrame();
 extern char D_8007D688[];
 
 void func_8001C0A8(void *arg0, s32 arg1) {
@@ -28,5 +28,6 @@ void func_8001C0A8(void *arg0, s32 arg1) {
     if (var_a1 == 3) {
         var_a1 = 1;
     }
-    func_8006795C(M2C_FIELD(arg0, s32 *, 0x40), (var_a1 * 0xC) + D_8007D688, -1);
+    drawMenuElementFrame(M2C_FIELD(arg0, s32 *, 0x40), (var_a1 * 0xC) + D_8007D688, -1);
 }
+

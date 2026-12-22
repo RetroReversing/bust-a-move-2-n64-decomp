@@ -1,5 +1,5 @@
-#include "common_local_source_201863463696.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[8]; s32 x8; s32 xC; char pad10[0x72]; s16 x82; s32 x84; } Ctx;
 typedef struct VObj VObj;
 typedef struct { void *f0; void (*f4)(VObj *); char pad8[0x1C]; s32 (*f24)(VObj *, s32); } VTbl;
@@ -8,53 +8,54 @@ typedef struct { char pad0[0x18]; Ctx *x18; char pad1C[0xC]; VObj *x28; s32 x2C;
 typedef VObj *(*Ctor)(Ctx *);
 s32 func_80052CE4();
 s32 func_80065E00();
-s32 func_80065E6C();
-s32 func_80065F60();
-s32 func_80065FE0();
+s32 cdStreamTick();
+s32 cdStreamOpen();
+s32 cdStreamApply();
 s32 func_8004AF70(Ctx *, s32, s32, s16);
-s32 func_80068218();
-s32 func_8005AD70();
-s32 func_80065BC0();
-s32 func_8004BBCC();
-s32 func_80065C38();
-s32 func_800683CC();
-s32 func_8004B3CC();
+s32 playAudioCue();
+s32 cdControl();
+s32 linkObjects();
+s32 updateCdSequenceScreen();
+s32 unlinkObjects();
+s32 stopAudioPlayer();
+s32 freeCdSequenceState();
 extern s32 D_800EF348;
 extern u8 D_800F24E0[];
 extern u8 D_800F1A30[];
 extern Ctor D_80080200[];
 
-s32 func_800494AC(Obj *o, s16 k) {
-    s32 request;
-    u8 buf[8];
+/* Plays one CD sequence: streams the intro file, builds the sequence object from the constructor table, runs it to completion while its audio cue plays, then streams the outro file. */
+s32 func_800494AC(Obj *seq, s16 kind) {
+    s32 stream;
+    u8 status[8];
 
-    request = func_80065F60(D_800F24E0);
-    while (func_80065E6C(request, D_800F24E0) != 0) {
+    stream = cdStreamOpen(D_800F24E0);
+    while (cdStreamTick(stream, D_800F24E0) != 0) {
         func_80052CE4(D_800EF348);
     }
-    func_80065FE0(request);
-    func_80065E00(request);
-    o->x28 = D_80080200[k](o->x18);
-    o->x2C = func_8004AF70(o->x18, o->x30, o->x34, o->x38);
-    func_80068218(o->x18->x84, 0xB, 2);
+    cdStreamApply(stream);
+    func_80065E00(stream);
+    seq->x28 = D_80080200[kind](seq->x18);
+    seq->x2C = func_8004AF70(seq->x18, seq->x30, seq->x34, seq->x38);
+    playAudioCue(seq->x18->x84, 0xB, 2);
     do {
-        func_8005AD70(1, 0, buf);
-    } while (!(buf[0] & 0x80));
-    while (o->x28->vt->f24(o->x28, 0) == 0) {
+        cdControl(1, 0, status);
+    } while (!(status[0] & 0x80));
+    while (seq->x28->vt->f24(seq->x28, 0) == 0) {
     }
-    func_80065BC0(o->x18->x82 == 1 ? o->x18->x8 : o->x18->xC, o->x2C);
-    while (func_8004BBCC(o->x2C) == 0) {
+    linkObjects(seq->x18->x82 == 1 ? seq->x18->x8 : seq->x18->xC, seq->x2C);
+    while (updateCdSequenceScreen(seq->x2C) == 0) {
     }
-    func_80065C38(o->x18->x8, o->x2C);
-    func_80065C38(o->x18->xC, o->x2C);
-    func_800683CC(o->x18->x84);
-    func_8004B3CC(o->x2C);
-    o->x28->vt->f4(o->x28);
-    request = func_80065F60(D_800F1A30);
-    while (func_80065E6C(request, D_800F1A30) != 0) {
+    unlinkObjects(seq->x18->x8, seq->x2C);
+    unlinkObjects(seq->x18->xC, seq->x2C);
+    stopAudioPlayer(seq->x18->x84);
+    freeCdSequenceState(seq->x2C);
+    seq->x28->vt->f4(seq->x28);
+    stream = cdStreamOpen(D_800F1A30);
+    while (cdStreamTick(stream, D_800F1A30) != 0) {
         func_80052CE4(D_800EF348);
     }
-    func_80065FE0(request);
-    func_80065E00(request);
+    cdStreamApply(stream);
+    func_80065E00(stream);
     return 0;
 }

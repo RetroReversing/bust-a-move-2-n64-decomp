@@ -1,4 +1,5 @@
-#include "common_local_source_201863463173.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 
 typedef struct {
     void *ball;
@@ -56,61 +57,62 @@ typedef struct {
     void *u250;
 } Obj29BA0;
 
-void func_80065B60(void *arg0);
-void func_8003252C(void *arg0);
+void freeGameBlock(void *arg0);
+void freeSpriteObject(void *arg0);
 void func_8006750C(void *arg0);
-void func_80018370(void *arg0);
-void func_8005A9DC(void *arg0);
+void freeBall(void *arg0);
+void freeGameMemory(void *arg0);
 void func_8001B208(Obj29BA0 *arg0);
 
-void func_80020C54(Obj29BA0 *obj) {
-    s32 i;
-    s32 j;
+/* Frees everything a board owns: its balls, the ball grid, and its sprite and effect lists, then the board itself. */ void func_80020C54(Obj29BA0 *board) {
+    s32 col;
+    s32 row;
 
-    func_8006750C(obj->u250);
-    func_8003252C(obj->u1D4);
-    func_8003252C(obj->u1C0);
-    func_8003252C(obj->u1C4);
-    func_80065B60(obj->u1C8);
-    func_80065B60(obj->u1CC);
-    func_80065B60(obj->u1D0);
-    func_8003252C(obj->u128);
-    func_8003252C(obj->u124);
-    func_8003252C(obj->u120);
-    func_8003252C(obj->u11C);
-    func_8003252C(obj->u118);
-    func_8003252C(obj->u114);
-    func_8003252C(obj->u110);
-    func_8003252C(obj->u10C);
-    func_8003252C(obj->u108);
-    func_8003252C(obj->u104);
-    func_8003252C(obj->u100);
-    func_8003252C(obj->uFC);
-    func_8003252C(obj->uF8);
-    if (obj->grid != NULL) {
-        for (i = 0; i < obj->w; i++) {
-            for (j = 0; j < 13; j++) {
-                if ((obj->grid + i)[j * obj->w].ball != NULL) {
-                    func_80018370((obj->grid + i)[j * obj->w].ball);
+    func_8006750C(board->u250);
+    freeSpriteObject(board->u1D4);
+    freeSpriteObject(board->u1C0);
+    freeSpriteObject(board->u1C4);
+    freeGameBlock(board->u1C8);
+    freeGameBlock(board->u1CC);
+    freeGameBlock(board->u1D0);
+    freeSpriteObject(board->u128);
+    freeSpriteObject(board->u124);
+    freeSpriteObject(board->u120);
+    freeSpriteObject(board->u11C);
+    freeSpriteObject(board->u118);
+    freeSpriteObject(board->u114);
+    freeSpriteObject(board->u110);
+    freeSpriteObject(board->u10C);
+    freeSpriteObject(board->u108);
+    freeSpriteObject(board->u104);
+    freeSpriteObject(board->u100);
+    freeSpriteObject(board->uFC);
+    freeSpriteObject(board->uF8);
+    if (board->grid != NULL) {
+        for (col = 0; col < board->w; col++) {
+            for (row = 0; row < 13; row++) {
+                if ((board->grid + col)[row * board->w].ball != NULL) {
+                    freeBall((board->grid + col)[row * board->w].ball);
                 }
             }
         }
     }
-    for (i = 0; i < 6; i++) {
-        func_80065B60(obj->uCC[i]);
+    for (col = 0; col < 6; col++) {
+        freeGameBlock(board->uCC[col]);
     }
-    func_80065B60(obj->uBC);
-    func_80065B60(obj->uB8);
-    func_80065B60(obj->uB0);
-    func_80065B60(obj->uB4);
-    func_80065B60(obj->uA8);
-    func_80065B60(obj->uAC);
-    func_80065B60(obj->uA0);
-    func_80065B60(obj->u98);
-    func_80065B60(obj->uA4);
-    func_80065B60(obj->u9C);
-    if (obj->grid != NULL) {
-        func_8005A9DC(obj->grid);
+    freeGameBlock(board->uBC);
+    freeGameBlock(board->uB8);
+    freeGameBlock(board->uB0);
+    freeGameBlock(board->uB4);
+    freeGameBlock(board->uA8);
+    freeGameBlock(board->uAC);
+    freeGameBlock(board->uA0);
+    freeGameBlock(board->u98);
+    freeGameBlock(board->uA4);
+    freeGameBlock(board->u9C);
+    if (board->grid != NULL) {
+        freeGameMemory(board->grid);
     }
-    func_8001B208(obj);
+    func_8001B208(board);
 }
+

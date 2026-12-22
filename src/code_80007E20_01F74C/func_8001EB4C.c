@@ -1,5 +1,5 @@
-#include "common_local_source_201863463155.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x52];
     s16 u52[8];
@@ -30,19 +30,19 @@ typedef struct {
     s16 u1DA;
 } Obj1EB4C;
 
-void func_8005CAC0(s32 seed);
-void func_8001B88C(Obj1EB4C *obj);
-s32 func_8005CACC(void);
+void seedRandom(s32 seed);
+void traceToLowestBall(Obj1EB4C *obj);
+s32 nextRandom(void);
 
-void func_8001EB4C(Obj1EB4C *obj) {
+/* Rebuilds the set of ball colors in play from the balls on the board, topping up missing colors with random ones from the board. */ void func_8001EB4C(Obj1EB4C *obj) {
     s32 i;
     s32 j;
     Ball1EB4C *ball;
-    s16 mask;
-    s16 count;
-    s16 found;
+    s16 specialMask;
+    s16 specialCount;
+    s16 colorCount;
 
-    found = mask = count = 0;
+    colorCount = specialMask = specialCount = 0;
     for (i = 0; i < 8; i++) {
         obj->b->u52[i] = 0;
     }
@@ -52,9 +52,9 @@ void func_8001EB4C(Obj1EB4C *obj) {
             if (ball != NULL) {
                 if (ball->u60 - 1 < 8) {
                     obj->b->u52[ball->u60 - 1] = ball->u60;
-                } else if (!((mask >> ball->u60) & 1)) {
-                    mask |= 1 << ball->u60;
-                    count++;
+                } else if (!((specialMask >> ball->u60) & 1)) {
+                    specialMask |= 1 << ball->u60;
+                    specialCount++;
                 }
             }
         }
@@ -70,8 +70,8 @@ void func_8001EB4C(Obj1EB4C *obj) {
     } else {
         obj->u32 = 0;
     }
-    obj->u1DA += count;
-    if (obj->u1DA - count <= 0) {
+    obj->u1DA += specialCount;
+    if (obj->u1DA - specialCount <= 0) {
         for (i = 0; i < 8; i++) {
             obj->b->u52[i] = 2;
         }
@@ -79,13 +79,13 @@ void func_8001EB4C(Obj1EB4C *obj) {
         for (i = 0; i < 8; i++) {
             obj->b->u52[i] = 0;
         }
-        func_8001B88C(obj);
+        traceToLowestBall(obj);
         for (i = 0; i < 8; i++) {
             if (obj->b->u52[i] != 0) {
-                found++;
+                colorCount++;
             }
         }
-        if (found == 0) {
+        if (colorCount == 0) {
             for (j = 11; j >= 0; j--) {
                 for (i = 0; i < obj->w; i++) {
                     ball = (obj->grid + i)[j * obj->w].ball;
@@ -94,19 +94,19 @@ void func_8001EB4C(Obj1EB4C *obj) {
                     }
                 }
             }
-            found = 0;
+            colorCount = 0;
             for (i = 0; i < 8; i++) {
                 if (obj->b->u52[i] != 0) {
-                    found++;
+                    colorCount++;
                 }
             }
         }
-        if (found > 0) {
+        if (colorCount > 0) {
             for (i = 0; i < 8; i++) {
                 if (obj->b->u52[i] == 0) {
-                    func_8005CAC0(obj->u94);
+                    seedRandom(obj->u94);
                     do {
-                        obj->u94 = func_8005CACC();
+                        obj->u94 = nextRandom();
                     } while (obj->b->u52[obj->u94 & 7] == 0);
                     obj->b->u52[i] = obj->b->u52[obj->u94 & 7];
                 }
@@ -118,3 +118,4 @@ void func_8001EB4C(Obj1EB4C *obj) {
         }
     }
 }
+

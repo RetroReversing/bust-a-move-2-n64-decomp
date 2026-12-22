@@ -1,32 +1,60 @@
-#include "common_local_source_201863463344.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    u8 p0[0xA];
+    s16 posX;
+    u8 pC[0x1C];
+    s16 x28;
+} Text;
 
-typedef struct { u8 p0[0xA]; s16 xA; u8 pC[0x1C]; s16 x28; } Text;
-typedef struct Snd { struct { s32 f0, f4; void (*f8)(struct Snd *, s32); } *vt; } Snd;
-typedef struct { u8 p0[0x18]; Snd *x18; } G;
-typedef struct { void *vt; u8 pad4[0x40]; Text *x44; s16 x48, x4A, x4C, x4E; } Obj;
+typedef struct Snd {
+    struct {
+        s32 f0, f4;
+        void (*play)(struct Snd *, s32);
+    } *vt;
+} Snd;
+
+typedef struct {
+    u8 p0[0x18];
+    Snd *audio;
+} GameCtx;
+
+typedef struct {
+    void *vt;
+    u8 pad4[0x40];
+    Text *text;
+    s16 frame;
+    s16 delay;
+    s16 endFrame;
+    s16 playSound;
+} SlideObj;
+
 extern s16 D_8007BA9A;
-extern s16 D_8007E078[];
-void func_80003C84(Obj *);
-void func_8003252C(Text *);
-void func_80003C28(Obj *);
-void func_80033D2C(Obj *p, G *g) {
+extern s16 textSlideOffsets[];
+void advanceSpriteAnim(SlideObj *);
+void freeSpriteObject(Text *);
+void destroyObject(SlideObj *);
+
+// Slides a text object in by a per-frame offset table, sounding it at the
+// start; when its end frame is reached the text and this object are freed.
+void func_80033D2C(SlideObj *obj, GameCtx *game) {
     if (D_8007BA9A == 0) {
-        func_80003C84(p);
-        if (p->x4A == 0) {
-            if (p->x4E != 0 && p->x48 == 0) {
-                g->x18->vt->f8(g->x18, 10);
+        advanceSpriteAnim(obj);
+        if (obj->delay == 0) {
+            if (obj->playSound != 0 && obj->frame == 0) {
+                game->audio->vt->play(game->audio, 10);
             }
-            if (p->x48 < 0x23) {
-                p->x44->x28 += 0;
-                p->x44->xA += D_8007E078[p->x48];
+            if (obj->frame < 0x23) {
+                obj->text->x28 += 0;
+                obj->text->posX += textSlideOffsets[obj->frame];
             }
-            if (p->x48 == p->x4C) {
-                func_8003252C(p->x44);
-                func_80003C28(p);
+            if (obj->frame == obj->endFrame) {
+                freeSpriteObject(obj->text);
+                destroyObject(obj);
             }
-            p->x48++;
+            obj->frame++;
         } else {
-            p->x4A--;
+            obj->delay--;
         }
     }
 }

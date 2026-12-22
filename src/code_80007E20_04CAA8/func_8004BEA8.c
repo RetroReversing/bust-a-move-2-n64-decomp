@@ -1,49 +1,50 @@
-#include "common_local_source_201863463744.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } XY;
-typedef union { s32 w; struct { s16 hi; u16 lo; } h; } Fix;
+typedef union { s32 w; struct { s16 hi; u16 lo; } h; } Fixed;
 typedef struct {
     u8 pad0[0x28];
     XY pos;
     u8 pad2C[8];
-    s16 unk34;
+    s16 timeLeft;
     u8 pad36[0xA];
-    Fix sub;
+    Fixed subPos;
     s32 vel;
 } Obj;
-void func_80003C84(Obj *);
-void func_8003576C(Obj *);
 
-static inline void set(XY *v, s16 x, s16 y) { v->x = x; v->y = y; }
-static inline s16 negated(s16 v) { return ~v + 1; }
+void advanceSpriteAnim(Obj *);
+void releaseObject(Obj *);
 
-void func_8004BEA8(Obj *o) {
-    XY p;
-    s32 v;
+static inline void setXY(XY *v, s16 x, s16 y) { v->x = x; v->y = y; }
 
-    func_80003C84(o);
-    o->sub.w += o->vel;
-    set(&o->pos, o->pos.x + (o->sub.w >> 16), o->pos.y + 0);
-    o->sub.w = o->sub.h.lo;
-    set(&p, o->pos.x, o->pos.y);
-    if (p.x < -0x118) {
-        v = ~o->vel + 1;
-        p.x = -0x1B8 - p.x;
-        o->vel = v;
+/* Moves a sliding sprite by its fixed-point velocity, reverses and damps the velocity at the side limits, and releases the object once its timer runs out. */
+void func_8004BEA8(Obj *obj) {
+    XY newPos;
+    s32 negVel;
+
+    advanceSpriteAnim(obj);
+    obj->subPos.w += obj->vel;
+    setXY(&obj->pos, obj->pos.x + (obj->subPos.w >> 16), obj->pos.y + 0);
+    obj->subPos.w = obj->subPos.h.lo;
+    setXY(&newPos, obj->pos.x, obj->pos.y);
+    if (newPos.x < -0x118) {
+        negVel = ~obj->vel + 1;
+        newPos.x = -0x1B8 - newPos.x;
+        obj->vel = negVel;
     }
-    if (p.x > 0x18) {
-        v = ~o->vel + 1;
-        p.x = 0xB8 - p.x;
-        o->vel = v;
+    if (newPos.x > 0x18) {
+        negVel = ~obj->vel + 1;
+        newPos.x = 0xB8 - newPos.x;
+        obj->vel = negVel;
     }
-    if (o->vel != 0) {
-        if (o->vel < 0) {
-            o->vel += 0x1000;
+    if (obj->vel != 0) {
+        if (obj->vel < 0) {
+            obj->vel += 0x1000;
         } else {
-            o->vel -= 0x1000;
+            obj->vel -= 0x1000;
         }
     }
-    if (o->unk34 == 0) {
-        func_8003576C(o);
+    if (obj->timeLeft == 0) {
+        releaseObject(obj);
     }
 }

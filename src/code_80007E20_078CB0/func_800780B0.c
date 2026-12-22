@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_80034E70 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContGetInitData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -20,7 +20,7 @@ typedef struct {
 } __OSContRequesFormat;
 
 extern u32 D_800F1468[16];
-extern u8 D_800F5F70;
+extern u8 __osMaxControllers;
 
 void func_800780B0(u8 *pattern, OSContStatus *data) {
     u8 *pifEntry;
@@ -33,7 +33,7 @@ void func_800780B0(u8 *pattern, OSContStatus *data) {
        of the connected channels in *pattern. */
     pifEntry = (u8*)&D_800F1468;
 
-    for (i = 0; i < D_800F5F70; i++, pifEntry += sizeof(resp), data++) {
+    for (i = 0; i < __osMaxControllers; i++, pifEntry += sizeof(resp), data++) {
         resp = *((__OSContRequesFormat*)pifEntry);
         data->errno = (resp.rxsize & 0xC0) >> 4;
 
@@ -47,3 +47,4 @@ void func_800780B0(u8 *pattern, OSContStatus *data) {
     }
     *pattern = bits;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463844.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     char s[4];
 } Name;
@@ -8,7 +8,7 @@ typedef struct {
     s32 unk0;
     s32 timer;
     u8 pad8[0x10];
-    u8 *unk18;
+    u8 *saveData;
     u8 pad1C[0xC];
     s16 state;
     u8 pad2A[0x42];
@@ -18,79 +18,82 @@ typedef struct {
     s16 letter[2];
     s16 repeat[2];
     Name name[2];
-} Obj5248C;
+} NameEntryState;
 
 void strcpy(u8 *arg0, u8 *arg1);
-s32 func_8005AB08(u8 *arg0, u8 *arg1);
-extern u8 D_80002CCC[];
-extern u8 D_80002CD0[];
-extern Name D_80002CD4;
-extern u8 D_8007F07C[];
-extern s32 D_8007BA88[];
-extern s32 D_8007BA90[];
+s32 compareNameStrings(u8 *arg0, u8 *arg1);
+extern u8 blockedNameSex[];
+extern u8 blockedNameKkk[];
+extern Name defaultName;
+extern u8 nameLetterChars[];
+extern s32 nameConfirmMasks[];
+extern s32 nameBackMasks[];
 
-void func_8005248C(Obj5248C *obj, s32 buttons) {
-    s16 q;
-    s16 p;
+// Handles one frame of name-entry input for both ports: scrolls the letter
+// under each cursor, types or deletes characters, and saves finished names.
+void func_8005248C(NameEntryState *state, s32 buttons) {
+    s16 port;
+    s16 slot;
 
-    q = (buttons >> 16) - 1;
-    p = q;
-    if ((obj->flags >> (q + 2)) & 1) {
-        p = (buttons >> 16) & 1;
+    port = (buttons >> 16) - 1;
+    slot = port;
+    if ((state->flags >> (port + 2)) & 1) {
+        slot = (buttons >> 16) & 1;
     }
-    if (!((obj->flags >> p) & 1)) { do {
+    if (!((state->flags >> slot) & 1)) { do {
         if (buttons & 0xA00) {
-            if (obj->prev[p] & 0xA00) {
-                if (++obj->repeat[p] < 30) {
+            if (state->prev[slot] & 0xA00) {
+                if (++state->repeat[slot] < 30) {
                     goto end;
                 }
             } else {
-                obj->repeat[p] = 0;
+                state->repeat[slot] = 0;
             }
-            if (--obj->letter[p] < 0) {
-                obj->letter[p] = 0x26;
+            if (--state->letter[slot] < 0) {
+                state->letter[slot] = 0x26;
             }
         } else if (buttons & 0x500) {
-            if (obj->prev[p] & 0x500) {
-                if (++obj->repeat[p] < 30) {
+            if (state->prev[slot] & 0x500) {
+                if (++state->repeat[slot] < 30) {
                     goto end;
                 }
             } else {
-                obj->repeat[p] = 0;
+                state->repeat[slot] = 0;
             }
-            if (++obj->letter[p] >= 0x27) {
-                obj->letter[p] = 0;
+            if (++state->letter[slot] >= 0x27) {
+                state->letter[slot] = 0;
             }
         }
-        if (!(obj->prev[p] & (D_8007BA88[q] | 0x1000)) && (buttons & (D_8007BA88[q] | 0x1000))) {
-            if (obj->letter[p] == 0x25) {
-                if (obj->cursor[p] != 0) {
-                    obj->cursor[p]--;
+        if (!(state->prev[slot] & (nameConfirmMasks[port] | 0x1000)) && (buttons & (nameConfirmMasks[port] | 0x1000))) {
+            if (state->letter[slot] == 0x25) {
+                if (state->cursor[slot] != 0) {
+                    state->cursor[slot]--;
                 }
-                obj->name[p].s[obj->cursor[p]] = ' ';
+                state->name[slot].s[state->cursor[slot]] = ' ';
             } else {
-                obj->name[p].s[obj->cursor[p]] = D_8007F07C[obj->letter[p]];
-                if (++obj->cursor[p] >= 3) {
-                    obj->flags |= 1 << p;
-                    if (func_8005AB08(obj->name[p].s, D_80002CCC) == 0 || func_8005AB08(obj->name[p].s, D_80002CD0) == 0) {
-                        *(Name *)&obj->unk18[p * 4 + 0x830] = D_80002CD4;
-                        obj->name[p] = D_80002CD4;
+                state->name[slot].s[state->cursor[slot]] = nameLetterChars[state->letter[slot]];
+                if (++state->cursor[slot] >= 3) {
+                    state->flags |= 1 << slot;
+                    if (compareNameStrings(state->name[slot].s, blockedNameSex) == 0 || compareNameStrings(state->name[slot].s, blockedNameKkk) == 0) {
+                        *(Name *)&state->saveData[slot * 4 + 0x830] = defaultName;
+                        state->name[slot] = defaultName;
                     } else {
-                        strcpy(&obj->unk18[p * 4 + 0x830], obj->name[p].s);
+                        strcpy(&state->saveData[slot * 4 + 0x830], state->name[slot].s);
                     }
-                    if ((obj->flags & 3) == 3) {
-                        obj->timer = 0;
-                        obj->state = 2;
+                    if ((state->flags & 3) == 3) {
+                        state->timer = 0;
+                        state->state = 2;
                     }
                 }
             }
-        } else if (!(obj->prev[p] & D_8007BA90[q]) && (buttons & D_8007BA90[q])) {
-            if (obj->cursor[p] != 0) {
-                obj->cursor[p]--;
+        } else if (!(state->prev[slot] & nameBackMasks[port]) && (buttons & nameBackMasks[port])) {
+            if (state->cursor[slot] != 0) {
+                state->cursor[slot]--;
             }
-            obj->name[p].s[obj->cursor[p]] = ' ';
+            state->name[slot].s[state->cursor[slot]] = ' ';
         }
     } while (0); }
 end:
-    obj->prev[p] = buttons;
+    state->prev[slot] = buttons;
 }
+

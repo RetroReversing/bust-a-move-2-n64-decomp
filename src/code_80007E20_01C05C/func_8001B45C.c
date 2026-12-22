@@ -1,5 +1,5 @@
-#include "common_local_source_201863463125.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern s32 D_8008B274[];
 extern s32 D_8008B470[];
 extern s32 D_800976B4[];
@@ -16,24 +16,25 @@ typedef struct {
     u8 w;
 } Grid;
 
-void func_8001B45C(Grid *g, s32 n, s32 *a, s32 *b) {
-    s16 i = n + 0x3F;
+/* Looks up the two per-angle aim table values for angle n, picking the table set by board width and flags. */
+void func_8001B45C(Grid *board, s32 angle, s32 *outA, s32 *outB) {
+    s16 index = angle + 0x3F;
 
-    if (g->w == 8) {
-        if (g->flags & 1) {
-            *a = D_8008B470[i];
-            *b = D_800A1890[i];
+    if (board->w == 8) {
+        if (board->flags & 1) {
+            *outA = D_8008B470[index];
+            *outB = D_800A1890[index];
         } else {
-            *a = D_8008B274[i];
-            *b = D_800A1694[i];
+            *outA = D_8008B274[index];
+            *outB = D_800A1694[index];
         }
     } else {
-        if (g->flags & 1) {
-            *a = D_800978B0[i];
-            *b = D_800ADCD0[i];
+        if (board->flags & 1) {
+            *outA = D_800978B0[index];
+            *outB = D_800ADCD0[index];
         } else {
-            *a = D_800976B4[i];
-            *b = D_800ADAD4[i];
+            *outA = D_800976B4[index];
+            *outB = D_800ADAD4[index];
         }
     }
 }

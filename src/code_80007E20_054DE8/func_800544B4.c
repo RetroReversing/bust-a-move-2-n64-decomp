@@ -1,6 +1,5 @@
-#include "common_local_source_201863463871.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,36 +13,44 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016240(s32);                         /* extern */
-M2C_UNK func_80029BA0(s32);                         /* extern */
-M2C_UNK func_8003252C(s32);                         /* extern */
-M2C_UNK func_8003576C(s32);                         /* extern */
-M2C_UNK func_8003CF88(void *);                      /* extern */
-M2C_UNK func_80065B60(s32);                         /* extern */
-M2C_UNK func_80065E00(s32);                         /* extern */
-M2C_UNK func_80066798(s32);                         /* extern */
-M2C_UNK func_8006750C(s32);                         /* extern */
+typedef struct {
+    u8 pad0[0x2C];
+    s32 board;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 objects[8];
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+} ObjChildren;
 
-void func_800544B4(void *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+M2C_UNK func_80016240(s32);
+M2C_UNK freeBoard(s32);
+M2C_UNK freeSpriteObject(s32);
+M2C_UNK releaseObject(s32);
+M2C_UNK destroyLinkedObject(void *);
+M2C_UNK freeGameBlock(s32);
+M2C_UNK func_80065E00(s32);
+M2C_UNK func_80066798(s32);
+M2C_UNK func_8006750C(s32);
 
-    var_s1 = 0;
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x68));
-    var_s0 = arg0;
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x64));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x60));
-    func_80066798(M2C_FIELD(arg0, s32 *, 0x5C));
-    do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x3C);
-        var_s0 += 4;
-        var_s1 += 1;
-        func_8003576C(temp_a0);
-    } while (var_s1 < 8);
-    func_8006750C(M2C_FIELD(arg0, s32 *, 0x38));
-    func_80016240(M2C_FIELD(arg0, s32 *, 0x34));
-    func_80029BA0(M2C_FIELD(arg0, s32 *, 0x2C));
-    func_80065E00(M2C_FIELD(arg0, s32 *, 0x30));
-    func_8003CF88(arg0);
+/* Frees everything an object owns: its sprite, two game blocks, the 8 object slots, its board and linked objects, then the object itself. */
+void func_800544B4(ObjChildren *obj) {
+    s32 i;
+
+    freeSpriteObject(obj->unk68);
+    freeGameBlock(obj->unk64);
+    freeGameBlock(obj->unk60);
+    func_80066798(obj->unk5C);
+    for (i = 0; i < 8; i++) {
+        releaseObject(obj->objects[i]);
+    }
+    func_8006750C(obj->unk38);
+    func_80016240(obj->unk34);
+    freeBoard(obj->board);
+    func_80065E00(obj->unk30);
+    destroyLinkedObject(obj);
 }
+

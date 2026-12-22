@@ -1,14 +1,5 @@
-#include "common.h"
-
-/* identical to func_800A6494 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003D1D4 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800555B8 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to pfsCountInodePageCopies in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
 	int		status;
 	void	*queue;
@@ -48,10 +39,10 @@ typedef struct
 
 s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
-/* Looks up fpage (an inode page reference) in the inode cache of the pack. Loads
-   the bank's inode table into the cache when needed, counts how many inode entries
-   in the cached banks point at fpage, and returns 2 once it has found two copies. */
-/* Looks up an inode page in the pack's inode cache, loading banks as needed, and returns 2 once it finds two copies. */ s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
+/* Counts how many inode entries across the pack's banks point at inodePage, loading each
+   candidate bank's inode table into the cache as needed. Stops early and returns 2 once
+   two copies are found. */
+s32 corrupted(OSPfs* pfs, __OSInodeUnit inodePage, __OSInodeCache* cache) {
     int inode_index;
     int map_index;
     int hits;
@@ -61,12 +52,12 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
     hits = 0;
     status = 0;
-    map_index = (fpage.inode_t.page / (128 / 32)) + (fpage.inode_t.bank % 8) * 32;
+    map_index = (inodePage.inode_t.page / (128 / 32)) + (inodePage.inode_t.bank % 8) * 32;
 
     for (bank = 0; bank < pfs->banks; bank++) {
         first_entry = bank > 0 ? 1 : pfs->inode_start_page;
 
-        if (bank == fpage.inode_t.bank || cache->map[map_index] & (1 << (bank % 8))) {
+        if (bank == inodePage.inode_t.bank || cache->map[map_index] & (1 << (bank % 8))) {
             if (bank != cache->bank) {
                 status = __osPfsRWInode(pfs, &cache->inode, 0, bank);
 
@@ -78,7 +69,7 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
             }
 
             for (inode_index = first_entry; hits < 2 && (inode_index < ((s32) (sizeof(cache->inode.inode_page) / sizeof(cache->inode.inode_page[0])))); inode_index++) {
-                if (cache->inode.inode_page[inode_index].ipage == fpage.ipage) {
+                if (cache->inode.inode_page[inode_index].ipage == inodePage.ipage) {
                     hits++;
                 }
             }

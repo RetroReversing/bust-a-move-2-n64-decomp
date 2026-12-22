@@ -1,5 +1,5 @@
-#include "common_local_source_201863464134.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void func_8006444C(u16 n, u8 *out) {
     u16 h;
     u32 r;
@@ -15,3 +15,4 @@ void func_8006444C(u16 n, u8 *out) {
     t = r / 10;
     out[1] = t + 0xF + (n >= 10);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463209.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Obj { struct Vt { u8 pad0[0x24]; void (*f24)(struct Obj *, s32); } *vt; } Obj;
 typedef struct { Obj *obj; s32 unk4; } Cell;
 typedef struct { u8 pad0[0xC0]; Cell *grid; u8 padC4[0x30]; u8 w; } Board;
@@ -16,3 +16,4 @@ void func_80026E28(Board *arg0) {
         }
     }
 }
+

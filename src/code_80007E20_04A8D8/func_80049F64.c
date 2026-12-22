@@ -1,17 +1,18 @@
-#include "common_local_source_201863463710.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } R;
 typedef struct { u8 p0[4]; s32 x4; u8 p8[0x24]; s32 x2C; s32 x30; s32 x34; } Obj;
-void func_8006617C(s32, s32, s32);
-void func_8004DA34(s32, s32, s32);
-void func_80049F64(Obj *p, R *r) {
-    s32 t = p->x4;
-    s32 l = r->x1C[r->x2C];
-    s32 n = r->x2C;
+void drawSpriteObject(s32, s32, s32);
+void drawSpriteString(s32, s32, s32);
+/* Draws an object's current animation frame, adds a blinking overlay once timer reaches 0x40 (toggling every 30 ticks), then draws its label string. */ void func_80049F64(Obj *obj, R *anim) {
+    s32 timer = obj->x4;
+    s32 frame = anim->x1C[anim->x2C];
+    s32 index = anim->x2C;
 
-    func_8006617C(p->x2C, l, n);
-    if (t >= 0x40 && ((t - 0x40) / 30 & 1)) {
-        func_8006617C(p->x30, l, n);
+    drawSpriteObject(obj->x2C, frame, index);
+    if (timer >= 0x40 && ((timer - 0x40) / 30 & 1)) {
+        drawSpriteObject(obj->x30, frame, index);
     }
-    func_8004DA34(p->x34, l, n);
+    drawSpriteString(obj->x34, frame, index);
 }
+

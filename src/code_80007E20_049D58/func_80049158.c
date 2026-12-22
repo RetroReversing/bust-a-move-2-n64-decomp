@@ -1,68 +1,69 @@
-#include "common_local_source_201863463692.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Vec2;
 typedef struct { u8 p0[0x60]; s16 x60, x62; } Ball;
 typedef struct Bd { struct BdVt *vt; u8 p4[0xF0]; u8 xF4, xF5; } Bd;
 struct BdVt { u8 p0[0x38]; void (*f38)(Bd *); };
 typedef struct { u8 p0[0x44]; Bd *x44; u8 p48[8]; s16 x50; } G;
 typedef struct { u8 p0[0x18]; G *x18; } O;
-Ball *func_8001B664(Bd *, Vec2 *);
-Ball *func_8001B6A4(Bd *, Vec2 *);
-Ball *func_8001B820(Bd *, Vec2 *);
-Ball *func_8001B7B8(Bd *, Vec2 *);
-Ball *func_8001B710(Bd *, Vec2 *);
-Ball *func_8001B77C(Bd *, Vec2 *);
-s32 func_80018E70(Ball *, Bd *);
+Ball *getNeighborRight(Bd *, Vec2 *);
+Ball *getNeighborDownRight(Bd *, Vec2 *);
+Ball *getNeighborUpRight(Bd *, Vec2 *);
+Ball *getNeighborUpLeft(Bd *, Vec2 *);
+Ball *getNeighborDownLeft(Bd *, Vec2 *);
+Ball *getNeighborLeft(Bd *, Vec2 *);
+s32 countConnectedBalls(Ball *, Bd *);
 
-s16 func_80049158(O *o, u8 *cell) {
-    Bd *bd;
+/* Scores a cell for the AI: counts same-colour neighbours that can be linked with it, lowering the score for the bottom rows. */ s16 func_80049158(O *ai, u8 *cellPos) {
+    Bd *board;
     Vec2 size;
     Vec2 pos;
-    s16 n;
-    s16 color;
-    Ball *b;
+    s16 score;
+    s16 ballColor;
+    Ball *neighbor;
 
-    bd = o->x18->x44;
-    n = 0;
-    size.x = bd->xF4;
-    size.y = bd->xF5;
-    color = o->x18->x50 + 1;
-    pos.x = cell[0];
-    pos.y = cell[1];
+    board = ai->x18->x44;
+    score = 0;
+    size.x = board->xF4;
+    size.y = board->xF5;
+    ballColor = ai->x18->x50 + 1;
+    pos.x = cellPos[0];
+    pos.y = cellPos[1];
     if (pos.x < size.x - 1) {
-        b = func_8001B664(bd, &pos);
-        if (b != NULL && b->x60 == color && b->x62 == 0) {
-            n = func_80018E70(b, bd);
+        neighbor = getNeighborRight(board, &pos);
+        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {
+            score = countConnectedBalls(neighbor, board);
         }
-        b = func_8001B6A4(bd, &pos);
-        if (b != NULL && b->x60 == color && b->x62 == 0) {
-            n += func_80018E70(b, bd);
+        neighbor = getNeighborDownRight(board, &pos);
+        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {
+            score += countConnectedBalls(neighbor, board);
         }
     }
     if (pos.y != 0) {
-        b = func_8001B820(bd, &pos);
-        if (b != NULL && b->x60 == color && b->x62 == 0) {
-            n += func_80018E70(b, bd);
+        neighbor = getNeighborUpRight(board, &pos);
+        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {
+            score += countConnectedBalls(neighbor, board);
         }
-        b = func_8001B7B8(bd, &pos);
-        if (b != NULL && b->x60 == color && b->x62 == 0) {
-            n += func_80018E70(b, bd);
+        neighbor = getNeighborUpLeft(board, &pos);
+        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {
+            score += countConnectedBalls(neighbor, board);
         }
     }
     if (pos.x != 0) {
-        b = func_8001B710(bd, &pos);
-        if (b != NULL && b->x60 == color && b->x62 == 0) {
-            n += func_80018E70(b, bd);
+        neighbor = getNeighborDownLeft(board, &pos);
+        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {
+            score += countConnectedBalls(neighbor, board);
         }
-        b = func_8001B77C(bd, &pos);
-        if (b != NULL && b->x60 == color && b->x62 == 0) {
-            n += func_80018E70(b, bd);
+        neighbor = getNeighborLeft(board, &pos);
+        if (neighbor != NULL && neighbor->x60 == ballColor && neighbor->x62 == 0) {
+            score += countConnectedBalls(neighbor, board);
         }
     }
-    bd->vt->f38(bd);
-    if (n < 2) {
-        if (cell[1] < 11) return n;
+    board->vt->f38(board);
+    if (score < 2) {
+        if (cellPos[1] < 11) return score;
         return 0;
     }
-    return n;
+    return score;
 }
+

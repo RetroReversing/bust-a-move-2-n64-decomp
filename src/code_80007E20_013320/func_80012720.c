@@ -1,57 +1,64 @@
-#include "common_local_source_201863462989.h"
-
-typedef struct V { struct VT *vt; } V; struct VT { void *a; void (*f4)(void *); };
-typedef union { void *f[80]; struct { void *p[0x1F]; void *a7C[4], *a8C[4], *f9C, *fA0, *aA4[2]; } s; } O;
-void func_80065B60(void *);
-void func_8003252C(void *);
-void func_8003576C(void *);
+#include "decompdecomp_sync_9e39880b007527430cb5.h"
+#line 1 "func.c"
+extern s16 stickScaleEnableMask;
+extern void *D_800B1670, *D_800B1674;
+void freeGameBlock(void *);
+void freeSpriteObject(void *);
+void releaseObject(void *);
 void func_800305C8(void *);
 void func_80066798(void *);
 void func_800344CC(void *);
 void func_8006750C(void *);
 void func_80005DF8(void *);
-extern s16 D_800AF1EC; extern void *D_800B1670, *D_800B1674;
-void func_80012720(O *p) {
+/* Alt of freeScreenState: frees the same child objects and lists in the same order. */
+void func_80012720(ScreenState *state) {
     s32 i;
-    D_800AF1EC = 0;
-    ((V *)p->f[11])->vt->f4(p->f[11]);
-    ((V *)p->f[10])->vt->f4(p->f[10]);
-    func_80065B60(p->f[55]);
-    func_80065B60(p->f[56]);
-    func_800344CC(p->f[58]);
-    func_8006750C(p->f[57]);
-    for (i = 0; i < 4; i++) func_80065B60(p->s.a7C[i]);
-    for (i = 0; i < 4; i++) func_80065B60(p->s.a8C[i]);
-    func_80065B60(p->f[39]);
-    func_80065B60(p->f[40]);
-    for (i = 0; i < 2; i++) func_80065B60(p->s.aA4[i]);
-    func_80065B60(p->f[29]);
-    func_80065B60(p->f[30]);
-    func_8003576C(p->f[73]);
-    func_8003576C(p->f[74]);
-    func_8003252C(p->f[75]);
-    func_8003252C(p->f[76]);
-    func_8003252C(D_800B1674);
-    func_8003252C(D_800B1670);
-    func_800305C8(p->f[14]);
-    func_80065B60(p->f[24]);
-    func_8003252C(p->f[25]);
-    func_80065B60(p->f[21]);
-    func_80065B60(p->f[59]);
-    func_8003252C(p->f[17]);
-    func_8003252C(p->f[18]);
-    func_80065B60(p->f[19]);
-    func_80065B60(p->f[20]);
-    func_8003252C(p->f[62]);
-    func_8003252C(p->f[63]);
-    func_8003252C(p->f[64]);
-    func_8003252C(p->f[69]);
-    func_8003252C(p->f[70]);
-    func_8003252C(p->f[71]);
-    func_8003252C(p->f[65]);
-    func_80065B60(p->f[66]);
-    func_80065B60(p->f[67]);
-    func_80065B60(p->f[68]);
-    func_80066798(p->f[16]);
-    func_80005DF8(p);
+
+    stickScaleEnableMask = 0;
+    state->unk2C->vt->unk4(state->unk2C);
+    state->unk28->vt->unk4(state->unk28);
+    freeGameBlock(state->uDC);
+    freeGameBlock(state->uE0);
+    func_800344CC(state->uE8);
+    func_8006750C(state->uE4);
+    for (i = 0; i < 4; i++) {
+        freeGameBlock(state->unk7C[i]);
+    }
+    for (i = 0; i < 4; i++) {
+        freeGameBlock(state->unk8C[i]);
+    }
+    freeGameBlock(state->u9C);
+    freeGameBlock(state->uA0);
+    for (i = 0; i < 2; i++) {
+        freeGameBlock(state->unkA4[i]);
+    }
+    freeGameBlock(state->u74);
+    freeGameBlock(state->u78);
+    releaseObject(state->u124);
+    releaseObject(state->u128);
+    freeSpriteObject(state->u12C);
+    freeSpriteObject(state->u130);
+    freeSpriteObject(D_800B1674);
+    freeSpriteObject(D_800B1670);
+    func_800305C8(state->u38);
+    freeGameBlock(state->u60);
+    freeSpriteObject(state->u64);
+    freeGameBlock(state->u54);
+    freeGameBlock(state->uEC);
+    freeSpriteObject(state->u44);
+    freeSpriteObject(state->u48);
+    freeGameBlock(state->u4C);
+    freeGameBlock(state->u50);
+    freeSpriteObject(state->uF8);
+    freeSpriteObject(state->uFC);
+    freeSpriteObject(state->u100);
+    freeSpriteObject(state->u114);
+    freeSpriteObject(state->u118);
+    freeSpriteObject(state->u11C);
+    freeSpriteObject(state->u104);
+    freeGameBlock(state->u108);
+    freeGameBlock(state->u10C);
+    freeGameBlock(state->u110);
+    func_80066798(state->u40);
+    func_80005DF8(state);
 }

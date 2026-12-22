@@ -1,5 +1,5 @@
-#include "common_local_source_201863463429.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,16 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003C84();                            /* extern */
-M2C_UNK func_8000430C(void *, s32, M2C_UNK);        /* extern */
-s32 func_8005CACC();                                /* extern */
+M2C_UNK advanceSpriteAnim();                            /* extern */
+M2C_UNK setSpriteAnimFrame(void *, s32, M2C_UNK);        /* extern */
+s32 nextRandom();                                /* extern */
 extern s16 D_8007BA9A;
 
 void func_80037438(void *arg0) {
     if (D_8007BA9A == 0) {
-        func_80003C84();
+        advanceSpriteAnim();
         if ((M2C_FIELD(arg0, s16 *, 0x34) == 0) && (M2C_FIELD(arg0, s16 *, 0x46) == 1)) {
-            func_8000430C(arg0, func_8005CACC() & 3, 0);
+            setSpriteAnimFrame(arg0, nextRandom() & 3, 0);
         }
     }
 }
+

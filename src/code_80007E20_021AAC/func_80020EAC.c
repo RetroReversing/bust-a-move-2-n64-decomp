@@ -1,5 +1,5 @@
-#include "common_local_source_201863463175.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball20 Ball20;
 typedef struct {
     u8 pad[0x10];
@@ -71,13 +71,13 @@ typedef struct {
 extern s16 D_8007D8FC[];
 extern s16 D_8007BA9A;
 extern u8 D_800AF1AA;
-void func_80032A44(void *, s32, s32);
-void func_8006617C(void *, s32, s32);
-void func_80032850(void *, s32, s32);
+void drawTextString(void *, s32, s32);
+void drawSpriteObject(void *, s32, s32);
+void drawNumber(void *, s32, s32);
 void func_8003C370(Spr20 *, s32);
 void func_80003D94(Spr20 *, Ctx20 *);
 
-void func_80020EAC(Obj20 *o, Ctx20 *c) {
+/* Draws the left-hand board's sprites, grid balls, and the pending-garbage icon row for one frame; the icons slide in from the left edge. */ void func_80020EAC(Obj20 *o, Ctx20 *c) {
     s32 i;
     s32 j;
     s16 n;
@@ -88,26 +88,26 @@ void func_80020EAC(Obj20 *o, Ctx20 *c) {
     if (o->x28 == 4 || o->x28 == 5) {
         for (i = 0; i < 13; i++) {
             if (o->p12C[i].b != 0) {
-                func_80032A44(o->spr2[i], c->x1C[c->x2C], c->x2C);
+                drawTextString(o->spr2[i], c->x1C[c->x2C], c->x2C);
             }
         }
         if (o->x28 >= 5 && o->xEC != 0) {
             if (o->x18->x9C == 1) {
                 if (o->x1D8 != 0 && o->x1D8 == o->x18->x9C) {
-                    func_80032A44(o->x1D4, c->x1C[c->x2C], c->x2C);
+                    drawTextString(o->x1D4, c->x1C[c->x2C], c->x2C);
                 } else {
-                    func_8006617C(o->x1C8, c->x1C[c->x2C], c->x2C);
-                    func_80032850(o->x1CC, c->x1C[c->x2C], c->x2C);
+                    drawSpriteObject(o->x1C8, c->x1C[c->x2C], c->x2C);
+                    drawNumber(o->x1CC, c->x1C[c->x2C], c->x2C);
                 }
-                func_80032A44(o->x1C0, c->x1C[c->x2C], c->x2C);
+                drawTextString(o->x1C0, c->x1C[c->x2C], c->x2C);
             }
-            func_80032A44(o->x1C4, c->x1C[c->x2C], c->x2C);
-            func_80032850(o->x1D0, c->x1C[c->x2C], c->x2C);
+            drawTextString(o->x1C4, c->x1C[c->x2C], c->x2C);
+            drawNumber(o->x1D0, c->x1C[c->x2C], c->x2C);
         }
     }
-    do { func_8006617C(o->xB8, c->x1C[c->x2C], c->x2C);
-    func_8006617C(o->x98[D_8007D8FC[o->x1BC]], c->x1C[c->x2C], c->x2C);
-    func_8006617C(o->xA0[D_8007D8FC[o->x1BC]], c->x1C[c->x2C], c->x2C); } while (0);
+    do { drawSpriteObject(o->xB8, c->x1C[c->x2C], c->x2C);
+    drawSpriteObject(o->x98[D_8007D8FC[o->x1BC]], c->x1C[c->x2C], c->x2C);
+    drawSpriteObject(o->xA0[D_8007D8FC[o->x1BC]], c->x1C[c->x2C], c->x2C); } while (0);
     if (D_8007BA9A == 0) {
         D_800AF1AA = 1;
         for (i = 0; i < o->w; i++) {
@@ -136,3 +136,4 @@ void func_80020EAC(Obj20 *o, Ctx20 *c) {
         }
     }
 }
+

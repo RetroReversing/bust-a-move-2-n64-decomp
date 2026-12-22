@@ -1,5 +1,5 @@
-#include "common_local_source_201863464246.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005B198(s32 *); /* matched callee */
+s32 fillOffsetTable(s32 *); /* matched callee */
 u8 * memcpy(u8 *, u8 *, s32); /* matched callee */
-s32 *func_8005A734(s32);                            /* extern */
-M2C_UNK func_8005A9DC(s32 *);                       /* extern */
+s32 *allocGameMemory(s32);                            /* extern */
+M2C_UNK freeGameMemory(s32 *);                       /* extern */
 M2C_UNK func_8005AD60(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_80065A34(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_80065E40(void *, M2C_UNK);             /* extern */
@@ -38,26 +38,27 @@ typedef struct {
     s16 m18;
 } Rec_func_80068434_arg0;
 
-void func_80068434(void *arg0) {
-    s32 *temp_v0;
-    s32 *temp_v0_3;
-    s32 temp_v0_2;
+/* Frees the old offset table, rebuilds a 15-entry table of offsets starting at -2 and copies it into a new buffer, then resets the object's counters. */ void func_80068434(void *obj) {
+    s32 *scratch;
+    s32 *table;
+    s32 entryCount;
 
-    func_8005A9DC((((Rec_func_80068434_arg0 *) arg0)->mC));
-    func_80065E40(arg0, 0);
-    (((Rec_func_80068434_arg0 *) arg0)->m0) = &D_800B03A4;
+    freeGameMemory((((Rec_func_80068434_arg0 *) obj)->mC));
+    func_80065E40(obj, 0);
+    (((Rec_func_80068434_arg0 *) obj)->m0) = &D_800B03A4;
     func_8005AD60(0, 0, 1);
     func_80065A34(0, 0x7F, 0x7F);
-    temp_v0 = func_8005A734(0x190);
-    temp_v0_2 = func_8005B198(temp_v0);
-    (((Rec_func_80068434_arg0 *) arg0)->m10) = temp_v0_2;
-    temp_v0_3 = func_8005A734((temp_v0_2 + 1) * 4);
-    (((Rec_func_80068434_arg0 *) arg0)->mC) = temp_v0_3;
-    memcpy((u8 *) temp_v0_3, (u8 *) temp_v0, ((((Rec_func_80068434_arg0 *) arg0)->m10) + 1) * 4);
-    (((Rec_func_80068434_arg0 *) arg0)->m14) = 0;
-    (((Rec_func_80068434_arg0 *) arg0)->m16) = 0;
-    (((Rec_func_80068434_arg0 *) arg0)->m18) = 0;
+    scratch = allocGameMemory(0x190);
+    entryCount = fillOffsetTable(scratch);
+    (((Rec_func_80068434_arg0 *) obj)->m10) = entryCount;
+    table = allocGameMemory((entryCount + 1) * 4);
+    (((Rec_func_80068434_arg0 *) obj)->mC) = table;
+    memcpy((u8 *) table, (u8 *) scratch, ((((Rec_func_80068434_arg0 *) obj)->m10) + 1) * 4);
+    (((Rec_func_80068434_arg0 *) obj)->m14) = 0;
+    (((Rec_func_80068434_arg0 *) obj)->m16) = 0;
+    (((Rec_func_80068434_arg0 *) obj)->m18) = 0;
     if (D_800B03A0 == NULL) {
-        D_800B03A0 = arg0;
+        D_800B03A0 = obj;
     }
 }
+

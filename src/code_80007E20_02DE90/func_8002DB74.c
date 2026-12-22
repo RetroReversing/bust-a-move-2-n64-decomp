@@ -1,5 +1,5 @@
-#include "common_local_source_201863463258.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { void (*f[16])(); } VT;
 typedef struct Ball {
     VT *vt;
@@ -82,15 +82,15 @@ extern u16 D_8007DCF0[];
 extern u16 D_8007DCF8[];
 extern u16 D_8007DD34[];
 
-void func_8002E580(Pl *);
-void func_8002F99C(Pl *);
-void func_8002D290(Pl *);
-void func_8002E7C4(Pl *);
-void func_8002ED7C(Pl *, Arg *);
+void stepBoardSweep(Pl *);
+void updateDroppingBallsSecond(Pl *);
+void initPlayfield(Pl *);
+void updateDangerWarning(Pl *);
+void checkPlayfieldEmpty(Pl *, Arg *);
 void func_80016BBC(Ctl *, Arg *);
 void func_80015ED0(Ctl *, Arg *);
-void func_800683CC(s32);
-void func_80068218(s32, s32, s32);
+void stopAudioPlayer(s32);
+void playAudioCue(s32, s32, s32);
 
 void func_8002DB74(Pl *p, Arg *arg1) {
     s16 cnt = 0;
@@ -108,7 +108,7 @@ void func_8002DB74(Pl *p, Arg *arg1) {
     case 0:
         break;
     case 1:
-        func_8002E580(p);
+        stepBoardSweep(p);
         p->x20->x48 |= 0x20;
         break;
     case 2:
@@ -122,7 +122,7 @@ void func_8002DB74(Pl *p, Arg *arg1) {
         break;
     case 2:
         p->x20->x48 = 4;
-        func_800683CC(p->x18->x84);
+        stopAudioPlayer(p->x18->x84);
         p->xEC = 0;
         p->xEE = 3;
         break;
@@ -140,7 +140,7 @@ void func_8002DB74(Pl *p, Arg *arg1) {
             p->x1D0->x2C = (s16)(arg1->x3E / 60);
             k = p->x1AE + 1;
             if ((k == 50 || k == 80) && (p->x18->x854 == 50 || p->x18->x854 == 80)) {
-                func_80068218(p->x18->x84, 10, 2);
+                playAudioCue(p->x18->x84, 10, 2);
                 p->x20->x48 |= 0x20;
             } else {
                 p->x18->vt->f[2](p->x18, 0x1A);
@@ -150,7 +150,7 @@ void func_8002DB74(Pl *p, Arg *arg1) {
         }
         break;
     case 4:
-        func_8002F99C(p);
+        updateDroppingBallsSecond(p);
         break;
     case 5:
         p->xEC++;
@@ -173,7 +173,7 @@ void func_8002DB74(Pl *p, Arg *arg1) {
     case 6:
         if (++p->xEC == 240) {
             p->x20->x90->vt->f[9](p->x20->x90, 0);
-            func_8002D290(p);
+            initPlayfield(p);
             func_80016BBC(p->x20, arg1);
             p->xEE = 0;
             p->x2A |= 8;
@@ -192,14 +192,14 @@ void func_8002DB74(Pl *p, Arg *arg1) {
         }
     }
     if (p->x28 == 0 && cnt == 0 && !(p->x20->x48 & 0x20)) {
-        func_8002E7C4(p);
+        updateDangerWarning(p);
     }
     if (!(p->x2A & 4) && p->xEE == 0) {
-        func_8002ED7C(p, arg1);
+        checkPlayfieldEmpty(p, arg1);
     }
     if (p->x2A & 2) {
         p->x18->vt->f[2](p->x18, 0xB);
-        func_8002D290(p);
+        initPlayfield(p);
         func_80015ED0(p->x20, arg1);
         p->xEE = 0;
         p->x2A |= 8;
@@ -275,3 +275,4 @@ void func_8002DB74(Pl *p, Arg *arg1) {
     p->x2E++;
     arg1->x3E++;
 }
+

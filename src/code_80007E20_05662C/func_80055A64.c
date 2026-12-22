@@ -1,31 +1,35 @@
-#include "common_local_source_201863463907.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { char pad0[8]; s16 x, y; char padC[0x1C]; s16 unk28; char pad2A[2]; } RingSprite;
+typedef struct { char pad0[0x40]; char wanderState[0xC]; s32 radius; char pad50[0x18]; char swayState[2]; s16 count; char pad6C[0x10]; s32 angle; char pad80[8]; s16 trailPhase; s16 unk8A; RingSprite *ringStart; RingSprite *ringCursor; s16 ringIndex; } OrbitRing;
 
-typedef struct { char pad0[8]; s16 x, y; char padC[0x1C]; s16 unk28; char pad2A[2]; } Spr;
-typedef struct { char pad0[0x40]; char unk40[0xC]; s32 unk4C; char pad50[0x18]; char unk68[2]; s16 unk6A; char pad6C[0x10]; s32 unk7C; char pad80[8]; s16 unk88; s16 unk8A; Spr *unk8C; Spr *unk90; s16 unk94; } Obj;
-void func_80056300(void *);
-void func_80056540(void *);
-s32 func_8005C9F0(s32);
-s32 func_8005C9D0(s32);
-void func_80055A64(Obj *arg0) {
+void updateWanderMotion(void *);
+void updateRandomSway(void *);
+s32 lookupCosTable(s32);
+s32 lookupSinTable(s32);
+
+/* Moves an orbiting sprite ring one frame: advances the wander and sway motion, then places each sprite on a circle of the ring's radius around the centre. */
+void func_80055A64(OrbitRing *ring) {
     s16 n;
     s32 x, y;
 
-    func_80056300(arg0->unk40);
-    for (n = arg0->unk6A; n > 0; n--) {
-        func_80056540(arg0->unk68);
-        arg0->unk88++;
-        if (arg0->unk88 >= 0xC0) {
-            arg0->unk88 = 0;
+    updateWanderMotion(ring->wanderState);
+    for (n = ring->count; n > 0; n--) {
+        updateRandomSway(ring->swayState);
+        ring->trailPhase++;
+        if (ring->trailPhase >= 0xC0) {
+            ring->trailPhase = 0;
         }
-        x = (arg0->unk4C / 0x1000) * func_8005C9F0(arg0->unk7C / 0x1000) / 0x1000;
-        y = (arg0->unk4C / 0x1000) * func_8005C9D0(arg0->unk7C / 0x1000) / 0x1000;
-        arg0->unk90->x = x - 8;
-        arg0->unk90->y = y - 8;
-        arg0->unk90->unk28 = 4;
-        arg0->unk90++;
-        if (++arg0->unk94 >= 0x40) {
-            arg0->unk94 = 0;
-            arg0->unk90 = arg0->unk8C;
+        x = (ring->radius / 0x1000) * lookupCosTable(ring->angle / 0x1000) / 0x1000;
+        y = (ring->radius / 0x1000) * lookupSinTable(ring->angle / 0x1000) / 0x1000;
+        ring->ringCursor->x = x - 8;
+        ring->ringCursor->y = y - 8;
+        ring->ringCursor->unk28 = 4;
+        ring->ringCursor++;
+        if (++ring->ringIndex >= 0x40) {
+            ring->ringIndex = 0;
+            ring->ringCursor = ring->ringStart;
         }
     }
 }
+

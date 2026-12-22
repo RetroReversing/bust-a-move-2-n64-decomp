@@ -1,41 +1,42 @@
-#include "common_local_source_201863463044.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+void *getNeighborRight(void *arg0, void *arg1);
+void *getNeighborDownRight(void *arg0, void *arg1);
+void *getNeighborDownLeft(void *arg0, void *arg1);
+void *getNeighborLeft(void *arg0, void *arg1);
+void *getNeighborUpLeft(void *arg0, void *arg1);
+void *getNeighborUpRight(void *arg0, void *arg1);
 
-void *func_8001B664(void *arg0, void *arg1);
-void *func_8001B6A4(void *arg0, void *arg1);
-void *func_8001B710(void *arg0, void *arg1);
-void *func_8001B77C(void *arg0, void *arg1);
-void *func_8001B7B8(void *arg0, void *arg1);
-void *func_8001B820(void *arg0, void *arg1);
-
-void *func_80019068(s32 arg0, void *arg1, s16 arg2) {
-    void *ret = NULL;
-    void *p;
+/* Returns the adjacent ball of type 9 in direction arg2 (0-5), or NULL if there is none. */ void *func_80019068(s32 arg0, void *arg1, s16 arg2) {
+    void *found = NULL;
+    void *neighbor;
 
     switch (arg2) {
     case 0:
-        p = func_8001B664(arg1, (void *)(arg0 + 0x64));
+        neighbor = getNeighborRight(arg1, (void *)(arg0 + 0x64));
         break;
     case 1:
-        p = func_8001B6A4(arg1, (void *)(arg0 + 0x64));
+        neighbor = getNeighborDownRight(arg1, (void *)(arg0 + 0x64));
         break;
     case 2:
-        p = func_8001B710(arg1, (void *)(arg0 + 0x64));
+        neighbor = getNeighborDownLeft(arg1, (void *)(arg0 + 0x64));
         break;
     case 3:
-        p = func_8001B77C(arg1, (void *)(arg0 + 0x64));
+        neighbor = getNeighborLeft(arg1, (void *)(arg0 + 0x64));
         break;
     case 4:
-        p = func_8001B7B8(arg1, (void *)(arg0 + 0x64));
+        neighbor = getNeighborUpLeft(arg1, (void *)(arg0 + 0x64));
         break;
     case 5:
-        p = func_8001B820(arg1, (void *)(arg0 + 0x64));
+        neighbor = getNeighborUpRight(arg1, (void *)(arg0 + 0x64));
         break;
     default:
         goto end;
     }
-    if (p != NULL && *(s16 *)((u8 *)p + 0x60) == 9) {
-        ret = p;
+    if (neighbor != NULL && *(s16 *)((u8 *)neighbor + 0x60) == 9) {
+        found = neighbor;
     }
 end:
-    return ret;
+    return found;
 }
+

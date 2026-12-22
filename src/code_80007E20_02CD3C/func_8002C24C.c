@@ -1,7 +1,29 @@
-#include "common_local_source_201863463249.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct Obj {
+    struct Vt { u8 pad0[8]; void (*f8)(struct Obj *, struct Obj *); u8 padC[0x18]; void (*f24)(struct Obj *, s32); } *vt;
+    s32 unk4; u8 pad8[0x20]; u16 unk28; u16 unk2A; u8 pad2C[0x34]; s16 unk60; s16 unk62; s32 unk64; s32 unk68;
+} Obj;
+typedef struct { Obj *obj; s16 unk4; } Cell;
+typedef struct { u8 pad0[0xC0]; Cell *grid; u8 padC4[0x30]; u8 w; } Board;
 
-struct O; typedef struct V { void *p[2]; void (*f8)(struct O *, struct O *); void *q[6]; void (*f24)(struct O *, s32); } V;
-typedef struct O { V *vt; s32 x4; char a[0x20]; s16 x28, x2A; char b[0x36]; s16 x62; s32 x64, x68; } O;
-typedef struct { O *o; s16 a, b; } C; typedef struct { char p[0xC0]; C *g; char r[0x30]; u8 w; } T;
-static inline void clr(C *c) { c->a = 0; c->o = 0; }
-void func_8002C24C(T *t, O *u) { s32 i, j; for (i = 0; i < t->w; i++) { for (j = 0; j < 13; j++) { if ((t->g + i)[j * t->w].o != 0 && (t->g + i)[j * t->w].o->x62 != 0) { (t->g + i)[j * t->w].o->x28 -= 8; (t->g + i)[j * t->w].o->x2A -= 8; (t->g + i)[j * t->w].o->vt->f24((t->g + i)[j * t->w].o, 2); (t->g + i)[j * t->w].o->x68 = 0x10; (t->g + i)[j * t->w].o->x4 = 0; u->vt->f8(u, (t->g + i)[j * t->w].o); (t->g + i)[j * t->w].o->x62 = 0; clr(&(t->g + i)[j * t->w]); } } } }
+/* Removes every ball flagged for removal from the board grid, and hands each one to the effect owner, which animates it away. */
+void func_8002C24C(Board *board, Obj *effectOwner) {
+    s32 row;
+    s32 col;
+
+    for (col = 0; col < board->w; col++) {
+        for (row = 0; row < 13; row++) {
+            if ((board->grid + col)[row * board->w].obj != NULL && (board->grid + col)[row * board->w].obj->unk62 != 0) {
+                (board->grid + col)[row * board->w].obj->unk28 -= 8;
+                (board->grid + col)[row * board->w].obj->unk2A -= 8;
+                (board->grid + col)[row * board->w].obj->vt->f24((board->grid + col)[row * board->w].obj, 2);
+                (board->grid + col)[row * board->w].obj->unk68 = 0x10;
+                (board->grid + col)[row * board->w].obj->unk4 = 0;
+                effectOwner->vt->f8(effectOwner, (board->grid + col)[row * board->w].obj);
+                (board->grid + col)[row * board->w].obj->unk62 = 0;
+                (board->grid + col)[row * board->w].obj = (board->grid + col)[row * board->w].unk4 = 0;
+            }
+        }
+    }
+}

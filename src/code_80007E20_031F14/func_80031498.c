@@ -1,5 +1,5 @@
-#include "common_local_source_201863463291.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80031650(void *);                      /* extern */
-M2C_UNK func_80031788(void *);                      /* extern */
+M2C_UNK updateStateSlots(void *);                      /* extern */
+M2C_UNK runObjectStartup(void *);                      /* extern */
 extern s16 D_8007BA9A;
 
 void func_80031498(void *arg0) {
@@ -28,13 +28,14 @@ void func_80031498(void *arg0) {
             M2C_FIELD(arg0, s16 *, 0x98) = 1;
             break;
         case 0:
-            func_80031650(arg0);
+            updateStateSlots(arg0);
             break;
         case 1:
-            func_80031788(arg0);
+            runObjectStartup(arg0);
             break;
         }
         M2C_FIELD(arg0, u16 *, 0x9A) = (u16) (M2C_FIELD(arg0, u16 *, 0x9A) + 1);
         M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
     }
 }
+

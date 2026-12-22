@@ -1,88 +1,89 @@
-#include "common_local_source_201863464036.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Cmd { s32 type; s16 x4; u16 x6; void *x8; struct Cmd *next; } Cmd;
-extern Cmd *D_800F6F90;
-extern s16 D_800EE2A0;
+extern Cmd *drawList;
+extern s16 spriteOverlayEnabled;
 extern s32 D_800AF1B4;
 extern s16 D_800AF1AE;
 extern u8 D_80300000[];
 extern u8 D_800F6D00[];
-extern s16 D_800F6F8C;
+extern s16 backdropNeedsSetup;
 extern s32 D_800EE258;
 extern u16 D_800EE154;
 extern u8 D_800EE118[];
 extern void *D_800EF364;
-extern s16 D_800EE2A2;
+extern s16 spriteDrawEnabled;
 s32 func_80069390(void);
-void func_800630FC(void *);
+void dlAddFillRect(void *);
 void func_8005D668(void *, s32);
-void func_8005E16C(void *, s32);
+void drawSpriteImage(void *, s32);
 void func_8006007C(void *);
 void func_800601BC(void *, s32);
 void func_80061784(void);
-void func_8005D2FC(void *);
-void func_80061B78(void);
-void func_80061EB0(void);
+void drawSprite(void *);
+void drawSpriteList(void);
+void blendSpriteOverlay(void);
 void func_800617D0(void);
-void func_80062EB8(void);
-void func_8006250C(void);
+void presentFrame(void);
+void readControllerPads(void);
 void osWritebackDCache(void *, s32);
 void osYieldThread(void);
 s32 osSendMesg(void *, void *, s32);
 
-void func_8005CB9C(void) {
-    s32 start = func_80069390();
+/* Runs one render frame: skips the commands already done, dispatches the rest of the draw command list, writes back caches, waits for the GPU, then signals the frame is done. */ void func_8005CB9C(void) {
+    s32 frameStart = func_80069390();
     s32 i;
 
-    D_800EE2A0 = 0;
+    spriteOverlayEnabled = 0;
     for (i = 0; i < D_800AF1B4; i++) {
-        if (D_800F6F90 != NULL) {
-            D_800F6F90 = D_800F6F90->next;
+        if (drawList != NULL) {
+            drawList = drawList->next;
         }
     }
-    while (D_800F6F90 != NULL) {
-        switch (D_800F6F90->type) {
+    while (drawList != NULL) {
+        switch (drawList->type) {
         case 0:
-            func_800630FC(D_800F6F90->x8);
+            dlAddFillRect(drawList->x8);
             break;
         case 1:
-            func_8005D668(D_800F6F90->x8, D_800F6F90->x6);
+            func_8005D668(drawList->x8, drawList->x6);
             break;
         case 2:
-            func_8005E16C(D_800F6F90->x8, D_800F6F90->x6);
+            drawSpriteImage(drawList->x8, drawList->x6);
             break;
         case 3:
-            func_8006007C(D_800F6F90->x8);
+            func_8006007C(drawList->x8);
             break;
         case 4:
-            func_800601BC(D_800F6F90->x8, 0);
+            func_800601BC(drawList->x8, 0);
             break;
         case 5:
             func_80061784();
             break;
         case 6:
-            func_8005D2FC(D_800F6F90->x8);
+            drawSprite(drawList->x8);
             break;
         case 7:
-            func_80061B78();
+            drawSpriteList();
             break;
         }
-        D_800F6F90 = D_800F6F90->next;
+        drawList = drawList->next;
     }
     if (D_800AF1AE != 0) {
-        func_80061EB0();
+        blendSpriteOverlay();
     }
     osWritebackDCache(D_80300000, 0x100000);
     osWritebackDCache(D_800F6D00, 0x200);
-    if (D_800F6F8C == 0) {
+    if (backdropNeedsSetup == 0) {
         func_800617D0();
     }
-    D_800EE258 = func_80069390() - start;
+    D_800EE258 = func_80069390() - frameStart;
     while (D_800EE154 != 0) {
         osYieldThread();
     }
-    func_80062EB8();
+    presentFrame();
     osSendMesg(D_800EE118, D_800EF364, 0);
-    D_800EE2A2 = 0;
-    func_8006250C();
+    spriteDrawEnabled = 0;
+    readControllerPads();
 }
+

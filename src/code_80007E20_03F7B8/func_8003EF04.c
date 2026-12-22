@@ -1,15 +1,29 @@
-#include "common_local_source_201863463532.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    u8 header[0x2C];
+    void *blocks2C[2][5], *blocks54[2][5], *blocks7C[2][5];
+    void *spritesA4[2], *spritesAC[2], *spritesB4[2];
+    void *spritesBC[2][5], *spritesE4[2][5];
+} SpriteGroup;
 
-void func_8003252C(void *); void func_8003CF88(void *); void func_80065B60(void *);
-typedef struct { u8 p[0x2C]; void *f2C[2][5], *f54[2][5], *f7C[2][5], *fA4[2], *fAC[2], *fB4[2], *fBC[2][5], *fE4[2][5]; } O;
-void func_8003EF04(O *o) {
+void freeSpriteObject(void *); void destroyLinkedObject(void *); void freeGameBlock(void *);
+
+/* Frees the sprite objects and memory blocks owned by a sprite group, then detaches the group via destroyLinkedObject. */
+void func_8003EF04(SpriteGroup *group) {
     s32 i, j;
+
     for (j = 0; j < 2; j++) {
         for (i = 0; i < 5; i++) {
-            func_8003252C(o->fE4[j][i]); func_8003252C(o->fBC[j][i]);
-            func_80065B60(o->f7C[j][i]); func_80065B60(o->f54[j][i]); func_80065B60(o->f2C[j][i]);
+            freeSpriteObject(group->spritesE4[j][i]);
+            freeSpriteObject(group->spritesBC[j][i]);
+            freeGameBlock(group->blocks7C[j][i]);
+            freeGameBlock(group->blocks54[j][i]);
+            freeGameBlock(group->blocks2C[j][i]);
         }
-        func_8003252C(o->fB4[j]); func_8003252C(o->fAC[j]); func_8003252C(o->fA4[j]);
+        freeSpriteObject(group->spritesB4[j]);
+        freeSpriteObject(group->spritesAC[j]);
+        freeSpriteObject(group->spritesA4[j]);
     }
-    func_8003CF88(o);
+    destroyLinkedObject(group);
 }

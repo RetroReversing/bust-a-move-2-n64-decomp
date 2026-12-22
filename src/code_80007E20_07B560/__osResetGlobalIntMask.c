@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __osResetGlobalIntMask in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osResetGlobalIntMask in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -16,14 +16,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80069FB0();                                /* extern */
-M2C_UNK func_80069FD0(s32);                         /* extern */
-extern s32 D_800B0410;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern s32 leoEventFlags;
 
 void __osResetGlobalIntMask(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_80069FB0();
-    D_800B0410 &= ~arg0 | 0x401;
-    func_80069FD0(temp_v0);
+    temp_v0 = __osDisableInt();
+    leoEventFlags &= ~arg0 | 0x401;
+    __osRestoreInt(temp_v0);
 }
+

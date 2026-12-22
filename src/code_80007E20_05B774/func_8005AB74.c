@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void func_8005AB74(u8 *arg0, u8 *arg1, s32 arg2)
 {
   s32 n;
@@ -41,3 +41,4 @@ void func_8005AB74(u8 *arg0, u8 *arg1, s32 arg2)
     while (n >= 0);
   }
 }
+

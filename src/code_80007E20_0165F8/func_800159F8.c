@@ -1,5 +1,5 @@
-#include "common_local_source_201863463006.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[8]; s16 x; s16 y; } Part;
 typedef struct { u8 pad0[0x44]; Part *unk44; Part *unk48[2]; s16 x[2]; s16 y[2]; s16 state[2]; s16 count[2]; } Task;
 void func_800159F8(Task *arg0, s32 arg1) {
@@ -13,3 +13,4 @@ void func_800159F8(Task *arg0, s32 arg1) {
         arg0->state[arg1] = 2;
     }
 }
+

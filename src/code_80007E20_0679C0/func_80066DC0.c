@@ -1,5 +1,5 @@
-#include "common_local_source_201863464216.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -30,9 +30,9 @@ extern u16 D_800EE17C[2];
 extern u16 D_800AF1A2;
 extern u16 D_800AF1A6;
 
-void func_800613F0(s16 arg0, Tile *tile);
+void drawBackdropStrip(s16 arg0, Tile *tile);
 
-void func_80066DC0(Grid *g, s32 arg1, s32 idx) {
+/* Recomputes the corner positions of every tile in the backdrop grid, then draws the strips that overlap the screen. */ void func_80066DC0(Grid *g, s32 arg1, s32 idx) {
     Pt min;
     Pt max;
     s32 *off;
@@ -63,9 +63,10 @@ void func_80066DC0(Grid *g, s32 arg1, s32 idx) {
             if (j != 0 && i != 0) {
                 if ((t->c[0].p.x < max.x || t->c[2].p.x < max.x) &&
                     (t->c[1].p.x > min.x || t->c[3].p.x > min.x)) {
-                    func_800613F0(g->unk1C, t);
+                    drawBackdropStrip(g->unk1C, t);
                 }
             }
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to osPiStartDma in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ s32 osPiStartDma(u8 *mb, s32 priority, s32 direction, s32 devAddr, s32 dramAddr,
     }
     return osJamMesg(osPiGetCmdQueue(dramAddr), mb, 0);
 }
+

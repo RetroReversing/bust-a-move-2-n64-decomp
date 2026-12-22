@@ -1,5 +1,5 @@
-#include "common_local_source_201863463172.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 a;
     s16 b;
@@ -87,11 +87,11 @@ typedef struct {
 } Obj20994;
 
 void func_8001ABA8(Obj20994 *obj);
-void func_80023290(Obj20994 *obj);
-void func_80031EB4(Field20994 *field, u8 *size);
-void *func_8005A734(s32 size);
-void func_8002339C(Obj20994 *obj);
-void func_80023088(Obj20994 *obj);
+void freeBallGrid(Obj20994 *obj);
+void getFieldSize(Field20994 *field, u8 *size);
+void *allocGameMemory(s32 size);
+void layoutBallGrid(Obj20994 *obj);
+void buildTargetColorSet(Obj20994 *obj);
 extern s16 D_8007D8C0[];
 extern Pair20994 D_8007D8C4[];
 extern s16 D_8007D860[];
@@ -99,7 +99,7 @@ extern s16 D_8007D87C[];
 extern s16 D_8007D8DC[];
 extern s16 D_8007D8E4[];
 
-void func_80020994(Obj20994 *obj) {
+/* Resets the board for a new level: clears the grid and the per-column state, lays out the ball grid, and sets the aim and drop values from the level data. */ void func_80020994(Obj20994 *obj) {
     s32 i;
 
     func_8001ABA8(obj);
@@ -107,12 +107,12 @@ void func_80020994(Obj20994 *obj) {
         obj->u1E0[i].x = 0;
     }
     if (obj->grid != NULL) {
-        func_80023290(obj);
+        freeBallGrid(obj);
     }
     obj->field->uC = obj->u1AE;
-    func_80031EB4(obj->field, &obj->w);
-    obj->grid = func_8005A734(obj->w * obj->h * 8);
-    func_8002339C(obj);
+    getFieldSize(obj->field, &obj->w);
+    obj->grid = allocGameMemory(obj->w * obj->h * 8);
+    layoutBallGrid(obj);
     obj->uB8->u8 = D_8007D8C4[obj->w / 17].a;
     obj->uB8->uA = D_8007D8C4[obj->w / 17].b;
     obj->board->u74->u48 = (8 - D_8007D8C0[obj->w / 17] / 2) << 12;
@@ -134,7 +134,7 @@ void func_80020994(Obj20994 *obj) {
         obj->u17A[i].a = (D_8007D860[i] << 13) / 9;
         obj->u17A[i].b = 0x400;
     }
-    func_80023088(obj);
+    buildTargetColorSet(obj);
     if (obj->res->u9C == 1) {
         obj->u2C = D_8007D8E4[obj->u1BC] * obj->u1DA + D_8007D8DC[obj->res->u83A];
     } else {
@@ -142,3 +142,4 @@ void func_80020994(Obj20994 *obj) {
     }
     obj->u254 = 0;
 }
+

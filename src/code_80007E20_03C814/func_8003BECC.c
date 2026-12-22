@@ -1,5 +1,5 @@
-#include "common_local_source_201863463488.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0xA]; s16 xA; char padC[0x1C]; s16 x28; char pad2A[2]; s32 x2C; } Txt;
 typedef struct { char pad0[0xB0]; char names[1][3][4]; } Bank0;
 typedef struct { char pad0[0x1C]; s32 x1C[4]; s32 x2C; } Ctx;
@@ -12,48 +12,49 @@ typedef struct {
     u8 x44[0x18]; Txt *x5C; Txt *x60; Txt *x64; Txt *x68; Txt *x6C; Txt *x70; Txt *x74; char pad78[4]; void *x7C;
     char pad80[4]; s16 x84;
 } Obj;
-void func_80032A44(Txt *, s32, s32);
-void func_80032850(Txt *, s32, s32);
-void func_80032668(Txt *, char *);
-void func_80032CE0(Txt *, s32, s32);
+void drawTextString(Txt *, s32, s32);
+void drawNumber(Txt *, s32, s32);
+void setObjectText(Txt *, char *);
+void drawElapsedTime(Txt *, s32, s32);
 void func_80003D94(void *, Ctx *);
 void func_8005FFF4(void *, s32, s32);
-void func_8006617C(void *, s32, s32);
+void drawSpriteObject(void *, s32, s32);
 void func_800667D0(void *, s32, s32);
 extern char *D_8007F150[];
 
-void func_8003BECC(Obj *o, Ctx *c) {
-    s32 i;
-    s32 a = c->x1C[c->x2C];
-    s32 n = c->x2C;
+/* Draws the best-times screen for the current stage: title, three ranked rows of name and elapsed time, optional footer, then the sprite and text layers. */ void func_8003BECC(Obj *screen, Ctx *ctx) {
+    s32 rank;
+    s32 layer = ctx->x1C[ctx->x2C];
+    s32 viewIndex = ctx->x2C;
 
-    func_80032A44(o->x5C, a, n);
-    func_80032A44(o->x64, a, n);
-    o->x68->x2C = o->x84 + 1;
-    func_80032850(o->x68, a, n);
-    for (i = 0; i < 3; i++) {
-        o->x6C->x28 = -0x88;
-        o->x6C->xA = i * 16;
-        func_80032668(o->x6C, D_8007F150[i]);
-        func_80032A44(o->x6C, a, n);
-        o->x70->x28 = -0x68;
-        o->x70->xA = i * 16;
-        o->x70->x2C = ((Bank *)o->x18)->v[o->x84][i];
-        func_80032CE0(o->x70, a, n);
-        o->x74->x28 = -0x20;
-        o->x74->xA = i * 16;
-        func_80032668(o->x74, ((Bank0 *)o->x18)->names[o->x84][i]);
-        func_80032A44(o->x74, a, n);
+    drawTextString(screen->x5C, layer, viewIndex);
+    drawTextString(screen->x64, layer, viewIndex);
+    screen->x68->x2C = screen->x84 + 1;
+    drawNumber(screen->x68, layer, viewIndex);
+    for (rank = 0; rank < 3; rank++) {
+        screen->x6C->x28 = -0x88;
+        screen->x6C->xA = rank * 16;
+        setObjectText(screen->x6C, D_8007F150[rank]);
+        drawTextString(screen->x6C, layer, viewIndex);
+        screen->x70->x28 = -0x68;
+        screen->x70->xA = rank * 16;
+        screen->x70->x2C = ((Bank *)screen->x18)->v[screen->x84][rank];
+        drawElapsedTime(screen->x70, layer, viewIndex);
+        screen->x74->x28 = -0x20;
+        screen->x74->xA = rank * 16;
+        setObjectText(screen->x74, ((Bank0 *)screen->x18)->names[screen->x84][rank]);
+        drawTextString(screen->x74, layer, viewIndex);
     }
-    if (o->x4 & 0x20) {
-        func_80032A44(o->x60, a, n);
+    if (screen->x4 & 0x20) {
+        drawTextString(screen->x60, layer, viewIndex);
     }
-    func_80003D94(o->x7C, c);
-    func_8005FFF4(o->x44, a, 0);
-    for (i = 0; i < 2; i++) {
-        func_8006617C(o->x30[i], a, n);
-        func_8006617C(o->x38[i], a, n);
+    func_80003D94(screen->x7C, ctx);
+    func_8005FFF4(screen->x44, layer, 0);
+    for (rank = 0; rank < 2; rank++) {
+        drawSpriteObject(screen->x30[rank], layer, viewIndex);
+        drawSpriteObject(screen->x38[rank], layer, viewIndex);
     }
-    func_800667D0(o->x40, a, n);
-    o->x2C->vt->f1C(o->x2C, c);
+    func_800667D0(screen->x40, layer, viewIndex);
+    screen->x2C->vt->f1C(screen->x2C, ctx);
 }
+

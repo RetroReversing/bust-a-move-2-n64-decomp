@@ -1,24 +1,24 @@
-#include "common_local_source_201863464022.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 *src; u32 left; s32 idx; u32 pos; u32 end; u32 chunk; } Stream;
-extern Stream *D_800B422C;
-extern u8 *D_800EDCB0[];
+extern Stream *lzhufSourcePtr;
+extern u8 *sStreamBufs[];
 extern u16 D_800B4226;
 extern u8 D_800B4228;
-extern u16 D_800B3D40[];
-extern u16 D_800B30F0[];
-extern s16 D_800B35E0[];
+extern u16 lzhufSon[];
+extern u16 lzhufFreq[];
+extern s16 lzhufPrnt[];
 extern u8 D_800AEFA0[];
 extern u8 D_800AF0A0[];
-extern s32 D_800B20E0;
-extern u8 D_800F6AF0[];
-extern u8 D_800EE158[];
+extern s32 sStreamPendingDma;
+extern u8 sStreamPiHandle[];
+extern u8 sStreamDmaQueue[];
 void func_800693A0(void *, s32);
 void func_8007ADC0(void *, s32, s32, u8 *, void *, s32, void *);
 s32 func_8006A480(void *, void *, s32);
-void func_8005B73C(void);
-s32 func_8005B1C0(Stream *);
-void func_8005B83C(void);
+void lzhufInitTree(void);
+s32 streamReadByte(Stream *);
+void reconstructHuffmanTree(void);
 
 #define N 4096
 #define T 627
@@ -27,11 +27,11 @@ void func_8005B83C(void);
 #define THRESHOLD 2
 
 static inline s32 rd(void) {
-    Stream *s_ = D_800B422C;
+    Stream *s_ = lzhufSourcePtr;
     if (s_->pos >= s_->end) {
-        return func_8005B1C0(s_);
+        return streamReadByte(s_);
     }
-    return D_800EDCB0[s_->idx][s_->pos++];
+    return sStreamBufs[s_->idx][s_->pos++];
 }
 
 #define FILL()                                                            \
@@ -81,42 +81,42 @@ static inline s32 GetByte(void) {
 static inline void update(s16 c) {
     s16 i, j, k, l;
 
-    if (D_800B30F0[R] == 0x8000) {
-        func_8005B83C();
+    if (lzhufFreq[R] == 0x8000) {
+        reconstructHuffmanTree();
     }
-    c = D_800B35E0[c + T];
+    c = lzhufPrnt[c + T];
     do {
-        k = ++D_800B30F0[c];
-        if (k > D_800B30F0[l = c + 1]) {
-            while (k > D_800B30F0[++l]) {
+        k = ++lzhufFreq[c];
+        if (k > lzhufFreq[l = c + 1]) {
+            while (k > lzhufFreq[++l]) {
             }
             l--;
-            D_800B30F0[c] = D_800B30F0[l];
-            D_800B30F0[l] = k;
-            i = D_800B3D40[c];
-            D_800B35E0[i] = l;
+            lzhufFreq[c] = lzhufFreq[l];
+            lzhufFreq[l] = k;
+            i = lzhufSon[c];
+            lzhufPrnt[i] = l;
             if (i < T) {
-                D_800B35E0[i + 1] = l;
+                lzhufPrnt[i + 1] = l;
             }
-            j = D_800B3D40[l];
-            D_800B3D40[l] = i;
-            D_800B35E0[j] = c;
+            j = lzhufSon[l];
+            lzhufSon[l] = i;
+            lzhufPrnt[j] = c;
             if (j < T) {
-                D_800B35E0[j + 1] = c;
+                lzhufPrnt[j + 1] = c;
             }
-            D_800B3D40[c] = j;
+            lzhufSon[c] = j;
             c = l;
         }
-    } while ((c = D_800B35E0[c]) != 0);
+    } while ((c = lzhufPrnt[c]) != 0);
 }
 
 static inline s16 DecodeChar(void) {
     u16 c;
 
-    c = D_800B3D40[R];
+    c = lzhufSon[R];
     while (c < T) {
         c += GetBit();
-        c = D_800B3D40[c];
+        c = lzhufSon[c];
     }
     c -= T;
     update(c);
@@ -149,12 +149,12 @@ void func_8005BAAC(u8 *in, u8 *out, u32 textsize) {
     s32 sz;
 
     st.src = in;
-    D_800B422C = &st;
-    D_800B422C->left = -1;
+    lzhufSourcePtr = &st;
+    lzhufSourcePtr->left = -1;
     st.idx = 0;
     st.pos = 0;
     st.end = 0;
-    D_800B20E0 = 0;
+    sStreamPendingDma = 0;
     n = st.left;
     if (n > 0x800) {
         n = 0x800;
@@ -162,16 +162,16 @@ void func_8005BAAC(u8 *in, u8 *out, u32 textsize) {
     st.chunk = n;
     if (n != 0) {
         sz = (n + 7) & ~7;
-        func_800693A0(D_800EDCB0[1 - st.idx], sz);
+        func_800693A0(sStreamBufs[1 - st.idx], sz);
         {
             u8 *src = st.src;
-            func_8007ADC0(D_800F6AF0, 0, 0, src, D_800EDCB0[1 - st.idx], sz, D_800EE158);
+            func_8007ADC0(sStreamPiHandle, 0, 0, src, sStreamBufs[1 - st.idx], sz, sStreamDmaQueue);
         }
-        D_800B20E0++;
+        sStreamPendingDma++;
         st.src += st.chunk;
         st.left -= st.chunk;
     }
-    func_8005B73C();
+    lzhufInitTree();
     D_800B4226 = 0;
     D_800B4228 = 0;
     for (i = 0; i < N - F; i++) {
@@ -197,8 +197,9 @@ void func_8005BAAC(u8 *in, u8 *out, u32 textsize) {
             }
         }
     }
-    while (D_800B20E0 > 0) {
-        func_8006A480(D_800EE158, &msg, 1);
-        D_800B20E0--;
+    while (sStreamPendingDma > 0) {
+        func_8006A480(sStreamDmaQueue, &msg, 1);
+        sStreamPendingDma--;
     }
 }
+

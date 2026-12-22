@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800378C0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003C8E0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 extern s32 D_800B14F0[];
-extern u8 D_800EDB28[];
+extern u8 initThreadStack[];
 extern u8 D_800F1468[];
 extern u8 D_800F6F88;
 extern u8 D_800EDC28[];
@@ -14,7 +14,7 @@ void func_80075460(void);
 void __osSiRawStartDma(s32, void *);
 void *memcpy(void *, const void *, u32);
 
-u32 func_800791D0(s32 *a)
+/* Reads one 0x28-byte controller pak block over SI DMA, checks its CRC, and returns a status code (5 if the slot is absent). */ u32 func_800791D0(s32 *a)
 {
   u8 sp10[0x28];
   u8 *p = D_800F1468;
@@ -25,7 +25,7 @@ u32 func_800791D0(s32 *a)
     return 5;
   func_800753F4();
   D_800F6F88 = 3;
-  __osSiRawStartDma(1, D_800EDB28 + (a[2] << 6));
+  __osSiRawStartDma(1, initThreadStack + (a[2] << 6));
   osRecvMesg(a[1], 0, 1);
   __osSiRawStartDma(0, p);
   osRecvMesg(a[1], 0, 1);
@@ -41,3 +41,4 @@ u32 func_800791D0(s32 *a)
   func_80075460();
   return r;
 }
+

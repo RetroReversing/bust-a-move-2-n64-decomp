@@ -1,54 +1,87 @@
-#include "common_local_source_201863463158.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    u8 p0[0x28];
+    s16 x28;
+} Sprite;
 
-typedef struct { u8 p0[0x28]; s16 x28; } Spr;
-typedef struct { u8 p0[0x18]; Spr *x18; u8 p1C[0xC]; s16 x28, x2A; u8 p2C[0x34]; s16 x60; u8 p62[2]; s16 x64, x66; s32 x68; } Ball;
-typedef struct { Ball *ball; s16 x4, x6; } Cell;
-typedef struct { u8 p0[0x14]; s32 x14; } Gfx;
-typedef struct { u8 p0[0xC]; s16 xC; } Rule;
 typedef struct {
     u8 p0[0x18];
-    Gfx *x18;
-    u16 x1C;
-    u8 p1E[0xA2];
-    Cell *xC0;
-    u8 pC4[0x2C];
-    Rule *xF0;
-    u8 xF4;
-    u8 pF5[0xB9];
-    s16 x1AE;
-    u8 p1B0[0xC];
-    s16 x1BC;
-} P;
-extern Ball *(*D_8007D7BC[])(s32, P *);
-void func_80031BE4(Rule *, Cell *, s32);
+    Sprite *sprite;
+    u8 p1C[0xC];
+    s16 posX, posY;
+    u8 p2C[0x34];
+    s16 x60;
+    u8 p62[2];
+    s16 col, row;
+    s32 x68;
+} Ball;
 
-void func_8001F0A8(P *p) {
-    s32 c;
-    s32 r;
+typedef struct {
+    Ball *ball;
+    s16 type;
+    s16 aux;
+} Cell;
+
+typedef struct {
+    u8 p0[0x14];
+    s32 id;
+} Gfx;
+
+typedef struct {
+    u8 p0[0xC];
+    s16 level;
+} TileMap;
+
+typedef struct {
+    u8 p0[0x18];
+    Gfx *gfx;
+    u16 rowPhase;
+    u8 p1E[0xA2];
+    Cell *cells;
+    u8 pC4[0x2C];
+    TileMap *tiles;
+    u8 cols;
+    u8 pF5[0xB9];
+    s16 levelId;
+    u8 p1B0[0xC];
+    s16 stage;
+} Playfield;
+
+extern Ball *(*levelBallSpawners[])(s32, Playfield *);
+void fillLevelGrid(TileMap *tiles, Cell *cells, s32 flip);
+
+/* Builds the ball grid for the current level: clears the cells, fills them from the level's tile
+   map (levelId + 5 per stage), then spawns a ball into each non-empty cell. Ball x positions
+   are offset by the row parity. */
+void func_8001F0A8(Playfield *pf) {
+    s32 col;
+    s32 row;
     Ball *b;
 
-    for (c = 0; c < p->xF4; c++) {
-        for (r = 0; r < 13; r++) {
-            (p->xC0 + c)[r * p->xF4].ball = NULL;
-            (p->xC0 + c)[r * p->xF4].x4 = 0;
-            (p->xC0 + c)[r * p->xF4].x6 = 0;
+    for (col = 0; col < pf->cols; col++) {
+        for (row = 0; row < 13; row++) {
+            (pf->cells + col)[row * pf->cols].ball = NULL;
+            (pf->cells + col)[row * pf->cols].type = 0;
+            (pf->cells + col)[row * pf->cols].aux = 0;
         }
     }
-    r = 0;
-    p->xF0->xC = p->x1AE + p->x1BC * 5;
-    func_80031BE4(p->xF0, p->xC0, r);
-    for (r = 0; r < 13; r++) {
-        for (c = 0; c < p->xF4; c++) {
-            if ((p->xC0 + c)[r * p->xF4].x4 != 0) {
-                (p->xC0 + c)[r * p->xF4].ball = D_8007D7BC[(p->xC0 + c)[r * p->xF4].x4](p->x18->x14, p);
-                b = (p->xC0 + c)[r * p->xF4].ball;
+    row = 0;
+    pf->tiles->level = pf->levelId + pf->stage * 5;
+    fillLevelGrid(pf->tiles, pf->cells, row);
+    for (row = 0; row < 13; row++) {
+        for (col = 0; col < pf->cols; col++) {
+            if ((pf->cells + col)[row * pf->cols].type != 0) {
+                (pf->cells + col)[row * pf->cols].ball = levelBallSpawners[(pf->cells + col)[row * pf->cols].type](pf->gfx->id, pf);
+                b = (pf->cells + col)[row * pf->cols].ball;
                 b->x68 = b->x60 == 15 ? 0x10000 : b->x68 | 0x100;
-                (p->xC0 + c)[r * p->xF4].ball->x64 = c;
-                (p->xC0 + c)[r * p->xF4].ball->x66 = r;
-                (p->xC0 + c)[r * p->xF4].ball->x18->x28 = 4;
-                (p->xC0 + c)[r * p->xF4].ball->x28 = (s16)(((r + (p->x1C & 1)) & 1) * 8 - 0x40) - (p->xF4 / 17) * 72 + c * 16;
-                (p->xC0 + c)[r * p->xF4].ball->x2A = r * 14 - 0x58;
+                (pf->cells + col)[row * pf->cols].ball->col = col;
+                (pf->cells + col)[row * pf->cols].ball->row = row;
+                (pf->cells + col)[row * pf->cols].ball->sprite->x28 = 4;
+                (pf->cells + col)[row * pf->cols].ball->posX = (s16)(((row + (pf->rowPhase & 1)) & 1) * 8 - 0x40) - (pf->cols / 17) * 72 + col * 16;
+                (pf->cells + col)[row * pf->cols].ball->posY = row * 14 - 0x58;
             }
         }
     }
 }
+

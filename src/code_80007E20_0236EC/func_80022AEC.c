@@ -1,5 +1,5 @@
-#include "common_local_source_201863463182.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball22AEC Ball22AEC;
 
 typedef struct {
@@ -62,11 +62,11 @@ typedef struct {
     u8 w;
 } Obj22AEC;
 
-void func_800237E4(Obj22AEC *obj, Ball22AEC *ball);
+void handleSweptBall(Obj22AEC *obj, Ball22AEC *ball);
 
-void func_80022AEC(Obj22AEC *obj, Ball22AEC *arg1) {
-    s32 i;
-    s32 j;
+/* Sweeps the ball grid one occupied cell per call, handing each ball to popList; when finished it sets the done flag (0x100). */ void func_80022AEC(Obj22AEC *obj, Ball22AEC *popList) {
+    s32 col;
+    s32 row;
     Ball22AEC *ball;
 
     if (obj->uC8 < 13) {
@@ -74,11 +74,11 @@ void func_80022AEC(Obj22AEC *obj, Ball22AEC *arg1) {
             if (--obj->uC6 < 0) {
                 obj->uC6 = obj->w - 1;
                 if (--obj->uC8 < 0) {
-                    for (j = 0; j < 13; j++) {
-                        for (i = 0; i < 8; i++) {
-                            ball = (obj->grid + i)[j * obj->w].ball;
+                    for (row = 0; row < 13; row++) {
+                        for (col = 0; col < 8; col++) {
+                            ball = (obj->grid + col)[row * obj->w].ball;
                             if (ball != NULL) {
-                                func_800237E4(obj, ball);
+                                handleSweptBall(obj, ball);
                                 ball->vt->f4(ball);
                             }
                         }
@@ -98,7 +98,7 @@ void func_80022AEC(Obj22AEC *obj, Ball22AEC *arg1) {
                     (obj->grid + obj->uC6)[obj->uC8 * obj->w].ball->u68 |= 1;
                 }
                 (obj->grid + obj->uC6)[obj->uC8 * obj->w].ball->u4 = 0;
-                arg1->vt->f8(arg1, (obj->grid + obj->uC6)[obj->uC8 * obj->w].ball);
+                popList->vt->f8(popList, (obj->grid + obj->uC6)[obj->uC8 * obj->w].ball);
                 (obj->grid + obj->uC6)[obj->uC8 * obj->w].ball = (Ball22AEC *)((obj->grid + obj->uC6)[obj->uC8 * obj->w].u4 = 0);
                 return;
             }
@@ -115,3 +115,4 @@ do {
         obj->uC8--;
     }
 }
+

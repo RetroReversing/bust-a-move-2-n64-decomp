@@ -1,5 +1,5 @@
-#include "common_local_source_201863462943.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[8];
     s32 x8;
@@ -90,7 +90,7 @@ extern u8 D_80000598[];
 extern s16 D_800B1630;
 extern void *D_800B1634;
 extern void *D_800B1638;
-extern s16 D_800AF1EC;
+extern s16 stickScaleEnableMask;
 extern s16 D_8007C19E[];
 extern s16 D_8007C1A2[];
 extern u8 D_800005B4[];
@@ -107,20 +107,20 @@ extern s16 D_800F6F8A;
 
 void func_80005DB8(Obj05 *, Gm05 *);
 Win05 *func_80066670(void *, s32, s32, s32);
-s32 func_800664F8(Win05 *, void *);
+s32 updateSpriteStreamLoad(Win05 *, void *);
 void func_80052CE4(s32);
-void *func_800323E0(s32, s32, s32, void *);
+void *createTextObject(s32, s32, s32, void *);
 void *func_800321A0(s32, s32, s32, s32);
-void *func_80032910(s16, s32, s32, void *, s32);
-void *func_80032700(s16, s32, s32, s32, s32);
+void *createTextObj(s16, s32, s32, void *, s32);
+void *createNumberObj(s16, s32, s32, s32, s32);
 void *func_80032FD0(s32, s32, s32, void *, s32);
 void *func_80033280(s32, s32, s32, s32, s32);
 void *func_8002FEC0(Obj05 *);
 void *func_8001C130(Gm05 *, s32);
 Spr05 *func_800356C0(s32);
-void func_8000430C(Spr05 *, s32, s32);
+void setSpriteAnimFrame(Spr05 *, s32, s32);
 
-void func_80005EA8(Obj05 *o, Gm05 *g) {
+/* Sets up the title/attract screen: creates the credit and prompt text windows, the sprites and the player-panel objects, and copies the player-select state. */ void func_80005EA8(Obj05 *o, Gm05 *g) {
     s32 unused[6];
 
     func_80005DB8(o, g);
@@ -131,28 +131,28 @@ void func_80005EA8(Obj05 *o, Gm05 *g) {
     o->x40->r = 0x20;
     o->x40->g = 0x20;
     o->x40->b = 0x20;
-    while (func_800664F8(o->x40, D_800F2FA8) != 0) {
+    while (updateSpriteStreamLoad(o->x40, D_800F2FA8) != 0) {
         func_80052CE4(D_800EF348);
     }
     o->x40->x14 = 0;
     o->x40->x16 = D_8007BAA2[0];
     D_800EE24A = D_8007BA9E[0];
-    o->x74 = func_800323E0(0x3D, 0x68, 0, D_80000580);
+    o->x74 = createTextObject(0x3D, 0x68, 0, D_80000580);
     o->x78 = func_800321A0(0x75, 0x68, 0, g->x58);
     D_800B1630 = o->x18->x82;
-    D_800B1634 = func_800323E0(-0x34, 0x20, 0, D_80000588);
-    D_800B1638 = func_800323E0(-0x68, 0x5C, 0, D_80000598);
-    D_800AF1EC = o->x18->x82;
+    D_800B1634 = createTextObject(-0x34, 0x20, 0, D_80000588);
+    D_800B1638 = createTextObject(-0x68, 0x5C, 0, D_80000598);
+    stickScaleEnableMask = o->x18->x82;
     if (o->x18->x82 == 1) {
-        o->x44 = func_80032910(D_8007C19E[o->x18->x82] - 0x96, -0x6E, 0, D_800005B4, 0);
+        o->x44 = createTextObj(D_8007C19E[o->x18->x82] - 0x96, -0x6E, 0, D_800005B4, 0);
     } else {
-        o->x44 = func_80032910(D_8007C19E[o->x18->x82] - 0x96, -0x6E, 0, D_800005B8, 0);
+        o->x44 = createTextObj(D_8007C19E[o->x18->x82] - 0x96, -0x6E, 0, D_800005B8, 0);
     }
-    o->x54 = func_80032700(D_8007C19E[o->x18->x82] - 0x3C, -0x6E, 0, 0, 0);
-    o->x48 = func_80032910(0x36 - D_8007C1A2[o->x18->x82], -0x6E, 0, D_800005BC, 0);
-    o->x4C = func_80032910(0x36 - D_8007C1A2[o->x18->x82], -0x6E, 0, D_800005C8, 0);
-    o->x50 = func_80032910(0x36 - D_8007C1A2[o->x18->x82], -0x6E, 0, D_800005D4, 0);
-    o->x90 = func_80032910(0x36 - D_8007C1A2[o->x18->x82], -0x6E, 0, D_800005E0, 0);
+    o->x54 = createNumberObj(D_8007C19E[o->x18->x82] - 0x3C, -0x6E, 0, 0, 0);
+    o->x48 = createTextObj(0x36 - D_8007C1A2[o->x18->x82], -0x6E, 0, D_800005BC, 0);
+    o->x4C = createTextObj(0x36 - D_8007C1A2[o->x18->x82], -0x6E, 0, D_800005C8, 0);
+    o->x50 = createTextObj(0x36 - D_8007C1A2[o->x18->x82], -0x6E, 0, D_800005D4, 0);
+    o->x90 = createTextObj(0x36 - D_8007C1A2[o->x18->x82], -0x6E, 0, D_800005E0, 0);
     o->x64 = func_80032FD0(-0x40, -8, 0, D_800005F0, 3);
     o->x60 = func_80033280(-0x10, 0x20, 0, 10, 0);
     o->x38 = func_8002FEC0(o);
@@ -166,15 +166,16 @@ void func_80005EA8(Obj05 *o, Gm05 *g) {
     o->x5E = 0;
     o->x58 = 0;
     o->x6C = D_800F6F8A;
-    func_8000430C(o->x7C = func_800356C0(g->x848), 3, 0);
+    setSpriteAnimFrame(o->x7C = func_800356C0(g->x848), 3, 0);
     o->x7C->x28 = -0x33;
     o->x7C->x2A = -0x40;
     o->x7C->x18->x28 = 0;
-    func_8000430C(o->x80 = func_800356C0(g->x848), 5, 0);
+    setSpriteAnimFrame(o->x80 = func_800356C0(g->x848), 5, 0);
     o->x80->x28 = -0x2F;
     o->x80->x2A = -0x40;
     o->x80->x18->x28 = 0;
-    o->x84 = func_800323E0(-0x1E, -0x30, 0, D_800005FC);
-    o->x88 = func_800323E0(-0x1E, -0x20, 0, D_80000604);
+    o->x84 = createTextObject(-0x1E, -0x30, 0, D_800005FC);
+    o->x88 = createTextObject(-0x1E, -0x20, 0, D_80000604);
     o->x70 = o->x18->xAE;
 }
+

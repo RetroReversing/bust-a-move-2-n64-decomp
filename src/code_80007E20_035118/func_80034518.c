@@ -1,4 +1,5 @@
-#include "common_local_source_201863463355.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+void setSpriteAnimFrame(void *, s32, s32); extern s32 D_8007E1AC[];
+void func_80034518(void *arg0, s32 arg1) { setSpriteAnimFrame(arg0, arg1, D_8007E1AC[arg1]); }
 
-void func_8000430C(void *, s32, s32); extern s32 D_8007E1AC[];
-void func_80034518(void *arg0, s32 arg1) { func_8000430C(arg0, arg1, D_8007E1AC[arg1]); }

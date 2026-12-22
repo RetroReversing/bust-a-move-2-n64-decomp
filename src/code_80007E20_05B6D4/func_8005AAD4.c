@@ -1,5 +1,5 @@
-#include "common_local_source_201863463959.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void func_8005AAD4(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 var_a2;
@@ -26,3 +26,4 @@ loop_1:
     }
     *var_a0 = 0;
 }
+

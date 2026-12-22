@@ -1,5 +1,5 @@
-#include "common_local_source_201863463042.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -95,14 +95,14 @@ typedef struct Scene {
 
 extern s16 D_8007CD9E[];
 extern s16 D_8007CDA6[];
-extern Piece *D_800F6AD8[];
-s16 func_80018E70(Piece *, Board *);
-Piece *func_80019068(Piece *, Board *, s32);
+extern Piece *droppedBalls[];
+s16 countConnectedBalls(Piece *, Board *);
+Piece *findAdjacentSpecialBall(Piece *, Board *, s32);
 void func_8001F3A4(Board *);
 void func_8001F410(Board *, Piece *);
-void *func_80034A90(s32, Vec *, s16);
-s32 func_8005C9D0(s32);
-s32 func_8005C9F0(s32);
+void *allocBall(s32, Vec *, s16);
+s32 lookupSinTable(s32);
+s32 lookupCosTable(s32);
 
 void func_80018718(Piece *a, Scene *sc) {
     Vec at;
@@ -129,7 +129,7 @@ void func_80018718(Piece *a, Scene *sc) {
         a->x7C->x30 = 1;
         a->x7C->x20->x40 = 1;
         for (i = 0; i < 6; i++) {
-            p = func_80019068(a, a->x7C, i);
+            p = findAdjacentSpecialBall(a, a->x7C, i);
             if (p != NULL) {
                 func_8001F410(a->x7C, p);
                 p->vt->f24(p, 9);
@@ -153,7 +153,7 @@ void func_80018718(Piece *a, Scene *sc) {
             a->x7C->x2A |= 0x400;
             return;
         }
-        a->x7C->x34 = r = func_80018E70(a, a->x7C);
+        a->x7C->x34 = r = countConnectedBalls(a, a->x7C);
         if (r >= 3) {
             r = a->x7C->x34;
             a->x7C->vt->f28(a->x7C, sc);
@@ -164,9 +164,9 @@ void func_80018718(Piece *a, Scene *sc) {
             a->x7C->x2A |= 0x400;
             if (r == 3 && a->x7C->xC4 != 0 && (u16)(sc->x18->x9C - 1) < 2) {
                 for (i = 0; i < 3; i++) {
-                    pt.x = D_800F6AD8[i]->pos.x + 0x10;
-                    pt.y = D_800F6AD8[i]->pos.y + 0x10;
-                    sc->vt->f8(sc, func_80034A90(a->x7C->x250, &pt, a->x7C->x1DC - 1));
+                    pt.x = droppedBalls[i]->pos.x + 0x10;
+                    pt.y = droppedBalls[i]->pos.y + 0x10;
+                    sc->vt->f8(sc, allocBall(a->x7C->x250, &pt, a->x7C->x1DC - 1));
                 }
             }
         } else {
@@ -246,10 +246,11 @@ void func_80018718(Piece *a, Scene *sc) {
         a->x8C = d;
         a->pos.x = a->x8E;
         a->pos.y = a->x90;
-        a->pos.x += func_8005C9F0(a->x8A << 4) >> 8;
-        a->pos.y += func_8005C9D0(a->x8A << 4) >> 8;
+        a->pos.x += lookupCosTable(a->x8A << 4) >> 8;
+        a->pos.y += lookupSinTable(a->x8A << 4) >> 8;
     } else {
         a->pos.x = a->tgt.x;
         a->pos.y = a->tgt.y;
     }
 }
+

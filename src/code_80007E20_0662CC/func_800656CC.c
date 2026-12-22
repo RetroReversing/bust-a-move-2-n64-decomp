@@ -1,58 +1,58 @@
-#include "common_local_source_201863464151.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void alSeqpSetVol(s32, s16);
 void alSeqpStop(s32);
 void func_8006587C(void);
-void func_800658C8(s32);
+void loadMusicSequence(s32);
 s32 func_8006B9B0(void *);
-extern s16 D_800B01BA;
+extern s16 sMusicVolume;
 extern u8 D_800B01C6;
-extern s32 D_800B01CC;
-extern u8 D_800B01E2;
+extern s32 sSeqPlayer;
+extern u8 sMusicState;
 extern u8 D_800B01E3;
 extern u8 D_800B01E4;
 extern s8 D_800B01E5;
 extern u8 D_800B01E6;
 
-void func_800656CC(void) {
-    s32 temp_s0;
+/* Per-frame music state machine: applies a pending volume change, starts and stops sequences, and waits for playback to finish. */ void func_800656CC(void) {
+    s32 request;
 
     if (D_800B01C6 != 0) {
-        alSeqpSetVol(D_800B01CC, D_800B01BA);
+        alSeqpSetVol(sSeqPlayer, sMusicVolume);
         D_800B01C6 = 0;
     }
-    switch (D_800B01E2) {
+    switch (sMusicState) {
     case 3:
-        alSeqpSetVol(D_800B01CC, 0);
-        alSeqpStop(D_800B01CC);
-        D_800B01E2 = 1;
+        alSeqpSetVol(sSeqPlayer, 0);
+        alSeqpStop(sSeqPlayer);
+        sMusicState = 1;
         return;
     case 0:
-        temp_s0 = D_800B01E4;
-        if (temp_s0 == 1) {
-            func_800658C8((s32) D_800B01E3);
-            D_800B01E2 = 2;
-        } else if (temp_s0 == 2) {
+        request = D_800B01E4;
+        if (request == 1) {
+            loadMusicSequence((s32) D_800B01E3);
+            sMusicState = 2;
+        } else if (request == 2) {
             func_8006587C();
-            D_800B01E2 = temp_s0;
+            sMusicState = request;
         }
         D_800B01E4 = 0;
         return;
     case 1:
-        if (func_8006B9B0((void *) D_800B01CC) == 0) {
-            D_800B01E2 = 0;
+        if (func_8006B9B0((void *) sSeqPlayer) == 0) {
+            sMusicState = 0;
             return;
         }
         break;
     case 2:
-        if ((func_8006B9B0((void *) D_800B01CC) == 0) && (D_800B01E6 == 1)) {
-            func_800658C8((s32) D_800B01E3);
+        if ((func_8006B9B0((void *) sSeqPlayer) == 0) && (D_800B01E6 == 1)) {
+            loadMusicSequence((s32) D_800B01E3);
             return;
         }
         break;
     case 4:
         D_800B01E5 = 1;
-        D_800B01E2 = 3;
+        sMusicState = 3;
         break;
     }
 }

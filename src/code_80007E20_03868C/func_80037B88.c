@@ -1,5 +1,5 @@
-#include "common_local_source_201863463440.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003C28(void *);                      /* extern */
-M2C_UNK func_8003576C(s32);                         /* extern */
+M2C_UNK destroyObject(void *);                      /* extern */
+M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK func_80067834(s32);                         /* extern */
 
 void func_80037B88(void *arg0) {
@@ -29,12 +29,13 @@ void func_80037B88(void *arg0) {
         temp_a0 = M2C_FIELD(var_s0, s32 *, 0x54);
         var_s0 += 4;
         var_s1 += 1;
-        func_8003576C(temp_a0);
+        releaseObject(temp_a0);
     } while (var_s1 < 4);
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x50));
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x48));
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x4C));
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x44));
+    releaseObject(M2C_FIELD(arg0, s32 *, 0x50));
+    releaseObject(M2C_FIELD(arg0, s32 *, 0x48));
+    releaseObject(M2C_FIELD(arg0, s32 *, 0x4C));
+    releaseObject(M2C_FIELD(arg0, s32 *, 0x44));
     func_80067834(M2C_FIELD(arg0, s32 *, 0x40));
-    func_80003C28(arg0);
+    destroyObject(arg0);
 }
+

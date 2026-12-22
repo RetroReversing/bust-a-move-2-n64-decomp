@@ -1,5 +1,5 @@
-#include "common_local_source_201863463363.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,15 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005CACC(void); /* matched callee */
-M2C_UNK func_800183C8(void *, M2C_UNK);             /* extern */
+s32 nextRandom(void); /* matched callee */
+M2C_UNK updateBall(void *, M2C_UNK);             /* extern */
 extern s16 D_8007BA9A;
 
 void func_800347B0(void *arg0, M2C_UNK arg1) {
     if (D_8007BA9A == 0) {
-        if ((M2C_FIELD(arg0, s32 *, 0x68) & 0x100) && !(func_8005CACC() & 0xFF)) {
+        if ((M2C_FIELD(arg0, s32 *, 0x68) & 0x100) && !(nextRandom() & 0xFF)) {
             M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_UNK (**)(void *, M2C_UNK), 0x24)(arg0, 0);
         }
-        func_800183C8(arg0, arg1);
+        updateBall(arg0, arg1);
     }
 }
+

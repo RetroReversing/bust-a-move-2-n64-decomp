@@ -1,39 +1,52 @@
-#include "common_local_source_201863463704.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct FadeTarget {
+    char pad0[0x18];
+    u8 r, g, b;
+} FadeTarget;
 
-typedef struct { char pad0[0x18]; u8 r, g, b; } Handle;
-typedef struct { s32 *unk0; union { u32 w; struct { u16 h, l; } s; } u4; char pad8[0x20]; s16 unk28; s16 unk2A; Handle *unk2C; Handle *unk30; } Actor;
+typedef struct ColorFade {
+    s32 *unk0;
+    union { u32 w; struct { u16 h, l; } s; } timer;
+    char pad8[0x20];
+    s16 state;           /* 2 = fading in, 3 = fading out, 0 = done */
+    s16 unk2A;
+    FadeTarget *targetA;
+    FadeTarget *targetB;
+} ColorFade;
 
-void func_80049A94(Actor *arg0) {
-    s16 v;
-    s16 t;
+/* Steps a colour fade on both targets: brightens to 0x80 (holding it until 0x400 frames), then darkens to black over 0xC0 frames. */
+void func_80049A94(ColorFade *fade) {
+    s16 level;
+    s16 step;
 
-    arg0->u4.w++;
-    switch (arg0->unk28) {
+    fade->timer.w++;
+    switch (fade->state) {
     case 2:
-        v = (arg0->u4.w * 2 > 0x80) ? 0x80 : arg0->u4.s.l * 2;
-        arg0->unk2C->r = v;
-        arg0->unk2C->g = v;
-        arg0->unk2C->b = v;
-        arg0->unk30->r = v;
-        arg0->unk30->g = v;
-        arg0->unk30->b = v;
-        if (arg0->u4.w >= 0x400) {
-            arg0->u4.w = 0;
-            arg0->unk28 = 3;
+        level = (fade->timer.w * 2 > 0x80) ? 0x80 : fade->timer.s.l * 2;
+        fade->targetA->r = level;
+        fade->targetA->g = level;
+        fade->targetA->b = level;
+        fade->targetB->r = level;
+        fade->targetB->g = level;
+        fade->targetB->b = level;
+        if (fade->timer.w >= 0x400) {
+            fade->timer.w = 0;
+            fade->state = 3;
         }
         break;
     case 3:
-        t = arg0->u4.s.l * 2;
-        v = (0x80 - t < 0) ? 0 : 0x80 - t;
-        arg0->unk2C->r = v;
-        arg0->unk2C->g = v;
-        arg0->unk2C->b = v;
-        arg0->unk30->r = v;
-        arg0->unk30->g = v;
-        arg0->unk30->b = v;
-        if (arg0->u4.w >= 0xC0) {
-            arg0->u4.w = 0;
-            arg0->unk28 = 0;
+        step = fade->timer.s.l * 2;
+        level = (0x80 - step < 0) ? 0 : 0x80 - step;
+        fade->targetA->r = level;
+        fade->targetA->g = level;
+        fade->targetA->b = level;
+        fade->targetB->r = level;
+        fade->targetB->g = level;
+        fade->targetB->b = level;
+        if (fade->timer.w >= 0xC0) {
+            fade->timer.w = 0;
+            fade->state = 0;
         }
         break;
     }

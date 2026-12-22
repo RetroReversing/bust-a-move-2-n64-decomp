@@ -1,5 +1,5 @@
-#include "common_local_source_201863462991.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { void (*f[16])(); } VT;
 typedef struct W { VT *vt; u8 p4[6]; s16 xA; u8 pC[0x1C]; s16 x28; u8 p2A[2]; s32 x2C; } W;
 typedef struct Pl { VT *vt; u8 p4[0x20]; s16 x24; u8 p26[2]; s16 x28; u8 p2A[0xC4]; s16 xEE; u8 pF0[0xBE]; s16 x1AE; } Pl;
@@ -86,16 +86,16 @@ extern W *D_800B1670;
 extern W *D_800B1674;
 
 void func_80003D94(s32, Arg *);
-void func_8003256C(W *, s32, s32);
-void func_80032668(W *, u8 *);
-void func_80032850(W *, s32, s32);
-void func_80032A44(W *, s32, s32);
-void func_80032CE0(W *, s32, s32);
-void func_80033148(W *, s32, s32);
-void func_800333CC(W *, s32, s32);
-void func_800622B4(void);
+void drawPackedText(W *, s32, s32);
+void setObjectText(W *, u8 *);
+void drawNumber(W *, s32, s32);
+void drawTextString(W *, s32, s32);
+void drawElapsedTime(W *, s32, s32);
+void drawLargeTextString(W *, s32, s32);
+void drawHudNumber(W *, s32, s32);
+void drawHudSegments(void);
 s32 func_80062CA4(s32);
-void func_8006617C(W *, s32, s32);
+void drawSpriteObject(W *, s32, s32);
 void func_800662CC(W *, s32, s32);
 void func_800667D0(W *, s32, s32);
 
@@ -108,13 +108,13 @@ void func_80013094(Obj *o, Arg *a) {
     o->x38->vt->f[7](o->x38);
     o->x28->vt->f[7](o->x28, a);
     o->x2C->vt->f[7](o->x2C, a);
-    DRAW(func_8006617C, o->x74);
+    DRAW(drawSpriteObject, o->x74);
     if (o->x28->x28 == 0 || o->x2C->x28 == 0) {
-        func_80032668(o->x44, D_800008C0);
+        setObjectText(o->x44, D_800008C0);
         o->x54->x2C = o->xF4;
         o->x4C->x2C = o->x18->x470[0].a / 3600;
         o->x50->x2C = o->x18->x470[0].a / 60;
-        func_80032668(o->x48, D_800008C8);
+        setObjectText(o->x48, D_800008C8);
         o->xEC->x2C = o->x18->x470[o->x28->x1AE].a;
     }
     if ((o->x28->xEE == 5 || o->x2C->xEE == 5) && o->xB0 == 0) {
@@ -128,41 +128,41 @@ void func_80013094(Obj *o, Arg *a) {
             o->x110->x2C = o->x18->x470[o->x28->x1AE].c;
         }
         if (BLINK(1)) {
-            func_80032668(o->x114, o->x18->xB0[o->x28->x1AE].a);
+            setObjectText(o->x114, o->x18->xB0[o->x28->x1AE].a);
         }
         if (BLINK(2)) {
-            func_80032668(o->x118, o->x18->xB0[o->x28->x1AE].b);
+            setObjectText(o->x118, o->x18->xB0[o->x28->x1AE].b);
         }
         if (BLINK(3)) {
-            func_80032668(o->x11C, o->x18->xB0[o->x28->x1AE].c);
+            setObjectText(o->x11C, o->x18->xB0[o->x28->x1AE].c);
         }
         if (BLINK(1)) {
-            DRAW(func_80032A44, o->xF8);
+            DRAW(drawTextString, o->xF8);
         }
         if (BLINK(2)) {
-            DRAW(func_80032A44, o->xFC);
+            DRAW(drawTextString, o->xFC);
         }
         if (BLINK(3)) {
-            DRAW(func_80032A44, o->x100);
+            DRAW(drawTextString, o->x100);
         }
         if (BLINK(1)) {
-            DRAW(func_80032A44, o->x114);
+            DRAW(drawTextString, o->x114);
         }
         if (BLINK(2)) {
-            DRAW(func_80032A44, o->x118);
+            DRAW(drawTextString, o->x118);
         }
         if (BLINK(3)) {
-            DRAW(func_80032A44, o->x11C);
+            DRAW(drawTextString, o->x11C);
         }
-        DRAW(func_80032A44, o->x104);
+        DRAW(drawTextString, o->x104);
         if (BLINK(1)) {
-            DRAW(func_80032CE0, o->x108);
+            DRAW(drawElapsedTime, o->x108);
         }
         if (BLINK(2)) {
-            DRAW(func_80032CE0, o->x10C);
+            DRAW(drawElapsedTime, o->x10C);
         }
         if (BLINK(3)) {
-            DRAW(func_80032CE0, o->x110);
+            DRAW(drawElapsedTime, o->x110);
         }
     }
     if (o->x28->x28 == 8 || o->x2C->x28 == 8) {
@@ -173,13 +173,13 @@ void func_80013094(Obj *o, Arg *a) {
             o->x60->x28 = -0x10;
             o->x60->xA = 0x20;
         }
-        func_80032668(o->x44, D_800008D0);
-        func_80032668(o->x48, D_800008D0);
+        setObjectText(o->x44, D_800008D0);
+        setObjectText(o->x48, D_800008D0);
         o->x54->x2C = o->x28->x24;
         o->xEC->x2C = o->x28->x24;
         o->x60->x2C = o->x28->x24;
-        DRAW(func_800333CC, o->x60);
-        DRAW(func_80033148, o->x64);
+        DRAW(drawHudNumber, o->x60);
+        DRAW(drawLargeTextString, o->x64);
     }
     if (D_8007BA98 == 0) {
         o->x54->x28 = -0x24;
@@ -191,22 +191,22 @@ void func_80013094(Obj *o, Arg *a) {
         o->x48->x28 = 0x26;
         o->x48->xA = D_8007BAA0;
         if (o->x120 == 0 || (o->x4 & 0x3F) > 0x20) {
-            DRAW(func_80032CE0, o->x54);
+            DRAW(drawElapsedTime, o->x54);
         }
         if (o->x120 == 0 || o->x120 >= 2 || (o->x4 & 0x3F) > 0x20) {
-            DRAW(func_80032CE0, o->xEC);
+            DRAW(drawElapsedTime, o->xEC);
         }
-        DRAW(func_80032A44, o->x44);
-        DRAW(func_80032A44, o->x48);
+        DRAW(drawTextString, o->x44);
+        DRAW(drawTextString, o->x48);
     }
-    DRAW(func_80032850, o->xDC);
-    DRAW(func_80032850, o->xE0);
+    DRAW(drawNumber, o->xDC);
+    DRAW(drawNumber, o->xE0);
     if (o->xAC != 0) {
         for (i = 0; i < 4; i++) {
-            DRAW(func_8006617C, o->x7C[i]);
+            DRAW(drawSpriteObject, o->x7C[i]);
         }
         for (i = 0; i < 4; i++) {
-            DRAW(func_8006617C, o->x8C[i]);
+            DRAW(drawSpriteObject, o->x8C[i]);
         }
     }
     if (o->xAE != 0 && o->xAE < 0x18E) {
@@ -220,16 +220,16 @@ void func_80013094(Obj *o, Arg *a) {
     }
     DRAW(func_800667D0, o->x40);
     if (D_8007BA9A != 0) {
-        DRAW(func_8003256C, D_800B1674);
+        DRAW(drawPackedText, D_800B1674);
         func_80003D94(o->x18->x84C, a);
         if (D_8007BA9C != 0) {
-            func_800622B4();
+            drawHudSegments();
             func_80003D94(o->x18->x850, a);
         }
         if (D_8007BAA6 != 0) {
             func_80003D94(o->x128, a);
-            DRAW(func_8003256C, o->x12C);
-            DRAW(func_8003256C, o->x130);
+            DRAW(drawPackedText, o->x12C);
+            DRAW(drawPackedText, o->x130);
             func_80003D94(o->x124, a);
         }
     }
@@ -237,7 +237,8 @@ void func_80013094(Obj *o, Arg *a) {
         if (func_80062CA4(i + 1) == 0) {
             D_800B1670->x28 = D_8007C928[i];
             D_800B1670->xA = 0;
-            DRAW(func_8003256C, D_800B1670);
+            DRAW(drawPackedText, D_800B1670);
         }
     }
 }
+

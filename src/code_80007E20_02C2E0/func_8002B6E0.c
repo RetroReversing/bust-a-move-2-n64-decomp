@@ -1,82 +1,83 @@
-#include "common_local_source_201863463240.h"
-
-typedef struct Ball2B6E0 Ball2B6E0;
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct Ball Ball;
 
 typedef struct {
     u8 pad0[0x28];
-    s16 u28;
-} Sprite2B6E0;
+    s16 x28;
+} Sprite;
 
-struct Ball2B6E0 {
+struct Ball {
     u8 pad0[0x18];
-    Sprite2B6E0 *spr;
+    Sprite *sprite;
     u8 pad1C[0xC];
-    s16 u28;
-    s16 u2A;
+    s16 posX;
+    s16 posY;
     u8 pad2C[0x34];
-    s16 u60;
+    s16 kind;
     u8 pad62[0x2];
-    s16 u64;
-    s16 u66;
-    s32 u68;
+    s16 col;
+    s16 row;
+    s32 flags;
 };
 
 typedef struct {
-    Ball2B6E0 *ball;
-    s16 u4;
-    s16 u6;
-} Cell2B6E0;
+    Ball *ball;
+    s16 type;
+    s16 aux;
+} Cell;
 
 typedef struct {
     u8 pad0[0xC];
-    s16 uC;
-} Field2B6E0;
+    s16 level;
+} TileMap;
 
 typedef struct {
     u8 pad0[0x14];
-    void *u14;
-} Res2B6E0;
+    s32 id;
+} Gfx;
 
 typedef struct {
     u8 pad0[0x18];
-    Res2B6E0 *res;
-    u16 u1C;
+    Gfx *gfx;
+    u16 rowPhase;
     u8 pad1E[0xA2];
-    Cell2B6E0 *grid;
+    Cell *cells;
     u8 padC4[0x2C];
-    Field2B6E0 *field;
-    u8 w;
+    TileMap *tiles;
+    u8 cols;
     u8 padF5[0xB9];
-    s16 u1AE;
-} Obj2B6E0;
+    s16 levelId;
+} Playfield;
 
-extern Ball2B6E0 *(*D_8007DBDC[])(void *, Obj2B6E0 *);
-void func_80031BE4(Field2B6E0 *arg0, Cell2B6E0 *arg1, s32 arg2);
+extern Ball *(*levelBallSpawnersAlt[])(s32, Playfield *);
+void fillLevelGrid(TileMap *tiles, Cell *cells, s32 flip);
 
-void func_8002B6E0(Obj2B6E0 *obj) {
-    s32 i;
-    s32 j;
+/* Alternate of spawnLevelBalls: clears the cell grid, sets the tile level from levelId, fills the grid from the level's tile map, then spawns a ball into each filled cell. Ball x positions are offset by row parity. */
+void func_8002B6E0(Playfield *pf) {
+    s32 col;
+    s32 row;
 
-    for (i = 0; i < obj->w; i++) {
-        for (j = 0; j < 13; j++) {
-            (obj->grid + i)[j * obj->w].ball = NULL;
-            (obj->grid + i)[j * obj->w].u4 = 0;
-            (obj->grid + i)[j * obj->w].u6 = 0;
+    for (col = 0; col < pf->cols; col++) {
+        for (row = 0; row < 13; row++) {
+            (pf->cells + col)[row * pf->cols].ball = NULL;
+            (pf->cells + col)[row * pf->cols].type = 0;
+            (pf->cells + col)[row * pf->cols].aux = 0;
         }
     }
-    j = 0;
-    obj->field->uC = obj->u1AE;
-    func_80031BE4(obj->field, obj->grid, j);
-    for (j = 0; j < 13; j++) {
-        for (i = 0; i < obj->w; i++) {
-            if ((obj->grid + i)[j * obj->w].u4 != 0) {
-                (obj->grid + i)[j * obj->w].ball = D_8007DBDC[(obj->grid + i)[j * obj->w].u4](obj->res->u14, obj);
-                (obj->grid + i)[j * obj->w].ball->u68 = ((obj->grid + i)[j * obj->w].ball->u60 == 15) ? 0x10000 : (obj->grid + i)[j * obj->w].ball->u68 | 0x100;
-                (obj->grid + i)[j * obj->w].ball->u64 = i;
-                (obj->grid + i)[j * obj->w].ball->u66 = j;
-                (obj->grid + i)[j * obj->w].ball->spr->u28 = 4;
-                (obj->grid + i)[j * obj->w].ball->u28 = (s16)(((j + (obj->u1C & 1)) & 1) * 8 - 0x88) - (u8)(obj->w / 17) * 72 + i * 16;
-                (obj->grid + i)[j * obj->w].ball->u2A = j * 14 - 0x58;
+    row = 0;
+    pf->tiles->level = pf->levelId;
+    fillLevelGrid(pf->tiles, pf->cells, row);
+    for (row = 0; row < 13; row++) {
+        for (col = 0; col < pf->cols; col++) {
+            if ((pf->cells + col)[row * pf->cols].type != 0) {
+                (pf->cells + col)[row * pf->cols].ball = levelBallSpawnersAlt[(pf->cells + col)[row * pf->cols].type](pf->gfx->id, pf);
+                (pf->cells + col)[row * pf->cols].ball->flags = (pf->cells + col)[row * pf->cols].ball->kind == 15 ? 0x10000 : (pf->cells + col)[row * pf->cols].ball->flags | 0x100;
+                (pf->cells + col)[row * pf->cols].ball->col = col;
+                (pf->cells + col)[row * pf->cols].ball->row = row;
+                (pf->cells + col)[row * pf->cols].ball->sprite->x28 = 4;
+                (pf->cells + col)[row * pf->cols].ball->posX = (s16)(((row + (pf->rowPhase & 1)) & 1) * 8 - 0x88) - (u8)(pf->cols / 17) * 72 + col * 16;
+                (pf->cells + col)[row * pf->cols].ball->posY = row * 14 - 0x58;
             }
         }
     }

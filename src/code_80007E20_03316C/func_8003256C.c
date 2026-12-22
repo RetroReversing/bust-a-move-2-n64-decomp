@@ -1,24 +1,43 @@
-#include "common_local_source_201863463317.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct Glyph {
+    u8 pad0[4];
+    u16 x;
+    u8 pad6[8];
+    u8 offsetX;          /* 0x0E */
+    u8 offsetY;          /* 0x0F */
+} Glyph;
 
-#define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
+typedef struct TextLabel {
+    s32 unk0;
+    Glyph glyph;         /* 0x04: reused for each character */
+    u8 pad14[0x14];
+    u16 baseX;           /* 0x28 */
+    u16 baseY;           /* 0x2A */
+    u8 *text;            /* 0x2C: zero-terminated packed characters */
+} TextLabel;
+
 void func_8005CF90(void *, s16, s32);
-void func_8005D04C(void *, s32, u16);
-void func_8003256C(void *arg0, s32 arg1) {
-    void *s = (u8 *) arg0 + 4;
+void queueSprite(void *, s32, u16);
+
+/* Draws a label: each packed character (5-bit column, 3-bit row) becomes a glyph, advancing 8 pixels per character. Characters 'a' and 'b' take the other glyph path; the last glyph before 'a' or the end of text is flagged. */
+void func_8003256C(TextLabel *label, s32 arg1) {
+    Glyph *glyph = &label->glyph;
     s32 last = 0;
     u8 *p;
-    F(u16, s, 4) = F(u16, arg0, 0x28);
-    for (p = F(u8 *, arg0, 0x2C); *p != 0; p++) {
-        F(u8, s, 0xE) = (*p & 0x1F) * 8;
-        F(u8, s, 0xF) = ((*p & 0xE0) >> 2) - 8;
+
+    glyph->x = label->baseX;
+    for (p = label->text; *p != 0; p++) {
+        glyph->offsetX = (*p & 0x1F) * 8;
+        glyph->offsetY = ((*p & 0xE0) >> 2) - 8;
         if (*p == 'a' || *p == 'b') {
-            func_8005D04C(s, arg1, F(u16, arg0, 0x2A));
+            queueSprite(glyph, arg1, label->baseY);
         } else {
             if (p[1] == 0 || p[1] == 'a') {
                 last = 1;
             }
-            func_8005CF90(s, F(s16, arg0, 0x2A), last);
+            func_8005CF90(glyph, label->baseY, last);
         }
-        F(u16, s, 4) += 8;
+        glyph->x += 8;
     }
 }

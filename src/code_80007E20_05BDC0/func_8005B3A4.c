@@ -1,5 +1,5 @@
-#include "common_local_source_201863464019.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 src;
     u32 remain;
@@ -9,64 +9,64 @@ typedef struct {
     u32 chunk;
 } Strm;
 
-extern s32 D_800B20E0;
-extern u8 *D_800EDCB0[2];
-extern u8 D_800F6AF0[];
-extern u8 D_800EE158[];
+extern s32 sStreamPendingDma;
+extern u8 *sStreamBufs[2];
+extern u8 sStreamPiHandle[];
+extern u8 sStreamDmaQueue[];
 
 void func_800693A0(void *, s32);
 s32 func_8007ADC0(u8 *, s32, s32, u32, void *, s32, void *);
 s32 func_8006A480(void *, void *, s32);
-s32 func_8005B1C0(Strm *);
+s32 streamReadByte(Strm *);
 
 static inline s16 getc5B(Strm *s) {
     if (s->pos >= s->len) {
-        return func_8005B1C0(s);
+        return streamReadByte(s);
     }
-    return D_800EDCB0[s->buf][s->pos++];
+    return sStreamBufs[s->buf][s->pos++];
 }
 
 static inline void dma5B(u32 src, void *dst, s32 size) {
-    func_8007ADC0(D_800F6AF0, 0, 0, src, dst, size, D_800EE158);
+    func_8007ADC0(sStreamPiHandle, 0, 0, src, dst, size, sStreamDmaQueue);
 }
 
-void func_8005B3A4(u32 src, u8 *dst, s32 size, u32 len) {
+/* LZSS-decompresses a stream, fetching its compressed bytes by DMA in chunks of up to 0x800, into dst until size bytes are written. */ void func_8005B3A4(u32 src, u8 *dst, s32 size, u32 len) {
     u8 text[0x1011];
     Strm s;
     s32 msg;
     s32 i;
     s32 j;
-    s32 k;
-    s32 r;
+    s32 copyIdx;
+    s32 windowPos;
     s32 c;
-    s32 n;
+    s32 written;
     s32 flags;
-    s32 sz;
+    s32 dmaSize;
 
     s.src = src;
     s.remain = len;
     s.buf = 0;
     s.pos = 0;
     s.len = 0;
-    D_800B20E0 = 0;
+    sStreamPendingDma = 0;
     if (len > 0x800) {
         len = 0x800;
     }
     s.chunk = len;
     if (len != 0) {
-        sz = (len + 7) & ~7;
-        func_800693A0(D_800EDCB0[1 - s.buf], sz);
-        dma5B(s.src, D_800EDCB0[1 - s.buf], sz);
-        D_800B20E0++;
+        dmaSize = (len + 7) & ~7;
+        func_800693A0(sStreamBufs[1 - s.buf], dmaSize);
+        dma5B(s.src, sStreamBufs[1 - s.buf], dmaSize);
+        sStreamPendingDma++;
         s.src += s.chunk;
         s.remain -= s.chunk;
     }
     for (c = 0; c < 0xFEE; c++) {
         text[c] = 0;
     }
-    n = 0;
+    written = 0;
     flags = 0;
-    r = 0xFEE;
+    windowPos = 0xFEE;
     for (;;) {
         flags >>= 1;
         if (!(flags & 0x100)) {
@@ -81,10 +81,10 @@ void func_8005B3A4(u32 src, u8 *dst, s32 size, u32 len) {
             if (c == -1) {
                 break;
             }
-            text[r++] = c;
-            r &= 0xFFF;
+            text[windowPos++] = c;
+            windowPos &= 0xFFF;
             *dst++ = c;
-            if (++n >= size) {
+            if (++written >= size) {
                 break;
             }
         } else {
@@ -98,20 +98,21 @@ void func_8005B3A4(u32 src, u8 *dst, s32 size, u32 len) {
             }
             i |= (j & 0xF0) << 4;
             j = (j & 0xF) + 2;
-            for (k = 0; k <= j; k++) {
-                c = text[(i + k) & 0xFFF];
-                text[r++] = c;
-                r &= 0xFFF;
+            for (copyIdx = 0; copyIdx <= j; copyIdx++) {
+                c = text[(i + copyIdx) & 0xFFF];
+                text[windowPos++] = c;
+                windowPos &= 0xFFF;
                 *dst++ = c;
-                if (++n >= size) {
+                if (++written >= size) {
                     break;
                 }
             }
         }
     }
-    if (D_800B20E0 > 0) {
+    if (sStreamPendingDma > 0) {
         do {
-            func_8006A480(D_800EE158, &msg, 1);
-        } while (--D_800B20E0 > 0);
+            func_8006A480(sStreamDmaQueue, &msg, 1);
+        } while (--sStreamPendingDma > 0);
     }
 }
+

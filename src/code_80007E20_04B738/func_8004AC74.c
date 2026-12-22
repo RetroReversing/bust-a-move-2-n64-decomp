@@ -1,8 +1,9 @@
-#include "common_local_source_201863463732.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[8]; s16 x, y; char padC[0xC]; u8 r, g, b; } Handle;
 typedef struct { s32 *unk0; union { u32 w; struct { u16 h, l; } s; } u4; char pad8[0x20]; s16 unk28; s16 unk2A; Handle *unk2C; Handle *unk30; Handle *unk34; } Actor;
 
+/* Steps the handle fade through states 2 to 5: brightens the handles, slides one left, then fades them back to black and resets the state. */
 void func_8004AC74(Actor *arg0) {
     s16 v;
     s16 t;

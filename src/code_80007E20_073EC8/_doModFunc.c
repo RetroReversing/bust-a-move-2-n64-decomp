@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to _doModFunc in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _doModFunc in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800482EC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ f32 _doModFunc(void *arg0, s32 arg1)
   var_fv1 = ((f64) var_ft0) - D_80003848;
   return (*((f32 *) (((char *) arg0) + 0x1C))) * ((f32) var_fv1);
 }
+

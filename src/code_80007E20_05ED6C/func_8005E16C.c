@@ -1,11 +1,11 @@
-#include "common_local_source_201863464048.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
 
-extern Gfx *D_800EE254;
+extern Gfx *gfxCursor;
 
 #define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -59,19 +59,19 @@ typedef struct {
 
 extern s32 D_800F6AE4;
 extern s32 D_800F6AE8;
-extern s16 D_800F3B80;
+extern s16 sTintActive;
 extern u8 D_800AF1AB;
 extern u8 D_800B52B0;
-extern s16 D_800EE2A0;
-extern s32 D_800EE278;
-extern s32 D_800F6F84;
-extern s16 D_800F5FE8;
+extern s16 spriteOverlayEnabled;
+extern s32 spriteFrameBuffer;
+extern s32 spritePalettes;
+extern s16 spriteOffsetY;
 
-s32 func_8005AF50(s32, s32);
-void func_8005D0E8(s32, s32, s32);
-void func_8005ED2C(s32, s32, s32, s32, Img5D *);
-void func_8005F1E8(s32, s32, s32, s32, Img5D *);
-void func_8005F324(Img5D *, s32, s32);
+s32 spriteSheetAddr(s32, s32);
+void setSpriteTint(s32, s32, s32);
+void drawIndexedSprite(s32, s32, s32, s32, Img5D *);
+void drawFramedPanel(s32, s32, s32, s32, Img5D *);
+void drawImageRectStrips(Img5D *, s32, s32);
 void func_8005F874(Img5D *, s32, s32);
 
 void func_8005E16C(Img5D *img) {
@@ -157,30 +157,30 @@ void func_8005E16C(Img5D *img) {
     if (pal & 0x20) {
         ty = 0x100;
     }
-    tlut = func_8005AF50(img->x10, img->x12);
-    tex = func_8005AF50(tx, ty);
-    func_8005D0E8(img->r, img->g, img->b);
-    if (img->w == 0xA0 && img->h >= 0xE8 && D_800EE2A0 != 0) {
+    tlut = spriteSheetAddr(img->x10, img->x12);
+    tex = spriteSheetAddr(tx, ty);
+    setSpriteTint(img->r, img->g, img->b);
+    if (img->w == 0xA0 && img->h >= 0xE8 && spriteOverlayEnabled != 0) {
         if ((img->pal & 0x1F) == 0x1D) {
-            func_8005ED2C(x, y, tex, tlut, img);
+            drawIndexedSprite(x, y, tex, tlut, img);
             return;
         }
         if ((img->pal & 0x1F) == 0x1E) {
-            func_8005ED2C(x, y, tex, tlut, img);
+            drawIndexedSprite(x, y, tex, tlut, img);
             return;
         }
         if ((img->pal & 0x1F) == 0xE) {
-            func_8005ED2C(x, y, tex, tlut, img);
+            drawIndexedSprite(x, y, tex, tlut, img);
             return;
         }
         if ((img->pal & 0x1F) == 0xF) {
-            func_8005ED2C(x, y, tex, tlut, img);
+            drawIndexedSprite(x, y, tex, tlut, img);
             return;
         }
     }
     flags = img->flags;
     if (flags & 0x02000000) {
-        func_8005F324(img, tex, 0);
+        drawImageRectStrips(img, tex, 0);
         return;
     }
     flips = flags & 0x800000;
@@ -188,19 +188,19 @@ void func_8005E16C(Img5D *img) {
     if (flags & 0x01000000) {
         done = 0;
         if (img->w == 0x100) {
-            D_800EE278 = tex;
-            D_800F6F84 = tlut;
-            D_800F5FE8 = -y0;
-            D_800EE2A0 = 1;
+            spriteFrameBuffer = tex;
+            spritePalettes = tlut;
+            spriteOffsetY = -y0;
+            spriteOverlayEnabled = 1;
         }
         rem = img->h;
         rows = 0x780 / ((((img->s + img->w - 1) - img->s + 1) + 16) & ~15);
-        WORDS(D_800EE254++, 0xFD100000, tlut);
-        WORDS(D_800EE254++, 0xE8000000, 0);
-        WORDS(D_800EE254++, 0xF5000100, 0x07000000);
-        WORDS(D_800EE254++, 0xE6000000, 0);
-        WORDS(D_800EE254++, 0xF0000000, 0x073FC000);
-        WORDS(D_800EE254++, 0xE7000000, 0);
+        WORDS(gfxCursor++, 0xFD100000, tlut);
+        WORDS(gfxCursor++, 0xE8000000, 0);
+        WORDS(gfxCursor++, 0xF5000100, 0x07000000);
+        WORDS(gfxCursor++, 0xE6000000, 0);
+        WORDS(gfxCursor++, 0xF0000000, 0x073FC000);
+        WORDS(gfxCursor++, 0xE7000000, 0);
         off = 0;
         do {
             if (rows < rem) {
@@ -209,28 +209,28 @@ void func_8005E16C(Img5D *img) {
                 n = rem;
                 done = 1;
             }
-            WORDS(D_800EE254++, 0xFD4803FF, tex);
-            WORDS(D_800EE254++, 0xF5480000 | SHIFTL(((((img->s + img->w - 1) - img->s + 1) + 7) >> 3), 9, 9), 0x07000000);
-            WORDS(D_800EE254++, 0xE6000000, 0);
-            WORDS(D_800EE254++, 0xF4000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + off) << 2, 0, 12),
+            WORDS(gfxCursor++, 0xFD4803FF, tex);
+            WORDS(gfxCursor++, 0xF5480000 | SHIFTL(((((img->s + img->w - 1) - img->s + 1) + 7) >> 3), 9, 9), 0x07000000);
+            WORDS(gfxCursor++, 0xE6000000, 0);
+            WORDS(gfxCursor++, 0xF4000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + off) << 2, 0, 12),
                   0x07000000 | SHIFTL((img->s + img->w - 1) << 2, 12, 12) | SHIFTL((img->t + n + off - 1) << 2, 0, 12));
-            WORDS(D_800EE254++, 0xE7000000, 0);
-            WORDS(D_800EE254++, 0xF5480000 | SHIFTL(((img->w + 7) >> 3), 9, 9), 0);
-            WORDS(D_800EE254++, 0xF2000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + off) << 2, 0, 12),
+            WORDS(gfxCursor++, 0xE7000000, 0);
+            WORDS(gfxCursor++, 0xF5480000 | SHIFTL(((img->w + 7) >> 3), 9, 9), 0);
+            WORDS(gfxCursor++, 0xF2000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + off) << 2, 0, 12),
                   SHIFTL((img->s + img->w - 1) << 2, 12, 12) | SHIFTL((img->t + n + off - 1) << 2, 0, 12));
-            TEXRECT(D_800EE254++, x << 2, (y + off) << 2, (x + img->w) << 2, (y + n + off) << 2, 0, img->s << 5,
+            TEXRECT(gfxCursor++, x << 2, (y + off) << 2, (x + img->w) << 2, (y + n + off) << 2, 0, img->s << 5,
                     (img->t + off) << 5, 1 << 10, 1 << 10);
             off += rows;
             rem -= n;
         } while (!done);
     } else {
         done2 = 0;
-        WORDS(D_800EE254++, 0xFD100000, tlut);
-        WORDS(D_800EE254++, 0xE8000000, 0);
-        WORDS(D_800EE254++, 0xF5000100, 0x07000000);
-        WORDS(D_800EE254++, 0xE6000000, 0);
-        WORDS(D_800EE254++, 0xF0000000, 0x0703C000);
-        WORDS(D_800EE254++, 0xE7000000, 0);
+        WORDS(gfxCursor++, 0xFD100000, tlut);
+        WORDS(gfxCursor++, 0xE8000000, 0);
+        WORDS(gfxCursor++, 0xF5000100, 0x07000000);
+        WORDS(gfxCursor++, 0xE6000000, 0);
+        WORDS(gfxCursor++, 0xF0000000, 0x0703C000);
+        WORDS(gfxCursor++, 0xE7000000, 0);
         off2 = 0;
         rem2 = img->h;
         rows2 = 0x7A0 / (((img->w >> 1) + 16) & ~15);
@@ -256,25 +256,26 @@ void func_8005E16C(Img5D *img) {
                 dtdy = 1;
                 t = img->t + off2;
             }
-            WORDS(D_800EE254++, 0xFD4803FF, tex);
-            WORDS(D_800EE254++, 0xF5480000 | SHIFTL((((((img->s + img->w - 1) - img->s + 1) >> 1) + 7) >> 3), 9, 9), 0x07000000);
-            WORDS(D_800EE254++, 0xE6000000, 0);
-            WORDS(D_800EE254++, 0xF4000000 | SHIFTL(img->s << 1, 12, 12) | SHIFTL((img->t + off2) << 2, 0, 12),
+            WORDS(gfxCursor++, 0xFD4803FF, tex);
+            WORDS(gfxCursor++, 0xF5480000 | SHIFTL((((((img->s + img->w - 1) - img->s + 1) >> 1) + 7) >> 3), 9, 9), 0x07000000);
+            WORDS(gfxCursor++, 0xE6000000, 0);
+            WORDS(gfxCursor++, 0xF4000000 | SHIFTL(img->s << 1, 12, 12) | SHIFTL((img->t + off2) << 2, 0, 12),
                   0x07000000 | SHIFTL((img->s + img->w - 1) << 1, 12, 12) | SHIFTL((img->t + n2 + off2 - 1) << 2, 0, 12));
-            WORDS(D_800EE254++, 0xE7000000, 0);
-            WORDS(D_800EE254++, 0xF5400000 | SHIFTL((((((img->s + img->w - 1) - img->s + 1) >> 1) + 7) >> 3), 9, 9), 0);
-            WORDS(D_800EE254++, 0xF2000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + off2) << 2, 0, 12),
+            WORDS(gfxCursor++, 0xE7000000, 0);
+            WORDS(gfxCursor++, 0xF5400000 | SHIFTL((((((img->s + img->w - 1) - img->s + 1) >> 1) + 7) >> 3), 9, 9), 0);
+            WORDS(gfxCursor++, 0xF2000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + off2) << 2, 0, 12),
                   SHIFTL((img->s + img->w - 1) << 2, 12, 12) | SHIFTL((img->t + n2 + off2 - 1) << 2, 0, 12));
-            TEXRECT(D_800EE254++, x << 2, (y + off2) << 2, (x + img->w) << 2, (y + n2 + off2) << 2, 0, s << 5,
+            TEXRECT(gfxCursor++, x << 2, (y + off2) << 2, (x + img->w) << 2, (y + n2 + off2) << 2, 0, s << 5,
                     t << 5, dsdx << 10, dtdy << 10);
             off2 += rows2;
             rem2 -= n2;
         } while (!done2);
     }
-    if (D_800F3B80 != 0) {
+    if (sTintActive != 0) {
         D_800AF1AB = 0;
-        WORDS(D_800EE254++, 0xFCFFFFFF, 0xFFFCF279);
-        WORDS(D_800EE254++, 0xB900031D, 0x0F0A4000);
-        WORDS(D_800EE254++, 0xE7000000, 0);
+        WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);
+        WORDS(gfxCursor++, 0xB900031D, 0x0F0A4000);
+        WORDS(gfxCursor++, 0xE7000000, 0);
     }
 }
+

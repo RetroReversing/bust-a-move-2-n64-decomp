@@ -1,18 +1,24 @@
-#include "common_local_source_201863463282.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+void enableSpriteDraw(void);
+void func_80065AF0(void);
 
-void func_800619E4(void); void func_80065AF0(void);
-typedef struct { struct VT *vt; } V; struct VT { void *a, *b; void (*f8)(V *, s32); void *r[6]; void (*f24)(V *, s32); };
-typedef struct { u8 p[0x40]; s16 f40; u8 q[0x4E]; V *v90; } T;
-typedef struct { u8 p[0x18]; V *v; u8 q[0x14]; T *a, *b; } G;
-typedef struct { s32 f0, f4; u8 p[0x86]; s16 st[5]; s16 f98, t; u8 q[8]; G *fA4; s32 fA8, fAC; } O;
-void func_80030A38(O *, G *, s32);
-void func_80030824(O *o, G *g) {
+typedef struct ObjVT { void *a, *b; void (*f8)(struct Obj *, s32); void *r[6]; void (*f24)(struct Obj *, s32); } ObjVT;
+typedef struct Obj { ObjVT *vt; } Obj;
+typedef struct ReelPart { u8 p[0x40]; s16 active; u8 q[0x4E]; Obj *obj; } ReelPart;
+typedef struct ReelGroup { u8 p[0x18]; Obj *obj; u8 q[0x14]; ReelPart *left, *right; } ReelGroup;
+typedef struct ReelSet { s32 f0, f4; u8 p[0x86]; s16 state[5]; s16 f98, timer; u8 q[8]; ReelGroup *group; s32 fA8, fAC; } ReelSet;
+
+void updateReelSlot(ReelSet *set, ReelGroup *group, s32 slot);
+
+/* Per-frame update for a set of five reels: starts the set on its first frame, starts each reel once the timer passes its offset, steps the active reels, then marks both halves active. */
+void func_80030824(ReelSet *set, ReelGroup *group) {
     s32 i;
-    if (o->st[0] == 0) { func_80065AF0(); g->v->vt->f8(g->v, 0x14); func_800619E4(); }
+    if (set->state[0] == 0) { func_80065AF0(); group->obj->vt->f8(group->obj, 0x14); enableSpriteDraw(); }
     for (i = 0; i < 5; i++) {
-        if (o->t >= i * 4 && o->st[i] == 0) o->st[i] = 1;
-        if (o->st[i] == 1) func_80030A38(o, g, i);
+        if (set->timer >= i * 4 && set->state[i] == 0) set->state[i] = 1;
+        if (set->state[i] == 1) updateReelSlot(set, group, i);
     }
-    if (g->a) g->a->f40 = 1;
-    if (g->b) g->b->f40 = 1;
+    if (group->left) group->left->active = 1;
+    if (group->right) group->right->active = 1;
 }

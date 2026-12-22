@@ -1,5 +1,5 @@
-#include "common_local_source_201863463234.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { void (*f[16])(); } VT;
 typedef struct Ball {
     VT *vt;
@@ -84,14 +84,14 @@ extern u16 D_8007DB90[];
 extern u16 D_8007DB98[];
 extern u16 D_8007DBD4[];
 
-void func_8002AD1C(Pl *);
-void func_8002C13C(Pl *);
-void func_80029834(Pl *);
-void func_8002AF60(Pl *);
-void func_8002B51C(Pl *, Arg *);
+void stepBoardClearSweep(Pl *);
+void updateDroppingBallsCopy(Pl *);
+void initGameState(Pl *);
+void updateDangerIndicator(Pl *);
+void checkBoardEmpty(Pl *, Arg *);
 void func_80015ED0(Ctl *, Arg *);
-void func_800683CC(s32);
-void func_80068218(s32, s32, s32);
+void stopAudioPlayer(s32);
+void playAudioCue(s32, s32, s32);
 
 void func_8002A2D4(Pl *p, Arg *arg1) {
     s16 cnt = 0;
@@ -109,7 +109,7 @@ void func_8002A2D4(Pl *p, Arg *arg1) {
     case 0:
         break;
     case 1:
-        func_8002AD1C(p);
+        stepBoardClearSweep(p);
         p->x20->x48 |= 0x20;
         break;
     case 2:
@@ -123,7 +123,7 @@ void func_8002A2D4(Pl *p, Arg *arg1) {
         break;
     case 2:
         p->x20->x48 = 4;
-        func_800683CC(p->x18->x84);
+        stopAudioPlayer(p->x18->x84);
         p->xEC = 0;
         p->xEE = 3;
         break;
@@ -143,7 +143,7 @@ void func_8002A2D4(Pl *p, Arg *arg1) {
             p->x1D0->x2C = (s16)(arg1->x3E / 60);
             k = p->x1AE + 1;
             if ((k == 50 || k == 80) && (p->x18->x854 == 50 || p->x18->x854 == 80)) {
-                func_80068218(p->x18->x84, 10, 2);
+                playAudioCue(p->x18->x84, 10, 2);
                 p->x20->x48 |= 0x20;
             } else {
                 p->x18->vt->f[2](p->x18, 0x1A);
@@ -153,7 +153,7 @@ void func_8002A2D4(Pl *p, Arg *arg1) {
         }
         break;
     case 4:
-        func_8002C13C(p);
+        updateDroppingBallsCopy(p);
         break;
     case 5:
         p->xEC++;
@@ -176,7 +176,7 @@ void func_8002A2D4(Pl *p, Arg *arg1) {
     case 6:
         if (++p->xEC == 240) {
             p->x20->x90->vt->f[9](p->x20->x90, 0);
-            func_80029834(p);
+            initGameState(p);
             func_80015ED0(p->x20, arg1);
             p->xEE = 0;
             p->x2A |= 8;
@@ -195,14 +195,14 @@ void func_8002A2D4(Pl *p, Arg *arg1) {
         }
     }
     if (p->x28 == 0 && cnt == 0 && !(p->x20->x48 & 0x20)) {
-        func_8002AF60(p);
+        updateDangerIndicator(p);
     }
     if (!(p->x2A & 4) && p->xEE == 0) {
-        func_8002B51C(p, arg1);
+        checkBoardEmpty(p, arg1);
     }
     if (p->x2A & 2) {
         p->x18->vt->f[2](p->x18, 0xB);
-        func_80029834(p);
+        initGameState(p);
         func_80015ED0(p->x20, arg1);
         p->xEE = 0;
         p->x2A |= 8;
@@ -280,3 +280,4 @@ void func_8002A2D4(Pl *p, Arg *arg1) {
         arg1->x3E++;
     }
 }
+

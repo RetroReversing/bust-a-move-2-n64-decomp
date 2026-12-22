@@ -1,40 +1,41 @@
-#include "common_local_source_201863464104.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 data[0x18]; } OSMesgQueue;
 typedef struct { u8 data[0x68]; } OSPfs;
 
-extern OSMesgQueue D_800EE138;
-extern OSPfs D_800F3B88[];
-extern s16 D_800F5F78[];
-extern s16 D_800AF200;
+extern OSMesgQueue contMsgQueue;
+extern OSPfs pakHandles[];
+extern s16 pakStatus[];
+extern s16 pakFormatPending;
 
 s32 osPfsInitPak(OSMesgQueue *mq, OSPfs *pfs, s32 channel);
 s32 osMotorInit(OSMesgQueue *mq, void *pfs, s32 channel);
-extern s16 D_800AF202;
+extern s16 pakReady;
 
-s32 func_8006288C(s32 channel) {
+/* Initializes the controller pak on a channel, retrying while busy and formatting-pending, and returns 0 when the pak is ready or -2/-15 on failure. */ s32 func_8006288C(s32 channel) {
     u8 pfs[0x68];
-    s32 ret;
+    s32 result;
 
-    D_800F5F78[channel] = -0x7F;
-    ret = osPfsInitPak(&D_800EE138, &D_800F3B88[channel], channel);
-    while (ret == 4) {
-        ret = osPfsInitPak(&D_800EE138, &D_800F3B88[channel], channel);
+    pakStatus[channel] = -0x7F;
+    result = osPfsInitPak(&contMsgQueue, &pakHandles[channel], channel);
+    while (result == 4) {
+        result = osPfsInitPak(&contMsgQueue, &pakHandles[channel], channel);
     }
-    if (ret == 2) {
-        ret = osPfsInitPak(&D_800EE138, &D_800F3B88[channel], channel);
-        D_800AF200 = 1;
+    if (result == 2) {
+        result = osPfsInitPak(&contMsgQueue, &pakHandles[channel], channel);
+        pakFormatPending = 1;
     }
-    D_800F5F78[channel] = ret;
-    if (D_800F5F78[channel] == 0) {
-        D_800AF202 = 1;
+    pakStatus[channel] = result;
+    if (pakStatus[channel] == 0) {
+        pakReady = 1;
         return 0;
     }
-    if (D_800F5F78[channel] == 10) {
-        if (osMotorInit(&D_800EE138, pfs, channel) != 0) {
+    if (pakStatus[channel] == 10) {
+        if (osMotorInit(&contMsgQueue, pfs, channel) != 0) {
             return -15;
         }
-        D_800AF200 = 0;
+        pakFormatPending = 0;
     }
     return -2;
 }
+

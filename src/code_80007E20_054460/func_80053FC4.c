@@ -1,5 +1,5 @@
-#include "common_local_source_201863463867.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,26 +21,27 @@ extern f32 m2c_fbits;
 M2C_UNK func_80003D94(s32, void *);                 /* extern */
 M2C_UNK func_80016594(s32, void *);                 /* extern */
 M2C_UNK func_80017290(s32, void *);                 /* extern */
-M2C_UNK func_80020EAC(s32);                         /* extern */
-M2C_UNK func_800255B8(s32, void *);                 /* extern */
-M2C_UNK func_80032A44(s32, s32, s32);               /* extern */
+M2C_UNK drawLeftBoardObjects(s32);                         /* extern */
+M2C_UNK drawBoardObjects(s32, void *);                 /* extern */
+M2C_UNK drawTextString(s32, s32, s32);               /* extern */
 M2C_UNK func_800667D0(s32, s32, s32);               /* extern */
 
-void func_80053FC4(void *arg0, void *arg1) {
-    s32 temp_s2;
-    s32 temp_s3;
+/* Draws everything on a board: the left and main board objects, the two overlay sprites, and the board's text and score sprites when its text flag is set. */ void func_80053FC4(void *board, void *ctx) {
+    s32 idx;
+    s32 slotValue;
 
-    temp_s2 = M2C_FIELD(arg1, s32 *, 0x2C);
-    temp_s3 = M2C_FIELD(((temp_s2 * 4) + arg1), s32 *, 0x1C);
-    func_80020EAC(M2C_FIELD(arg0, s32 *, 0x2C));
-    func_800255B8(M2C_FIELD(arg0, s32 *, 0x30), arg1);
-    func_80016594(M2C_FIELD(arg0, s32 *, 0x38), arg1);
-    func_80017290(M2C_FIELD(arg0, s32 *, 0x3C), arg1);
-    func_800667D0(M2C_FIELD(arg0, s32 *, 0x48), temp_s3, temp_s2);
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x20) {
-        func_80032A44(M2C_FIELD(arg0, s32 *, 0x4C), temp_s3, temp_s2);
+    idx = M2C_FIELD(ctx, s32 *, 0x2C);
+    slotValue = M2C_FIELD(((idx * 4) + ctx), s32 *, 0x1C);
+    drawLeftBoardObjects(M2C_FIELD(board, s32 *, 0x2C));
+    drawBoardObjects(M2C_FIELD(board, s32 *, 0x30), ctx);
+    func_80016594(M2C_FIELD(board, s32 *, 0x38), ctx);
+    func_80017290(M2C_FIELD(board, s32 *, 0x3C), ctx);
+    func_800667D0(M2C_FIELD(board, s32 *, 0x48), slotValue, idx);
+    if (M2C_FIELD(board, s32 *, 4) & 0x20) {
+        drawTextString(M2C_FIELD(board, s32 *, 0x4C), slotValue, idx);
     }
-    func_80003D94(M2C_FIELD(arg0, s32 *, 0x54), arg1);
-    func_80003D94(M2C_FIELD(arg0, s32 *, 0x5C), arg1);
-    func_80003D94(M2C_FIELD(arg0, s32 *, 0x60), arg1);
+    func_80003D94(M2C_FIELD(board, s32 *, 0x54), ctx);
+    func_80003D94(M2C_FIELD(board, s32 *, 0x5C), ctx);
+    func_80003D94(M2C_FIELD(board, s32 *, 0x60), ctx);
 }
+

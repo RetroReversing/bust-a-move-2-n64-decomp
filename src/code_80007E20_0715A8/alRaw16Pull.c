@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alRaw16Pull in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alRaw16Pull in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045F14 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -7917,7 +7917,7 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
 
 
 
-Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Queues audio DMA commands that pull raw 16-bit samples from a looping or linear source into the output buffer, zero-filling any overflow past the end. */ Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
     Acmd        *ptr = p;
     s32         nbytes;
@@ -8059,3 +8059,4 @@ Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
     }
     return ptr;
 }
+

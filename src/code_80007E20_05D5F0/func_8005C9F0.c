@@ -1,5 +1,5 @@
-#include "common_local_source_201863464028.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern s16 D_800AF278[];
 s32 func_8005C9F0(s32 arg0) {
     arg0 += 0x400;
@@ -7,3 +7,4 @@ s32 func_8005C9F0(s32 arg0) {
     arg0 >>= 3;
     return D_800AF278[arg0];
 }
+

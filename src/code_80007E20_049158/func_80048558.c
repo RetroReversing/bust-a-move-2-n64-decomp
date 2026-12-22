@@ -1,5 +1,5 @@
-#include "common_local_source_201863463680.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[2]; s16 x2; } Slot;
 typedef struct { u8 p0[0x48]; u16 x48; } Ch;
 typedef struct { u8 p0[4]; Ch *x4; } Pl;
@@ -15,101 +15,102 @@ typedef struct {
     s16 x2C;
 } AI;
 extern s16 D_8007BA9A;
-extern s32 D_8007BA88[];
-void func_8001B528(void *, s32, Slot **, u8 **);
-s16 func_80049158(AI *, u8 *);
-void func_800488C4(AI *);
-void func_800490A8(AI *, s32);
+extern s32 nameConfirmMasks[];
+void aiGetColumnCandidates(void *, s32, Slot **, u8 **);
+s16 aiScoreCell(AI *, u8 *);
+void aiResetAim(AI *);
+void aiPushKeys(AI *, s32);
 
-void func_80048558(AI *o) {
-    Ch *ch;
-    s32 keys;
-    s32 t;
-    s16 tgt;
-    s16 n;
-    s32 i;
+/* Steers the AI cursor across the columns to find the best drop spot, then presses keys to move there and fire. */ void func_80048558(AI *ai) {
+    Ch *chan;
+    s32 keyMask;
+    s32 side;
+    s16 targetCol;
+    s16 score;
+    s32 scanIdx;
     s32 odd;
-    void *bd;
-    Slot *slot;
-    u8 *cell;
+    void *board;
+    Slot *rec;
+    u8 *cellData;
 
-    ch = o->x8->x4;
-    keys = 0x20000;
+    chan = ai->x8->x4;
+    keyMask = 0x20000;
     if (D_8007BA9A != 0) {
         return;
     }
-    t = o->x4;
-    tgt = o->x18->x56;
-    switch (o->x26) {
+    side = ai->x4;
+    targetCol = ai->x18->x56;
+    switch (ai->x26) {
     case 0:
-        if (ch->x48 & 0x20) {
+        if (chan->x48 & 0x20) {
             break;
         }
-        bd = o->x18->x44;
+        board = ai->x18->x44;
 
-        for (i = 0; i < o->x2A && o->x1C < 0x3D; i++) {
-            func_8001B528(bd, o->x1C, &slot, &cell);
-            n = func_80049158(o, cell);
-            if (o->x1E < n) {
-                o->x1E = n;
-                o->x20 = cell[1];
-                o->x22 = slot->x2;
-                o->x24 = o->x1C;
-                if (t & 1) {
-                    o->x24 = (o->x24 + o->x2C >= 0x3D) ? 0x3C : o->x24 + o->x2C;
+        for (scanIdx = 0; scanIdx < ai->x2A && ai->x1C < 0x3D; scanIdx++) {
+            aiGetColumnCandidates(board, ai->x1C, &rec, &cellData);
+            score = aiScoreCell(ai, cellData);
+            if (ai->x1E < score) {
+                ai->x1E = score;
+                ai->x20 = cellData[1];
+                ai->x22 = rec->x2;
+                ai->x24 = ai->x1C;
+                if (side & 1) {
+                    ai->x24 = (ai->x24 + ai->x2C >= 0x3D) ? 0x3C : ai->x24 + ai->x2C;
                 } else {
-                    o->x24 = (o->x24 - o->x2C < -0x3C) ? -0x3C : o->x24 - o->x2C;
+                    ai->x24 = (ai->x24 - ai->x2C < -0x3C) ? -0x3C : ai->x24 - ai->x2C;
                 }
-            } else if (o->x1E == n) {
-                if (o->x1E != 0) {
-                    if (o->x22 >= slot->x2) {
-                        o->x20 = cell[1];
-                        o->x22 = slot->x2;
-                        o->x24 = o->x1C;
-                        if (t & 1) {
-                            o->x24 = (o->x24 + o->x2C >= 0x3D) ? 0x3C : o->x24 + o->x2C;
+            } else if (ai->x1E == score) {
+                if (ai->x1E != 0) {
+                    if (ai->x22 >= rec->x2) {
+                        ai->x20 = cellData[1];
+                        ai->x22 = rec->x2;
+                        ai->x24 = ai->x1C;
+                        if (side & 1) {
+                            ai->x24 = (ai->x24 + ai->x2C >= 0x3D) ? 0x3C : ai->x24 + ai->x2C;
                         } else {
-                            o->x24 = (o->x24 - o->x2C < -0x3C) ? -0x3C : o->x24 - o->x2C;
+                            ai->x24 = (ai->x24 - ai->x2C < -0x3C) ? -0x3C : ai->x24 - ai->x2C;
                         }
                     }
-                } else if ((o->x20 == cell[1] && o->x22 >= slot->x2) || cell[1] < o->x20) {
-                    o->x20 = cell[1];
-                    o->x22 = slot->x2;
-                    o->x24 = o->x1C;
-                    if (t & 1) {
-                        o->x24 = (o->x24 + o->x2C >= 0x3D) ? 0x3C : o->x24 + o->x2C;
+                } else if ((ai->x20 == cellData[1] && ai->x22 >= rec->x2) || cellData[1] < ai->x20) {
+                    ai->x20 = cellData[1];
+                    ai->x22 = rec->x2;
+                    ai->x24 = ai->x1C;
+                    if (side & 1) {
+                        ai->x24 = (ai->x24 + ai->x2C >= 0x3D) ? 0x3C : ai->x24 + ai->x2C;
                     } else {
-                        o->x24 = (o->x24 - o->x2C < -0x3C) ? -0x3C : o->x24 - o->x2C;
+                        ai->x24 = (ai->x24 - ai->x2C < -0x3C) ? -0x3C : ai->x24 - ai->x2C;
                     }
                 }
             }
-            o->x1C++;
+            ai->x1C++;
         }
-        if (o->x1C > tgt) {
-            keys |= 0x100;
-        } else if (o->x1C < tgt) {
-            keys |= 0x200;
+        if (ai->x1C > targetCol) {
+            keyMask |= 0x100;
+        } else if (ai->x1C < targetCol) {
+            keyMask |= 0x200;
         }
-        if (o->x1C >= 0x3D) {
-            o->x26 = 1;
+        if (ai->x1C >= 0x3D) {
+            ai->x26 = 1;
         }
         break;
     case 1:
-        if (o->x24 == tgt) {
-            o->x26 = 2;
-            o->x4 = 0;
-            keys |= D_8007BA88[0] | D_8007BA88[1];
-        } else if (o->x24 < tgt) {
-            keys |= 0x200;
+        if (ai->x24 == targetCol) {
+            ai->x26 = 2;
+            ai->x4 = 0;
+            keyMask |= nameConfirmMasks[0] | nameConfirmMasks[1];
+        } else if (ai->x24 < targetCol) {
+            keyMask |= 0x200;
         } else {
-            keys |= 0x100;
+            keyMask |= 0x100;
         }
         break;
     case 2:
-        if (o->x22 < t * 2 && !(ch->x48 & 0xA0)) {
-            func_800488C4(o);
+        if (ai->x22 < side * 2 && !(chan->x48 & 0xA0)) {
+            aiResetAim(ai);
         }
         break;
     }
-    func_800490A8(o, keys);
+    aiPushKeys(ai, keyMask);
 }
+

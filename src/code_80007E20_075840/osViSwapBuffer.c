@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to osViSwapBuffer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BA2B0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSwapBuffer in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -18,15 +18,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80069FB0();                                /* extern */
-M2C_UNK func_80069FD0(s32);                         /* extern */
-extern void *D_800B07A4;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern void *__osViCurr;
 
 /* Points the current VI context at a new framebuffer and sets flag 0x10 in its control word, with interrupts masked meanwhile. */ void osViSwapBuffer(s32 framebuffer) {
     s32 int_state;
 
-    int_state = func_80069FB0();
-    M2C_FIELD(D_800B07A4, s32 *, 4) = framebuffer;
-    M2C_FIELD(D_800B07A4, u16 *, 0) = (u16) (M2C_FIELD(D_800B07A4, u16 *, 0) | 0x10);
-    func_80069FD0(int_state);
+    int_state = __osDisableInt();
+    M2C_FIELD(__osViCurr, s32 *, 4) = framebuffer;
+    M2C_FIELD(__osViCurr, u16 *, 0) = (u16) (M2C_FIELD(__osViCurr, u16 *, 0) | 0x10);
+    __osRestoreInt(int_state);
 }
+

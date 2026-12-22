@@ -1,47 +1,48 @@
-#include "common_local_source_201863464017.h"
+#include "decompdecomp_sync_c9f95c77d002ee69cbef.h"
+#line 1 "func.c"
+extern void *sStreamBufs[];
+extern s32 sStreamPendingDma;
+extern u8 sStreamPiHandle[];
+extern u8 sStreamDmaQueue[];
+void osInvalDCache(void *, s32);
+void osPiStartDma(void *, s32, s32, s32, void *, s32, void *);
+s32 osRecvMesg(void *, void *, s32);
 
-typedef struct { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Src;
-extern void *D_800EDCB0[];
-extern s32 D_800B20E0;
-extern u8 D_800F6AF0[];
-extern u8 D_800EE158[];
-void func_800693A0(void *, s32);
-void func_8007ADC0(void *, s32, s32, s32, void *, s32, void *);
-s32 func_8006A480(void *, void *, s32);
-
-s32 func_8005B1C0(Src *p) {
-    u32 n;
-    s32 sz;
+/* Returns the next byte of a double-buffered ROM stream, starting a new DMA chunk when the current one is used up. Returns -1 at end of stream. */
+s32 func_8005B1C0(DmaStream *s) {
+    u32 chunkLen;
+    s32 dmaSize;
     s32 msg;
 
-    if (p->unk14 == 0) {
+    if (s->curLen == 0) {
         return -1;
     }
-    if (D_800B20E0 != 0) {
-        func_8006A480(D_800EE158, &msg, 1);
-        D_800B20E0--;
+    if (sStreamPendingDma != 0) {
+        osRecvMesg(sStreamDmaQueue, &msg, 1);
+        sStreamPendingDma--;
     }
-    p->unkC = 0;
-    p->unk8 = 1 - p->unk8;
-    p->unk10 = p->unk14;
-    if (p->unk4 == 0) {
-        p->unk14 = 0;
+    s->bufPos = 0;
+    s->bufIndex = 1 - s->bufIndex;
+    s->prevLen = s->curLen;
+    if (s->bytesLeft == 0) {
+        s->curLen = 0;
     } else {
-        n = p->unk4;
-        if (n > 0x800) {
-            n = 0x800;
+        chunkLen = s->bytesLeft;
+        if (chunkLen > 0x800) {
+            chunkLen = 0x800;
         }
-        p->unk14 = n;
-        if (n != 0) {
-            sz = (n + 7) & ~7;
-            func_800693A0(D_800EDCB0[1 - p->unk8], sz);
-            { s32 src = p->unk0;
-            func_8007ADC0(D_800F6AF0, 0, 0, src, D_800EDCB0[1 - p->unk8], sz, D_800EE158);
+        s->curLen = chunkLen;
+        if (chunkLen != 0) {
+            dmaSize = (chunkLen + 7) & ~7;
+            osInvalDCache(sStreamBufs[1 - s->bufIndex], dmaSize);
+            { s32 src = s->romAddr;
+            osPiStartDma(sStreamPiHandle, 0, 0, src, sStreamBufs[1 - s->bufIndex], dmaSize, sStreamDmaQueue);
             }
-            D_800B20E0++;
-            p->unk0 += p->unk14;
-            p->unk4 -= p->unk14;
+            sStreamPendingDma++;
+            s->romAddr += s->curLen;
+            s->bytesLeft -= s->curLen;
         }
     }
-    return ((u8 *)D_800EDCB0[p->unk8])[p->unkC++];
+    return ((u8 *)sStreamBufs[s->bufIndex])[s->bufPos++];
 }
+

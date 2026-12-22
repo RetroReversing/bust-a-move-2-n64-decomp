@@ -1,5 +1,5 @@
-#include "common_local_source_201863464173.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,14 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005A9DC(s32);                         /* extern */
+M2C_UNK freeGameMemory(s32);                         /* extern */
 extern s32 D_800B01F0;
 extern s32 D_800B01F4;
 
 void func_80065DC0(void) {
     if (D_800B01F0 != 0) {
-        func_8005A9DC(D_800B01F0);
+        freeGameMemory(D_800B01F0);
         D_800B01F0 = 0;
         D_800B01F4 = 0;
     }
 }
+

@@ -1,8 +1,8 @@
-#include "common_local_source_201863462924.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 typedef struct { s8 pad; s8 b[6]; s8 last; } Rec;
-void func_8006795C(s32, s16 *, s32);
+void drawMenuElementFrame(s32, s16 *, s32);
 extern Rec D_8007C060[];
 void func_80004ACC(void *arg0, s32 arg1) {
     s16 v[6];
@@ -13,5 +13,6 @@ void func_80004ACC(void *arg0, s32 arg1) {
     v[3] = D_8007C060[arg1].b[3];
     v[4] = D_8007C060[arg1].b[4];
     v[5] = D_8007C060[arg1].b[5];
-    func_8006795C(F(s32, arg0, 0x10), v, D_8007C060[arg1].last);
+    drawMenuElementFrame(F(s32, arg0, 0x10), v, D_8007C060[arg1].last);
 }
+

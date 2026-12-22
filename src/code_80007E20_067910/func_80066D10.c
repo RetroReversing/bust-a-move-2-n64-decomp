@@ -1,5 +1,5 @@
-#include "common_local_source_201863464214.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -37,3 +37,4 @@ void func_80066D10(void *arg0, M2C_UNK arg1, s16 arg2, s16 arg3, s32 arg4) {
     (((Rec_func_80066D10_arg0 *) arg0)->m1A) = arg3;
     (((Rec_func_80066D10_arg0 *) arg0)->m1C) = (s16) arg4;
 }
+

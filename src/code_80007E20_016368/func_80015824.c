@@ -1,5 +1,5 @@
-#include "common_local_source_201863463003.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006617C(s32, s32, s32);               /* extern */
+M2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */
 M2C_UNK func_800667D0(s32, s32, s32);               /* extern */
 
 void func_80015824(void *arg0, void *arg1) {
@@ -26,9 +26,10 @@ void func_80015824(void *arg0, void *arg1) {
     temp_a2 = M2C_FIELD(arg1, s32 *, 0x2C);
     func_800667D0(M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(((temp_a2 * 4) + arg1), s32 *, 0x1C), temp_a2);
     temp_a2_2 = M2C_FIELD(arg1, s32 *, 0x2C);
-    func_8006617C(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(((temp_a2_2 * 4) + arg1), s32 *, 0x1C), temp_a2_2);
+    drawSpriteObject(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(((temp_a2_2 * 4) + arg1), s32 *, 0x1C), temp_a2_2);
     temp_a2_3 = M2C_FIELD(arg1, s32 *, 0x2C);
-    func_8006617C(M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(((temp_a2_3 * 4) + arg1), s32 *, 0x1C), temp_a2_3);
+    drawSpriteObject(M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(((temp_a2_3 * 4) + arg1), s32 *, 0x1C), temp_a2_3);
     temp_a2_4 = M2C_FIELD(arg1, s32 *, 0x2C);
-    func_8006617C(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(((temp_a2_4 * 4) + arg1), s32 *, 0x1C), temp_a2_4);
+    drawSpriteObject(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(((temp_a2_4 * 4) + arg1), s32 *, 0x1C), temp_a2_4);
 }
+

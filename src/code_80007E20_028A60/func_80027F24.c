@@ -1,5 +1,5 @@
-#include "common_local_source_201863463220.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80027F90();
+s32 expandGridNode();
 
 void func_80027F24(void *arg0) {
     s32 temp_a1;
@@ -25,9 +25,10 @@ void func_80027F24(void *arg0) {
         do {
             temp_a1 = *(s32 *)((var_s0 * 8) + M2C_FIELD(arg0, s32 *, 0xC0));
             if (temp_a1 != 0) {
-                func_80027F90(arg0, temp_a1);
+                expandGridNode(arg0, temp_a1);
             }
             var_s0 += 1;
         } while (var_s0 < (s32) M2C_FIELD(arg0, u8 *, 0xF4));
     }
 }
+

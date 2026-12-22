@@ -1,5 +1,5 @@
-#include "common_local_source_201863463821.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[8];
     s16 x8;
@@ -15,7 +15,7 @@ typedef struct {
     u8 pad34[0xA];
     s16 kind;
     u8 pad40[2];
-    u16 x42;
+    u16 row;
 } Obj;
 
 typedef struct {
@@ -24,38 +24,39 @@ typedef struct {
     s32 idx;
 } Ctx;
 
-void func_8006617C(Spr *, s32, s32);
+void drawSpriteObject(Spr *, s32, s32);
 void func_80051C74(s32, s32, s32);
 
-void func_800511A8(Obj *arg0, Ctx *arg1) {
+/* Draws the actor's sprite when it is active, at a per-kind offset from its row, then runs the follow-up update. */
+void func_800511A8(Obj *actor, Ctx *ctx) {
     s32 idx;
-    s32 v;
+    s32 frame;
 
-    if (arg0->state == 1) {
-        v = arg1->tbl[arg1->idx];
-        idx = arg1->idx;
-        switch (arg0->kind) {
+    if (actor->state == 1) {
+        frame = ctx->tbl[ctx->idx];
+        idx = ctx->idx;
+        switch (actor->kind) {
         case 15:
-            arg0->spr->x8 = -0x70;
-            arg0->spr->xA = (arg0->x42 << 4) - 0x24;
-            func_8006617C(arg0->spr, v, idx);
+            actor->spr->x8 = -0x70;
+            actor->spr->xA = (actor->row << 4) - 0x24;
+            drawSpriteObject(actor->spr, frame, idx);
             break;
         case 3:
-            arg0->spr->x8 = 0x2C;
-            arg0->spr->xA = (arg0->x42 << 4) - 0x2C;
-            func_8006617C(arg0->spr, v, idx);
+            actor->spr->x8 = 0x2C;
+            actor->spr->xA = (actor->row << 4) - 0x2C;
+            drawSpriteObject(actor->spr, frame, idx);
             break;
         case 8:
-            arg0->spr->x8 = -0x1C;
-            arg0->spr->xA = (arg0->x42 << 4) - 0x14;
-            func_8006617C(arg0->spr, v, idx);
+            actor->spr->x8 = -0x1C;
+            actor->spr->xA = (actor->row << 4) - 0x14;
+            drawSpriteObject(actor->spr, frame, idx);
             break;
         case 11:
-            arg0->spr->x8 = -0x60;
-            arg0->spr->xA = (arg0->x42 << 4) - 0x14;
-            func_8006617C(arg0->spr, v, idx);
+            actor->spr->x8 = -0x60;
+            actor->spr->xA = (actor->row << 4) - 0x14;
+            drawSpriteObject(actor->spr, frame, idx);
             break;
         }
-        func_80051C74(arg0->x2C, v, idx);
+        func_80051C74(actor->x2C, frame, idx);
     }
 }

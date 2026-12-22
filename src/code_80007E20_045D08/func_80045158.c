@@ -1,48 +1,49 @@
-#include "common_local_source_201863463625.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[4]; s32 unk4; char pad8[0x7C]; s32 unk84; } SpriteInfo;
 typedef struct { char pad0[0x14]; s16 unk14; s16 unk16; } Offset;
 typedef struct Actor {
     s32 unk0; s32 unk4; char pad8[0x10]; SpriteInfo *unk18; char pad1C[0xC]; s16 unk28; s16 unk2A; char pad2C[4];
     struct Actor *unk30; struct Actor *unk34; char pad38[0xC]; Offset *unk44; s16 unk48;
 } Actor;
-s32 func_80003C84();
-s32 func_8000430C();
+s32 advanceSpriteAnim();
+s32 setSpriteAnimFrame();
 
-void func_80045158(Actor *arg0, s32 arg1) {
-    Actor *left = arg0->unk30;
-    Actor *right = arg0->unk34;
-    s32 time = ++arg0->unk4;
+/* Slides the left panel in and the right panel out for the first 0x7B frames, switches the right panel to its second animation frame at frame 0x35, and returns the state to idle when the timer condition is met. */ /* Slides the left panel in and the right panel out over the first 0x7B frames, then sets the animation state to done once the left panel's position reaches zero; also advances the panel's frame counter. */ void func_80045158(Actor *ctrl, s32 param) {
+    Actor *left = ctrl->unk30;
+    Actor *right = ctrl->unk34;
+    s32 time = ++ctrl->unk4;
 
-    switch (arg0->unk28) {
+    switch (ctrl->unk28) {
     case 1:
         if (time < 0x3D) {
-            left->unk28 += arg0->unk48 * 3;
+            left->unk28 += ctrl->unk48 * 3;
             left->unk2A += 0;
         }
         if (time >= 0x35) {
-            func_8000430C(right, 1, 0);
-            arg0->unk28 = 2;
+            setSpriteAnimFrame(right, 1, 0);
+            ctrl->unk28 = 2;
         }
         break;
     case 2:
         if (time < 0x3D) {
-            left->unk28 += arg0->unk48 * 3;
+            left->unk28 += ctrl->unk48 * 3;
             left->unk2A += 0;
         }
         if (time < 0x7B) {
-            right->unk28 -= arg0->unk48 * 3;
+            right->unk28 -= ctrl->unk48 * 3;
             right->unk2A += 0;
         }
         if (*(s16 *) &left->unk34 == 0) {
-            arg0->unk28 = 0;
+            ctrl->unk28 = 0;
         }
         break;
     }
-    func_80003C84(left, arg1);
-    func_80003C84(right, arg1);
+    advanceSpriteAnim(left, param);
+    advanceSpriteAnim(right, param);
     if (time % 6 == 0) {
-        arg0->unk44->unk14 += 1;
-        arg0->unk44->unk16 += 0;
+        ctrl->unk44->unk14 += 1;
+        ctrl->unk44->unk16 += 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463134.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } P;
 typedef struct Ball { u8 p0[0x60]; s16 x60; u8 p62[2]; P pos; } Ball;
 typedef struct { Ball *a; s32 b; } C;
@@ -44,117 +44,120 @@ static inline Ball *ul(G *g, P *p) {
     return (g->cells + x)[y * g->w].a;
 }
 
-s32 func_8001B96C(G *g_in, Ball *b, s16 dir) {
-  G * g;
-    s16 found;
-    s16 n;
-    s16 save;
-    Ball *nb;
+// Walks a shot ball through the hex grid, turning at each bounce direction until it
+// reaches a free cell or the side wall; marks the walked column in the player's list.
+s32 func_8001B96C(G *board_in, Ball *ball, s16 dir) {
+  G * board;
+    s16 reachedWall;
+    s16 steps;
+    s16 savedX;
+    Ball *next;
     s16 *temp;
-  g = g_in;
-    found = 0;
+  board = board_in;
+    reachedWall = 0;
 
     do {
         dir += 2;
         if (dir >= 6) {
             dir -= 6;
         }
-        if (b->x60 - 1 < 8) {
-            temp = g->x20->x50;
-            temp[b->x60] = b->x60;
+        if (ball->x60 - 1 < 8) {
+            temp = board->x20->x50;
+            temp[ball->x60] = ball->x60;
         }
-        n = 6;
-        while (n != 0) {
+        steps = 6;
+        while (steps != 0) {
             switch (dir) {
             case 0:
-                nb = ur(g, &b->pos);
-                if (nb != 0) {
-                    b = nb;
-                    n = 0;
+                next = ur(board, &ball->pos);
+                if (next != 0) {
+                    ball = next;
+                    steps = 0;
                 } else {
-                    n--;
+                    steps--;
                     dir = 5;
                 }
                 break;
             case 1:
-                if (b->pos.x == g->w - 1) {
-                    found = 1;
-                    n = 0;
+                if (ball->pos.x == board->w - 1) {
+                    reachedWall = 1;
+                    steps = 0;
                     break;
                 }
-                save = b->pos.x;
-                if (b->pos.y == (s16)g->f) {
+                savedX = ball->pos.x;
+                if (ball->pos.y == (s16)board->f) {
                     for (;;) {
-                        nb = rt(g, &b->pos);
-                        if (nb != 0) {
-                            b->pos.x = save;
+                        next = rt(board, &ball->pos);
+                        if (next != 0) {
+                            ball->pos.x = savedX;
                             break;
                         }
-                        b->pos.x++;
-                        if (b->pos.x == g->w - 1) {
-                            found = 1;
-                            n = 1;
-                            b->pos.x = save;
+                        ball->pos.x++;
+                        if (ball->pos.x == board->w - 1) {
+                            reachedWall = 1;
+                            steps = 1;
+                            ball->pos.x = savedX;
                             break;
                         }
                     }
                 } else {
-                    nb = rt(g, &b->pos);
+                    next = rt(board, &ball->pos);
                 }
-                if (nb != 0) {
-                    b = nb;
-                    n = 0;
+                if (next != 0) {
+                    ball = next;
+                    steps = 0;
                 } else {
-                    n--;
+                    steps--;
                     dir--;
                 }
                 break;
 
             case 2:
-                nb = dr(g, &b->pos);
-                if (nb != 0) {
-                    b = nb;
-                    n = 0;
+                next = dr(board, &ball->pos);
+                if (next != 0) {
+                    ball = next;
+                    steps = 0;
                 } else {
-                    n--;
+                    steps--;
                     dir--;
                 }
                 break;
 
             case 3:
-                nb = dl(g, &b->pos);
-                if (nb != 0) {
-                    b = nb;
-                    n = 0;
+                next = dl(board, &ball->pos);
+                if (next != 0) {
+                    ball = next;
+                    steps = 0;
                 } else {
-                    n--;
+                    steps--;
                     dir--;
                 }
                 break;
 
             case 4:
-                nb = lt(g, &b->pos);
-                if (nb != 0) {
-                    b = nb;
-                    n = 0;
+                next = lt(board, &ball->pos);
+                if (next != 0) {
+                    ball = next;
+                    steps = 0;
                 } else {
-                    n--;
+                    steps--;
                     dir--;
                 }
                 break;
 
             case 5:
-                nb = ul(g, &b->pos);
-                if (nb != 0) {
-                    b = nb;
-                    n = 0;
+                next = ul(board, &ball->pos);
+                if (next != 0) {
+                    ball = next;
+                    steps = 0;
                 } else {
-                    n--;
+                    steps--;
                     dir--;
                 }
                 break;
             }
         }
-    } while (!found);
+    } while (!reachedWall);
     return -1;
 }
+

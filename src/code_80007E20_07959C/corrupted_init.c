@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A633C in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsInitInodeCache in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D07C in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to pfsInitInodeCache in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsInitInodeCache in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsInitInodeCache in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsInitInodeCache in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -5381,14 +5381,14 @@ extern u8 __osMaxControllers;
 
 
 s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache);
-s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+s32 pfsCountInodePageCopies(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
 
 
 
 s32 osPfsChecker(OSPfs* pfs);
 
-s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
-s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
+s32 pfsCountInodePageCopies(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+/* Clears the inode cache map, then walks every bank's inode pages and marks each page * that lives in another bank, so the checker knows which banks reference which pages. */ s32 corrupted_init(OSPfs *pfs, __OSInodeCache *cache) {
     int i;
     int n;
     int offset;
@@ -5425,3 +5425,4 @@ s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
     }
     return 0;
 }
+

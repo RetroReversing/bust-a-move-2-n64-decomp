@@ -1,5 +1,5 @@
-#include "common_local_source_201863463830.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80051C98(void *, s32, s16);            /* extern */
-void *func_80066100(M2C_UNK *);                     /* extern */
+M2C_UNK renderStringBlock(void *, s32, s16);            /* extern */
+void *createSpriteFromDesc(M2C_UNK *);                     /* extern */
 extern M2C_UNK D_80081630;
 extern M2C_UNK D_80081648;
 
@@ -36,11 +36,12 @@ void func_80051B8C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5)
     void *temp_v0;
 
     (((Rec_func_80051B8C_arg0 *) arg0)->m0) = &D_80081648;
-    temp_v0 = func_80066100(&D_80081630);
+    temp_v0 = createSpriteFromDesc(&D_80081630);
     (((Rec_func_80051B8C_arg0 *) arg0)->m4) = temp_v0;
     (((Rec_func_80051B8C_temp_v0 *) temp_v0)->m4) = 0x02000000;
     M2C_FIELD((((Rec_func_80051B8C_arg0 *) arg0)->m4), s16 *, 8) = arg1;
     M2C_FIELD((((Rec_func_80051B8C_arg0 *) arg0)->m4), s16 *, 0xA) = arg2;
     M2C_FIELD((((Rec_func_80051B8C_arg0 *) arg0)->m4), s16 *, 0x28) = arg3;
-    func_80051C98(arg0, arg4, (s16) arg5);
+    renderStringBlock(arg0, arg4, (s16) arg5);
 }
+

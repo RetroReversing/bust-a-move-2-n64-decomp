@@ -1,5 +1,5 @@
-#include "common_local_source_201863463233.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball29 Ball29;
 typedef struct {
     u8 pad[0x10];
@@ -86,83 +86,84 @@ extern s16 D_8007BA9A;
 extern s16 D_8007BA98;
 extern u16 D_8007BAA0;
 extern u8 D_800AF1AA;
-void func_80032A44(void *, s32, s32);
-void func_8006617C(void *, s32, s32);
-void func_80032850(void *, s32, s32);
-void func_80033148(void *, s32, s32);
+void drawTextString(void *, s32, s32);
+void drawSpriteObject(void *, s32, s32);
+void drawNumber(void *, s32, s32);
+void drawLargeTextString(void *, s32, s32);
 
-void func_80029E4C(Obj29 *o, Ctx29 *c) {
+/* Draws the play field: the bubble grid and its marker sprites, the overlay and frame sprites, and the side panels, each when its state says so. */ void func_80029E4C(Obj29 *field, Ctx29 *ctx) {
     s32 i;
     s32 j;
     Ball29 *b;
 
-    if (o->xEE >= 2) {
-        if (o->xEE < 5 || o->xEC <= 0xF0 || o->x240 == 0) {
+    if (field->xEE >= 2) {
+        if (field->xEE < 5 || field->xEC <= 0xF0 || field->x240 == 0) {
             for (i = 0; i < 13; i++) {
-                if (o->p12C[i].b != 0) {
-                    func_80032A44(o->spr2[i], c->x1C[c->x2C], c->x2C);
+                if (field->p12C[i].b != 0) {
+                    drawTextString(field->spr2[i], ctx->x1C[ctx->x2C], ctx->x2C);
                 }
             }
         }
-        if (o->xEE == 6) {
-            if (o->x18->x9C == 3) {
-                func_80033148(o->x244, c->x1C[c->x2C], c->x2C);
+        if (field->xEE == 6) {
+            if (field->x18->x9C == 3) {
+                drawLargeTextString(field->x244, ctx->x1C[ctx->x2C], ctx->x2C);
             } else {
-                func_80033148(o->x248, c->x1C[c->x2C], c->x2C);
+                drawLargeTextString(field->x248, ctx->x1C[ctx->x2C], ctx->x2C);
             }
         }
     }
-    if (o->x2A & 0x2000) {
-        o->x4++;
+    if (field->x2A & 0x2000) {
+        field->x4++;
     }
-    if (o->x1C != 0) {
-        if (o->w / 17 == 0) {
-            func_8006617C(o->x1E0[0], c->x1C[c->x2C], c->x2C);
+    if (field->x1C != 0) {
+        if (field->w / 17 == 0) {
+            drawSpriteObject(field->x1E0[0], ctx->x1C[ctx->x2C], ctx->x2C);
         } else {
-            func_8006617C(o->x1E0[1], c->x1C[c->x2C], c->x2C);
-            func_8006617C(o->x1E0[2], c->x1C[c->x2C], c->x2C);
+            drawSpriteObject(field->x1E0[1], ctx->x1C[ctx->x2C], ctx->x2C);
+            drawSpriteObject(field->x1E0[2], ctx->x1C[ctx->x2C], ctx->x2C);
         }
     }
-    if (o->x1C >= 2) {
-        for (i = 3; i < o->x1C * 2; i += 2) {
-            func_8006617C(o->x1E0[i], c->x1C[c->x2C], c->x2C);
-            func_8006617C(o->x1E0[i + 1], c->x1C[c->x2C], c->x2C);
+    if (field->x1C >= 2) {
+        for (i = 3; i < field->x1C * 2; i += 2) {
+            drawSpriteObject(field->x1E0[i], ctx->x1C[ctx->x2C], ctx->x2C);
+            drawSpriteObject(field->x1E0[i + 1], ctx->x1C[ctx->x2C], ctx->x2C);
         }
     }
-    func_8006617C(o->xB8, c->x1C[c->x2C], c->x2C);
+    drawSpriteObject(field->xB8, ctx->x1C[ctx->x2C], ctx->x2C);
     if (D_8007BAA4 == 0) {
-        func_8006617C(o->xA8[o->w / 17], c->x1C[c->x2C], c->x2C);
-        func_8006617C(o->xB0[o->w / 17], c->x1C[c->x2C], c->x2C);
-        func_8006617C(o->x9C, c->x1C[c->x2C], c->x2C);
-        func_8006617C(o->xA4, c->x1C[c->x2C], c->x2C);
+        drawSpriteObject(field->xA8[field->w / 17], ctx->x1C[ctx->x2C], ctx->x2C);
+        drawSpriteObject(field->xB0[field->w / 17], ctx->x1C[ctx->x2C], ctx->x2C);
+        drawSpriteObject(field->x9C, ctx->x1C[ctx->x2C], ctx->x2C);
+        drawSpriteObject(field->xA4, ctx->x1C[ctx->x2C], ctx->x2C);
     }
-    if (o->xE4 != 0) {
-        if (o->xE4 >= 4) {
-            func_8006617C(o->xCC[(o->xE4 - 4) / 4], c->x1C[c->x2C], c->x2C);
+    if (field->xE4 != 0) {
+        if (field->xE4 >= 4) {
+            drawSpriteObject(field->xCC[(field->xE4 - 4) / 4], ctx->x1C[ctx->x2C], ctx->x2C);
         }
-        if ((++o->xE4 & 3) == 0 && o->xE4 == 0x1C) {
-            o->xE4 = 0;
+        if ((++field->xE4 & 3) == 0 && field->xE4 == 0x1C) {
+            field->xE4 = 0;
         }
     }
     if (D_8007BA9A == 0) {
         D_800AF1AA = 1;
-        for (i = 0; i < o->w; i++) {
+        for (i = 0; i < field->w; i++) {
             for (j = 0; j < 13; j++) {
-                b = (o->grid + i)[j * o->w].p;
+                b = (field->grid + i)[j * field->w].p;
                 if (b != NULL) {
-                    b->vt->f1C(b, c);
+                    b->vt->f1C(b, ctx);
                 }
             }
         }
         D_800AF1AA = 0;
     }
     if (D_8007BA98 == 0) {
-        o->x1B4->x28 = -0x8A;
-        o->x1B4->xA = D_8007BAA0;
-        o->x1B8->x28 = -0x55;
-        o->x1B8->xA = D_8007BAA0;
-        o->x1B8->x2C = D_8007DB58[o->x1BC] * 5 + (1 + o->x1AE);
-        func_80032A44(o->x1B4, c->x1C[c->x2C], c->x2C);
-        func_80032850(o->x1B8, c->x1C[c->x2C], c->x2C);
+        field->x1B4->x28 = -0x8A;
+        field->x1B4->xA = D_8007BAA0;
+        field->x1B8->x28 = -0x55;
+        field->x1B8->xA = D_8007BAA0;
+        field->x1B8->x2C = D_8007DB58[field->x1BC] * 5 + (1 + field->x1AE);
+        drawTextString(field->x1B4, ctx->x1C[ctx->x2C], ctx->x2C);
+        drawNumber(field->x1B8, ctx->x1C[ctx->x2C], ctx->x2C);
     }
 }
+

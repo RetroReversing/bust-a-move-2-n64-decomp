@@ -1,5 +1,5 @@
-#include "common_local_source_201863462977.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { u8 p0[8]; void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); } VT;
 typedef struct { VT *vt; } Any;
 typedef struct Node { struct Node *next; Any *obj; } Node;
@@ -46,85 +46,85 @@ extern u8 D_800F3B30[];
 extern u8 *D_8007C968;
 extern u8 *D_8007C998;
 extern s32 D_800EF348;
-extern s16 D_800AF1EC;
+extern s16 stickScaleEnableMask;
 extern s16 D_800EE24A[];
-s32 func_80065F60(u8 *);
-s32 func_80065E6C(s32, u8 *);
+s32 cdStreamOpen(u8 *);
+s32 cdStreamTick(s32, u8 *);
 void func_80052CE4(s32);
-void func_80065FE0(s32);
+void cdStreamApply(s32);
 void func_80065E00(s32);
 void func_80066084(s32, s32);
 void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
 s32 func_80031B40(u8 *);
-Brd *func_80015D00(O *, s32, s32, Game *);
+Brd *createActor(O *, s32, s32, Game *);
 s32 func_80052180(Ctx *, s32);
-void func_80052B00(s32, s32);
+void runSceneTransition(s32, s32);
 void func_8005237C(s32);
 s32 func_8003B920(Ctx *, s32, Game *);
-s16 func_8003C104(s32);
-void func_8003BC14(s32);
-void func_80029834(Game *);
+s16 runLoadingScreen(s32);
+void destroyGameSession(s32);
+void initGameState(Game *);
 void func_80015ED0(Brd *, O *);
 void func_80066A7C(Any *, O *);
 void func_80066B7C(Any *, O *);
-void func_800054A4(Any *, O *);
+void runSceneFrame(Any *, O *);
 void func_80016240(Brd *);
 
 #define FLAGS(g) (*(s32 *)&(g)->x28)
 
-s16 func_8000F998(O *o) {
+/* Runs one game session: plays rounds until the game sets its exit flags, then returns the session result. */ /* Runs one game session: plays rounds until the game sets its exit flags, then returns the session result. */ /* Runs one game session: plays rounds until the game sets its exit flags, then returns the session result. */ /* Runs one game session: plays rounds until the game sets its exit flags, then returns the session result. */ s16 func_8000F998(O *o) {
     Game *g;
-    s16 n = 0;
-    Name name = D_80000860;
-    s32 h;
+    s16 didInit = 0;
+    Name sessionName = D_80000860;
+    s32 handle;
     s32 s;
-    Any *a;
-    Node *node;
+    Any *target;
+    Node *listNode;
 
-    h = func_80065F60(D_800F1A30);
-    while (func_80065E6C(h, D_800F1A30) != 0) {
+    handle = cdStreamOpen(D_800F1A30);
+    while (cdStreamTick(handle, D_800F1A30) != 0) {
         func_80052CE4(D_800EF348);
     }
-    func_80065FE0(h);
-    func_80065E00(h);
-    D_800AF1EC = o->x18->x82;
+    cdStreamApply(handle);
+    func_80065E00(handle);
+    stickScaleEnableMask = o->x18->x82;
     if (o->x18->x82 == 1) {
-        o->x28->x20 = o->x30 = func_80015D00(o, 0, 1, o->x28);
+        o->x28->x20 = o->x30 = createActor(o, 0, 1, o->x28);
     } else {
-        o->x28->x20 = o->x30 = func_80015D00(o, 1, 1, o->x28);
+        o->x28->x20 = o->x30 = createActor(o, 1, 1, o->x28);
     }
     o->vt->f8(o, o->x30);
     while (!(FLAGS(o->x28) & 0x4001) && !(o->x28->x2A & 0x8000)) {
-        h = func_80065F60(D_8007C968);
-        while (func_80065E6C(h, D_8007C968) != 0) {
+        handle = cdStreamOpen(D_8007C968);
+        while (cdStreamTick(handle, D_8007C968) != 0) {
             func_80052CE4(D_800EF348);
         }
-        func_80065FE0(h);
-        while (func_80065E6C(h, D_8007C998) != 0) {
+        cdStreamApply(handle);
+        while (cdStreamTick(handle, D_8007C998) != 0) {
             func_80052CE4(D_800EF348);
         }
-        func_80066084(h, 1);
-        func_8005AF48(&name, 0, 0x1EE);
-        func_80065E00(h);
+        func_80066084(handle, 1);
+        func_8005AF48(&sessionName, 0, 0x1EE);
+        func_80065E00(handle);
         func_8005CDC4(0);
         o->x68 = func_80031B40(D_800F3B30);
-        while (func_80065E6C(o->x68, D_800F3B30) != 0) {
+        while (cdStreamTick(o->x68, D_800F3B30) != 0) {
             func_80052CE4(D_800EF348);
         }
         o->x28->xF0 = o->x68;
-        if (n == 0) {
+        if (didInit == 0) {
             do { s = func_80052180(o->x18, o->x40);
-            a = (o->x18->x82 == 1) ? o->x18->x8 : o->x18->xC;
-            a->vt->f8(a, s);
-            func_80052B00(s, 1);
+            target = (o->x18->x82 == 1) ? o->x18->x8 : o->x18->xC;
+            target->vt->f8(target, s);
+            runSceneTransition(s, 1);
             func_8005237C(s);
             s = func_8003B920(o->x18, o->x40, o->x28);
-            a = (o->x18->x82 == 1) ? o->x18->x8 : o->x18->xC;
-            a->vt->f8(a, s);
-            o->x6C = func_8003C104(s); } while (0);
-            func_8003BC14(s);
-            n++;
+            target = (o->x18->x82 == 1) ? o->x18->x8 : o->x18->xC;
+            target->vt->f8(target, s);
+            o->x6C = runLoadingScreen(s); } while (0);
+            destroyGameSession(s);
+            didInit++;
         }
         if (o->x18->x82 == 1) {
             o->x18->x8->vt->f8(o->x18->x8, o->x30);
@@ -141,7 +141,7 @@ s16 func_8000F998(O *o) {
         o->x30->x4C = o->x68;
         o->x28->x1AE = o->x6C;
         g = o->x28;
-        func_80029834(g);
+        initGameState(g);
         func_80015ED0(o->x30, o);
         o->x30->x40 = 1;
         o->x38->vt->f20(o->x38);
@@ -151,13 +151,13 @@ s16 func_8000F998(O *o) {
         while (!(FLAGS(o->x28) & 0x4001) && !(o->x28->x2A & 0x8000)) {
             func_80066A7C(o->x18->x8, o);
             func_80066B7C(o->x18->xC, o);
-            node = o->x8;
-            while (node != 0) {
-                Any *obj = node->obj;
-                node = node->next;
+            listNode = o->x8;
+            while (listNode != 0) {
+                Any *obj = listNode->obj;
+                listNode = listNode->next;
                 obj->vt->f14(obj, o);
             }
-            func_800054A4(o->x18->x4, o);
+            runSceneFrame(o->x18->x4, o);
         }
         if (o->x18->x82 == 1) {
             o->x18->x8->vt->fC(o->x18->x8, o->x30);
@@ -178,3 +178,4 @@ s16 func_8000F998(O *o) {
     D_800EE24A[0] = 0x78;
     return o->x28->x26;
 }
+

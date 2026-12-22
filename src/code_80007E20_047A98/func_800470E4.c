@@ -1,26 +1,46 @@
-#include "common_local_source_201863463662.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    u8 p0[0x1C];
+    s32 slot[4];
+    s32 slotIdx;
+} RenderCtx;
 
-typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } R;
-typedef struct { s32 x0; u32 x4; u8 p8[0x20]; s16 x28; u8 p2A[6]; s32 x30, x34, x38[2], x40, x44[16]; } Obj;
-void func_80003D94(s32, R *);
-void func_8006617C(s32, s32, s32);
-void func_800470E4(Obj *p, R *r) {
-    s32 i, l, n;
-    s32 a = p->x30, b = p->x34;
-    s32 *c = p->x38;
+typedef struct {
+    s32 x0;
+    u32 x4;
+    u8 p8[0x20];
+    s16 state;
+    u8 p2A[6];
+    s32 headId;
+    s32 tailId;
+    s32 bodyIds[2];
+    s32 pad40;
+    s32 extraIds[16];
+} SpriteGroup;
 
-    func_80003D94(a, r);
-    if (p->x28 == 3) {
-        func_80003D94(b, r);
+void func_80003D94(s32 spriteId, RenderCtx *ctx);
+void drawSpriteObject(s32 spriteId, s32 slot, s32 slotIdx);
+
+// Draws a sprite group: its head and body parts, plus up to 16 extra parts
+// while its state is 2 or 3 and the group is on screen.
+void func_800470E4(SpriteGroup *group, RenderCtx *ctx) {
+    s32 i, slot, slotIdx;
+    s32 headId = group->headId, tailId = group->tailId;
+    s32 *ids = group->bodyIds;
+
+    func_80003D94(headId, ctx);
+    if (group->state == 3) {
+        func_80003D94(tailId, ctx);
     }
-    l = r->x1C[r->x2C];
-    n = r->x2C;
-    for (i = 0; i < 2; i++, c++) {
-        func_8006617C(*c, l, n);
+    slot = ctx->slot[ctx->slotIdx];
+    slotIdx = ctx->slotIdx;
+    for (i = 0; i < 2; i++, ids++) {
+        drawSpriteObject(*ids, slot, slotIdx);
     }
-    if (p->x28 >= 2 && p->x4 < 0x10A) {
+    if (group->state >= 2 && group->x4 < 0x10A) {
         for (i = 0; i < 16; i++) {
-            func_80003D94(p->x44[i], r);
+            func_80003D94(group->extraIds[i], ctx);
         }
     }
 }

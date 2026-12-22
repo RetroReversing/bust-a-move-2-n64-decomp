@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_80043C40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSeqNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -20,26 +20,27 @@ s16 read16();
 s32 read32();
 extern f64 D_800035C0;
 
-void alSeqNew(void *arg0, s32 arg1, s32 arg2) {
-    s16 temp_v0;
+/* Initializes a sequence from standard MIDI file data: checks the MThd header, stores the division and tempo scale, and moves to the first MTrk track. */ void alSeqNew(void *seq, s32 data, s32 size) {
+    s16 division;
 
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s16 *, 0x1A) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    M2C_FIELD(seq, s32 *, 0) = data;
+    M2C_FIELD(seq, s32 *, 0x10) = size;
+    M2C_FIELD(seq, s16 *, 0x1A) = 0;
+    M2C_FIELD(seq, s32 *, 0xC) = 0;
+    M2C_FIELD(seq, s32 *, 8) = data;
     if (read32() == 0x4D546864) {
-        read32(arg0);
-        if (((read16(arg0) << 0x10) == 0) && (read16(arg0) == 1)) {
-            temp_v0 = read16(arg0);
-            M2C_FIELD(arg0, s16 *, 0x18) = temp_v0;
-            if (!(temp_v0 & 0x8000)) {
-                M2C_FIELD(arg0, f32 *, 0x14) = (f32) (D_800035C0 / (f64) (f32) temp_v0);
-                if (read32(arg0) == 0x4D54726B) {
-                    read32(arg0);
-                    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 8);
+        read32(seq);
+        if (((read16(seq) << 0x10) == 0) && (read16(seq) == 1)) {
+            division = read16(seq);
+            M2C_FIELD(seq, s16 *, 0x18) = division;
+            if (!(division & 0x8000)) {
+                M2C_FIELD(seq, f32 *, 0x14) = (f32) (D_800035C0 / (f64) (f32) division);
+                if (read32(seq) == 0x4D54726B) {
+                    read32(seq);
+                    M2C_FIELD(seq, s32 *, 4) = (s32) M2C_FIELD(seq, s32 *, 8);
                 }
             }
         }
     }
 }
+

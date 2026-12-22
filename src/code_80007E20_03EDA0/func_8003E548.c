@@ -1,5 +1,5 @@
-#include "common_local_source_201863463524.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x24];
     s16 x24;
@@ -46,76 +46,78 @@ typedef struct {
 extern s32 D_800EF348;
 extern u8 D_800F1A78[];
 
-void func_80065BC0(Obj *, Actor *);
-void func_80041620(Actor *, s32);
-void func_8000430C(Actor *, s32, s32);
-void func_80068218(s32, s32, s32);
-void func_8005AD70(s32, s32, Cont *);
-void func_800682E0(s32);
-void func_8003CFF0(Obj *);
-void func_80065C38(Obj *, Actor *);
-void *func_80065F60(void *);
-s32 func_80065E6C(void *, void *);
+void linkObjects(Obj *, Actor *);
+void setSpriteAnimStep(Actor *, s32);
+void setSpriteAnimFrame(Actor *, s32, s32);
+void playAudioCue(s32, s32, s32);
+void cdControl(s32, s32, Cont *);
+void updateCdRequest(s32);
+void stepScreen(Obj *);
+void unlinkObjects(Obj *, Actor *);
+void *cdStreamOpen(void *);
+s32 cdStreamTick(void *, void *);
 void func_80052CE4(s32);
-void func_80065FE0(void *);
+void cdStreamApply(void *);
 void func_80065E00(void *);
 
-s32 func_8003E548(Obj *arg0, Arg *arg1) {
-    s32 ret = 0;
-    s32 i;
+/* Runs the CD load screen: on first entry it places two actors and resets sprite scales, waits for the disc, then streams the data file once the screen finishes. */ s32 func_8003E548(Obj *screen, Arg *actors) {
+    s32 done = 0;
+    s32 group;
     Spr **c;
-    s32 j;
-    Cont pad;
-    void *h;
-    s32 k;
+    s32 slot;
+    Cont status;
+    void *stream;
+    s32 scale;
 
-    if (arg0->state == 1) {
-        arg0->cur = arg0->groups[0];
-        i = 0;
-        k = 0x1000;
-        c = arg0->cur;
-        for (; i < 3; i++) {
-            for (j = 0; j < 4; j++) {
-                if (i != 0) {
-                    arg0->groups[i][j]->x24 = k;
-                    arg0->groups[i][j]->x26 = 0;
+    if (screen->state == 1) {
+        screen->cur = screen->groups[0];
+        group = 0;
+        scale = 0x1000;
+        c = screen->cur;
+        for (; group < 3; group++) {
+            for (slot = 0; slot < 4; slot++) {
+                if (group != 0) {
+                    screen->groups[group][slot]->x24 = scale;
+                    screen->groups[group][slot]->x26 = 0;
                 } else {
-                    c[j]->x24 = k;
-                    c[j]->x26 = k;
+                    c[slot]->x24 = scale;
+                    c[slot]->x26 = scale;
                 }
             }
         }
-        arg0->x78 = 0;
-        arg0->x7A = 0;
-        arg0->x7C = 0;
-        arg0->state = 2;
-        arg0->x64 = arg1->x28;
-        func_80065BC0(arg0, arg0->x64);
-        arg0->x64->x = -0xC0;
-        arg0->x64->y = -0x30;
-        func_80041620(arg0->x64, 1);
-        arg0->x68 = arg1->x2C;
-        func_80065BC0(arg0, arg0->x68);
-        arg0->x68->x = -0x40;
-        arg0->x68->y = -0x30;
-        func_8000430C(arg0->x68, 8, 0);
-        func_80068218(arg0->x18->x84, 2, 2);
+        screen->x78 = 0;
+        screen->x7A = 0;
+        screen->x7C = 0;
+        screen->state = 2;
+        screen->x64 = actors->x28;
+        linkObjects(screen, screen->x64);
+        screen->x64->x = -0xC0;
+        screen->x64->y = -0x30;
+        setSpriteAnimStep(screen->x64, 1);
+        screen->x68 = actors->x2C;
+        linkObjects(screen, screen->x68);
+        screen->x68->x = -0x40;
+        screen->x68->y = -0x30;
+        setSpriteAnimFrame(screen->x68, 8, 0);
+        playAudioCue(screen->x18->x84, 2, 2);
         do {
-            func_8005AD70(1, 0, &pad);
-        } while (!(pad.b[0] & 0x80));
-        func_800682E0(arg0->x18->x84);
+            cdControl(1, 0, &status);
+        } while (!(status.b[0] & 0x80));
+        updateCdRequest(screen->x18->x84);
     }
-    func_8003CFF0(arg0);
-    if (arg0->state == 0) {
-        func_80065C38(arg0, arg0->x68);
-        ret = 1;
-        func_80065C38(arg0, arg0->x64);
-        h = func_80065F60(D_800F1A78);
-        while (func_80065E6C(h, D_800F1A78) != 0) {
+    stepScreen(screen);
+    if (screen->state == 0) {
+        unlinkObjects(screen, screen->x68);
+        done = 1;
+        unlinkObjects(screen, screen->x64);
+        stream = cdStreamOpen(D_800F1A78);
+        while (cdStreamTick(stream, D_800F1A78) != 0) {
             func_80052CE4(D_800EF348);
         }
-        func_80065FE0(h);
-        func_80065E00(h);
+        cdStreamApply(stream);
+        func_80065E00(stream);
     }
-    return ret;
+    return done;
 }
+
+

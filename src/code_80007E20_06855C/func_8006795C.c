@@ -1,12 +1,13 @@
-#include "common_local_source_201863464229.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 func_8005AD58(s16); void func_8006564C(s16, s16, s16, s16, s16, s16, s16); void func_8006568C(s16, s16, s16, s16, s16, s16, s16, s16);
-typedef struct { s16 x, y; } P; extern P D_800B0300[];
+typedef struct { s16 x, y; } P; extern P menuScaleTable[];
 typedef struct { u8 p[0x18]; s16 id; } O;
-void func_8006795C(O *o, s16 *r, s16 k) {
+/* Queues one animation frame of a menu element; a negative scaleIdx sends the frame unscaled, otherwise its x/y are scaled by menuScaleTable[scaleIdx] (1/128 units). */ void func_8006795C(O *element, s16 *frame, s16 scaleIdx) {
     s16 x, y;
-    if (k < 0) { func_8006564C(o->id, r[0], r[1], r[2], r[3], r[4], r[5]); return; }
-    x = r[4] * D_800B0300[k].x >> 7; y = r[5] * D_800B0300[k].y >> 7;
-    func_8005AD58(k);
-    func_8006568C(k, o->id, r[0], r[1], r[2], r[3], x, y);
+    if (scaleIdx < 0) { func_8006564C(element->id, frame[0], frame[1], frame[2], frame[3], frame[4], frame[5]); return; }
+    x = frame[4] * menuScaleTable[scaleIdx].x >> 7; y = frame[5] * menuScaleTable[scaleIdx].y >> 7;
+    func_8005AD58(scaleIdx);
+    func_8006568C(scaleIdx, element->id, frame[0], frame[1], frame[2], frame[3], x, y);
 }
+

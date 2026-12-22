@@ -1,5 +1,5 @@
-#include "common_local_source_201863463041.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Thing183C8 Thing183C8;
 
 typedef struct {
@@ -87,31 +87,31 @@ typedef struct {
 } Ball183C8;
 
 extern s16 D_8007BA9A;
-void func_80003C84(void);
-void func_80018718(Ball183C8 *arg0, Thing183C8 *arg1);
-s32 func_8001913C(Ball183C8 *arg0, Thing183C8 *arg1);
+void advanceSpriteAnim(void);
+void settleBallOnBoard(Ball183C8 *arg0, Thing183C8 *arg1);
+s32 stepFallingBall(Ball183C8 *arg0, Thing183C8 *arg1);
 void func_80031FF8(Pop183C8 *arg0);
 void func_80043B10(Fx183C8 *arg0);
-void func_80065CA4(Ball183C8 *arg0);
+void clearBallLinks(Ball183C8 *arg0);
 void func_80043BD4(Fx183C8 *arg0, s32 arg1);
 
-void func_800183C8(Ball183C8 *b, Thing183C8 *arg1) {
-    s32 i;
-    s16 vx;
+/* Per-frame ball update: advances the flight or fall, settles the ball when it lands, and frees it once it is popped or leaves the screen. */ void func_800183C8(Ball183C8 *b, Thing183C8 *arg1) {
+    s32 step;
+    s16 speedX;
 
     if (D_8007BA9A != 0) {
         return;
     }
-    func_80003C84();
+    advanceSpriteAnim();
     if (b->u44 != 0) {
         if (b->u46 == 1) {
             if (!(b->u7C->u20->u48 & 0x20)) {
-                i = 0;
+                step = 0;
                 b->u4--;
-                vx = b->u40;
-                for (; i < 5; i++) {
-                    if (vx == b->u40) {
-                        b->u48 += vx;
+                speedX = b->u40;
+                for (; step < 5; step++) {
+                    if (speedX == b->u40) {
+                        b->u48 += speedX;
                     }
                     b->u4C += b->u42;
                     b->u28 += b->u48 >> 12;
@@ -124,25 +124,25 @@ void func_800183C8(Ball183C8 *b, Thing183C8 *arg1) {
                         break;
                     }
                 }
-                while (i < 5) {
+                while (step < 5) {
                     b->u4++;
-                    i++;
+                    step++;
                 }
             } else {
                 b->u18->u4 |= 0x80000000;
             }
         }
         if (b->u44 != 0 && (b->u46 == 2 || b->u46 == 3)) {
-            for (i = 0; i < 3; i++) {
+            for (step = 0; step < 3; step++) {
                 if (!(b->u46 == 2 || b->u46 == 3)) {
                     break;
                 }
-                func_80018718(b, arg1);
+                settleBallOnBoard(b, arg1);
             }
         }
     }
     if (b->u68 & 1) {
-        if (func_8001913C(b, arg1) == 0) {
+        if (stepFallingBall(b, arg1) == 0) {
             return;
         }
         goto destroy;
@@ -166,7 +166,7 @@ destroy:
             if (b->u78 != NULL) {
                 func_80043B10(b->u78);
             }
-            func_80065CA4(b);
+            clearBallLinks(b);
             b->u88 = 0;
         } else if (b->u4 == 7) {
             b->u78->u28 = b->u28 + 8;
@@ -180,3 +180,4 @@ destroy:
         }
     }
 }
+

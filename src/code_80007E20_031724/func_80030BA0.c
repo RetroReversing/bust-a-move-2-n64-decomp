@@ -1,7 +1,50 @@
-#include "common_local_source_201863463286.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct FireSprite {
+    u8 pad0[8];
+    s16 x, y;
+} FireSprite;
 
-typedef struct { u8 p[8]; s16 x,y; } S;
-typedef struct { u8 p0[0x44]; S*s[5]; u8 p1[0x18]; s32 a[5]; u8 p2[0x14]; s16 x98,x9A,x9C,x9E; s32 xA0,xA4,xA8,xAC; } P;
-void func_80065AD0(s32); void func_8002281C(s32); void func_80026E28(s32); extern s32 D_8007BA84[];
+typedef struct FireMenu {
+    u8 pad0[0x44];
+    FireSprite *sprites[5];
+    u8 pad1[0x18];
+    s32 velocity[5];
+    u8 pad2[0x14];
+    s16 state;           /* 0x98: 0 = idle, 3 = fire animation running */
+    s16 unk9A;
+    s16 unk9C;
+    s16 unk9E;
+    s32 buttonsPrev;     /* 0xA0: buttons held last frame */
+} FireMenu;
 
-void func_80030BA0(P*p,u32 k){ s32 m=D_8007BA84[k>>16]; if ((k&m)&&!(p->xA0&m)&&p->x98==0){ func_80065AD0(0); p->x98=3; p->a[0]=-0x2000; p->a[1]=-0x3000; p->a[2]=-0x4000; p->a[3]=-0x3000; p->a[4]=-0x2000; p->s[0]->x=-0x28; p->s[0]->y=-0x18; p->s[1]->x=-0x18; p->s[1]->y=-0x18; p->s[2]->x=-8; p->s[2]->y=-0x18; p->s[3]->x=8; p->s[3]->y=-0x18; p->s[4]->x=0x18; p->s[4]->y=-0x18; p->x9C=0; return; } p->xA0=k; }
+extern s32 fireButtonMasks[];
+void requestSfxMute(s32);
+
+/* Fire-button handler: a fresh press while idle mutes sfx, starts the five-sprite fire animation and sets its start positions and velocities; otherwise it records the held buttons. */
+void func_80030BA0(FireMenu *menu, u32 buttons) {
+    s32 mask = fireButtonMasks[buttons >> 16];
+
+    if ((buttons & mask) && !(menu->buttonsPrev & mask) && menu->state == 0) {
+        requestSfxMute(0);
+        menu->state = 3;
+        menu->velocity[0] = -0x2000;
+        menu->velocity[1] = -0x3000;
+        menu->velocity[2] = -0x4000;
+        menu->velocity[3] = -0x3000;
+        menu->velocity[4] = -0x2000;
+        menu->sprites[0]->x = -0x28;
+        menu->sprites[0]->y = -0x18;
+        menu->sprites[1]->x = -0x18;
+        menu->sprites[1]->y = -0x18;
+        menu->sprites[2]->x = -8;
+        menu->sprites[2]->y = -0x18;
+        menu->sprites[3]->x = 8;
+        menu->sprites[3]->y = -0x18;
+        menu->sprites[4]->x = 0x18;
+        menu->sprites[4]->y = -0x18;
+        menu->unk9C = 0;
+        return;
+    }
+    menu->buttonsPrev = buttons;
+}

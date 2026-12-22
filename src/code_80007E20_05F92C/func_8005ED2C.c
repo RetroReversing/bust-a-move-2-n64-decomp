@@ -1,48 +1,50 @@
-#include "common_local_source_201863464049.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[8]; u16 w; u16 h; char padC[2]; u8 xoff; u8 yoff; } Sprite;
-extern s16 D_800EE2A2;
-extern s16 D_800F5FE8;
-extern u8 *D_800EE278;
-extern u16 *D_800F6F84;
-void func_8005ABD8(void *, void *, s32);
+extern s16 spriteDrawEnabled;
+extern s16 spriteOffsetY;
+extern u8 *spriteFrameBuffer;
+extern u16 *spritePalettes;
+void copyWords(void *, void *, s32);
 
-void func_8005ED2C(s32 x, s32 y, u8 *src, u16 *palArg, Sprite *spr) {
+/* Draws a 4-bit indexed sprite into the sprite frame buffer, clipping its top edge and skipping pixels whose palette entry is transparent (bit 0 clear). */
+void func_8005ED2C(s32 dstX, s32 dstY, u8 *pixels, u16 *paletteSrc, Sprite *sprite) {
     u8 *dst;
-    u16 *pal;
-    s32 h, w, xoff, yoff;
-    s32 i;
-    s32 c, lo;
+    u16 *palette;
+    s32 rows, width, xOff, yOff;
+    s32 col;
+    s32 pix, lo4;
 
-    if (D_800EE2A2 != 0) {
-        dst = D_800EE278;
-        pal = palArg;
-        func_8005ABD8(D_800F6F84 + 0xF0, palArg, 0x20);
-        yoff = spr->yoff;
-        h = spr->h;
-        xoff = spr->xoff;
-        w = spr->w;
-        y += D_800F5FE8;
-        if (y < 0) {
-            yoff -= y;
-            src -= y << 10;
-            y = 0;
+    if (spriteDrawEnabled != 0) {
+        dst = spriteFrameBuffer;
+        palette = paletteSrc;
+        copyWords(spritePalettes + 0xF0, paletteSrc, 0x20);
+        yOff = sprite->yoff;
+        rows = sprite->h;
+        xOff = sprite->xoff;
+        width = sprite->w;
+        dstY += spriteOffsetY;
+        if (dstY < 0) {
+            yOff -= dstY;
+            pixels -= dstY << 10;
+            dstY = 0;
         }
-        src += yoff << 10;
-        dst += y << 10;
-        dst += x;
-        for (; h != 0; h--, src += 0x400, dst += 0x400) {
-            for (i = 0; i < w; i += 2) {
-                c = src[(i + xoff) >> 1];
-                lo = c & 0xF;
-                c >>= 4;
-                if (pal[c] & 1) {
-                    dst[i] = c - 0x10;
+        pixels += yOff << 10;
+        dst += dstY << 10;
+        dst += dstX;
+        for (; rows != 0; rows--, pixels += 0x400, dst += 0x400) {
+            for (col = 0; col < width; col += 2) {
+                pix = pixels[(col + xOff) >> 1];
+                lo4 = pix & 0xF;
+                pix >>= 4;
+                if (palette[pix] & 1) {
+                    dst[col] = pix - 0x10;
                 }
-                if (pal[lo] & 1) {
-                    dst[i + 1] = lo - 0x10;
+                if (palette[lo4] & 1) {
+                    dst[col + 1] = lo4 - 0x10;
                 }
             }
         }
     }
 }
+

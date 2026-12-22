@@ -1,5 +1,5 @@
-#include "common_local_source_201863463659.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80046348();
+s32 initStreamedObject();
 s32 func_80047FA0();
 extern char D_8007FFD0[];
 extern char D_80080030[];
@@ -27,7 +27,7 @@ void func_80046E98(void *arg0, s32 arg1) {
     void *var_s0;
 
     var_s0 = arg0;
-    func_80046348(arg0, arg1, D_800F33E0, D_800F33E0 - 0x918);
+    initStreamedObject(arg0, arg1, D_800F33E0, D_800F33E0 - 0x918);
     var_s2 = 0;
     var_s1 = D_8007FFD0;
     temp_s3 = M2C_FIELD(var_s0, s32 *, 0x2C);
@@ -39,3 +39,4 @@ void func_80046E98(void *arg0, s32 arg1) {
         var_s1 += 1;
     } while (var_s2 < 0x10);
 }
+

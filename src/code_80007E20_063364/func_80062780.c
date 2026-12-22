@@ -1,25 +1,26 @@
-#include "common_local_source_201863464103.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 data[0x18]; } OSMesgQueue;
 typedef struct { u8 data[0x68]; } OSPfs;
 
-extern OSMesgQueue D_800EE138;
-extern OSPfs D_800F3B88[];
-extern s16 D_800F5F78[];
-extern s16 D_800AF200;
+extern OSMesgQueue contMsgQueue;
+extern OSPfs pakHandles[];
+extern s16 pakStatus[];
+extern s16 pakFormatPending;
 
 s32 osPfsInitPak(OSMesgQueue *mq, OSPfs *pfs, s32 channel);
 
-void func_80062780(s32 channel) {
-    s32 ret;
+/* Probes the controller pak on a channel, retrying while busy, and records the resulting status (flags a pending format when needed). */ void func_80062780(s32 channel) {
+    s32 status;
 
-    ret = osPfsInitPak(&D_800EE138, &D_800F3B88[channel], channel);
-    while (ret == 4) {
-        ret = osPfsInitPak(&D_800EE138, &D_800F3B88[channel], channel);
+    status = osPfsInitPak(&contMsgQueue, &pakHandles[channel], channel);
+    while (status == 4) {
+        status = osPfsInitPak(&contMsgQueue, &pakHandles[channel], channel);
     }
-    if (ret == 2) {
-        ret = osPfsInitPak(&D_800EE138, &D_800F3B88[channel], channel);
-        D_800AF200 = 1;
+    if (status == 2) {
+        status = osPfsInitPak(&contMsgQueue, &pakHandles[channel], channel);
+        pakFormatPending = 1;
     }
-    D_800F5F78[channel] = ret;
+    pakStatus[channel] = status;
 }
+

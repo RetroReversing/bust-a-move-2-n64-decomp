@@ -1,5 +1,5 @@
-#include "common_local_source_201863464138.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct ALLink {
     struct ALLink *next;
     struct ALLink *prev;
@@ -27,25 +27,27 @@ typedef struct {
 
 typedef s32 (*ALDMAproc)(s32 addr, s32 len, void *state);
 
-extern AMDMAState D_800F3B68;
-extern AMDMABuffer D_800F1518[];
-extern char D_80003150[];
+extern AMDMAState amDmaState;
+extern AMDMABuffer amDmaBuffers[];
+extern char playseqFileName[];
 extern ALHeap D_800E8600;
 void alLink(ALLink *ln, ALLink *to);
 void *alHeapDBAlloc(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
 s32 func_800646A4(s32 addr, s32 len, void *state);
 
+/* Sets up the AM DMA buffer pool on first use, then returns the DMA callback and
+   stores the state pointer in *state. */
 ALDMAproc func_80064828(AMDMAState **state) {
     s32 i;
 
-    if (!D_800F3B68.initialized) {
-        D_800F3B68.firstFree = &D_800F1518[0];
+    if (!amDmaState.initialized) {
+        amDmaState.firstFree = &amDmaBuffers[0];
         for (i = 0; i < 63; i++) {
-            alLink((ALLink *)&D_800F1518[i + 1], (ALLink *)&D_800F1518[i]);
-            D_800F1518[i].ptr = alHeapDBAlloc((u8 *)D_80003150, 157, &D_800E8600, 1, 0x400);
+            alLink((ALLink *)&amDmaBuffers[i + 1], (ALLink *)&amDmaBuffers[i]);
+            amDmaBuffers[i].ptr = alHeapDBAlloc((u8 *)playseqFileName, 157, &D_800E8600, 1, 0x400);
         }
-        D_800F3B68.initialized = 1;
+        amDmaState.initialized = 1;
     }
-    *state = &D_800F3B68;
+    *state = &amDmaState;
     return (ALDMAproc)((u8 *)func_800646A4 + 0xC);
 }

@@ -1,5 +1,36 @@
-#include "common_local_source_201863463521.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    u8 pad0[0x2C];
+    s32 sub2C;
+    s32 grid[3][4];
+    s32 pad60;
+    s32 link64;
+    s32 link68;
+    s32 gameBlock6C;
+    s32 sprite70;
+    s32 sprite74;
+} GridObject;
+void freeSpriteObject(s32);
+void destroyLinkedObject(GridObject *);
+void freeGameBlock(s32);
+void unlinkObjects(GridObject *, s32);
+void func_80066424(s32);
 
-typedef struct { char p[0x2C]; s32 a2C; s32 g[3][4]; s32 pad60; s32 a64, a68, a6C, a70, a74; } T;
-void func_8003252C(s32); void func_8003CF88(T *); void func_80065B60(s32); void func_80065C38(T *, s32); void func_80066424(s32);
-void func_8003E1A0(T *t) { s32 i, j; func_8003252C(t->a74); func_8003252C(t->a70); func_80065B60(t->a6C); for (i = 0; i < 3; i++) { for (j = 0; j < 4; j++) { func_80066424(t->g[i][j]); } } func_80066424(t->a2C); func_80065C38(t, t->a68); func_80065C38(t, t->a64); func_8003CF88(t); }
+/* Frees a 3x4 grid of sub-objects, the sprites and game block owned by the object, and unlinks it before destroying the object itself. */
+void func_8003E1A0(GridObject *obj) {
+    s32 i, j;
+
+    freeSpriteObject(obj->sprite74);
+    freeSpriteObject(obj->sprite70);
+    freeGameBlock(obj->gameBlock6C);
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 4; j++) {
+            func_80066424(obj->grid[i][j]);
+        }
+    }
+    func_80066424(obj->sub2C);
+    unlinkObjects(obj, obj->link68);
+    unlinkObjects(obj, obj->link64);
+    destroyLinkedObject(obj);
+}

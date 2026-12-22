@@ -1,5 +1,5 @@
-#include "common_local_source_201863464118.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[8];
     s32 validCount;
@@ -7,29 +7,30 @@ typedef struct {
     s32 msgCount;
 } MesgQ;
 
-extern s16 D_800B00E0;
-extern s32 D_800F3C60[];
-extern MesgQ D_800EDC50;
-extern s32 D_800F5F74;
+extern s16 frameBufferIndex;
+extern s32 frameBuffers[];
+extern MesgQ retraceMsgQueue;
+extern s32 frameTicks;
 s32 func_80069390(void);
 void osViBlack(s32);
 void osViSwapBuffer(void *);
 void osRecvMesg(void *, s32, s32);
 
-void func_80062EB8(void) {
-    s32 temp_s2;
-    MesgQ *q;
-    s16 *idx;
+/* Shows the finished frame buffer on the VI, drops a pending retrace message if one is queued, toggles to the other frame buffer and records the frame's tick cost. */ void func_80062EB8(void) {
+    s32 startTicks;
+    MesgQ *queue;
+    s16 *bufIndex;
 
-    idx = &D_800B00E0;
-    temp_s2 = func_80069390();
+    bufIndex = &frameBufferIndex;
+    startTicks = func_80069390();
     osViBlack(0);
-    osViSwapBuffer((void *) D_800F3C60[*idx]);
-    q = &D_800EDC50;
-    if (q->validCount >= q->msgCount) {
-        osRecvMesg(q, 0, 1);
+    osViSwapBuffer((void *) frameBuffers[*bufIndex]);
+    queue = &retraceMsgQueue;
+    if (queue->validCount >= queue->msgCount) {
+        osRecvMesg(queue, 0, 1);
     }
-    osRecvMesg(q, 0, 1);
-    *idx = (u16) *idx ^ 1;
-    D_800F5F74 = func_80069390() - temp_s2;
+    osRecvMesg(queue, 0, 1);
+    *bufIndex = (u16) *bufIndex ^ 1;
+    frameTicks = func_80069390() - startTicks;
 }
+

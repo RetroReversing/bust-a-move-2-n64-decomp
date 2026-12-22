@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __osPackReadData in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPackReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_800F4D50[];
-extern u8 D_800F5F70;
+extern u8 __osMaxControllers;
 
 typedef struct {
     u8 b[6];
@@ -12,39 +12,40 @@ typedef struct {
 
 /* Clears the 15 slot words at the request buffer, then writes one 8-byte read-request
  * packet (0xFF, 1, 4, 1, 0xFFFF, 0xFF, 0xFF) for each controller and ends the list with 0xFE. */
-void __osPackReadData(void)
+/* Clears the controller status words, then writes one read-request packet per controller into the pif buffer, ending the list with 0xFE. */ void __osPackReadData(void)
 {
-    Buf8 pat;
+    Buf8 readPattern;
     register s32 i;
     s32 n;
-    s32 *slot;
-    u8 *dst;
+    s32 *clearPtr;
+    u8 *packet;
     u8 count;
 
-    dst = (u8 *)(D_800F4D50 + 0x1250);
+    packet = (u8 *)(D_800F4D50 + 0x1250);
     i = 0xE;
-    slot = (s32 *)(dst + 0x38);
+    clearPtr = (s32 *)(packet + 0x38);
     do {
-        *slot = 0;
+        *clearPtr = 0;
         i -= 1;
-        slot -= 1;
+        clearPtr -= 1;
     } while (i >= 0);
 
-    count = D_800F5F70;
+    count = __osMaxControllers;
     n = 0;
     *(s32 *)(D_800F4D50 + 0x128C) = 1;
 
-    pat.b[0] = 0xFF;
-    pat.b[1] = 1;
-    pat.b[2] = 4;
-    *(u16 *)&pat.b[4] = 0xFFFF;
-    pat.b[3] = 1;
-    pat.tail[0] = -1;
-    pat.tail[1] = -1;
+    readPattern.b[0] = 0xFF;
+    readPattern.b[1] = 1;
+    readPattern.b[2] = 4;
+    *(u16 *)&readPattern.b[4] = 0xFFFF;
+    readPattern.b[3] = 1;
+    readPattern.tail[0] = -1;
+    readPattern.tail[1] = -1;
 
-    for (i = 0; i < D_800F5F70; i++) {
-        *(Buf8 *)dst = pat;
-        dst += 8;
+    for (i = 0; i < __osMaxControllers; i++) {
+        *(Buf8 *)packet = readPattern;
+        packet += 8;
     }
-    *dst = 0xFE;
+    *packet = 0xFE;
 }
+

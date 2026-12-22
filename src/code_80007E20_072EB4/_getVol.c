@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_8009FD54 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _getVol in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003A044 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -54,3 +54,4 @@ loop_3:
     }
     return arg0 * var_ft0;
 }
+

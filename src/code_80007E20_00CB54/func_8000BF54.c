@@ -1,5 +1,5 @@
-#include "common_local_source_201863462965.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { u8 p0[4]; void (*f4)(); void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); void (*f24)(); } VT;
 typedef struct { VT *vt; } Any;
 typedef struct Node { struct Node *next; Any *obj; } Node;
@@ -64,22 +64,22 @@ extern s16 D_800F14AC;
 extern u8 D_800F3B00[];
 
 void func_80049760(s32);
-s32 func_8005CACC(void);
-void func_800054A4(Any *, O *);
-Brd *func_80015D00(O *, s32, s32, Game *);
+s32 nextRandom(void);
+void runSceneFrame(Any *, O *);
+Brd *createActor(O *, s32, s32, Game *);
 void func_80015ED0(Brd *, O *);
 void func_80016240(Brd *);
 Brd *func_800169F0(O *, s32, s32, Game *);
 void func_80016BBC(Brd *, O *);
 void func_80016F34(Brd *);
-void func_80020994(Game *);
-void func_80025088(Game *);
+void resetBoardState(Game *);
+void setupBoard(Game *);
 s32 func_80031B40(u8 *);
 s32 func_80034F00(Ctx *);
 void func_80035080(s32);
-void func_800352BC(s32, s16, s16);
+void playStageIntro(s32, s16, s16);
 s32 func_800496C0(Ctx *, s16);
-void func_80049780(s32);
+void runStreamedScene(s32);
 s32 func_80051EF0(Ctx *);
 void func_80051FD8(s32);
 void func_80052114(s32);
@@ -88,9 +88,9 @@ void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
 void func_80065B80(Any *);
 void func_80065E00(s32);
-s32 func_80065E6C(s32, u8 *);
-s32 func_80065F60(u8 *);
-void func_80065FE0(s32);
+s32 cdStreamTick(s32, u8 *);
+s32 cdStreamOpen(u8 *);
+void cdStreamApply(s32);
 void func_80066084(s32, s32);
 void func_80066A7C(Any *, O *);
 void func_80066B7C(Any *, O *);
@@ -109,7 +109,7 @@ s16 func_8000BF54(O *o) {
 
     sel = func_80034F00(o->x18);
     if (o->x18->x82 == 1) {
-        o->x28->x20 = o->x30 = func_80015D00(o, 0, 1, o->x28);
+        o->x28->x20 = o->x30 = createActor(o, 0, 1, o->x28);
         o->vt->f8(o, o->x30);
     } else {
         o->x2C->x20 = o->x34 = func_800169F0(o, 1, 2, o->x2C);
@@ -119,7 +119,7 @@ s16 func_8000BF54(O *o) {
         o->x6C = 0xD;
     }
     o->x68 = func_80031B40(D_800F3B00);
-    while (func_80065E6C(o->x68, D_800F3B00) != 0) {
+    while (cdStreamTick(o->x68, D_800F3B00) != 0) {
         func_80052CE4(D_800EF348);
     }
     while (!DONE(o, 0x4001)) {
@@ -142,7 +142,7 @@ s16 func_8000BF54(O *o) {
             o->x18->xC->vt->f8(o->x18->xC, o->x34);
             o->x18->xC->vt->f8(o->x18->xC, o->x38);
             o->x18->xC->vt->f8(o->x18->xC, o->x2C);
-            o->x28->x20 = o->x30 = func_80015D00(o, o->x6C + 2, 1, o->x28);
+            o->x28->x20 = o->x30 = createActor(o, o->x6C + 2, 1, o->x28);
             o->vt->f8(o, o->x30);
             m = D_8007C83C[o->x6C][o->x18->x9E](o->x30->x74, &D_8007C71C[o->x6C][o->x18->x9E]);
             m->vt->f8(m, o->x30);
@@ -157,12 +157,12 @@ s16 func_8000BF54(O *o) {
 
         if (o->x6C != 0xB || D_800EE2C0 != 0) {
             name = D_80000744;
-            h = func_80065F60(D_8007C69C[o->x6C]);
-            while (func_80065E6C(h, D_8007C69C[o->x6C]) != 0) {
+            h = cdStreamOpen(D_8007C69C[o->x6C]);
+            while (cdStreamTick(h, D_8007C69C[o->x6C]) != 0) {
                 func_80052CE4(D_800EF348);
             }
-            func_80065FE0(h);
-            while (func_80065E6C(h, D_8007C6DC[o->x6C]) != 0) {
+            cdStreamApply(h);
+            while (cdStreamTick(h, D_8007C6DC[o->x6C]) != 0) {
                 func_80052CE4(D_800EF348);
             }
             if (D_800EE2C0 == 0) {
@@ -178,7 +178,7 @@ s16 func_8000BF54(O *o) {
                 if (o->x18->x9E != 0) {
                     o->x18->x8->vt->f8(o->x18->x8, sel);
                     o->x18->xC->vt->f8(o->x18->xC, sel);
-                    func_800352BC(sel, o->x6C, o->x18->x82);
+                    playStageIntro(sel, o->x6C, o->x18->x82);
                     o->x18->x8->vt->fC(o->x18->x8, sel);
                 }
                 if (s != 0) {
@@ -196,18 +196,18 @@ s16 func_8000BF54(O *o) {
         D_800EE2C0 = 0;
         o->x18->xA8[o->x18->x82 - 1] = o->x6C + 1;
         o->x6C = (o->x6C == 0xC) ? 1 : o->x6C + 1;
-        o->x28->x20->x78 = o->x2C->x20->x78 = func_8005CACC();
-        o->x28->x94 = o->x2C->x94 = func_8005CACC();
+        o->x28->x20->x78 = o->x2C->x20->x78 = nextRandom();
+        o->x28->x94 = o->x2C->x94 = nextRandom();
         o->x28->x1BC = o->x6C - ((o->x18->x9E == 0) ? 0xE : 1);
         o->x2C->x1BC = o->x6C - ((o->x18->x9E == 0) ? 0xE : 1);
         o->x30->x4C = o->x68;
         o->x34->x4C = o->x68;
         o->x28->xF0 = o->x68;
         o->x28->x1AE = D_8007C67A[o->x6C];
-        func_80020994(o->x28);
+        resetBoardState(o->x28);
         o->x2C->xF0 = o->x68;
         o->x2C->x1AE = D_8007C67A[o->x6C];
-        func_80025088(o->x2C);
+        setupBoard(o->x2C);
         func_80015ED0(o->x30, o);
         func_80016BBC(o->x34, o);
         o->x30->x40 = 1;
@@ -222,8 +222,8 @@ s16 func_8000BF54(O *o) {
         o->x40->x14 = 0;
         o->x40->x16 = D_8007BAA2;
         D_800EE24A[0] = D_8007BA9E[0];
-        o->x28->x20->x78 = o->x2C->x20->x78 = func_8005CACC();
-        o->x28->x94 = o->x2C->x94 = func_8005CACC();
+        o->x28->x20->x78 = o->x2C->x20->x78 = nextRandom();
+        o->x28->x94 = o->x2C->x94 = nextRandom();
         while (!DONE(o, 0x4005)) {
             func_80066A7C(o->x18->x8, o);
             func_80066B7C(o->x18->xC, o);
@@ -233,7 +233,7 @@ s16 func_8000BF54(O *o) {
                 node = node->next;
                 obj->vt->f14(obj, o);
             }
-            func_800054A4(o->x18->x4, o);
+            runSceneFrame(o->x18->x4, o);
         }
         o->x18->x8->vt->fC(o->x18->x8, o);
         o->x18->xC->vt->fC(o->x18->xC, o);
@@ -266,7 +266,7 @@ s16 func_8000BF54(O *o) {
                 o->x18->xA8[o->x18->x82 - 1] = 0x12;
             } else if (o->x6C == 0xC) {
                 r = func_800496C0(o->x18, o->x18->x9E);
-                func_80049780(r);
+                runStreamedScene(r);
                 func_80049760(r);
                 o->x28->x2A = 1;
                 o->x18->xA8[o->x18->x82 - 1] = 0xD;
@@ -282,3 +282,4 @@ s16 func_8000BF54(O *o) {
     func_80035080(sel);
     return o->x28->x26;
 }
+

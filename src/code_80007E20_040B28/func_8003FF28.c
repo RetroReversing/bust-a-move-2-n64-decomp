@@ -1,5 +1,5 @@
-#include "common_local_source_201863463544.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[8];
     s32 x8;
@@ -47,68 +47,69 @@ extern u8 D_800F3230[];
 void func_8003CF50(void *);
 Res *func_80066670(void *, s32, s32, s32);
 Res *func_80066880(void *, s32, s32, s32);
-s32 func_800664F8(Res *, void *);
+s32 updateSpriteStreamLoad(Res *, void *);
 void func_80052CE4(s32);
-s32 func_80032910(s16, s16, s16, void *, s32);
+s32 createTextObj(s16, s16, s16, void *, s32);
 s32 func_80032FD0(s16, s16, s16, void *, s32);
-s32 func_80032700(s16, s16, s16, void *, s32);
-s32 func_80066100(void *);
+s32 createNumberObj(s16, s16, s16, void *, s32);
+s32 createSpriteFromDesc(void *);
 s32 func_80041FC0(void);
-void func_80065BC0(void *, s32);
+void linkObjects(void *, s32);
 s32 func_80067490(void *);
 s32 func_80067580(s32, void *);
 s32 func_80042390(s16, s32);
 
-void func_8003FF28(Obj *o) {
+/* Sets up the game-select screen: its labels (GAME SELECT, DIFFICULTY SELECT, GAME TYPE SELECT), sprites and the linked object lists. */ void func_8003FF28(Obj *menu) {
     s32 i;
     s32 j;
     s32 r;
 
-    func_8003CF50(o);
-    o->vtbl = D_8007F7C8;
-    o->x2C = func_80066670(&D_800F2ED0[0], 0, 0, 3);
-    while (func_800664F8(o->x2C, &D_800F2ED0[0]) != 0) {
+    func_8003CF50(menu);
+    menu->vtbl = D_8007F7C8;
+    menu->x2C = func_80066670(&D_800F2ED0[0], 0, 0, 3);
+    while (updateSpriteStreamLoad(menu->x2C, &D_800F2ED0[0]) != 0) {
         func_80052CE4(D_800EF348);
     }
-    o->x30 = func_80066880(&D_800F2ED0[1], 0, 0, 2);
-    while (func_800664F8(o->x30, &D_800F2ED0[1]) != 0) {
+    menu->x30 = func_80066880(&D_800F2ED0[1], 0, 0, 2);
+    while (updateSpriteStreamLoad(menu->x30, &D_800F2ED0[1]) != 0) {
         func_80052CE4(D_800EF348);
     }
-    o->x30->x8 = 0x40000000;
-    o->x34 = func_80066880(&D_800F2ED0[2], 0, 0, 2);
-    while (func_800664F8(o->x34, &D_800F2ED0[2]) != 0) {
+    menu->x30->x8 = 0x40000000;
+    menu->x34 = func_80066880(&D_800F2ED0[2], 0, 0, 2);
+    while (updateSpriteStreamLoad(menu->x34, &D_800F2ED0[2]) != 0) {
         func_80052CE4(D_800EF348);
     }
-    o->x34->x8 = 0x40000000;
+    menu->x34->x8 = 0x40000000;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
-            o->x38[i][j] = func_80032910(0, 0, 0, D_8007F750[i][j], 0);
+            menu->x38[i][j] = createTextObj(0, 0, 0, D_8007F750[i][j], 0);
         }
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {
-            o->x5C[i][j] = func_80032FD0(0, 0, 0, D_8007F774[i][j], 0);
+            menu->x5C[i][j] = func_80032FD0(0, 0, 0, D_8007F774[i][j], 0);
         }
     }
-    o->x74 = func_80066100(D_8007F6C0);
-    o->x78 = func_80032700(0, 0x60, 0, 0, 0);
-    o->x7C = r = func_80041FC0();
-    func_80065BC0(o, r);
+    menu->x74 = createSpriteFromDesc(D_8007F6C0);
+    menu->x78 = createNumberObj(0, 0x60, 0, 0, 0);
+    menu->x7C = r = func_80041FC0();
+    linkObjects(menu, r);
     for (i = 0; i < 4; i++) {
-        o->x80[i] = func_80066100(D_8007F78C[i]);
+        menu->x80[i] = createSpriteFromDesc(D_8007F78C[i]);
     }
-    o->x90 = func_80066100(D_8007F738);
-    o->x94 = func_80032FD0(-0x58, -0x6C, 0, D_800010D0, 0);
-    o->x98 = func_80032FD0(-0x88, 0x80, 0, D_800010DC, 0);
-    o->x9C = func_80032FD0(-0x80, 0x80, 0, D_800010F0, 0);
-    o->xB0 = func_80067490(D_800F3230);
-    while (func_80067580(o->xB0, D_800F3230) != 0) {
+    menu->x90 = createSpriteFromDesc(D_8007F738);
+    menu->x94 = func_80032FD0(-0x58, -0x6C, 0, D_800010D0, 0);
+    menu->x98 = func_80032FD0(-0x88, 0x80, 0, D_800010DC, 0);
+    menu->x9C = func_80032FD0(-0x80, 0x80, 0, D_800010F0, 0);
+    menu->xB0 = func_80067490(D_800F3230);
+    while (func_80067580(menu->xB0, D_800F3230) != 0) {
         func_80052CE4(D_800EF348);
     }
     for (i = 0; i < 3; i++) {
-        r = func_80042390(i, o->xB0);
-        o->xA0[i] = r;
-        func_80065BC0(o, r);
+        r = func_80042390(i, menu->xB0);
+        menu->xA0[i] = r;
+        linkObjects(menu, r);
     }
-    o->xAC = func_80032910(-0x90, 0x58, 0, D_80001104, 0);
+    menu->xAC = createTextObj(-0x90, 0x58, 0, D_80001104, 0);
 }
+

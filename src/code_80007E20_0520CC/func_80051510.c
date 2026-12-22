@@ -1,5 +1,5 @@
-#include "common_local_source_201863463826.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[0x18];
     u8 r;
@@ -43,23 +43,23 @@ typedef struct {
 } Obj51;
 
 extern u16 D_800815E8[];
-void func_80003C84(void *, Gm51 *);
-void func_80004ACC(Sub51 *, s32);
-void func_8000430C(Spr51 *, s32, s32);
+void advanceSpriteAnim(void *, Gm51 *);
+void setMenuElementFrame(Sub51 *, s32);
+void setSpriteAnimFrame(Spr51 *, s32, s32);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-void func_80051510(Obj51 *o, Gm51 *g) {
+/* Per-frame update for the slide indicator: animates the panel slide-in/out over 24 frames, moves the cursor, and fades the shade when idle. */ void func_80051510(Obj51 *o, Gm51 *g) {
     s32 lim;
     s32 t;
     s32 c;
     s32 col;
 
-    func_80003C84(o, g);
-    func_80003C84(o->x44, g);
+    advanceSpriteAnim(o, g);
+    advanceSpriteAnim(o->x44, g);
     if (o->x50 != 0) {
         if (ABS(o->x50) == 1) {
-            func_80004ACC(g->x18, 3);
+            setMenuElementFrame(g->x18, 3);
         }
         if (ABS(o->x50) < 13) {
             o->x40->x2C = D_800815E8[ABS(o->x50)];
@@ -87,7 +87,7 @@ void func_80051510(Obj51 *o, Gm51 *g) {
                 } else if (c - 1 < o->x4E) {
                     o->x4E = 0;
                 }
-                func_8000430C(o->x40, o->x4E + 3, 0);
+                setSpriteAnimFrame(o->x40, o->x4E + 3, 0);
             }
         } else {
             o->x40->x2C = D_800815E8[(22 - ABS(o->x50) < 0) ? 0 : 22 - ABS(o->x50)];
@@ -115,7 +115,7 @@ void func_80051510(Obj51 *o, Gm51 *g) {
     } else if (o->x52 == 2) {
         t = o->x4;
         if (t == 1) {
-            func_80004ACC(g->x18, 0xB);
+            setMenuElementFrame(g->x18, 0xB);
         }
         if (t & 1) {
             col = 0x20;
@@ -131,3 +131,4 @@ void func_80051510(Obj51 *o, Gm51 *g) {
         }
     }
 }
+

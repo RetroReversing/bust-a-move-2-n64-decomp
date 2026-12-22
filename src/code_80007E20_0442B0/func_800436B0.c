@@ -1,5 +1,5 @@
-#include "common_local_source_201863463581.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; s32 pad; } Off;
 typedef struct { s16 on; u16 flags; } Mark;
 typedef struct { u8 p0[4]; s32 x4; } Sub;
@@ -24,81 +24,84 @@ typedef struct {
     u8 pEC[0x16];
     s16 x102, x104, x106, x108, x10A, x10C, x10E, x110;
 } O;
-extern s32 D_800B1700;
-extern s32 D_800B1704;
-extern s32 D_800B1708;
+extern s32 stageLabelId;
+extern s32 approachLabelId;
+extern s32 stageIntroResult;
 extern s32 D_800B170C;
 extern u8 D_80001148[];
 extern u8 D_80001150[];
-extern Off D_8007FA78[];
-s32 func_800323E0(s16, s16, s32, u8 *);
+extern Off stageOffsets[];
+s32 createTextObject(s16, s16, s32, u8 *);
 void func_800554D4(Spr *, s32);
-void func_80068218(s32, s32, s32);
-void func_8005AD70(s32, s32, u8 *);
-void func_8003CFF0(O *);
-void func_800683CC(s32);
-void func_8003252C(s32);
+void playAudioCue(s32, s32, s32);
+void cdControl(s32, s32, u8 *);
+void stepScreen(O *);
+void stopAudioPlayer(s32);
+void freeSpriteObject(s32);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-s32 func_800436B0(O *o, s32 lv, s32 n) {
-    u8 st[8];
-    s32 a;
+// Starts the "STAGE n / IS APPROACHING" intro for stage lv: places the stage
+// sprites from its offset table, waits for the banner to finish and returns the stage number.
+s32 func_800436B0(O *game, s32 stage, s32 count) {
+    u8 status[8];
+    s32 clampedX;
 
-    D_800B1700 = func_800323E0(0, 0, 0, D_80001148);
-    D_800B1704 = func_800323E0(0x48, 0, 0, D_80001150);
-    D_800B1708 = 0;
-    o->x28 = 1;
-    o->x4 = 0;
+    stageLabelId = createTextObject(0, 0, 0, D_80001148);
+    approachLabelId = createTextObject(0x48, 0, 0, D_80001150);
+    stageIntroResult = 0;
+    game->x28 = 1;
+    game->x4 = 0;
     D_800B170C = 0xFFFF;
-    a = ABS(D_8007FA78[lv].x) > 224 ? 224 : ABS(D_8007FA78[lv].x);
+    clampedX = ABS(stageOffsets[stage].x) > 224 ? 224 : ABS(stageOffsets[stage].x);
     {
         s32 chosen;
-        if (D_8007FA78[lv].x < 0) {
-            chosen = -a;
+        if (stageOffsets[stage].x < 0) {
+            chosen = -clampedX;
         } else {
-            chosen = a;
+            chosen = clampedX;
         }
-        o->x102 = chosen;
+        game->x102 = chosen;
     }
-    o->x104 = D_8007FA78[lv].y > 224 ? 224 : D_8007FA78[lv].y;
-    o->x106 = 1;
-    o->x10C = n - 1;
-    o->x108 = lv;
-    o->xE8 = 0xFFFF;
-    o->x110 = 0;
-    o->x10E = 0;
-    o->x4C->x8 = o->x102 - (s16)(D_8007FA78[lv].x + 0x31);
-    o->x4C->xA = o->x104 - D_8007FA78[lv].y;
-    o->x50->x8 = o->x102 - (s16)(D_8007FA78[lv].x + 0x21);
-    o->x50->xA = o->x104 - (s16)(D_8007FA78[lv].y - 0x20);
-    o->x4C->x4 = 0x800000;
-    o->x50->x4 = 0x800000;
-    o->x54->x8 = o->x102 - (s16)(D_8007FA78[lv].x + 0x58);
-    o->x54->xA = o->x104 - (s16)(D_8007FA78[lv].y + 0x18);
-    func_800554D4(o->x64, o->x10C * 3);
-    o->x64->x28 = -D_8007FA78[lv].x + o->x102 - 0x80;
-    o->x64->x2A = o->x104 - (s16)(D_8007FA78[lv].y - 0x13);
-    o->x64->x18->x4 = 0;
-    o->x10A = 0;
-    o->x78[lv].on = 1;
-    func_80068218(o->x18->x84, 3, 1);
+    game->x104 = stageOffsets[stage].y > 224 ? 224 : stageOffsets[stage].y;
+    game->x106 = 1;
+    game->x10C = count - 1;
+    game->x108 = stage;
+    game->xE8 = 0xFFFF;
+    game->x110 = 0;
+    game->x10E = 0;
+    game->x4C->x8 = game->x102 - (s16)(stageOffsets[stage].x + 0x31);
+    game->x4C->xA = game->x104 - stageOffsets[stage].y;
+    game->x50->x8 = game->x102 - (s16)(stageOffsets[stage].x + 0x21);
+    game->x50->xA = game->x104 - (s16)(stageOffsets[stage].y - 0x20);
+    game->x4C->x4 = 0x800000;
+    game->x50->x4 = 0x800000;
+    game->x54->x8 = game->x102 - (s16)(stageOffsets[stage].x + 0x58);
+    game->x54->xA = game->x104 - (s16)(stageOffsets[stage].y + 0x18);
+    func_800554D4(game->x64, game->x10C * 3);
+    game->x64->x28 = -stageOffsets[stage].x + game->x102 - 0x80;
+    game->x64->x2A = game->x104 - (s16)(stageOffsets[stage].y - 0x13);
+    game->x64->x18->x4 = 0;
+    game->x10A = 0;
+    game->x78[stage].on = 1;
+    playAudioCue(game->x18->x84, 3, 1);
     do {
-        func_8005AD70(1, 0, st);
-    } while (!(st[0] & 0x80));
-    while (o->x28 != 0) {
-        func_8003CFF0(o);
+        cdControl(1, 0, status);
+    } while (!(status[0] & 0x80));
+    while (game->x28 != 0) {
+        stepScreen(game);
     }
-    func_800683CC(o->x18->x84);
-    if (o->x106 > 0) {
-        o->x78[lv].flags |= 2;
+    stopAudioPlayer(game->x18->x84);
+    if (game->x106 > 0) {
+        game->x78[stage].flags |= 2;
     } else {
-        o->x78[lv].flags |= 1;
+        game->x78[stage].flags |= 1;
     }
-    if (o->x108 >= 21) {
-        o->x78[o->x108].on = 1;
+    if (game->x108 >= 21) {
+        game->x78[game->x108].on = 1;
     }
-    func_8003252C(D_800B1704);
-    func_8003252C(D_800B1700);
-    return D_800B1708 + 1;
+    freeSpriteObject(approachLabelId);
+    freeSpriteObject(stageLabelId);
+    return stageIntroResult + 1;
 }
+

@@ -1,27 +1,29 @@
-#include "common_local_source_201863463284.h"
-
-typedef struct { char pad0[8]; s16 unk8; s16 unkA; } Pos;
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+#define REEL_STAGE_DONE 5
+typedef struct { char pad0[8]; s16 x; s16 y; } SlotPos;
 typedef struct {
-    char pad0[0x44]; Pos *unk44[11]; s32 unk70[5]; s16 unk84[10]; s16 unk98;
+    char pad0[0x44]; SlotPos *slots[11]; s32 vel[5]; s16 stage[10]; s16 done;
 } Reel;
 extern s32 D_8007DDD0[];
 
-void func_80030A38(Reel *arg0, s32 arg1, s32 arg2) {
-    if (arg0->unk84[arg2] != 5) {
-        arg0->unk44[arg2]->unk8 += 0;
-        arg0->unk44[arg2]->unkA += arg0->unk70[arg2] / 4096;
-        arg0->unk70[arg2] += 0x800;
-        if (arg0->unk70[arg2] / 4096 > D_8007DDD0[arg0->unk84[arg2]]) {
-            arg0->unk84[arg2]++;
-            if (arg0->unk84[4] == 5) {
-                arg0->unk98 = 1;
-                arg0->unk70[0] = -0x2000;
-                arg0->unk70[1] = -0x3000;
-                arg0->unk70[2] = -0x4000;
-                arg0->unk70[3] = -0x3000;
-                arg0->unk70[4] = -0x2000;
+/* Advances one slot of a reel: moves it by its velocity (12-bit fixed point), accelerates it, and moves it to the next stage once it passes that stage's limit. Finishing the last slot marks the reel done and bounces every slot. */
+void func_80030A38(Reel *reel, s32 unused, s32 slot) {
+    if (reel->stage[slot] != REEL_STAGE_DONE) {
+        reel->slots[slot]->x += 0;
+        reel->slots[slot]->y += reel->vel[slot] / 4096;
+        reel->vel[slot] += 0x800;
+        if (reel->vel[slot] / 4096 > D_8007DDD0[reel->stage[slot]]) {
+            reel->stage[slot]++;
+            if (reel->stage[4] == REEL_STAGE_DONE) {
+                reel->done = 1;
+                reel->vel[0] = -0x2000;
+                reel->vel[1] = -0x3000;
+                reel->vel[2] = -0x4000;
+                reel->vel[3] = -0x3000;
+                reel->vel[4] = -0x2000;
             } else {
-                arg0->unk70[arg2] = -D_8007DDD0[arg0->unk84[arg2]] * 4096 - 0x800;
+                reel->vel[slot] = -D_8007DDD0[reel->stage[slot]] * 4096 - 0x800;
             }
         }
     }

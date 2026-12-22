@@ -1,5 +1,5 @@
-#include "common_local_source_201863464235.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005A734();
-s32 func_8005A9DC();
-s32 func_80062A50();
+s32 allocGameMemory();
+s32 freeGameMemory();
+s32 openSaveFile();
 s32 func_80062B8C();
 s32 func_80062C84();
 s32 func_80068048();
@@ -32,13 +32,13 @@ s32 func_80067E90(void *arg0, s32 arg1, s32 arg2) {
     if (ret < 0) {
         return ret;
     }
-    if ((M2C_FIELD(arg0, s32 *, 0xC) = func_80062A50(M2C_FIELD(arg0, s16 *, 0x10), 1)) < 0) {
+    if ((M2C_FIELD(arg0, s32 *, 0xC) = openSaveFile(M2C_FIELD(arg0, s16 *, 0x10), 1)) < 0) {
         return -4;
     }
     if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        func_8005A9DC(M2C_FIELD(arg0, s32 *, 4));
+        freeGameMemory(M2C_FIELD(arg0, s32 *, 4));
     }
-    M2C_FIELD(arg0, s32 *, 4) = func_8005A734(arg2);
+    M2C_FIELD(arg0, s32 *, 4) = allocGameMemory(arg2);
     ret = func_80062B8C(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 4), arg2);
     if (ret != arg2) {
         ret = -6;
@@ -46,3 +46,4 @@ s32 func_80067E90(void *arg0, s32 arg1, s32 arg2) {
     func_80062C84(M2C_FIELD(arg0, s32 *, 0xC));
     return ret;
 }
+

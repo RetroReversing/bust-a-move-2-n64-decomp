@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alAudioFrame in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAudioFrame in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alAudioFrame in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -4233,87 +4233,49 @@ static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
 
 
 
-Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
+/* Runs one audio frame: advances the voices up to the output time, then writes the output filter's DMA commands into the command list. */ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
 {
     ALPlayer    *client;
-    ALFilter    *output;
-    ALSynth     *drvr = &D_800B0440->drvr;
-    s16         tmp = 0;         
-    Acmd        *cmdlEnd = cmdList;
+    ALFilter    *outFilter;
+    ALSynth     *synth = &D_800B0440->drvr;
+    s16         tmp = 0;
+    Acmd        *cmdEnd = cmdList;
     Acmd        *cmdPtr;
-    s32         nOut;
-    s16         *lOutBuf = outBuf;
+    s32         nSamples;
+    s16         *outPtr = outBuf;
 
-
-
-    if (drvr->head == 0) {
-	*cmdLen = 0;
-        return cmdList;          
+    if (synth->head == 0) {
+        *cmdLen = 0;
+        return cmdList;
     }
 
-     
-
-
-
-
-
-
-
-
-     
-
-
-
-
-
-
-
-
-
-    for (drvr->paramSamples = __nextSampleTime(drvr, &client);
-	 drvr->paramSamples - drvr->curSamples < outLen;
-	 drvr->paramSamples = __nextSampleTime(drvr, &client))
+    for (synth->paramSamples = __nextSampleTime(synth, &client);
+         synth->paramSamples - synth->curSamples < outLen;
+         synth->paramSamples = __nextSampleTime(synth, &client))
     {
-	drvr->paramSamples &= ~0xf;
-	client->samplesLeft += _timeToSamplesNoRound(drvr, (*client->handler)(client));
+        synth->paramSamples &= ~0xf;
+        client->samplesLeft += _timeToSamplesNoRound(synth, (*client->handler)(client));
     }
 
-     
+    synth->paramSamples &= ~0xf;
 
+    while (outLen > 0) {
+        nSamples = ((synth->maxOutSamples) < (outLen) ? (synth->maxOutSamples) : (outLen));
 
+        cmdPtr = cmdEnd;
+        {   Acmd *_a = (Acmd *) cmdPtr++;   _a->words.w0 = ((unsigned int) (((unsigned int)(7) & ((0x01 << (8)) - 1)) << (24)));   _a->words.w1 = ((unsigned int) (((unsigned int)(0) & ((0x01 << (8)) - 1)) << (24)))  | ((unsigned int) (((unsigned int)(0) & ((0x01 << (24)) - 1)) << (0)));   };
+        outFilter = synth->outputFilter;
+        (*outFilter->setParam)(outFilter, AL_FILTER_SET_DRAM, outPtr);
+        cmdEnd = (*outFilter->handler)(outFilter, &tmp, nSamples, synth->curSamples, cmdPtr);
 
-
-    drvr->paramSamples &= ~0xf;
-
-
-
-
-     
-
-
-    while (outLen > 0){
-        nOut = (( drvr->maxOutSamples ) < (  outLen ) ? ( drvr->maxOutSamples ) : (  outLen )) ;
-
-         
-
-
-
-        cmdPtr = cmdlEnd;
-        {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 7  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	} ;
-        output = drvr->outputFilter;
-        (*output->setParam)(output, AL_FILTER_SET_DRAM, lOutBuf);
-        cmdlEnd = (*output->handler)(output, &tmp, nOut, drvr->curSamples,
-                                     cmdPtr);
-
-        outLen -= nOut;
-        lOutBuf += nOut<<1;      
-        drvr->curSamples += nOut;
-
+        outLen -= nSamples;
+        outPtr += nSamples << 1;
+        synth->curSamples += nSamples;
     }
-    *cmdLen = (s32) (cmdlEnd - cmdList);
+    *cmdLen = (s32) (cmdEnd - cmdList);
 
-    _collectPVoices(drvr);  
+    _collectPVoices(synth);
 
-
-    return cmdlEnd;
+    return cmdEnd;
 }
+

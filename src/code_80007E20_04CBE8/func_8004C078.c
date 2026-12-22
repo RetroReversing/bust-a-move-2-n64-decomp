@@ -1,50 +1,51 @@
-#include "common_local_source_201863463746.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Pos;
 typedef struct { s32 unk0, unk4; } Spr;
 static inline void set(Pos *p, s16 x, s16 y) { p->x = x; p->y = y; }
 static inline s16 neg(s16 v) { return ~v + 1; }
 
 typedef struct { s32 unk0, unk4; char pad8[0x10]; Spr *unk18; void *unk1C; char pad20[8]; Pos pos; char pad2C[8]; s16 unk34; char pad36[0xA]; s16 unk40, unk42; } Obj;
-void func_80003C84(Obj *);
+void advanceSpriteAnim(Obj *);
 Obj *func_8004BDE0(void *, s16);
-void func_8000430C(Obj *, s32, void *);
-void func_80065BC0(s32, Obj *);
-s32 func_8005CACC(void);
+void setSpriteAnimFrame(Obj *, s32, void *);
+void linkObjects(s32, Obj *);
+s32 nextRandom(void);
 
-void func_8004C078(Obj *arg0, s32 arg1) {
+/* Moves a bouncing sprite by its speed, reverses it at the left and right edges, and on a random roll spawns a child object that is linked into the list. */
+void func_8004C078(Obj *obj, s32 list) {
     Pos p;
-    Obj *o;
+    Obj *child;
 
-    func_80003C84(arg0);
-    switch (arg0->unk42) {
+    advanceSpriteAnim(obj);
+    switch (obj->unk42) {
     case 0:
-        set(&arg0->pos, arg0->pos.x + (arg0->unk40), arg0->pos.y + (0));
-        set(&p, arg0->pos.x, arg0->pos.y);
+        set(&obj->pos, obj->pos.x + (obj->unk40), obj->pos.y + (0));
+        set(&p, obj->pos.x, obj->pos.y);
         if (p.x < -0x148) {
-            s16 d = arg0->unk40;
+            s16 speed = obj->unk40;
             p.x = -0x290 - p.x;
-            arg0->unk40 = neg(d);
-            arg0->unk18->unk4 = 0x800000;
+            obj->unk40 = neg(speed);
+            obj->unk18->unk4 = 0x800000;
         } else if (p.x >= 0x49) {
-            s16 d = arg0->unk40;
+            s16 speed = obj->unk40;
             p.x = 0x90 - p.x;
-            arg0->unk40 = neg(d);
-            arg0->unk18->unk4 = 0;
+            obj->unk40 = neg(speed);
+            obj->unk18->unk4 = 0;
         }
-        set(&arg0->pos, p.x, p.y);
+        set(&obj->pos, p.x, p.y);
     case 1:
-        if (arg0->unk34 == 0) {
-            set(&p, arg0->pos.x, arg0->pos.y);
-            if ((func_8005CACC() & 3) == 0 && p.x >= -0xFF && p.x < 0) {
-                arg0->unk42 = 1;
-                func_8000430C(arg0, 0x10, 0);
-                o = func_8004BDE0(arg0->unk1C, arg0->unk40);
-                set(&o->pos, p.x, p.y);
-                func_80065BC0(arg1, o);
+        if (obj->unk34 == 0) {
+            set(&p, obj->pos.x, obj->pos.y);
+            if ((nextRandom() & 3) == 0 && p.x >= -0xFF && p.x < 0) {
+                obj->unk42 = 1;
+                setSpriteAnimFrame(obj, 0x10, 0);
+                child = func_8004BDE0(obj->unk1C, obj->unk40);
+                set(&child->pos, p.x, p.y);
+                linkObjects(list, child);
             } else {
-                arg0->unk42 = 0;
-                func_8000430C(arg0, 0xF, 0);
+                obj->unk42 = 0;
+                setSpriteAnimFrame(obj, 0xF, 0);
             }
         }
         break;

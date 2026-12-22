@@ -1,5 +1,5 @@
-#include "common_local_source_201863463941.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Partial candidate from function #73014445713 in project #17; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,30 +18,31 @@ typedef s32 M2C_UNK32;
 s32 osDisableInt();                                /* extern */
 M2C_UNK osRestoreInt(s32);                         /* extern */
 M2C_UNK piReadBlock(M2C_UNK, s32, s32);           /* extern */
-s32 func_800599A0(M2C_UNK, s32, u32, M2C_UNK);      /* extern */
+s32 dd64Command(M2C_UNK, s32, u32, M2C_UNK);      /* extern */
 
-s32 func_80059C4C(s32 arg0, s32 buf, u32 left) {
-    s32 done;
-    s32 mask;
-    s32 n;
+/* Reads up to `remaining` bytes from the 64DD starting at startSector into dest, in chunks of at most 0x8000 bytes, with interrupts off. Returns the number of bytes read. */
+s32 func_80059C4C(s32 startSector, s32 dest, u32 remaining) {
+    s32 total;
+    s32 savedInt;
+    s32 got;
     u32 chunk;
 
-    mask = osDisableInt();
-    done = 0;
-    while (left != 0) {
-        chunk = left;
-        if (left > 0x8000) {
+    savedInt = osDisableInt();
+    total = 0;
+    while (remaining != 0) {
+        chunk = remaining;
+        if (remaining > 0x8000) {
             chunk = 0x8000;
         }
-        do { n = func_800599A0(0x505, arg0, chunk, 0); } while (0);
-        if (n == 0) {
-            osRestoreInt(mask); return done;
+        do { got = dd64Command(0x505, startSector, chunk, 0); } while (0);
+        if (got == 0) {
+            osRestoreInt(savedInt); return total;
         }
-        piReadBlock(0xB1FF0000, buf, n);
-        buf += n;
-        left -= n;
-        done += n;
+        piReadBlock(0xB1FF0000, dest, got);
+        dest += got;
+        remaining -= got;
+        total += got;
     }
-    osRestoreInt(mask);
-    return done;
+    osRestoreInt(savedInt);
+    return total;
 }

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463270.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Thing2BCF8 Thing2BCF8;
 
 typedef struct {
@@ -68,18 +68,19 @@ typedef struct {
     u8 w;
 } Obj2BCF8;
 
-void func_80033750(Thing2BCF8 *arg0, s32 arg1, s32 arg2);
+void spawnScorePopup(Thing2BCF8 *arg0, s32 arg1, s32 arg2);
 
-void func_8002F558(Obj2BCF8 *obj, Thing2BCF8 *arg1, s16 arg2) {
+// Same as dropFloatingBalls, but chain bonuses use popup style 2.
+void func_8002F558(Obj2BCF8 *obj, Thing2BCF8 *fx, s16 chain) {
     s32 i;
     s32 j;
-    s32 n;
+    s32 dropIndex;
     s32 k;
     s32 score;
     s16 count;
     Cell2BCF8 *cell;
 
-    n = 0;
+    dropIndex = 0;
     obj->uC4 = 0;
     for (j = 12; j >= 0; j--) {
         for (i = obj->w - 1; i >= 0; i--) {
@@ -90,17 +91,17 @@ void func_8002F558(Obj2BCF8 *obj, Thing2BCF8 *arg1, s16 arg2) {
                     obj->uC4++;
                 }
                 (obj->grid + i)[j * obj->w].ball->u68 |= 1;
-                (obj->grid + i)[j * obj->w].ball->u6E = n;
+                (obj->grid + i)[j * obj->w].ball->u6E = dropIndex;
                 (obj->grid + i)[j * obj->w].ball->u4 = 0;
                 (obj->grid + i)[j * obj->w].ball->spr->u28 = 1;
-                arg1->vt->f8(arg1, (obj->grid + i)[j * obj->w].ball);
+                fx->vt->f8(fx, (obj->grid + i)[j * obj->w].ball);
                 (obj->grid + i)[j * obj->w].ball = NULL;
                 (obj->grid + i)[j * obj->w].u4 = (obj->grid + i)[j * obj->w].u6 = 0;
-                n++;
+                dropIndex++;
             }
         }
     }
-    if (arg2) {
+    if (chain) {
         if (obj->uC4 != 0) {
             score = 10;
             if (obj->u34 == 3) {
@@ -111,7 +112,7 @@ void func_8002F558(Obj2BCF8 *obj, Thing2BCF8 *arg1, s16 arg2) {
             for (k = 0; k < count; k++) {
                 score *= 2;
             }
-            func_80033750(arg1, score, 2);
+            spawnScorePopup(fx, score, 2);
             obj->res->uA0[obj->board->u7A] += score;
             if (obj->uC4 >= 4) {
                 obj->board->u90->vt->f28(obj->board->u90, 1);
@@ -125,3 +126,4 @@ void func_8002F558(Obj2BCF8 *obj, Thing2BCF8 *arg1, s16 arg2) {
         }
     }
 }
+

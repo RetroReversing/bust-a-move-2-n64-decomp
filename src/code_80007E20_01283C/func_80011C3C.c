@@ -1,71 +1,70 @@
-#include "common.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    u8 pad0[0x20];
+    u16 colorA;
+    u16 colorB;
+} LampSprite;
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad0[0x9C];
+    LampSprite *lamps[4];
+    u8 pad1[6];
+    u16 brightness;
+    s16 state;
+} ReelLampsObj;
 
-void func_80011C3C(void *arg0) {
-    s16 temp_v1;
-    u16 temp_v0;
-    u16 temp_v0_2;
-    u16 temp_v0_3;
-    u16 temp_v0_4;
-    u16 temp_v0_5;
+/* Same lamp pulse as animateReelLamps: brightness ramps between thresholds through states 0-5,
+ * and the result is copied to both colour fields of each lamp sprite. */
+void func_80011C3C(ReelLampsObj *obj) {
+    s16 state;
+    u16 temp;
 
-    temp_v1 = M2C_FIELD(arg0, s16 *, 0xB4);
-    switch (temp_v1) {
+    state = obj->state;
+    switch (state) {
     case 0:
-        temp_v0 = M2C_FIELD(arg0, u16 *, 0xB2) + 0x67;
-        M2C_FIELD(arg0, u16 *, 0xB2) = temp_v0;
-        if ((s16) temp_v0 >= 0x1000) {
-            M2C_FIELD(arg0, s16 *, 0xB4) = 1;
+        temp = obj->brightness + 0x67;
+        obj->brightness = temp;
+        if ((s16) temp >= 0x1000) {
+            obj->state = 1;
         }
         break;
     case 1:
-        temp_v0_2 = M2C_FIELD(arg0, u16 *, 0xB2) - 0x67;
-        M2C_FIELD(arg0, u16 *, 0xB2) = temp_v0_2;
-        if ((s16) temp_v0_2 < 0x80D) {
-            M2C_FIELD(arg0, s16 *, 0xB4) = 2;
+        temp = obj->brightness - 0x67;
+        obj->brightness = temp;
+        if ((s16) temp < 0x80D) {
+            obj->state = 2;
         }
         break;
     case 2:
-        temp_v0_3 = M2C_FIELD(arg0, u16 *, 0xB2) + 0x67;
-        M2C_FIELD(arg0, u16 *, 0xB2) = temp_v0_3;
-        if ((s16) temp_v0_3 >= 0x1000) {
-            M2C_FIELD(arg0, s16 *, 0xB4) = 3;
+        temp = obj->brightness + 0x67;
+        obj->brightness = temp;
+        if ((s16) temp >= 0x1000) {
+            obj->state = 3;
         }
         break;
     case 3:
-        temp_v0_4 = M2C_FIELD(arg0, u16 *, 0xB2) - 0x67;
-        M2C_FIELD(arg0, u16 *, 0xB2) = temp_v0_4;
-        if ((s16) temp_v0_4 < 0xC13) {
-            M2C_FIELD(arg0, s16 *, 0xB4) = 4;
+        temp = obj->brightness - 0x67;
+        obj->brightness = temp;
+        if ((s16) temp < 0xC13) {
+            obj->state = 4;
         }
         break;
     case 4:
-        temp_v0_5 = M2C_FIELD(arg0, u16 *, 0xB2) + 0x67;
-        M2C_FIELD(arg0, u16 *, 0xB2) = temp_v0_5;
-        if ((s16) temp_v0_5 >= 0x1000) {
-            M2C_FIELD(arg0, s16 *, 0xB4) = 5;
+        temp = obj->brightness + 0x67;
+        obj->brightness = temp;
+        if ((s16) temp >= 0x1000) {
+            obj->state = 5;
         }
         break;
     }
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x9C), u16 *, 0x20) = (u16) M2C_FIELD(arg0, u16 *, 0xB2);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x9C), u16 *, 0x22) = (u16) M2C_FIELD(arg0, u16 *, 0xB2);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0xA0), u16 *, 0x20) = (u16) M2C_FIELD(arg0, u16 *, 0xB2);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0xA0), u16 *, 0x22) = (u16) M2C_FIELD(arg0, u16 *, 0xB2);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), u16 *, 0x20) = (u16) M2C_FIELD(arg0, u16 *, 0xB2);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), u16 *, 0x22) = (u16) M2C_FIELD(arg0, u16 *, 0xB2);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0xA8), u16 *, 0x20) = (u16) M2C_FIELD(arg0, u16 *, 0xB2);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0xA8), u16 *, 0x22) = (u16) M2C_FIELD(arg0, u16 *, 0xB2);
+    obj->lamps[0]->colorA = (u16) obj->brightness;
+    obj->lamps[0]->colorB = (u16) obj->brightness;
+    obj->lamps[1]->colorA = (u16) obj->brightness;
+    obj->lamps[1]->colorB = (u16) obj->brightness;
+    obj->lamps[2]->colorA = (u16) obj->brightness;
+    obj->lamps[2]->colorB = (u16) obj->brightness;
+    obj->lamps[3]->colorA = (u16) obj->brightness;
+    obj->lamps[3]->colorB = (u16) obj->brightness;
 }
+

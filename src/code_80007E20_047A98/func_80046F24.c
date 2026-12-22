@@ -1,5 +1,5 @@
-#include "common_local_source_201863463660.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003C28(void *);                      /* extern */
+M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK func_80046484(void *);                      /* extern */
 
 void func_80046F24(void *arg0) {
@@ -29,8 +29,9 @@ void func_80046F24(void *arg0) {
         M2C_FIELD(M2C_FIELD(var_s0, void **, 0x44), s32 *, 0x1C) = 0;
         temp_a0 = M2C_FIELD(var_s0, void **, 0x44);
         var_s0 += 4;
-        func_80003C28(temp_a0);
+        destroyObject(temp_a0);
     }
 if (var_s1 < 0x10) goto __repair_rows;
     func_80046484(arg0);
 }
+

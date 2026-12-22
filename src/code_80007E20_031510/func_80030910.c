@@ -1,72 +1,57 @@
-#include "common_local_source_201863463283.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct VT { void *a, *b; void (*f8)(void *, s32); void *r[6]; void (*f24)(void *, s32); } VT;
+typedef struct V { VT *vt; } V;
+typedef struct T { u8 pad0[0x40]; s16 f40; u8 pad42[6]; s16 f48; u8 pad4A[0x46]; V *v90; } T;
+typedef struct G { u8 pad0[0x18]; V *v; u8 pad1C[0x14]; T *a; T *b; u8 pad38[6]; s16 f3E; } G;
+typedef struct O { u8 pad0[0x9C]; s16 startFrames; u8 pad9E[6]; G *chan; } O;
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+s32 func_80030B24(void *, void *, s32);
+s32 func_80062CE4();
 
-M2C_UNK func_80030B24(void *, void *, s32);         /* extern */
-M2C_UNK func_80062CE4();                            /* extern */
+/* Startup sequence for an object, variant of runObjectStartup: the two channel sub-objects are
+   reset with a zero argument, and from frame 9 on each of the five slots is stepped via func_80030B24. */
+void func_80030910(O *obj, G *ctx) {
+    T *child;
+    V *sub;
+    s16 frames;
+    s32 i;
 
-void func_80030910(void *arg0, void *arg1) {
-    s16 temp_v0_3;
-    s32 var_s0;
-    void **temp_a0;
-    void **temp_a0_2;
-    void **temp_a0_3;
-    void **temp_v0;
-    void **temp_v0_2;
-    void *temp_v0_4;
-    void *temp_v0_5;
-
-    if (M2C_FIELD(arg0, s16 *, 0x9C) == 0) {
+    if (obj->startFrames == 0) {
         func_80062CE4();
-        temp_a0 = M2C_FIELD(arg1, void ***, 0x18);
-        M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK), 8)(temp_a0, 0x15);
-        temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xA4), void ***, 0x30);
-        if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v0, s16 *, 0x48) = 0;
-            temp_a0_2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xA4), void ***, 0x30);
-            M2C_FIELD(*temp_a0_2, M2C_UNK (**)(void **, M2C_UNK), 0x24)(temp_a0_2, 0);
+        sub = ctx->v;
+        sub->vt->f8(sub, 0x15);
+        child = obj->chan->a;
+        if (child != NULL) {
+            child->f48 = 0;
+            sub = obj->chan->a;
+            sub->vt->f24(sub, 0);
         }
-        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xA4), void ***, 0x34);
-        if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, s16 *, 0x48) = 0;
-            temp_a0_3 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xA4), void ***, 0x34);
-            M2C_FIELD(*temp_a0_3, M2C_UNK (**)(void **, M2C_UNK), 0x24)(temp_a0_3, 0);
+        child = obj->chan->b;
+        if (child != NULL) {
+            child->f48 = 0;
+            sub = obj->chan->b;
+            sub->vt->f24(sub, 0);
         }
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xA4), s16 *, 0x3E) = 0;
+        obj->chan->f3E = 0;
     }
-    temp_v0_3 = (u16) M2C_FIELD(arg0, s16 *, 0x9C) + 1;
-    M2C_FIELD(arg0, s16 *, 0x9C) = temp_v0_3;
-    if (temp_v0_3 == 8) {
-        temp_v0_4 = M2C_FIELD(arg1, M2C_UNK **, 0x30);
-        if (temp_v0_4 != NULL) {
-            M2C_FIELD(temp_v0_4, s16 *, 0x40) = 0;
+    frames = (u16)obj->startFrames + 1;
+    obj->startFrames = frames;
+    if (frames == 8) {
+        child = ctx->a;
+        if (child != NULL) {
+            child->f40 = 0;
         }
-        temp_v0_5 = M2C_FIELD(arg1, M2C_UNK **, 0x34);
-        if (temp_v0_5 != NULL) {
-            M2C_FIELD(temp_v0_5, s16 *, 0x40) = 0;
+        child = ctx->b;
+        if (child != NULL) {
+            child->f40 = 0;
         }
     }
-    var_s0 = 0;
+    i = 0;
     do {
-        if (M2C_FIELD(arg0, s16 *, 0x9C) >= 9) {
-            func_80030B24(arg0, arg1, var_s0);
+        if (obj->startFrames >= 9) {
+            func_80030B24(obj, ctx, i);
         }
-        var_s0 += 1;
-    } while (var_s0 < 5);
+        i += 1;
+    } while (i < 5);
 }

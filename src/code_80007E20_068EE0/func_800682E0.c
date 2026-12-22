@@ -1,18 +1,34 @@
-#include "common_local_source_201863464243.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+s32 cdControl(s32, void *, void *); void func_8005AD08(void *); void cdEventHandler(void);
+typedef struct { u8 pad0[0xC]; void *buf; s32 unk10; s16 state; u16 pos; s16 unk18; } CdRequest;
 
-s32 func_8005AD70(s32, void *, void *); void func_8005AD08(void *); void func_8006853C(void);
-typedef struct { u8 p[0xC]; void *fC; s32 f10; s16 st; u16 f16; s16 f18; } O;
-void func_800682E0(O *o) {
-    u8 mode; u16 r;
-    if (o->st == 0) return;
-    if (o->st != 2) { func_8005AD70(9, 0, 0); o->st = 2; return; }
-        mode = 7; r = o->f16;
-        func_8005AD70(0xE, &mode, 0);
-        func_8005AD08(func_8006853C);
-        switch (o->st) {
-        case 0: case 1:
-            func_8005AD70(8, 0, 0); func_8005AD70(3, o->fC, &r); o->f18 = 0; break;
-        case 2: func_8005AD70(3, 0, 0); break;
-        }
-        o->st = 1; o->f16 = r;
+/* Advances a CD request. Idle requests do nothing; a request that is not yet ready is stopped and parked in state 2; then the CD event handler is installed and the request is resumed from its saved position. */
+void func_800682E0(CdRequest *req) {
+    u8 mode;
+    u16 pos;
+
+    if (req->state == 0) return;
+    if (req->state != 2) {
+        cdControl(9, 0, 0);
+        req->state = 2;
+        return;
+    }
+    mode = 7;
+    pos = req->pos;
+    cdControl(0xE, &mode, 0);
+    func_8005AD08(cdEventHandler);
+    switch (req->state) {
+    case 0:
+    case 1:
+        cdControl(8, 0, 0);
+        cdControl(3, req->buf, &pos);
+        req->unk18 = 0;
+        break;
+    case 2:
+        cdControl(3, 0, 0);
+        break;
+    }
+    req->state = 1;
+    req->pos = pos;
 }

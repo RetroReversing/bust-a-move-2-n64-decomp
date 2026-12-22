@@ -1,5 +1,5 @@
-#include "common_local_source_201863464087.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -20,10 +20,10 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-extern Node *D_800F62C8;
-extern Gfx *D_800EE254;
+extern Node *spriteList;
+extern Gfx *gfxCursor;
 
-s32 func_8005AF50(s32 arg0, s32 arg1);
+s32 spriteSheetAddr(s32 arg0, s32 arg1);
 
 #define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -54,42 +54,45 @@ s32 func_8005AF50(s32 arg0, s32 arg1);
                   0, 16)));                                                                           \
     WORDS(pkt, 0xB3000000, (SHIFTL((dsdx), 16, 16) | SHIFTL((dtdy), 0, 16)))
 
+// Draws every sprite in spriteList as a 16x16 textured rectangle, emitting a texture
+// load and tile setup only when the palette or sprite sheet changes from the last one.
 void func_80061B78(void) {
-    Node *n;
+    Node *node;
     s32 lastKey;
     s32 lastTlut;
-    s32 addr;
-    s32 uls;
-    s32 ult;
+    s32 sheetAddr;
+    s32 texS;
+    s32 texT;
 
     lastKey = -1;
     lastTlut = -1;
-    for (n = D_800F62C8; n != NULL; n = n->next) {
-        if (lastTlut != n->tlut) {
-            WORDS(D_800EE254++, 0xFD100000, n->tlut);
-            WORDS(D_800EE254++, 0xE8000000, 0);
-            WORDS(D_800EE254++, 0xF5000100, 0x07000000);
-            WORDS(D_800EE254++, 0xE6000000, 0);
-            WORDS(D_800EE254++, 0xF0000000, 0x0703C000);
-            WORDS(D_800EE254++, 0xE7000000, 0);
-            lastTlut = n->tlut;
+    for (node = spriteList; node != NULL; node = node->next) {
+        if (lastTlut != node->tlut) {
+            WORDS(gfxCursor++, 0xFD100000, node->tlut);
+            WORDS(gfxCursor++, 0xE8000000, 0);
+            WORDS(gfxCursor++, 0xF5000100, 0x07000000);
+            WORDS(gfxCursor++, 0xE6000000, 0);
+            WORDS(gfxCursor++, 0xF0000000, 0x0703C000);
+            WORDS(gfxCursor++, 0xE7000000, 0);
+            lastTlut = node->tlut;
         }
-        if (lastKey != n->u.key) {
-            addr = func_8005AF50((n->u.f.c & 0xF) << 6, (n->u.f.c & 0x10) << 4);
-            uls = n->u.f.a;
-            ult = n->u.f.b;
-            WORDS(D_800EE254++, 0xFD4803FF, addr);
-            WORDS(D_800EE254++, 0xF5480200, 0x07000000);
-            WORDS(D_800EE254++, 0xE6000000, 0);
-            WORDS(D_800EE254++, 0xF4000000 | SHIFTL(uls << 1, 12, 12) | SHIFTL(ult << 2, 0, 12),
-                  0x07000000 | SHIFTL((uls + 15) << 1, 12, 12) | SHIFTL((ult + 15) << 2, 0, 12));
-            WORDS(D_800EE254++, 0xE7000000, 0);
-            WORDS(D_800EE254++, 0xF5400200, 0);
-            WORDS(D_800EE254++, 0xF2000000 | SHIFTL(uls << 2, 12, 12) | SHIFTL(ult << 2, 0, 12),
-                  SHIFTL((uls + 15) << 2, 12, 12) | SHIFTL((ult + 15) << 2, 0, 12));
-            lastKey = n->u.key;
+        if (lastKey != node->u.key) {
+            sheetAddr = spriteSheetAddr((node->u.f.c & 0xF) << 6, (node->u.f.c & 0x10) << 4);
+            texS = node->u.f.a;
+            texT = node->u.f.b;
+            WORDS(gfxCursor++, 0xFD4803FF, sheetAddr);
+            WORDS(gfxCursor++, 0xF5480200, 0x07000000);
+            WORDS(gfxCursor++, 0xE6000000, 0);
+            WORDS(gfxCursor++, 0xF4000000 | SHIFTL(texS << 1, 12, 12) | SHIFTL(texT << 2, 0, 12),
+                  0x07000000 | SHIFTL((texS + 15) << 1, 12, 12) | SHIFTL((texT + 15) << 2, 0, 12));
+            WORDS(gfxCursor++, 0xE7000000, 0);
+            WORDS(gfxCursor++, 0xF5400200, 0);
+            WORDS(gfxCursor++, 0xF2000000 | SHIFTL(texS << 2, 12, 12) | SHIFTL(texT << 2, 0, 12),
+                  SHIFTL((texS + 15) << 2, 12, 12) | SHIFTL((texT + 15) << 2, 0, 12));
+            lastKey = node->u.key;
         }
-        TEXRECT(D_800EE254++, n->x << 2, n->y << 2, (n->x + 16) << 2, (n->y + 16) << 2, 0, uls << 5,
-                ult << 5, 1 << 10, 1 << 10);
+        TEXRECT(gfxCursor++, node->x << 2, node->y << 2, (node->x + 16) << 2, (node->y + 16) << 2, 0, texS << 5,
+                texT << 5, 1 << 10, 1 << 10);
     }
 }
+

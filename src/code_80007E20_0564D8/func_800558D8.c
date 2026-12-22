@@ -1,5 +1,5 @@
-#include "common_local_source_201863463905.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 w[10];
 } Blk28;
@@ -29,22 +29,25 @@ extern Blk28 D_800AE358;
 extern Blk20 D_800AE380;
 extern s32 D_800AE3A0;
 
-void func_80003B10(void *, s32, s32, s32, s32);
-void *func_8005A734(s32);
+void initSpriteObject(void *, s32, s32, s32, s32);
+void *allocGameMemory(s32);
 void func_80066148(Item *, void *);
 
-void func_800558D8(Obj *arg0) {
+/* Sets up an object with its vtable and default state, then allocates and initialises
+ * a pool of 64 items and makes the first one the current item. */
+void func_800558D8(Obj *obj) {
     s16 i;
 
-    func_80003B10(arg0, 0, 0, 0, 0);
-    arg0->vtbl = &D_800AE330;
-    arg0->a = D_800AE358;
-    arg0->b = D_800AE380;
-    arg0->x88 = 0;
-    arg0->items = func_8005A734(0xB00);
+    initSpriteObject(obj, 0, 0, 0, 0);
+    obj->vtbl = &D_800AE330;
+    obj->a = D_800AE358;
+    obj->b = D_800AE380;
+    obj->x88 = 0;
+    obj->items = allocGameMemory(0xB00);
     for (i = 0; i < 0x40; i++) {
-        func_80066148(&arg0->items[i], &D_800AE3A0);
+        func_80066148(&obj->items[i], &D_800AE3A0);
     }
-    arg0->x94 = 0;
-    arg0->cur = arg0->items;
+    obj->x94 = 0;
+    obj->cur = obj->items;
 }
+

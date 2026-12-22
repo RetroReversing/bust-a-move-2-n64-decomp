@@ -1,38 +1,42 @@
-#include "common_local_source_201863464021.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+extern u16 lzhufFreq[];
+extern s16 lzhufPrnt[];
+extern s16 lzhufSon[];
+void memmoveBytes(void *, void *, s32);
 
-extern u16 D_800B30F0[];
-extern s16 D_800B35E0[];
-extern s16 D_800B3D40[];
-void func_8005AB74(void *, void *, s32);
-
+/* Rebuilds the LZHUF Huffman tree: compacts the live leaves, rebuilds the internal
+   nodes by sorted insertion of their combined frequencies, then refreshes the
+   leaf-to-node lookup table. */
 void func_8005B83C(void) {
-    s16 i, j, k;
-    u16 f, l;
+    s16 srcIdx, nodeIdx, pos;
+    u16 freqSum, shiftBytes;
 
-    j = 0;
-    for (i = 0; i < 0x273; i++) {
-        if (D_800B3D40[i] >= 0x273) {
-            D_800B30F0[j] = (D_800B30F0[i] + 1) >> 1;
-            D_800B3D40[j] = D_800B3D40[i];
-            j++;
+    nodeIdx = 0;
+    for (srcIdx = 0; srcIdx < 0x273; srcIdx++) {
+        if (lzhufSon[srcIdx] >= 0x273) {
+            lzhufFreq[nodeIdx] = (lzhufFreq[srcIdx] + 1) >> 1;
+            lzhufSon[nodeIdx] = lzhufSon[srcIdx];
+            nodeIdx++;
         }
     }
-    for (i = 0, j = 0x13A; j < 0x273; i += 2, j++) {
-        k = i + 1;
-        f = D_800B30F0[j] = D_800B30F0[i] + D_800B30F0[k];
-        for (k = j - 1; f < D_800B30F0[k]; k--);
-        k++;
-        l = (j - k) * 2;
-        func_8005AB74(&D_800B30F0[k + 1], &D_800B30F0[k], l);
-        D_800B30F0[k] = f;
-        func_8005AB74(&D_800B3D40[k + 1], &D_800B3D40[k], l);
-        D_800B3D40[k] = i;
+    for (srcIdx = 0, nodeIdx = 0x13A; nodeIdx < 0x273; srcIdx += 2, nodeIdx++) {
+        pos = srcIdx + 1;
+        freqSum = lzhufFreq[nodeIdx] = lzhufFreq[srcIdx] + lzhufFreq[pos];
+        for (pos = nodeIdx - 1; freqSum < lzhufFreq[pos]; pos--);
+        pos++;
+        shiftBytes = (nodeIdx - pos) * 2;
+        memmoveBytes(&lzhufFreq[pos + 1], &lzhufFreq[pos], shiftBytes);
+        lzhufFreq[pos] = freqSum;
+        memmoveBytes(&lzhufSon[pos + 1], &lzhufSon[pos], shiftBytes);
+        lzhufSon[pos] = srcIdx;
     }
-    for (i = 0; i < 0x273; i++) {
-        if ((k = D_800B3D40[i]) >= 0x273) {
-            D_800B35E0[k] = i;
+    for (srcIdx = 0; srcIdx < 0x273; srcIdx++) {
+        if ((pos = lzhufSon[srcIdx]) >= 0x273) {
+            lzhufPrnt[pos] = srcIdx;
         } else {
-            D_800B35E0[k] = D_800B35E0[k + 1] = i;
+            lzhufPrnt[pos] = lzhufPrnt[pos + 1] = srcIdx;
         }
     }
 }
+

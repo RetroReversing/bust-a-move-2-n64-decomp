@@ -1,39 +1,40 @@
-#include "common_local_source_201863464242.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 func_8005AD08(s32 *);
-s32 func_8005AD70(s32, void *, void *);
-extern s32 func_8006853C;
+s32 cdControl(s32, void *, void *);
+extern s32 cdEventHandler;
 
 typedef struct {
     char pad0[0xC];
-    s32 mC;
+    s32 cueTable;
     char pad10[0x4];
-    s16 m14;
-    u16 m16;
-    s16 m18;
-} Rec_func_80068218_arg0;
+    s16 state;
+    u16 volume;
+    s16 lastCue;
+} CdCueState;
 
-void func_80068218(void *arg0, s32 arg1, u16 arg2) {
-    s8 sp10;
-    u16 sp12;
-    s16 temp_v1;
+/* Plays CD audio track cue, looked up from the cue table in the state block, at the given volume. Stops the current track first when it is still playing. */
+void func_80068218(CdCueState *cue, s32 cueIndex, u16 volume) {
+    s8 mode;
+    u16 volumeArg;
+    s16 state;
 
-    sp12 = arg2;
-    sp10 = 7;
-    func_8005AD70(0xE, &sp10, NULL);
-    func_8005AD08(&func_8006853C);
-    temp_v1 = (((Rec_func_80068218_arg0 *) arg0)->m14);
-    switch (temp_v1) {
+    volumeArg = volume;
+    mode = 7;
+    cdControl(0xE, &mode, NULL);
+    func_8005AD08(&cdEventHandler);
+    state = cue->state;
+    switch (state) {
         case 0:
         case 1:
-            func_8005AD70(8, NULL, NULL);
-            func_8005AD70(3, (void *)((((Rec_func_80068218_arg0 *) arg0)->mC) + (arg1 * 4)), &sp12);
-            (((Rec_func_80068218_arg0 *) arg0)->m18) = arg1;
+            cdControl(8, NULL, NULL);
+            cdControl(3, (void *)(cue->cueTable + (cueIndex * 4)), &volumeArg);
+            cue->lastCue = cueIndex;
             break;
         case 2:
-            func_8005AD70(3, NULL, NULL);
+            cdControl(3, NULL, NULL);
             break;
     }
-    (((Rec_func_80068218_arg0 *) arg0)->m14) = 1;
-    (((Rec_func_80068218_arg0 *) arg0)->m16) = sp12;
+    cue->state = 1;
+    cue->volume = volumeArg;
 }

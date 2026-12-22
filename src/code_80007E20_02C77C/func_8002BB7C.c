@@ -1,64 +1,50 @@
-#include "common_local_source_201863463245.h"
+#include "decompdecomp_sync_52b3ad49b2dc912e1c49.h"
+#line 1 "func.c"
+s32 getNeighborRight(void *, void *);
+s32 getNeighborDownRight(void *, void *);
+s32 getNeighborDownLeft(void *, void *);
+s32 getNeighborLeft(void *, void *);
+s32 getNeighborUpLeft(void *, void *);
+s32 getNeighborUpRight(void *, void *);
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* Marks a tile node as processed, runs its six neighbour probes, passes each hit to the map's handler, then flags the node's cell. Returns 0 if the node was already processed. */
+s32 func_8002BB7C(GridMap *map, GridNode *node) {
+    s32 neighbor0;
+    s32 neighbor1;
+    s32 neighbor2;
+    s32 neighbor3;
+    s32 neighbor4;
+    s32 neighbor5;
 
-s32 func_8001B664(void *, void *);                  /* extern */
-s32 func_8001B6A4(void *, void *);                  /* extern */
-s32 func_8001B710(void *, void *);                  /* extern */
-s32 func_8001B77C(void *, void *);                  /* extern */
-s32 func_8001B7B8(void *, void *);                  /* extern */
-s32 func_8001B820(void *, void *);                  /* extern */
-
-s32 func_8002BB7C(void *arg0, void *arg1) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    void *temp_s1;
-
-    if (M2C_FIELD(arg1, s16 *, 0x62) != 0) {
+    if (node->processed != 0) {
         return 0;
     }
-    M2C_FIELD(arg1, s16 *, 0x62) = 1;
-    temp_s1 = arg1 + 0x64;
-    temp_v0 = func_8001B664(arg0, temp_s1);
-    if (temp_v0 != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(arg0, temp_v0);
+    node->processed = 1;
+    neighbor0 = getNeighborRight(map, node->pos);
+    if (neighbor0 != 0) {
+        map->vtable->onHit(map, neighbor0);
     }
-    temp_v0_2 = func_8001B6A4(arg0, temp_s1);
-    if (temp_v0_2 != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(arg0, temp_v0_2);
+    neighbor1 = getNeighborDownRight(map, node->pos);
+    if (neighbor1 != 0) {
+        map->vtable->onHit(map, neighbor1);
     }
-    temp_v0_3 = func_8001B710(arg0, temp_s1);
-    if (temp_v0_3 != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(arg0, temp_v0_3);
+    neighbor2 = getNeighborDownLeft(map, node->pos);
+    if (neighbor2 != 0) {
+        map->vtable->onHit(map, neighbor2);
     }
-    temp_v0_4 = func_8001B77C(arg0, temp_s1);
-    if (temp_v0_4 != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(arg0, temp_v0_4);
+    neighbor3 = getNeighborLeft(map, node->pos);
+    if (neighbor3 != 0) {
+        map->vtable->onHit(map, neighbor3);
     }
-    temp_v0_5 = func_8001B7B8(arg0, temp_s1);
-    if (temp_v0_5 != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(arg0, temp_v0_5);
+    neighbor4 = getNeighborUpLeft(map, node->pos);
+    if (neighbor4 != 0) {
+        map->vtable->onHit(map, neighbor4);
     }
-    temp_v0_6 = func_8001B820(arg0, temp_s1);
-    if (temp_v0_6 != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, s32), 0x48)(arg0, temp_v0_6);
+    neighbor5 = getNeighborUpRight(map, node->pos);
+    if (neighbor5 != 0) {
+        map->vtable->onHit(map, neighbor5);
     }
-    M2C_FIELD(((M2C_FIELD(arg1, s16 *, 0x66) * M2C_FIELD(arg0, u8 *, 0xF4) * 8) + ((M2C_FIELD(arg1, s16 *, 0x64) * 8) + M2C_FIELD(arg0, s32 *, 0xC0))), s16 *, 6) = 1;
+    (map->cells + node->pos[0])[node->pos[1] * map->width].processed = 1;
     return 1;
 }
+

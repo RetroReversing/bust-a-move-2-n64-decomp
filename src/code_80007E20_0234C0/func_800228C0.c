@@ -1,5 +1,5 @@
-#include "common_local_source_201863463181.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[4]; s32 unk4; char pad8[0x20]; s16 unk28; } Sprite;
 typedef struct Ball Ball;
 typedef struct { char pad0[8]; void (*unk8)(void *, s32); char padC[0x18]; void (*unk24)(Ball *, s32); } Methods;
@@ -13,43 +13,44 @@ typedef struct {
 
 #define CELL(b, x, y) ((b)->unkC0 + (x))[(y) * (b)->unkF4].ball
 
-void func_800228C0(Board *arg0) {
-    s32 i;
-    s32 j;
+/* Game-over sweep, one step per call: walks the cells backward, column by column and row by row, and pops the next ball it finds. When the walk ends it sets the sweep to done. At the final row it hides the marker sprites, sets the game-over flag and marks the remaining balls. */
+void func_800228C0(Board *board) {
+    s32 col;
+    s32 row;
 
-    if (arg0->unkC8 < 13) {
+    if (board->unkC8 < 13) {
         for (;;) {
-            arg0->unkC6--;
-            if (arg0->unkC6 < 0) {
-                arg0->unkC6 = arg0->unkF4 - 1;
-                arg0->unkC8--;
-                if (arg0->unkC8 < 0) {
-                    arg0->unk28 = 2;
+            board->unkC6--;
+            if (board->unkC6 < 0) {
+                board->unkC6 = board->unkF4 - 1;
+                board->unkC8--;
+                if (board->unkC8 < 0) {
+                    board->unk28 = 2;
                     return;
                 }
             }
-            if (CELL(arg0, arg0->unkC6, arg0->unkC8) != 0) {
-                CELL(arg0, arg0->unkC6, arg0->unkC8)->unk18->unk28 = 1;
-                CELL(arg0, arg0->unkC6, arg0->unkC8)->unk68 = 0x100000;
-                CELL(arg0, arg0->unkC6, arg0->unkC8)->unk34 = 0;
-                CELL(arg0, arg0->unkC6, arg0->unkC8)->methods->unk24(CELL(arg0, arg0->unkC6, arg0->unkC8), 5);
+            if (CELL(board, board->unkC6, board->unkC8) != 0) {
+                CELL(board, board->unkC6, board->unkC8)->unk18->unk28 = 1;
+                CELL(board, board->unkC6, board->unkC8)->unk68 = 0x100000;
+                CELL(board, board->unkC6, board->unkC8)->unk34 = 0;
+                CELL(board, board->unkC6, board->unkC8)->methods->unk24(CELL(board, board->unkC6, board->unkC8), 5);
                 return;
             }
         }
     }
-    if (arg0->unkC8 == 0x34) {
-        arg0->unk20->unk90->methods->unk24(arg0->unk20->unk90, 9);
-        arg0->unk20->unk84->unk18->unk4 = 0x80000000;
-        arg0->unk20->unk88->unk18->unk4 = 0x80000000;
-        arg0->unk20->unk40 = 1;
-        for (i = 0; i < arg0->unkF4; i++) {
-            for (j = 0; j < 13; j++) {
-                if (CELL(arg0, i, j) != 0) {
-                    CELL(arg0, i, j)->unk18->unk28 = 1;
+    if (board->unkC8 == 0x34) {
+        board->unk20->unk90->methods->unk24(board->unk20->unk90, 9);
+        board->unk20->unk84->unk18->unk4 = 0x80000000;
+        board->unk20->unk88->unk18->unk4 = 0x80000000;
+        board->unk20->unk40 = 1;
+        for (col = 0; col < board->unkF4; col++) {
+            for (row = 0; row < 13; row++) {
+                if (CELL(board, col, row) != 0) {
+                    CELL(board, col, row)->unk18->unk28 = 1;
                 }
             }
         }
-        arg0->unkC8 = 13;
+        board->unkC8 = 13;
     }
-    arg0->unkC8--;
+    board->unkC8--;
 }

@@ -1,15 +1,15 @@
-#include "common_local_source_201863463577.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, w, h; } R;
-extern R D_80001140;
-void func_8005B028(R *, u8 *);
-void func_8003576C(void *);
+extern R stageLabelRect;
+void copyTileRectData(R *, u8 *);
+void releaseObject(void *);
 void func_800514CC(void *);
 void func_8006750C(void *);
-void func_80003C28(void *);
-void func_80065B60(void *);
+void destroyObject(void *);
+void freeGameBlock(void *);
 void func_80066424(void *);
-void func_8003CF88(void *);
+void destroyLinkedObject(void *);
 
 typedef struct {
     u8 pad0[0x2C];
@@ -30,28 +30,29 @@ typedef struct {
     u8 xEC[1];
 } T;
 
-void func_80042968(T *t) {
-    R r;
-    s32 i;
+/* Frees the stage display's child objects (labels, sprite lists and other sub-objects) and then the display itself. */ void func_80042968(T *display) {
+    R labelRect;
+    s32 idx;
 
-    r = D_80001140;
-    func_8005B028(&r, t->xEC);
-    func_8003576C(t->x74);
-    func_8003576C(t->x70);
-    func_800514CC(t->x6C);
-    func_8006750C(t->x68);
-    func_80003C28(t->x64);
-    func_80065B60(t->x60);
-    func_80065B60(t->x5C);
-    func_80065B60(t->x58);
-    func_80065B60(t->x54);
-    for (i = 0; i < 2; i++) {
-        func_80065B60(t->x4C[i]);
+    labelRect = stageLabelRect;
+    copyTileRectData(&labelRect, display->xEC);
+    releaseObject(display->x74);
+    releaseObject(display->x70);
+    func_800514CC(display->x6C);
+    func_8006750C(display->x68);
+    destroyObject(display->x64);
+    freeGameBlock(display->x60);
+    freeGameBlock(display->x5C);
+    freeGameBlock(display->x58);
+    freeGameBlock(display->x54);
+    for (idx = 0; idx < 2; idx++) {
+        freeGameBlock(display->x4C[idx]);
     }
-    for (i = 0; i < 6; i++) {
-        func_80065B60(t->x34[i]);
+    for (idx = 0; idx < 6; idx++) {
+        freeGameBlock(display->x34[idx]);
     }
-    func_80066424(t->x30);
-    func_80066424(t->x2C);
-    func_8003CF88(t);
+    func_80066424(display->x30);
+    func_80066424(display->x2C);
+    destroyLinkedObject(display);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863464081.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,9 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osWritebackDCache(M2C_UNK *, s32);          /* extern */
-extern s32 D_800EE130;
-extern M2C_UNK D_802FC000;
+extern s32 backdropDl;
+extern M2C_UNK backdropDlBuf;
 
 void func_800617D0(void) {
-    osWritebackDCache(&D_802FC000, D_800EE130 - (s32) &D_802FC000);
+    osWritebackDCache(&backdropDlBuf, backdropDl - (s32) &backdropDlBuf);
 }
+

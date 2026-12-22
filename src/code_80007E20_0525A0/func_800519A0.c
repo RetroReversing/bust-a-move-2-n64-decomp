@@ -1,5 +1,36 @@
-#include "common_local_source_201863463827.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    s32 unk0;
+    s32 timer;
+    u8 p[0x40];
+    s32 prevInput;
+    s32 x4C;
+    s16 cursorDir;
+    s16 state;
+} NameEntry;
 
-typedef struct { s32 v,t; u8 p[0x40]; s32 x48,x4C; s16 x50,x52; } P; void func_8000430C(P*,s32,s32); extern s32 D_8007BA84[];
+void setSpriteAnimFrame(NameEntry *p, s32 frame, s32 arg);
+extern s32 fireButtonMasks[];
 
-void func_800519A0(P*p,s32 k){ s32 m; if (p->x52==1){ if (!(p->x48&0x200)&&(k&0x200)&&p->x50==0){ func_8000430C(p,0,0); p->x50=-1; } else if (!(p->x48&0x100)&&(k&0x100)&&p->x50==0){ func_8000430C(p,1,0); p->x50=1; } m=D_8007BA84[k>>16]|0x1000; if (!(p->x48&m)&&(k&m)){ p->x52=2; p->t=0; } } p->x48=k; }
+// Handles name-entry input: left and right step the cursor (dir -1 or 1),
+// and a fire button in the selected controller's mask moves to state 2.
+void func_800519A0(NameEntry *p, s32 input) {
+    s32 fireMask;
+
+    if (p->state == 1) {
+        if (!(p->prevInput & 0x200) && (input & 0x200) && p->cursorDir == 0) {
+            setSpriteAnimFrame(p, 0, 0);
+            p->cursorDir = -1;
+        } else if (!(p->prevInput & 0x100) && (input & 0x100) && p->cursorDir == 0) {
+            setSpriteAnimFrame(p, 1, 0);
+            p->cursorDir = 1;
+        }
+        fireMask = fireButtonMasks[input >> 16] | 0x1000;
+        if (!(p->prevInput & fireMask) && (input & fireMask)) {
+            p->state = 2;
+            p->timer = 0;
+        }
+    }
+    p->prevInput = input;
+}

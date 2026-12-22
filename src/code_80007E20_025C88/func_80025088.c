@@ -1,5 +1,5 @@
-#include "common_local_source_201863463201.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 a;
     s16 b;
@@ -87,11 +87,11 @@ typedef struct {
 } Obj20994;
 
 void func_8001ABA8(Obj20994 *obj);
-void func_800279D0(Obj20994 *obj);
-void func_80031EB4(Field20994 *field, u8 *size);
-void *func_8005A734(s32 size);
-void func_80027ADC(Obj20994 *obj);
-void func_800276B8(Obj20994 *obj);
+void freeBoardGridCopy(Obj20994 *obj);
+void getFieldSize(Field20994 *field, u8 *size);
+void *allocGameMemory(s32 size);
+void spawnBoardBalls(Obj20994 *obj);
+void buildBoardColorTable(Obj20994 *obj);
 extern s16 D_8007DA48[];
 extern Pair20994 D_8007DA4C[];
 extern s16 D_8007D9B0[];
@@ -99,7 +99,7 @@ extern s16 D_8007D9CC[];
 extern s16 D_8007DA6C[];
 extern s16 D_8007DA74[];
 
-void func_80025088(Obj20994 *obj) {
+/* Resets a board for a new round: clears the old grid, sizes the field, spawns the balls and sets the scroll and HUD. */ void func_80025088(Obj20994 *obj) {
     s32 i;
 
     func_8001ABA8(obj);
@@ -107,12 +107,12 @@ void func_80025088(Obj20994 *obj) {
         obj->u1E0[i].x = 0;
     }
     if (obj->grid != NULL) {
-        func_800279D0(obj);
+        freeBoardGridCopy(obj);
     }
     obj->field->uC = obj->u1AE;
-    func_80031EB4(obj->field, &obj->w);
-    obj->grid = func_8005A734(obj->w * obj->h * 8);
-    func_80027ADC(obj);
+    getFieldSize(obj->field, &obj->w);
+    obj->grid = allocGameMemory(obj->w * obj->h * 8);
+    spawnBoardBalls(obj);
     obj->uB8->u8 = D_8007DA4C[obj->w / 17].a;
     obj->uB8->uA = D_8007DA4C[obj->w / 17].b;
     obj->board->u74->u48 = (8 - D_8007DA48[obj->w / 17] / 2) << 12;
@@ -134,7 +134,7 @@ void func_80025088(Obj20994 *obj) {
         obj->u17A[i].a = (D_8007D9B0[i] << 13) / 9;
         obj->u17A[i].b = 0x400;
     }
-    func_800276B8(obj);
+    buildBoardColorTable(obj);
     if (obj->res->u9C == 1) {
         obj->u2C = D_8007DA74[obj->u1BC] * obj->u1DA + D_8007DA6C[obj->res->u83A];
     } else {
@@ -142,3 +142,4 @@ void func_80025088(Obj20994 *obj) {
     }
     obj->u254 = 0;
 }
+

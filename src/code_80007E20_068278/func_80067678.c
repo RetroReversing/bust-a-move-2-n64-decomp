@@ -1,5 +1,5 @@
-#include "common_local_source_201863464223.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 unk0;
     s16 unk4;
@@ -13,7 +13,7 @@ typedef struct {
 } Obj;
 
 extern u8 D_800B02F0[];
-void *func_8005A734(s32 size);
+void *allocGameMemory(s32 size);
 
 void func_80067678(Obj *obj, Header *data) {
     s32 **tbl;
@@ -25,7 +25,7 @@ void func_80067678(Obj *obj, Header *data) {
     obj->unk0 = D_800B02F0;
     obj->data = data;
     p = (s32 *)((u8 *)data + (data->unk6 * 8 + 8));
-    obj->table = func_8005A734(data->unk4 * 4);
+    obj->table = allocGameMemory(data->unk4 * 4);
     tbl = obj->table;
     for (i = data->unk4; i > 0; i--) {
         *tbl = p;
@@ -42,3 +42,4 @@ void func_80067678(Obj *obj, Header *data) {
         tbl++;
     }
 }
+

@@ -1,10 +1,10 @@
-#include "common_local_source_201863463516.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x14];
-    u16 x14;
-    u16 x16;
-} Pos;
+    u16 scrollX;
+    u16 scrollY;
+} Scroll;
 
 typedef struct {
     u16 x;
@@ -24,67 +24,54 @@ typedef struct {
     u8 pad8[0x20];
     s16 x28;
     u8 pad2A[2];
-    Pos *pos;
+    Scroll *pos;
     Grid *grid;
     u8 pad34[4];
     s32 *rows;
 } Obj;
 
-typedef struct {
-    s32 x;
-    s32 y;
-} Vec2;
-
 static inline void gw(Grid *g, s32 *w) { *w = g->w; }
 static inline void gh(Grid *g, s32 *h) { *h = g->h; }
-static inline Vec2 sizeOf(Grid *g) { Vec2 r; r.x = g->w; r.y = g->h; return r; }
-static inline s32 getW(Grid *g) { return g->w; }
-static inline s32 getH(Grid *g) { return g->h; }
-static inline void gw2(Grid *g, s32 *w) { Grid *q = g; *w = q->w; }
-static inline void gh2(Grid *g, s32 *h) { Grid *q = g; *h = q->h; }
-static inline void getSize(Grid *g, Vec2 *s) {
-    s->x = g->w;
-    s->y = g->h;
-}
 
-void func_8003DD9C(Obj *arg0) {
-    s32 n;
-    Grid *g;
-    s32 *row;
-    Vtx4 *v;
-    s32 w;
-    s32 h;
-    s32 step;
-    s32 i;
-    s32 j;
-    u16 a;
+// Advances the wave animation: scrolls the position every 4 frames and
+// rebuilds each grid row's vertex x offsets from a per-row phase.
+void func_8003DD9C(Obj *obj) {
+    s32 frame;
+    Grid *grid;
+    s32 *rowPhase;
+    s32 gridW;
+    Vtx4 *vtx;
+    s32 gridH;
+    s32 vtxStep;
+    s32 row;
+    s32 col;
+    u16 xAcc;
     s32 cnt;
-    s32 t;
-    s32 lim;
+    s32 phase;
 
-    n = ++arg0->timer;
-    if (n > 0xC0) {
-        arg0->x28 = 0;
+    frame = ++obj->timer;
+    if (frame > 0xC0) {
+        obj->x28 = 0;
     }
-    if ((n & 3) == 0) {
-        arg0->pos->x14 += 1;
-        arg0->pos->x16 += 0;
+    if ((frame & 3) == 0) {
+        obj->pos->scrollX += 1;
+        obj->pos->scrollY += 0;
     }
-    g = arg0->grid;
-    row = arg0->rows;
-    gw(g, &w);
-    gh(arg0->grid, &h);
-    v = g->v;
-    step = v[1].x - v[0].x;
-    for (i = 0; i < h; row++) {
-        t = *row - 0x4000;
-        *row = t - ((i << 16) / 192);
-        a = 0;
-        for (j = 0; j < w + 1; j++) {
-            v->x = a + (*row >> 16);
-            a += step;
-            v++;
+    grid = obj->grid;
+    rowPhase = obj->rows;
+    gw(grid, &gridW);
+    gh(obj->grid, &gridH);
+    vtx = grid->v;
+    vtxStep = vtx[1].x - vtx[0].x;
+    for (row = 0; row < gridH; rowPhase++) {
+        phase = *rowPhase - 0x4000;
+        *rowPhase = phase - ((row << 16) / 192);
+        xAcc = 0;
+        for (col = 0; col < gridW + 1; col++) {
+            vtx->x = xAcc + (*rowPhase >> 16);
+            xAcc += vtxStep;
+            vtx++;
         }
-        i++;
+        row++;
     }
 }

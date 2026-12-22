@@ -1,5 +1,5 @@
-#include "common_local_source_201863462913.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 struct Obj;
 typedef struct {
     u8 p0[8];
@@ -77,10 +77,10 @@ extern s16 D_800EE24A;
 extern s16 D_8007C440;
 extern s32 D_8007C434;
 extern s32 D_8007C438;
-extern u32 D_8007BA84[];
+extern u32 fireButtonMasks[];
 s32 func_80062CB4(void);
-void func_800682E0(s32);
-void func_800683CC(s32);
+void updateCdRequest(s32);
+void stopAudioPlayer(s32);
 
 #define PREV (*(u32 *)((s32)o + ((pad >> 16) << 2) + 0x1C))
 #define TRIG(m) ((pad & (m)) && !(PREV & (m)))
@@ -116,7 +116,7 @@ void func_8000770C(O *o, u32 pad) {
         }
         if (TRIG(0x1000) && !(o->x28->x20->x48 & 0x20) && o->x28->x28 == 0 && o->x28->xEE == 0 && !(pad & 0x4000) &&
             D_800F6F7C == 0 && D_8007BAA6 == 0) {
-            func_800682E0(o->x18->x84);
+            updateCdRequest(o->x18->x84);
             if (D_8007BA9A ^= 1) {
                 if (o->x18->x82 == 1) {
                     D_8007C434 = o->x18->x8->x8;
@@ -196,7 +196,7 @@ void func_8000770C(O *o, u32 pad) {
             } else if (TRIG(0x400)) {
                 o->x18->vt->f8(o->x18, 3);
                 o->x8C = (o->x8C + 1) & 1;
-            } else if ((pad & (m = D_8007BA84[pad >> 16] | 0x1000)) && !(PREV & m)) {
+            } else if ((pad & (m = fireButtonMasks[pad >> 16] | 0x1000)) && !(PREV & m)) {
                 switch (o->x8C) {
                     case 0:
                         D_8007BAA6 = 0;
@@ -205,7 +205,7 @@ void func_8000770C(O *o, u32 pad) {
                     case 1:
                         o->x28->x2A = 0x4000;
                         o->x18->vt->f8(o->x18, 0xB);
-                        func_800683CC(o->x18->x84);
+                        stopAudioPlayer(o->x18->x84);
                         D_8007BAA6 = 0;
                         D_8007BA9A = 0;
                         break;
@@ -218,3 +218,4 @@ void func_8000770C(O *o, u32 pad) {
 end:
     PREV = pad;
 }
+

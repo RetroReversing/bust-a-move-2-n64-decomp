@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alSynNew in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynNew in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -4238,7 +4238,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
 
 
 
-void alSynNew(ALSynth *drvr, ALSynConfig *c)
+/* Sets up an audio synth from c: the output filter, aux and main busses, the voice pool (each with its decoder, resampler and envmixer) and the parameter list. */ void alSynNew(ALSynth *drvr, ALSynConfig *c)
 {
     s32         i;
     ALVoice     *vv;
@@ -4335,3 +4335,4 @@ void alSynNew(ALSynth *drvr, ALSynConfig *c)
 
     drvr->heap = hp;
 }
+

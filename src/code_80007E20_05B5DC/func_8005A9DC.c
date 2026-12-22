@@ -1,39 +1,41 @@
-#include "common_local_source_201863463957.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { s32 *ptr; s32 size; } AllocLogEntry;
+extern s32 freeCallCount;
+extern s32 allocLogEnabled;
+extern s32 allocLogCount;
+extern AllocLogEntry allocLog[];
+extern s32 heapSize;
+extern s8 gameHeapBase[];
+void heapCoalesceFree(void);
 
-typedef struct { s32 *unk0; s32 unk4; } Ent;
-extern s32 D_800AEF78;
-extern s32 D_800AEF7C;
-extern s32 D_800AEF80;
-extern Ent D_800EF370[];
-extern s32 D_800F5D68;
-extern s8 D_80100000[];
-void func_8005A8C4(void);
-void func_8005A9DC(s32 *arg0) {
+/* Frees a block on the game heap: clears its in-use bit, merges it with the next block when that one is free, and drops it from the allocation log. */
+void func_8005A9DC(s32 *block) {
     s32 i;
     s32 size;
     s32 *next;
 
-    D_800AEF78++;
-    if (arg0 != NULL) {
-        arg0--;
-        if (D_800AEF7C != 0) {
-            for (i = 0; i < D_800AEF80; i++) {
-                if (D_800EF370[i].unk0 == arg0) {
-                    D_800EF370[i].unk0 = NULL;
+    freeCallCount++;
+    if (block != NULL) {
+        block--;
+        if (allocLogEnabled != 0) {
+            for (i = 0; i < allocLogCount; i++) {
+                if (allocLog[i].ptr == block) {
+                    allocLog[i].ptr = NULL;
                 }
             }
         }
-        size = *arg0 & 0x7FFFFFFF;
-        next = (s32 *) ((s8 *) arg0 + size);
-        if ((s32) arg0 >= D_800F5D68 + (s32) D_80100000) {
-            *arg0 = size;
+        size = *block & 0x7FFFFFFF;
+        next = (s32 *) ((s8 *) block + size);
+        if ((s32) block >= heapSize + (s32) gameHeapBase) {
+            *block = size;
         } else {
             if (*next >= 0) {
-                *arg0 = size + (*next & 0x7FFFFFFF);
+                *block = size + (*next & 0x7FFFFFFF);
             } else {
-                *arg0 = size;
+                *block = size;
             }
-            func_8005A8C4();
+            heapCoalesceFree();
         }
     }
 }

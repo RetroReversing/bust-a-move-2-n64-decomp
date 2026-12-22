@@ -1,5 +1,5 @@
-#include "common_local_source_201863463464.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,23 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003252C(s32);                         /* extern */
-M2C_UNK func_8003CF88(void *);                      /* extern */
-M2C_UNK func_80065B60(s32);                         /* extern */
+M2C_UNK freeSpriteObject(s32);                         /* extern */
+M2C_UNK destroyLinkedObject(void *);                      /* extern */
+M2C_UNK freeGameBlock(s32);                         /* extern */
 M2C_UNK func_80066798(s32);                         /* extern */
 
-void func_80038E04(void *arg0) {
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x58));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x54));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x50));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x4C));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x48));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x44));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x40));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x3C));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x38));
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x34));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x30));
-    func_80066798(M2C_FIELD(arg0, s32 *, 0x2C));
-    func_8003CF88(arg0);
+/* Frees the blocks and sprite objects an object holds, then destroys the object. */ void func_80038E04(void *object) {
+    freeGameBlock(M2C_FIELD(object, s32 *, 0x58));
+    freeGameBlock(M2C_FIELD(object, s32 *, 0x54));
+    freeSpriteObject(M2C_FIELD(object, s32 *, 0x50));
+    freeGameBlock(M2C_FIELD(object, s32 *, 0x4C));
+    freeGameBlock(M2C_FIELD(object, s32 *, 0x48));
+    freeSpriteObject(M2C_FIELD(object, s32 *, 0x44));
+    freeSpriteObject(M2C_FIELD(object, s32 *, 0x40));
+    freeGameBlock(M2C_FIELD(object, s32 *, 0x3C));
+    freeGameBlock(M2C_FIELD(object, s32 *, 0x38));
+    freeSpriteObject(M2C_FIELD(object, s32 *, 0x34));
+    freeGameBlock(M2C_FIELD(object, s32 *, 0x30));
+    func_80066798(M2C_FIELD(object, s32 *, 0x2C));
+    destroyLinkedObject(object);
 }
+

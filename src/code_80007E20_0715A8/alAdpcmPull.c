@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alAdpcmPull in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAdpcmPull in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045AD0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -7917,7 +7917,7 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
 
 
 
-Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Decodes ADPCM samples for one voice into the output buffer and appends the matching audio DMA/copy commands to the command list. */ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
     Acmd        *ptr = p;
     s16         inp;
@@ -8079,3 +8079,4 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
 
     return ptr;
 }
+

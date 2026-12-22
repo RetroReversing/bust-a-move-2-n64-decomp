@@ -1,5 +1,5 @@
-#include "common_local_source_201863464063.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -40,18 +40,18 @@ typedef struct {
     s16 x1A;
 } Layer;
 
-extern Gfx *D_800EE254;
-extern s16 D_800EE2A2;
+extern Gfx *gfxCursor;
+extern s16 spriteDrawEnabled;
 extern s16 D_800AF1AE;
 extern u8 D_800AF1AB;
 extern u8 D_800AF1B8;
-extern s16 D_800F3B80;
+extern s16 sTintActive;
 extern s32 D_800F6AE4;
 extern s32 D_800F6AE8;
 
-s32 func_8005AF50(s32 arg0, s32 arg1);
-void func_8005D0E8(s32 r, s32 g, s32 b);
-void func_80062068(Layer *arg0);
+s32 spriteSheetAddr(s32 arg0, s32 arg1);
+void setSpriteTint(s32 r, s32 g, s32 b);
+void drawBackdropImage(Layer *arg0);
 
 #define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -118,18 +118,18 @@ void func_800601BC(Layer *arg0, s32 arg1) {
     lastS = -1;
     m = arg0->map;
     table = m->table;
-    if ((m->cols == 0 || m->rows == 0) && D_800EE2A2 == 0) {
+    if ((m->cols == 0 || m->rows == 0) && spriteDrawEnabled == 0) {
         return;
     }
     if (m->w == 8 && m->h == 8 && m->cols == 0x25 && m->rows == 14) {
-        func_80062068(arg0);
+        drawBackdropImage(arg0);
         return;
     }
     cells = m->cells;
     if (arg0->xC == 0 && arg0->xE == 0) {
         clip = 1;
     }
-    func_8005D0E8(arg0->r, arg0->g, arg0->b);
+    setSpriteTint(arg0->r, arg0->g, arg0->b);
     if (arg1 != 0 && (arg0->flags & 0x8000000)) {
         x0 = arg0->x4 - arg0->xC + D_800F6AE4;
         y = arg0->x6 - arg0->xE + D_800F6AE8;
@@ -140,7 +140,7 @@ void func_800601BC(Layer *arg0, s32 arg1) {
         x0 = arg0->x4 - arg0->xC + D_800F6AE4 - arg0->x18;
         y = arg0->x6 - arg0->xE + D_800F6AE8 - arg0->x1A;
     }
-    if (D_800EE2A2 != 0) {
+    if (spriteDrawEnabled != 0) {
         m->cols = 0;
         D_800AF1AE = 1;
         return;
@@ -157,10 +157,10 @@ void func_800601BC(Layer *arg0, s32 arg1) {
         }
         if (arg0->flags & 0x40000000) {
             D_800AF1B8 = 1;
-            WORDS(D_800EE254++, 0xE7000000, 0);
-            WORDS(D_800EE254++, 0xB900031D, 0x504240);
-            WORDS(D_800EE254++, 0xFB000000, 0x80);
-            WORDS(D_800EE254++, 0xFCFFD3FF, 0xFFA4FE7F);
+            WORDS(gfxCursor++, 0xE7000000, 0);
+            WORDS(gfxCursor++, 0xB900031D, 0x504240);
+            WORDS(gfxCursor++, 0xFB000000, 0x80);
+            WORDS(gfxCursor++, 0xFCFFD3FF, 0xFFA4FE7F);
         }
         x = x0;
         for (col = 0; col < m->cols; col++, x += m->w) {
@@ -173,48 +173,48 @@ void func_800601BC(Layer *arg0, s32 arg1) {
                 e = (Entry *)(idx * 8 + (s32)table);
                 s = e->s;
                 t = e->t;
-                tlut = func_8005AF50((e->tlut & 0x3F) << 4, e->tlut >> 6);
-                tex = func_8005AF50((e->tex & 0xF) << 6, (e->tex & 0x10) << 4);
+                tlut = spriteSheetAddr((e->tlut & 0x3F) << 4, e->tlut >> 6);
+                tex = spriteSheetAddr((e->tex & 0xF) << 6, (e->tex & 0x10) << 4);
                 flipX = e->flags & 2;
                 flipY = e->flags & 1;
                 if (lastTlut != tlut) {
                     if (arg0->flags & 0x1000000) {
-                        WORDS(D_800EE254++, 0xFD100000, tlut);
-                        WORDS(D_800EE254++, 0xE8000000, 0);
-                        WORDS(D_800EE254++, 0xF5000100, 0x07000000);
-                        WORDS(D_800EE254++, 0xE6000000, 0);
-                        WORDS(D_800EE254++, 0xF0000000, 0x07000000 | SHIFTL(255, 14, 10));
-                        WORDS(D_800EE254++, 0xE7000000, 0);
+                        WORDS(gfxCursor++, 0xFD100000, tlut);
+                        WORDS(gfxCursor++, 0xE8000000, 0);
+                        WORDS(gfxCursor++, 0xF5000100, 0x07000000);
+                        WORDS(gfxCursor++, 0xE6000000, 0);
+                        WORDS(gfxCursor++, 0xF0000000, 0x07000000 | SHIFTL(255, 14, 10));
+                        WORDS(gfxCursor++, 0xE7000000, 0);
                     } else {
-                        WORDS(D_800EE254++, 0xFD100000, tlut);
-                        WORDS(D_800EE254++, 0xE8000000, 0);
-                        WORDS(D_800EE254++, 0xF5000100, 0x07000000);
-                        WORDS(D_800EE254++, 0xE6000000, 0);
-                        WORDS(D_800EE254++, 0xF0000000, 0x07000000 | SHIFTL(15, 14, 10));
-                        WORDS(D_800EE254++, 0xE7000000, 0);
+                        WORDS(gfxCursor++, 0xFD100000, tlut);
+                        WORDS(gfxCursor++, 0xE8000000, 0);
+                        WORDS(gfxCursor++, 0xF5000100, 0x07000000);
+                        WORDS(gfxCursor++, 0xE6000000, 0);
+                        WORDS(gfxCursor++, 0xF0000000, 0x07000000 | SHIFTL(15, 14, 10));
+                        WORDS(gfxCursor++, 0xE7000000, 0);
                     }
                     lastTlut = tlut;
                 }
                 if (lastTex != tex || lastS != s || lastT != t) {
                     if (arg0->flags & 0x1000000) {
-                        WORDS(D_800EE254++, 0xFD4803FF, tex);
-                        WORDS(D_800EE254++, 0xF5480000 | SHIFTL((m->w + 7) >> 3, 9, 9), 0x07000000);
-                        WORDS(D_800EE254++, 0xE6000000, 0);
-                        WORDS(D_800EE254++, 0xF4000000 | SHIFTL(s << 2, 12, 12) | SHIFTL(t << 2, 0, 12),
+                        WORDS(gfxCursor++, 0xFD4803FF, tex);
+                        WORDS(gfxCursor++, 0xF5480000 | SHIFTL((m->w + 7) >> 3, 9, 9), 0x07000000);
+                        WORDS(gfxCursor++, 0xE6000000, 0);
+                        WORDS(gfxCursor++, 0xF4000000 | SHIFTL(s << 2, 12, 12) | SHIFTL(t << 2, 0, 12),
                               0x07000000 | SHIFTL((s + m->w - 1) << 2, 12, 12) | SHIFTL((t + m->h - 1) << 2, 0, 12));
-                        WORDS(D_800EE254++, 0xE7000000, 0);
-                        WORDS(D_800EE254++, 0xF5480000 | SHIFTL((m->w + 7) >> 3, 9, 9), 0);
-                        WORDS(D_800EE254++, 0xF2000000 | SHIFTL(s << 2, 12, 12) | SHIFTL(t << 2, 0, 12),
+                        WORDS(gfxCursor++, 0xE7000000, 0);
+                        WORDS(gfxCursor++, 0xF5480000 | SHIFTL((m->w + 7) >> 3, 9, 9), 0);
+                        WORDS(gfxCursor++, 0xF2000000 | SHIFTL(s << 2, 12, 12) | SHIFTL(t << 2, 0, 12),
                               SHIFTL((s + m->w - 1) << 2, 12, 12) | SHIFTL((t + m->h - 1) << 2, 0, 12));
                     } else {
-                        WORDS(D_800EE254++, 0xFD4803FF, tex);
-                        WORDS(D_800EE254++, 0xF5480000 | SHIFTL(((((s + m->w - 1) - s + 1) >> 1) + 7) >> 3, 9, 9), 0x07000000);
-                        WORDS(D_800EE254++, 0xE6000000, 0);
-                        WORDS(D_800EE254++, 0xF4000000 | SHIFTL(s << 1, 12, 12) | SHIFTL(t << 2, 0, 12),
+                        WORDS(gfxCursor++, 0xFD4803FF, tex);
+                        WORDS(gfxCursor++, 0xF5480000 | SHIFTL(((((s + m->w - 1) - s + 1) >> 1) + 7) >> 3, 9, 9), 0x07000000);
+                        WORDS(gfxCursor++, 0xE6000000, 0);
+                        WORDS(gfxCursor++, 0xF4000000 | SHIFTL(s << 1, 12, 12) | SHIFTL(t << 2, 0, 12),
                               0x07000000 | SHIFTL((s + m->w - 1) << 1, 12, 12) | SHIFTL((t + m->h - 1) << 2, 0, 12));
-                        WORDS(D_800EE254++, 0xE7000000, 0);
-                        WORDS(D_800EE254++, 0xF5400000 | SHIFTL(((((s + m->w - 1) - s + 1) >> 1) + 7) >> 3, 9, 9), 0);
-                        WORDS(D_800EE254++, 0xF2000000 | SHIFTL(s << 2, 12, 12) | SHIFTL(t << 2, 0, 12),
+                        WORDS(gfxCursor++, 0xE7000000, 0);
+                        WORDS(gfxCursor++, 0xF5400000 | SHIFTL(((((s + m->w - 1) - s + 1) >> 1) + 7) >> 3, 9, 9), 0);
+                        WORDS(gfxCursor++, 0xF2000000 | SHIFTL(s << 2, 12, 12) | SHIFTL(t << 2, 0, 12),
                               SHIFTL((s + m->w - 1) << 2, 12, 12) | SHIFTL((t + m->h - 1) << 2, 0, 12));
                     }
                     lastTex = tex;
@@ -237,39 +237,40 @@ void func_800601BC(Layer *arg0, s32 arg1) {
                 dt = 1;
             }
             if (x + m->w > 0 && x < 320 && y + m->h > 0 && y < 240) {
-                TEXRECT(D_800EE254++, x << 2, y << 2, (x + m->w) << 2, (y + m->h) << 2, 0, us << 5, ut << 5,
+                TEXRECT(gfxCursor++, x << 2, y << 2, (x + m->w) << 2, (y + m->h) << 2, 0, us << 5, ut << 5,
                         ds << 10, dt << 10);
             }
             if (clip) {
                 continue;
             }
             if (arg0->x8 >= 320 && x + arg0->x8 < 320) {
-                TEXRECT(D_800EE254++, (arg0->x8 + x) << 2, y << 2, (m->w + (arg0->x8 + x)) << 2, (y + m->h) << 2, 0,
+                TEXRECT(gfxCursor++, (arg0->x8 + x) << 2, y << 2, (m->w + (arg0->x8 + x)) << 2, (y + m->h) << 2, 0,
                         us << 5, ut << 5, ds << 10, dt << 10);
                 if (arg0->xA >= 240 && y - arg0->xA + m->h > 0) {
-                    TEXRECT(D_800EE254++, (arg0->x8 + x) << 2, (y - arg0->xA) << 2, (m->w + (arg0->x8 + x)) << 2,
+                    TEXRECT(gfxCursor++, (arg0->x8 + x) << 2, (y - arg0->xA) << 2, (m->w + (arg0->x8 + x)) << 2,
                             (m->h + (y - arg0->xA)) << 2, 0, us << 5, ut << 5, ds << 10, dt << 10);
                 }
             }
             if (arg0->xA >= 240 && y - arg0->xA + m->h > 0) {
-                TEXRECT(D_800EE254++, x << 2, (y - arg0->xA) << 2, (m->w + x) << 2, (m->h + (y - arg0->xA)) << 2, 0,
+                TEXRECT(gfxCursor++, x << 2, (y - arg0->xA) << 2, (m->w + x) << 2, (m->h + (y - arg0->xA)) << 2, 0,
                         us << 5, ut << 5, ds << 10, dt << 10);
             }
             if (arg0->xA >= 240 && y + arg0->xA + m->h > 0) {
-                TEXRECT(D_800EE254++, x << 2, (y + arg0->xA) << 2, (m->w + x) << 2, (m->h + (arg0->xA + y)) << 2, 0,
+                TEXRECT(gfxCursor++, x << 2, (y + arg0->xA) << 2, (m->w + x) << 2, (m->h + (arg0->xA + y)) << 2, 0,
                         us << 5, ut << 5, ds << 10, dt << 10);
             }
         }
     }
-    if (D_800F3B80 != 0) {
+    if (sTintActive != 0) {
         D_800AF1AB = 0;
-        WORDS(D_800EE254++, 0xFCFFFFFF, 0xFFFCF279);
-        WORDS(D_800EE254++, 0xB900031D, 0x0F0A4000);
-        WORDS(D_800EE254++, 0xE7000000, 0);
+        WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);
+        WORDS(gfxCursor++, 0xB900031D, 0x0F0A4000);
+        WORDS(gfxCursor++, 0xE7000000, 0);
     }
     if (D_800AF1B8 != 0) {
-        WORDS(D_800EE254++, 0xE7000000, 0);
-        WORDS(D_800EE254++, 0xB900031D, 0x0F0A4000);
-        WORDS(D_800EE254++, 0xFCFFFFFF, 0xFFFCF279);
+        WORDS(gfxCursor++, 0xE7000000, 0);
+        WORDS(gfxCursor++, 0xB900031D, 0x0F0A4000);
+        WORDS(gfxCursor++, 0xFCFFFFFF, 0xFFFCF279);
     }
 }
+

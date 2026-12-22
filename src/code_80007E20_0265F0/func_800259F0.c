@@ -1,5 +1,5 @@
-#include "common_local_source_201863463205.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { void (*f[16])(); } VT;
 typedef struct { u8 p0[0x28]; s16 x28; } S18;
 typedef struct Ball {
@@ -92,23 +92,23 @@ typedef struct { Ball *(*create)(s32, Pl *); } Ent;
 
 extern s16 D_8007BA9A;
 extern s16 D_8007BAA4;
-extern Ent D_8007DA8C[];
+extern Ent ballSpawners[];
 extern u16 D_8007DA6C[];
 extern u16 D_8007DA74[];
 extern u16 D_8007DA20[];
 extern u16 D_8007DA28[];
 
-s32 func_8005CACC(void);
-void func_80026ECC(Pl *);
-void func_800285E8(Pl *);
-void func_80025088(Pl *);
+s32 nextRandom(void);
+void stepBoardClearSweepAlt(Pl *);
+void updateBoardBalls(Pl *);
+void setupBoard(Pl *);
 void func_80016BBC(Ctl *, Arg *);
 void func_80015ED0(Ctl *, Arg *);
-void func_800683CC(s32);
-void func_800270F8(Pl *, Arg *);
-void func_8002741C(Pl *, Arg *);
-void func_800268E4(Pl *, Arg *, s16);
-s32 func_80026A58(Pl *, Arg *);
+void stopAudioPlayer(s32);
+void sweepBallGridAlt(Pl *, Arg *);
+void checkBoardDanger(Pl *, Arg *);
+void spawnBallInSlot(Pl *, Arg *, s16);
+s32 updateFallingBallsAlt(Pl *, Arg *);
 
 void func_800259F0(Pl *p, Arg *arg1) {
     s16 cnt = 0;
@@ -128,7 +128,7 @@ void func_800259F0(Pl *p, Arg *arg1) {
     case 0:
         break;
     case 1:
-        func_80026ECC(p);
+        stepBoardClearSweepAlt(p);
         p->x20->x48 |= 0x20;
         p->xEC = 0;
         break;
@@ -143,7 +143,7 @@ void func_800259F0(Pl *p, Arg *arg1) {
         p->x28 = 4;
         break;
     case 4:
-        func_800285E8(p);
+        updateBoardBalls(p);
         break;
     case 5:
         if (p->xEC == 0 && p->x18->x9C == 1) {
@@ -183,8 +183,8 @@ void func_800259F0(Pl *p, Arg *arg1) {
         p->x2A |= 0x200;
         break;
     case 7:
-        p->x1AE = func_8005CACC() % 16;
-        func_80025088(p);
+        p->x1AE = nextRandom() % 16;
+        setupBoard(p);
         func_80016BBC(p->x20, arg1);
         p->xEE = 0;
         p->x2A |= 8;
@@ -212,7 +212,7 @@ void func_800259F0(Pl *p, Arg *arg1) {
     case 2:
         p->x20->x48 |= 4;
         p->x20->x90->vt->f[9](p->x20->x90, 8);
-        func_800683CC(p->x18->x84);
+        stopAudioPlayer(p->x18->x84);
         p->xEC = 0;
         p->xEE = 3;
         break;
@@ -234,7 +234,7 @@ void func_800259F0(Pl *p, Arg *arg1) {
         }
         break;
     case 4:
-        func_800285E8(p);
+        updateBoardBalls(p);
         break;
     case 5:
         if (++p->xEC == 100) {
@@ -245,7 +245,7 @@ void func_800259F0(Pl *p, Arg *arg1) {
                 p->x2A |= 4;
                 p->x20->x48 |= 0x20;
             } else {
-                func_80025088(p);
+                setupBoard(p);
                 func_80015ED0(p->x20, arg1);
                 p->xEE = 0;
                 p->x2A |= 8;
@@ -255,7 +255,7 @@ void func_800259F0(Pl *p, Arg *arg1) {
         break;
     }
     if (p->x2A & 0x80) {
-        func_800270F8(p, arg1);
+        sweepBallGridAlt(p, arg1);
     }
     for (i = 0; i < p->xF4; i++) {
         for (j = 0; j < 13; j++) {
@@ -268,7 +268,7 @@ void func_800259F0(Pl *p, Arg *arg1) {
         }
     }
     if (p->x28 == 0 && !(p->x2A & 0x10) && cnt == 0 && !(p->x20->x48 & 0x20)) {
-        func_8002741C(p, arg1);
+        checkBoardDanger(p, arg1);
     }
     if (p->x28 == 0 && p->xEE == 0 && cnt == 0 && !(p->x20->x48 & 0x20) && !(p->x2A & 8)) {
         if (p->x30 != 0 && (p->x2C >= 3 || (p->x2E & 0xF) == 0)) {
@@ -301,8 +301,8 @@ void func_800259F0(Pl *p, Arg *arg1) {
                 CELL(p, i, j + 1).x6 = CELL(p, i, j).x6;
                 if (j == 0) {
                     if (!(p->x1C & 1) || i != 7) {
-                        CELL(p, i, 0).x4 = func_8005CACC() % 7 + 1;
-                        CELL(p, i, 0).ball = D_8007DA8C[CELL(p, i, 0).x4].create(p->x18->x14, p);
+                        CELL(p, i, 0).x4 = nextRandom() % 7 + 1;
+                        CELL(p, i, 0).ball = ballSpawners[CELL(p, i, 0).x4].create(p->x18->x14, p);
                         CELL(p, i, 0).x6 = 0;
                         CELL(p, i, 0).ball->x68 = 0x100;
                         CELL(p, i, 0).ball->x64 = i;
@@ -366,17 +366,17 @@ void func_800259F0(Pl *p, Arg *arg1) {
         }
         p->x20->x48 |= 0x20;
         p->x2A |= 0x1000;
-        k = func_8005CACC() % 7;
+        k = nextRandom() % 7;
         for (;;) {
             kk = k;
             if (p->x1E0[kk].x0 == 0) break;
             k = k < 6 ? k + 1 : 0;
         }
-        func_800268E4(p, arg1, kk);
+        spawnBallInSlot(p, arg1, kk);
         p->x3A++;
         p->x38--;
     }
-    if ((p->x2A & 0x400) && func_80026A58(p, arg1)) {
+    if ((p->x2A & 0x400) && updateFallingBallsAlt(p, arg1)) {
         p->x3A = 0;
         p->x2A &= ~0x1000;
         p->x20->x48 &= ~0x20;
@@ -386,3 +386,4 @@ void func_800259F0(Pl *p, Arg *arg1) {
         }
     }
 }
+

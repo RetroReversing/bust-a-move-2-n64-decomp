@@ -1,9 +1,5 @@
-#include "common.h"
-
-/* identical to viMgrMain in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to viMgrMain in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* VI manager thread: waits on the retrace message queue, applies the VI context every frame,
- * posts the vertical-retrace message every few frames, and tracks frame counts. */
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern u16 D_800E8710;
 extern u32 D_800EDC68, D_800EDC48;
 extern u64 D_800EDCE8;
@@ -13,25 +9,24 @@ u32 func_80069390(void);
 void __osTimerInterrupt(void);
 void osRecvMesg(s32, void *, s32);
 void osSendMesg(s32, s32, s32);
-
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
-
-void viMgrMain(void *arg0) {
+/* VI manager thread: waits on the retrace message queue, applies the VI context every frame, posts the vertical-retrace message every few frames, and tracks frame counts. */
+void viMgrMain(void *viMgr) {
     u16 *msg = NULL;
     s32 first = 0;
     u32 count;
     void *ctx;
-    void *q;
+    void *mq;
 
-    ctx = arg0;
+    ctx = viMgr;
     D_800E8710 = F(func_80074A10(), u16, 2);
     if (!D_800E8710) {
         D_800E8710 = 1;
     }
     first = 0;
-    q = ctx;
+    mq = ctx;
     for (;;) {
-        osRecvMesg(F(q, s32, 12), &msg, 1);
+        osRecvMesg(F(mq, s32, 12), &msg, 1);
         switch (*msg) {
         case 13:
             __osViSwapContext();

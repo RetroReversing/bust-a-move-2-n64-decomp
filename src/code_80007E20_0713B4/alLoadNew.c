@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alLoadNew in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045894 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -20,3 +20,4 @@ void alLoadNew(void *arg0, s32 (*arg1)(void *), s32 arg2) {
     *(s32 *)((s8 *)arg0 + 0x40) = 1;
     *(s32 *)((s8 *)arg0 + 0x44) = 0;
 }
+

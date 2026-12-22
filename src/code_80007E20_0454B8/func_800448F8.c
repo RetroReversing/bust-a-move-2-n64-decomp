@@ -1,41 +1,43 @@
-#include "common_local_source_201863463613.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[4]; s32 unk4; char pad8[0x7C]; s32 unk84; } SpriteInfo;
 typedef struct { char pad0[0x14]; s16 unk14; s16 unk16; } Offset;
 typedef struct Actor {
-    s32 unk0; s32 unk4; char pad8[0x10]; SpriteInfo *unk18; char pad1C[0xC]; s16 unk28; s16 unk2A; char pad2C[4];
-    struct Actor *unk30; struct Actor *unk34; char pad38[0xC]; s16 unk44; s16 unk46; s16 unk48;
+    s32 unk0; s32 frameCount; char pad8[0x10]; SpriteInfo *unk18; char pad1C[0xC]; s16 state; s16 unk2A; char pad2C[4];
+    struct Actor *left; struct Actor *right; char pad38[0xC]; s16 speed; s16 unk46; s16 unk48;
 } Actor;
-s32 func_80003C84();
-s32 func_8000430C();
+s32 advanceSpriteAnim();
+s32 setSpriteAnimFrame();
 
-void func_800448F8(Actor *arg0, s32 arg1) {
-    Actor *left = arg0->unk30;
-    Actor *right = arg0->unk34;
-    s32 time;
+/* Drives a left/right sprite pair through its two-phase sequence: the left sprite moves first, then the right one
+   moves back, and the state returns to 0 once the left sprite's link clears. Advances both sprites' animations. */
+void func_800448F8(Actor *pair, s32 arg1) {
+    Actor *left = pair->left;
+    Actor *right = pair->right;
+    s32 frame;
 
-    time = ++arg0->unk4;
-    switch (arg0->unk28) {
+    frame = ++pair->frameCount;
+    switch (pair->state) {
     case 1:
-        if (time < 0x3D) {
-            left->unk28 += arg0->unk44 * 3;
+        if (frame < 0x3D) {
+            left->state += pair->speed * 3;
             left->unk2A += 0;
         }
-        if (time >= 0x3c) {
-            func_8000430C(right, 1, 0);
-            arg0->unk28 = 2;
+        if (frame >= 0x3c) {
+            setSpriteAnimFrame(right, 1, 0);
+            pair->state = 2;
         }
         break;
     case 2:
-        if (time < 0x7e) {
-            right->unk28 -= arg0->unk44 * 3;
+        if (frame < 0x7e) {
+            right->state -= pair->speed * 3;
             right->unk2A += 0;
         }
-        if (*(s16 *) &left->unk34 == 0) {
-            arg0->unk28 = 0;
+        if (*(s16 *) &left->right == 0) {
+            pair->state = 0;
         }
         break;
     }
-    func_80003C84(left, arg1);
-    func_80003C84(right, arg1);
+    advanceSpriteAnim(left, arg1);
+    advanceSpriteAnim(right, arg1);
 }

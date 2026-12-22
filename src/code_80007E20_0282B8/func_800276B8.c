@@ -1,5 +1,5 @@
-#include "common_local_source_201863463213.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x52];
     s16 u52[8];
@@ -30,18 +30,18 @@ typedef struct {
     s16 u1DA;
 } Obj23088;
 
-void func_8005CAC0(s32 seed);
-s32 func_8005CACC(void);
+void seedRandom(s32 seed);
+s32 nextRandom(void);
 
-void func_800276B8(Obj23088 *obj) {
+/* Builds the 8-slot colour table for the board from the balls in the bottom 12 rows, then fills empty slots with colours already present, chosen by the random generator. */ void func_800276B8(Obj23088 *obj) {
     s32 i;
     s32 j;
     Ball23088 *ball;
-    s16 mask;
-    s16 count;
+    s16 extraColorMask;
+    s16 extraColorCount;
 
-    count = 0;
-    mask = count;
+    extraColorCount = 0;
+    extraColorMask = extraColorCount;
     for (i = 0; i < 8; i++) {
         obj->b->u52[i] = 0;
     }
@@ -51,9 +51,9 @@ void func_800276B8(Obj23088 *obj) {
             if (ball != NULL) {
                 if (ball->u60 - 1 < 8) {
                     obj->b->u52[ball->u60 - 1] = ball->u60;
-                } else if (!((mask >> ball->u60) & 1)) {
-                    mask |= 1 << ball->u60;
-                    count++;
+                } else if (!((extraColorMask >> ball->u60) & 1)) {
+                    extraColorMask |= 1 << ball->u60;
+                    extraColorCount++;
                 }
             }
         }
@@ -69,20 +69,21 @@ void func_800276B8(Obj23088 *obj) {
     } else {
         obj->u32 = 0;
     }
-    obj->u1DA += count;
-    if (obj->u1DA - count <= 0) {
+    obj->u1DA += extraColorCount;
+    if (obj->u1DA - extraColorCount <= 0) {
         for (i = 0; i < 8; i++) {
             obj->b->u52[i] = 2;
         }
     } else {
         for (i = 0; i < 8; i++) {
             if (obj->b->u52[i] == 0) {
-                func_8005CAC0(obj->u94);
+                seedRandom(obj->u94);
                 do {
-                    obj->u94 = func_8005CACC();
+                    obj->u94 = nextRandom();
                 } while (obj->b->u52[obj->u94 & 7] == 0);
                 obj->b->u52[i] = obj->b->u52[obj->u94 & 7];
             }
         }
     }
 }
+

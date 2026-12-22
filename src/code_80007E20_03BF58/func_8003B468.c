@@ -1,40 +1,41 @@
-#include "common_local_source_201863463480.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 pad0; s32 x4; char pad8[0x10]; void *x18; char pad1C[0xC]; s16 x28; char pad2A[0x46];
     s32 x70[2]; s16 x78[2]; s16 x7C;
 } Obj;
-void func_80004ACC(void *, s32);
+void setMenuElementFrame(void *, s32);
 extern s16 D_8007F120[];
-extern s32 D_8007BA88[];
+extern s32 nameConfirmMasks[];
 
-void func_8003B468(Obj *o, s32 arg1) {
-    s16 i = (arg1 >> 16) - 1;
+/* Handles one frame of menu input for a player. The high half of buttons holds the player number and the low half the pressed buttons: left/right move the row cursor, up/down change the row's value, and the confirm button ends the menu. */
+void func_8003B468(Obj *menu, s32 buttons) {
+    s16 player = (buttons >> 16) - 1;
 
-    if (o->x28 != 2) {
-        if (!(o->x70[i] & 0x800) && (arg1 & 0x800)) {
-            func_80004ACC(o->x18, 3);
-            o->x7C = (o->x7C - 1) & 1;
-        } else if (!(o->x70[i] & 0x400) && (arg1 & 0x400)) {
-            func_80004ACC(o->x18, 3);
-            o->x7C = (o->x7C + 1) & 1;
+    if (menu->x28 != 2) {
+        if (!(menu->x70[player] & 0x800) && (buttons & 0x800)) {
+            setMenuElementFrame(menu->x18, 3);
+            menu->x7C = (menu->x7C - 1) & 1;
+        } else if (!(menu->x70[player] & 0x400) && (buttons & 0x400)) {
+            setMenuElementFrame(menu->x18, 3);
+            menu->x7C = (menu->x7C + 1) & 1;
         }
-        if (!(o->x70[i] & 0x200) && (arg1 & 0x200)) {
-            o->x78[o->x7C]--;
-            if (o->x78[o->x7C] < 0) {
-                o->x78[o->x7C] = D_8007F120[o->x7C];
+        if (!(menu->x70[player] & 0x200) && (buttons & 0x200)) {
+            menu->x78[menu->x7C]--;
+            if (menu->x78[menu->x7C] < 0) {
+                menu->x78[menu->x7C] = D_8007F120[menu->x7C];
             }
-        } else if (!(o->x70[i] & 0x100) && (arg1 & 0x100)) {
-            o->x78[o->x7C]++;
-            if (o->x78[o->x7C] > D_8007F120[o->x7C]) {
-                o->x78[o->x7C] = 0;
+        } else if (!(menu->x70[player] & 0x100) && (buttons & 0x100)) {
+            menu->x78[menu->x7C]++;
+            if (menu->x78[menu->x7C] > D_8007F120[menu->x7C]) {
+                menu->x78[menu->x7C] = 0;
             }
         }
-        if (!(o->x70[i] & (D_8007BA88[i] | 0x1000)) && (arg1 & (D_8007BA88[i] | 0x1000))) {
-            func_80004ACC(o->x18, 0xB);
-            o->x4 = 0;
-            o->x28 = 2;
+        if (!(menu->x70[player] & (nameConfirmMasks[player] | 0x1000)) && (buttons & (nameConfirmMasks[player] | 0x1000))) {
+            setMenuElementFrame(menu->x18, 0xB);
+            menu->x4 = 0;
+            menu->x28 = 2;
         }
     }
-    o->x70[i] = arg1;
+    menu->x70[player] = buttons;
 }

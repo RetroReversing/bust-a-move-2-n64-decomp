@@ -1,5 +1,5 @@
-#include "common_local_source_201863463204.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball20 Ball20;
 typedef struct {
     u8 pad[0x10];
@@ -78,41 +78,41 @@ extern s16 D_8007BA98;
 extern u16 D_8007BAA0;
 extern s16 D_8007BA9A;
 extern u8 D_800AF1AA;
-void func_80032A44(void *, s32, s32);
-void func_8006617C(void *, s32, s32);
-void func_80032850(void *, s32, s32);
+void drawTextString(void *, s32, s32);
+void drawSpriteObject(void *, s32, s32);
+void drawNumber(void *, s32, s32);
 void func_8003C370(Spr20 *, s32);
 void func_80003D94(Spr20 *, Ctx20 *);
 
-void func_800255B8(Obj20 *o, Ctx20 *c) {
+/* Draws the board's sprites, grid balls, and the pending-garbage icon row for one frame. */ void func_800255B8(Obj20 *o, Ctx20 *c) {
     s32 i;
     s32 j;
     s16 n;
-    s32 m;
-    s32 t;
+    s32 iconCount;
+    s32 iconTotal;
     Ball20 *b;
 
     if (o->x28 == 4 || o->x28 == 5) {
         for (i = 0; i < 13; i++) {
             if (o->p12C[i].b != 0) {
-                do { do { func_80032A44(o->spr2[i], c->x1C[c->x2C], c->x2C); } while (0); } while (0);
+                do { do { drawTextString(o->spr2[i], c->x1C[c->x2C], c->x2C); } while (0); } while (0);
             }
         }
         if (o->x28 >= 5 && o->xEC != 0) {
             if (o->x18->x9C == 1) {
                 if (o->x1D8 != 0 && o->x1D8 == o->x18->x9C) {
-                    func_80032A44(o->x1D4, c->x1C[c->x2C], c->x2C);
+                    drawTextString(o->x1D4, c->x1C[c->x2C], c->x2C);
                 } else {
-                    func_8006617C(o->x1C8, c->x1C[c->x2C], c->x2C);
-                    func_80032850(o->x1CC, c->x1C[c->x2C], c->x2C);
+                    drawSpriteObject(o->x1C8, c->x1C[c->x2C], c->x2C);
+                    drawNumber(o->x1CC, c->x1C[c->x2C], c->x2C);
                 }
-                func_80032A44(o->x1C0, c->x1C[c->x2C], c->x2C);
+                drawTextString(o->x1C0, c->x1C[c->x2C], c->x2C);
             }
-            func_80032A44(o->x1C4, c->x1C[c->x2C], c->x2C);
-            func_80032850(o->x1D0, c->x1C[c->x2C], c->x2C);
+            drawTextString(o->x1C4, c->x1C[c->x2C], c->x2C);
+            drawNumber(o->x1D0, c->x1C[c->x2C], c->x2C);
         }
     }
-    func_8006617C(o->xB8, c->x1C[c->x2C], c->x2C);
+    drawSpriteObject(o->xB8, c->x1C[c->x2C], c->x2C);
     if (D_8007BA9A == 0) {
         D_800AF1AA = 1;
         for (i = 0; i < o->w; i++) {
@@ -127,10 +127,10 @@ void func_800255B8(Obj20 *o, Ctx20 *c) {
     }
     n = o->x38;
     if (n != 0) {
-        t = (s16)(n / 7) + (s16)(n % 7);
-        m = (t > 20) ? 20 : t;
-        for (i = 0; i < m; i++) {
-            o->x3C[i]->x28 = (m < (s16)(o->x38 / 7)) ? 0xC + i * 0x11 : 0xC + i * 0xB;
+        iconTotal = (s16)(n / 7) + (s16)(n % 7);
+        iconCount = (iconTotal > 20) ? 20 : iconTotal;
+        for (i = 0; i < iconCount; i++) {
+            o->x3C[i]->x28 = (iconCount < (s16)(o->x38 / 7)) ? 0xC + i * 0x11 : 0xC + i * 0xB;
             o->x3C[i]->x2A = 0x37;
             if (i < (s16)(o->x38 / 7)) {
                 func_8003C370(o->x3C[i], 1);
@@ -146,7 +146,8 @@ void func_800255B8(Obj20 *o, Ctx20 *c) {
         o->x1B8->x28 = 0x19;
         o->x1B8->xA = D_8007BAA0;
         o->x1B8->x2C = D_8007D9E8[o->x1BC] + 1;
-        func_80032A44(o->x1B4, c->x1C[c->x2C], c->x2C);
-        func_80032850(o->x1B8, c->x1C[c->x2C], c->x2C);
+        drawTextString(o->x1B4, c->x1C[c->x2C], c->x2C);
+        drawNumber(o->x1B8, c->x1C[c->x2C], c->x2C);
     }
 }
+

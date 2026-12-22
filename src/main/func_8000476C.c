@@ -1,5 +1,5 @@
-#include "common_local_source_201863462922.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,19 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003576C(s32);                         /* extern */
-M2C_UNK func_80065B60(void *);                      /* extern */
+M2C_UNK releaseObject(s32);                         /* extern */
+M2C_UNK freeGameBlock(void *);                      /* extern */
 M2C_UNK func_8006750C(s32);                         /* extern */
 M2C_UNK func_80067834(s32);                         /* extern */
 M2C_UNK func_800681E0(s32);                         /* extern */
 
 void func_8000476C(void *arg0) {
     func_800681E0(M2C_FIELD(arg0, s32 *, 0x84));
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x84C));
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x850));
+    releaseObject(M2C_FIELD(arg0, s32 *, 0x84C));
+    releaseObject(M2C_FIELD(arg0, s32 *, 0x850));
     func_8006750C(M2C_FIELD(arg0, s32 *, 0x848));
     func_8006750C(M2C_FIELD(arg0, s32 *, 0x94));
     func_8006750C(M2C_FIELD(arg0, s32 *, 0x98));
     func_80067834(M2C_FIELD(arg0, s32 *, 0x10));
-    func_80065B60(arg0);
+    freeGameBlock(arg0);
 }
+

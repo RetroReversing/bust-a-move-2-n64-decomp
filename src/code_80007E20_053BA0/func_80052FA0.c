@@ -1,5 +1,5 @@
-#include "common_local_source_201863463853.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003576C(s32);                         /* extern */
-M2C_UNK func_8003CF88(void *);                      /* extern */
+M2C_UNK releaseObject(s32);                         /* extern */
+M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK func_800514CC(s32);                         /* extern */
-M2C_UNK func_80065B60(s32);                         /* extern */
+M2C_UNK freeGameBlock(s32);                         /* extern */
 M2C_UNK func_8006750C(s32);                         /* extern */
 
 void func_80052FA0(void *arg0) {
@@ -26,18 +26,19 @@ void func_80052FA0(void *arg0) {
     void *var_s0;
 
     var_s1 = 0;
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x50));
+    releaseObject(M2C_FIELD(arg0, s32 *, 0x50));
     var_s0 = arg0;
-    func_8003576C(M2C_FIELD(arg0, s32 *, 0x4C));
+    releaseObject(M2C_FIELD(arg0, s32 *, 0x4C));
     __repair_rows: {
         var_s1 += 1;
         func_800514CC(M2C_FIELD(var_s0, s32 *, 0x40));
-        func_80065B60(M2C_FIELD(var_s0, s32 *, 0x34));
+        freeGameBlock(M2C_FIELD(var_s0, s32 *, 0x34));
         temp_a0 = M2C_FIELD(var_s0, s32 *, 0x2C);
         var_s0 += 4;
-        func_80065B60(temp_a0);
+        freeGameBlock(temp_a0);
     }
 if (var_s1 < 2) goto __repair_rows;
     func_8006750C(M2C_FIELD(arg0, s32 *, 0x48));
-    func_8003CF88(arg0);
+    destroyLinkedObject(arg0);
 }
+

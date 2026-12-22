@@ -1,5 +1,5 @@
-#include "common_local_source_201863464210.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 u32 func_80062764(s32);
 
 void func_80066B7C(char *arg0) {
@@ -20,3 +20,4 @@ void func_80066B7C(char *arg0) {
         } while (node != NULL);
     }
 }
+

@@ -1,7 +1,24 @@
-#include "common_local_source_201863463321.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { u16 x, y; } Pos;
+typedef struct { u8 unk0[4]; u16 x, y; u8 unk8[6]; u8 u, v; } Sprite;
+typedef struct { u8 unk0[4]; Sprite sprite; u8 pad[0x28 - 0x14]; u16 originX, texIndex; s32 value; } Counter;
+void queueSprite(Sprite *sprite, s32 layer, s32 texIndex);
 
-typedef struct { u16 x,y; } V; typedef struct { u8 p[4]; u16 x,y; u8 q[6]; u8 u,v; } S;
-typedef struct { u8 p0[4]; S s; u8 pad[0x28-0x14]; u16 x28,x2A; s32 n; } P;
-void func_8005D04C(S*,s32,s32);
+/* Draws a decimal number right to left, one digit sprite per place. */
+void func_80032850(Counter *counter, s32 layer) {
+    Pos origin;
+    s32 value = counter->value;
+    Sprite *digit;
 
-void func_80032850(P *p, s32 a){ V t; s32 n=p->n; S*s; t.x=p->x28; t.y=p->s.y; s=&p->s; s->x=t.x; do { s->u=(n%10)*8; func_8005D04C(s,a,p->x2A); n/=10; s->x-=8; } while (n); }
+    origin.x = counter->originX;
+    origin.y = counter->sprite.y;
+    digit = &counter->sprite;
+    digit->x = origin.x;
+    do {
+        digit->u = (value % 10) * 8;
+        queueSprite(digit, layer, counter->texIndex);
+        value /= 10;
+        digit->x -= 8;
+    } while (value);
+}

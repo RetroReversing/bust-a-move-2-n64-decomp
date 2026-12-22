@@ -1,5 +1,5 @@
-#include "common_local_source_201863463186.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball23 Ball23;
 typedef struct {
     u8 pad[0x24];
@@ -57,50 +57,52 @@ typedef struct {
 
 typedef Ball23 *(*Make23)(s32, Obj23 *);
 extern Tbl23 D_80000AA8;
-extern Make23 D_8007D91C[];
+extern Make23 sSpriteFactories[];
 extern s16 D_8007BAA4;
-void func_80031BE4(Anim23 *, Cell23 *, s16);
+void fillLevelGrid(Anim23 *, Cell23 *, s16);
 
-void func_8002339C(Obj23 *o) {
-    Tbl23 tbl;
+/* Clears the ball grid, sets the drop speed, fills it from the level record and spawns a ball for each filled cell. */
+void func_8002339C(Obj23 *obj) {
+    Tbl23 colors;
     s32 i;
     s32 j;
     s32 y;
-    s32 k;
+    s32 colorCount;
 
-    tbl = D_80000AA8;
-    for (i = 0; i < o->w; i++) {
+    colors = D_80000AA8;
+    for (i = 0; i < obj->w; i++) {
         for (j = 0; j < 13; j++) {
-            (o->grid + i)[j * o->w].p = NULL;
-            (o->grid + i)[j * o->w].type = 0;
-            (o->grid + i)[j * o->w].x6 = 0;
+            (obj->grid + i)[j * obj->w].p = NULL;
+            (obj->grid + i)[j * obj->w].type = 0;
+            (obj->grid + i)[j * obj->w].x6 = 0;
         }
     }
-    if (o->x18->x9C == 2 && o->x18->x9E != 2) {
-        o->anim->xC = 0x10;
+    if (obj->x18->x9C == 2 && obj->x18->x9E != 2) {
+        obj->anim->xC = 0x10;
     } else {
-        o->anim->xC = o->x1AE;
+        obj->anim->xC = obj->x1AE;
     }
-    if (o->x18->x9C == 1) {
-        k = tbl.v[o->x1BC];
+    if (obj->x18->x9C == 1) {
+        colorCount = colors.v[obj->x1BC];
     } else {
-        k = 0;
+        colorCount = 0;
     }
-    func_80031BE4(o->anim, o->grid, k);
+    fillLevelGrid(obj->anim, obj->grid, colorCount);
     for (j = 0; j < 13; j++) {
-        for (i = 0; i < o->w; i++) {
-            if ((o->grid + i)[j * o->w].type != 0) {
-                (o->grid + i)[j * o->w].p = D_8007D91C[(o->grid + i)[j * o->w].type](o->x18->x14, o);
-                (o->grid + i)[j * o->w].p->x68 = 0x100;
-                (o->grid + i)[j * o->w].p->x64 = i;
-                (o->grid + i)[j * o->w].p->x66 = j;
-                (o->grid + i)[j * o->w].p->x18->x28 = 4;
-                (o->grid + i)[j * o->w].p->x28 = ((j + (o->x1C & 1)) & 1) * 8 - 0x88 - (o->w / 17) * 72 + (i << 4);
-                (o->grid + i)[j * o->w].p->x2A = j * 14 - 0x58;
+        for (i = 0; i < obj->w; i++) {
+            if ((obj->grid + i)[j * obj->w].type != 0) {
+                (obj->grid + i)[j * obj->w].p = sSpriteFactories[(obj->grid + i)[j * obj->w].type](obj->x18->x14, obj);
+                (obj->grid + i)[j * obj->w].p->x68 = 0x100;
+                (obj->grid + i)[j * obj->w].p->x64 = i;
+                (obj->grid + i)[j * obj->w].p->x66 = j;
+                (obj->grid + i)[j * obj->w].p->x18->x28 = 4;
+                (obj->grid + i)[j * obj->w].p->x28 = ((j + (obj->x1C & 1)) & 1) * 8 - 0x88 - (obj->w / 17) * 72 + (i << 4);
+                (obj->grid + i)[j * obj->w].p->x2A = j * 14 - 0x58;
                 if (D_8007BAA4 == 0) {
-                    (o->grid + i)[j * o->w].p->vt->f24((o->grid + i)[j * o->w].p, 6);
+                    (obj->grid + i)[j * obj->w].p->vt->f24((obj->grid + i)[j * obj->w].p, 6);
                 }
             }
         }
     }
 }
+

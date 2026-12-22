@@ -1,23 +1,24 @@
-#include "common_local_source_201863463506.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x18]; u8 r, g, b; } Spr;
 typedef struct { void *unk0; char pad4[0x24]; s16 unk28; char pad2A[0xA]; Spr *unk34[11]; } Obj;
 typedef struct { s16 x, y; } Pos;
 void func_8003CF50(Obj *);
-Spr *func_800323E0(s16, s16, s16, s32);
+Spr *createTextObject(s16, s16, s16, s32);
 extern s32 D_8007F528[];
 extern s32 D_8007F4D0[11];
 extern Pos D_8007F4FC[11];
-void func_8003D0F0(Obj *arg0) {
-    u32 i;
+/* Resets a menu object and creates its 11 text lines at the positions in D_8007F4FC, each starting with zero colour. */ void func_8003D0F0(Obj *menu) {
+    u32 n;
 
-    func_8003CF50(arg0);
-    arg0->unk0 = D_8007F528;
-    for (i = 0; i < 11; i++) {
-        arg0->unk34[i] = func_800323E0(D_8007F4FC[i].x, D_8007F4FC[i].y, 0, D_8007F4D0[i]);
-        arg0->unk34[i]->r = 0;
-        arg0->unk34[i]->g = 0;
-        arg0->unk34[i]->b = 0;
+    func_8003CF50(menu);
+    menu->unk0 = D_8007F528;
+    for (n = 0; n < 11; n++) {
+        menu->unk34[n] = createTextObject(D_8007F4FC[n].x, D_8007F4FC[n].y, 0, D_8007F4D0[n]);
+        menu->unk34[n]->r = 0;
+        menu->unk34[n]->g = 0;
+        menu->unk34[n]->b = 0;
     }
-    arg0->unk28 = 1;
+    menu->unk28 = 1;
 }
+

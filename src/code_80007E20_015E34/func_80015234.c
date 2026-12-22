@@ -1,17 +1,18 @@
-#include "common.h"
-
-/* identical to func_8000EB98 (matched), with its names changed by decompdecomp */
-typedef struct { char pad0[8]; s16 unk8; s16 unkA; } Pos;
-typedef struct { char pad0[0x8C]; Pos *unk8C[8]; s16 unkAC; char padAE[0x42]; s16 unkF0; } Wheel;
-s32 func_8005C9D0();
-s32 func_8005C9F0();
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+/* identical to layoutWheelItems (matched), with its names changed by decompdecomp */
+typedef struct { char pad0[8]; s16 x; s16 y; } WheelItem;
+typedef struct { char pad0[0x8C]; WheelItem *items[8]; s16 angle; char padAE[0x42]; s16 index; } Wheel;
+s32 lookupSinTable();
+s32 lookupCosTable();
 extern s16 D_8007CA24[];
 
-void func_80015234(Wheel *arg0) {
+/* Places the four wheel items on their arcs for the current wheel angle and index. */
+void func_80015234(Wheel *wheel) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        arg0->unk8C[i]->unk8 = -D_8007CA24[arg0->unkF0] + func_8005C9F0(arg0->unkAC * 0x78 + i * 0x258) * 0x14 / 4096 + i * 0x23;
-        arg0->unk8C[i]->unkA = func_8005C9D0(arg0->unkAC * 0x14) * 0x14 / 4096 - 0x23;
+        wheel->items[i]->x = -D_8007CA24[wheel->index] + lookupCosTable(wheel->angle * 0x78 + i * 0x258) * 0x14 / 4096 + i * 0x23;
+        wheel->items[i]->y = lookupSinTable(wheel->angle * 0x14) * 0x14 / 4096 - 0x23;
     }
 }

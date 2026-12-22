@@ -1,5 +1,5 @@
-#include "common_local_source_201863463560.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000430C(void *, s32, s32);                /* extern */
-extern s32 D_8007F8E4;
+M2C_UNK setSpriteAnimFrame(void *, s32, s32);                /* extern */
+extern s32 dropAnimFrames;
 
 void func_80041B38(void *arg0) {
     s32 var_v1;
@@ -26,7 +26,7 @@ void func_80041B38(void *arg0) {
     M2C_FIELD(var_s0, s32 *, 0x5C) = 0x20000;
     M2C_FIELD(var_s0, s32 *, 0x54) = 0;
     M2C_FIELD(var_s0, s32 *, 0x50) = 0;
-    func_8000430C(arg0, 0, D_8007F8E4);
+    setSpriteAnimFrame(arg0, 0, dropAnimFrames);
     var_v1 = 0;
     M2C_FIELD(var_s0, s32 *, 4) = 0;
     M2C_FIELD(var_s0, s16 *, 0x62) = 1;
@@ -40,3 +40,4 @@ void func_80041B38(void *arg0) {
     }
 if (var_v1 < 3) goto __repair_rows;
 }
+

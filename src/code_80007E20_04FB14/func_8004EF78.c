@@ -1,12 +1,13 @@
-#include "common_local_source_201863463804.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u16 x, y; } V;
-typedef struct Obj { char pad0[4]; u32 unk4; char pad8[0x20]; u16 unk28; u16 unk2A; char pad2C[0x14]; struct Obj *unk40[14]; } Obj;
-void func_80003C84();
-void func_8000430C(Obj *, s32, void *);
-s32 func_8005CACC(void);
+typedef struct Obj { char pad0[4]; u32 frameCount; char pad8[0x20]; u16 x; u16 y; char pad2C[0x14]; struct Obj *children[14]; } Obj;
+void advanceSpriteAnim();
+void setSpriteAnimFrame(Obj *, s32, void *);
+s32 nextRandom(void);
 
-void func_8004EF78(Obj *arg0, s32 arg1) {
+/* Moves the trail head one step diagonally and advances its animation. Every other frame, the next of the 14 child sprites is moved to the head's old position and given a random frame. */
+void func_8004EF78(Obj *head, s32 arg1) {
     s32 i;
     s32 odd;
     u32 c;
@@ -14,26 +15,26 @@ void func_8004EF78(Obj *arg0, s32 arg1) {
     V t;
     u16 x, y;
 
-    func_80003C84(arg0);
-    c = arg0->unk4;
+    advanceSpriteAnim(head);
+    c = head->frameCount;
     odd = c & 1;
     if (!odd) {
-        x = arg0->unk28;
-        y = arg0->unk2A;
+        x = head->x;
+        y = head->y;
         t.x = x;
         t.y = y;
         idx = (c >> 1) % 14;
-        func_8000430C(arg0->unk40[idx], (func_8005CACC() & 7) + 0x1E, 0);
-        arg0->unk40[idx]->unk28 = t.x;
-        arg0->unk40[idx]->unk2A = t.y;
+        setSpriteAnimFrame(head->children[idx], (nextRandom() & 7) + 0x1E, 0);
+        head->children[idx]->x = t.x;
+        head->children[idx]->y = t.y;
     }
-    arg0->unk28--;
-    arg0->unk2A++;
+    head->x--;
+    head->y++;
     if (odd) {
-        arg0->unk28--;
-        arg0->unk2A++;
+        head->x--;
+        head->y++;
     }
     for (i = 0; i < 14; i++) {
-        func_80003C84(arg0->unk40[i], arg1);
+        advanceSpriteAnim(head->children[i], arg1);
     }
 }

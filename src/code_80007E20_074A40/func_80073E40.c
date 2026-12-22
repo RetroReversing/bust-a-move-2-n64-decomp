@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to ai_dma_start in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80073E40 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Audio DMA registers (AI) and the "buffer flip" flag shared with the audio code. */
@@ -38,3 +38,4 @@ s32 func_80073E40(s32 vaddr, s32 len)
   }
   return -1;
 }
+

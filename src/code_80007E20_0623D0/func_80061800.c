@@ -1,5 +1,5 @@
-#include "common_local_source_201863464082.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef void *OSMesg;
 typedef struct { u8 data[0x18]; } OSMesgQueue;
 
@@ -17,13 +17,13 @@ void osCreateMesgQueue(OSMesgQueue *mq, OSMesg *msg, s32 count);
 void osSetEventMesg(s32 e, OSMesgQueue *mq, OSMesg m);
 s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flag);
 s32 func_80069390(void);
-void func_80062FD8(s32 arg0);
-void func_80065170(void);
-void func_800653D4(void);
+void submitAudioTask(s32 arg0);
+void updateAudioFrame(void);
+void runAudioFrame(void);
 
-void func_80061800(void *arg) {
-    s32 start;
-    s32 mid;
+/* Audio thread main loop: waits for retrace and audio messages, runs the audio frame, and records how long the update and run phases took. */ void func_80061800(void *unused) {
+    s32 frameStart;
+    s32 runStart;
 
     osCreateMesgQueue(&D_800EE230, &D_800F3B7C, 1);
     osSetEventMesg(4, &D_800EE230, D_800EF364);
@@ -33,15 +33,16 @@ void func_80061800(void *arg) {
         D_800EE154 = 0;
         osRecvMesg(&D_800EE118, NULL, 1);
         D_800EE154 = 1;
-        start = func_80069390();
-        func_80062FD8(0);
-        func_80065170();
+        frameStart = func_80069390();
+        submitAudioTask(0);
+        updateAudioFrame();
         osRecvMesg(&D_800EE230, NULL, 1);
         osRecvMesg(&D_800EE188, NULL, 1);
-        mid = func_80069390();
-        func_800653D4();
+        runStart = func_80069390();
+        runAudioFrame();
         osRecvMesg(&D_800EE230, NULL, 1);
-        D_800EF360 = func_80069390() - mid;
-        D_800EF368 = func_80069390() - start;
+        D_800EF360 = func_80069390() - runStart;
+        D_800EF368 = func_80069390() - frameStart;
     }
 }
+

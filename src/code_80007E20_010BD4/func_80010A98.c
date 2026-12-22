@@ -1,5 +1,5 @@
-#include "common_local_source_201863462979.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VObjA VObjA;
 typedef struct {
     u8 pad[8];
@@ -113,116 +113,117 @@ typedef struct {
 
 extern s16 D_8007BA9A;
 extern s16 D_8007C958[];
-s32 func_8005CACC(void);
+s32 nextRandom(void);
 void func_80034518(ChrA *, s32);
 void func_800344EC(ChrA *, void *);
-void func_80010F58(ObjA *, s32);
-void func_80029834(BrdA *);
+void insertHighScore(ObjA *, s32);
+void initGameState(BrdA *);
 void func_80015ED0(ActA *, void *);
-void func_80068218(s32, s32, s32);
+void playAudioCue(s32, s32, s32);
 void *func_80055510(GmA *);
 void func_8005558C(void *);
 void func_80065B80(void *);
 
-void func_80010A98(ObjA *o, void *c) {
-    BrdA *b;
-    s32 t;
+/* Per-frame update for the play session: runs the board, handles the round-end states (restart or next round), and ticks the sprites and timers. */ void func_80010A98(ObjA *scene, void *ctx) {
+    BrdA *board;
+    s32 state;
     s32 n;
-    void *p;
+    void *msg;
 
     if (D_8007BA9A == 0) {
-        o->x4++;
-        if (o->xE8->x34 == 0) {
-            func_80034518(o->xE8, func_8005CACC() % 6);
+        scene->x4++;
+        if (scene->xE8->x34 == 0) {
+            func_80034518(scene->xE8, nextRandom() % 6);
         }
-        func_800344EC(o->xE8, c);
+        func_800344EC(scene->xE8, ctx);
     }
-    o->x28->vt->f14(o->x28, c);
+    scene->x28->vt->f14(scene->x28, ctx);
     if (D_8007BA9A == 0) {
-        if (!(o->x28->x20->x48 & 0x20) && o->x28->xEE == 0) {
-            o->xF4 += (o->xF4 <= 0x57E3E);
+        if (!(scene->x28->x20->x48 & 0x20) && scene->x28->xEE == 0) {
+            scene->xF4 += (scene->xF4 <= 0x57E3E);
         }
-        if (o->x28->x2A & 0x2000) {
-            o->x28->xEE = 6;
+        if (scene->x28->x2A & 0x2000) {
+            scene->x28->xEE = 6;
         }
-        t = o->x28->xEE;
-        if (t == 1) {
-            func_80010F58(o, 0);
-            o->x30->x74->x54 = 0;
-            o->x28->x28 = 0;
-            o->x28->x20->x48 |= 0x20;
-            o->x28->x20->x40 = t;
-            o->x28->xEE = 2;
-            o->xD4++;
-            o->xDC->x2C = ++o->xD8;
-            func_80034518(o->xE8, 6);
-            o->x28->x20->x90->vt->f24(o->x28->x20->x90, 8);
+        state = scene->x28->xEE;
+        if (state == 1) {
+            insertHighScore(scene, 0);
+            scene->x30->x74->x54 = 0;
+            scene->x28->x28 = 0;
+            scene->x28->x20->x48 |= 0x20;
+            scene->x28->x20->x40 = state;
+            scene->x28->xEE = 2;
+            scene->xD4++;
+            scene->xDC->x2C = ++scene->xD8;
+            func_80034518(scene->xE8, 6);
+            scene->x28->x20->x90->vt->f24(scene->x28->x20->x90, 8);
         }
-        if (o->x28->xEE == 7) {
-            b = o->x28;
-            b->x1AE = (b->x1AE == 0x4F) ? 0 : b->x1AE + 1;
-            if (o->x28->x1AE + 1 >= 11 && o->x18->x854 < o->x28->x1AE + 1) {
-                o->x18->x854 = o->x28->x1AE + 1;
+        if (scene->x28->xEE == 7) {
+            board = scene->x28;
+            board->x1AE = (board->x1AE == 0x4F) ? 0 : board->x1AE + 1;
+            if (scene->x28->x1AE + 1 >= 11 && scene->x18->x854 < scene->x28->x1AE + 1) {
+                scene->x18->x854 = scene->x28->x1AE + 1;
             }
         } else {
-            if (o->x28->x2A & 0x200) {
-                o->x28->x2A = 8;
+            if (scene->x28->x2A & 0x200) {
+                scene->x28->x2A = 8;
                 goto skip;
             }
-            if (!(o->x28->x2A & 2)) {
+            if (!(scene->x28->x2A & 2)) {
                 goto skip;
             }
-            o->xD6 = 0;
-            o->xD4 = 0;
-            o->x28->x20->x78 = func_8005CACC();
-            o->x28->x94 = func_8005CACC();
-            o->x18->vt->f8(o->x18, 0xB);
+            scene->xD6 = 0;
+            scene->xD4 = 0;
+            scene->x28->x20->x78 = nextRandom();
+            scene->x28->x94 = nextRandom();
+            scene->x18->vt->f8(scene->x18, 0xB);
         }
-        func_80029834(o->x28);
-        func_80015ED0(o->x28->x20, c);
-        o->x28->xEE = 0;
-        o->x28->x2A |= 8;
-        o->x28->x20->x90->vt->f24(o->x28->x20->x90, 0);
+        initGameState(scene->x28);
+        func_80015ED0(scene->x28->x20, ctx);
+        scene->x28->xEE = 0;
+        scene->x28->x2A |= 8;
+        scene->x28->x20->x90->vt->f24(scene->x28->x20->x90, 0);
     skip:
-        if (o->x28->x2A & 8) {
-            o->x5C = 10;
-            o->x6E = 0;
-            o->x5E = 0;
-            o->x58 = 0;
-            o->x6C = 0;
-            o->x120 = 0;
-            o->xB6 = 0;
-            o->xF4 = 0;
-            o->xF0 = 0;
-            o->xB4 = 0;
-            o->xB2 = 0;
-            o->xB0 = 0;
-            o->xAE = 0;
-            o->xAC = 0;
-            o->x24 = 0xFFFF;
-            o->x20 = 0xFFFF;
-            o->x28->x20->x78 = func_8005CACC();
-            o->x28->x94 = func_8005CACC();
-            func_80034518(o->xE8, 0);
-            if (o->x18->x9E == 0) {
-                o->x30->x74->x54 = 1;
+        if (scene->x28->x2A & 8) {
+            scene->x5C = 10;
+            scene->x6E = 0;
+            scene->x5E = 0;
+            scene->x58 = 0;
+            scene->x6C = 0;
+            scene->x120 = 0;
+            scene->xB6 = 0;
+            scene->xF4 = 0;
+            scene->xF0 = 0;
+            scene->xB4 = 0;
+            scene->xB2 = 0;
+            scene->xB0 = 0;
+            scene->xAE = 0;
+            scene->xAC = 0;
+            scene->x24 = 0xFFFF;
+            scene->x20 = 0xFFFF;
+            scene->x28->x20->x78 = nextRandom();
+            scene->x28->x94 = nextRandom();
+            func_80034518(scene->xE8, 0);
+            if (scene->x18->x9E == 0) {
+                scene->x30->x74->x54 = 1;
             }
-            func_80068218(o->x18->x84, D_8007C958[func_8005CACC() % 5], 1);
-            o->x38->vt->f20(o->x38);
-            o->x28->x2A = 0;
-            o->x30->x48 |= 0x20;
-            o->x30->x90->vt->f24(o->x30->x90, 1);
+            playAudioCue(scene->x18->x84, D_8007C958[nextRandom() % 5], 1);
+            scene->x38->vt->f20(scene->x38);
+            scene->x28->x2A = 0;
+            scene->x30->x48 |= 0x20;
+            scene->x30->x90->vt->f24(scene->x30->x90, 1);
         }
-        if (o->x4 % 6 == 0) {
-            o->x40->x14++;
-            o->x40->x16 += 0;
+        if (scene->x4 % 6 == 0) {
+            scene->x40->x14++;
+            scene->x40->x16 += 0;
         }
-        o->x38->vt->f14(o->x38, c);
-    } else if (o->x18->xAC != -1) {
-        if (--o->xF2 == 0) {
-            p = func_80055510(o->x18);
-            func_8005558C(p);
-            func_80065B80(p);
+        scene->x38->vt->f14(scene->x38, ctx);
+    } else if (scene->x18->xAC != -1) {
+        if (--scene->xF2 == 0) {
+            msg = func_80055510(scene->x18);
+            func_8005558C(msg);
+            func_80065B80(msg);
         }
     }
 }
+

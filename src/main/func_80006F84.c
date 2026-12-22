@@ -1,5 +1,5 @@
-#include "common_local_source_201863462946.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } Ctx;
 typedef struct VT { u8 p0[0x1C]; void (*f1C)(); } VT;
 typedef struct { u8 p0[0xA]; s16 xA; u8 pC[0x1C]; s16 x28; u8 p2A[2]; s32 x2C; } Spr;
@@ -75,114 +75,115 @@ extern s32 D_8007C42C;
 extern void *D_800B1638;
 extern void *D_800B1634;
 extern s16 D_800B1630;
-void func_80032668(Spr *, u8 *);
-void func_800333CC(Spr *, s32, s32);
-void func_80033148(Spr *, s32, s32);
-void func_80032850(Spr *, s32, s32);
-void func_80032A44(Spr *, s32, s32);
+void setObjectText(Spr *, u8 *);
+void drawHudNumber(Spr *, s32, s32);
+void drawLargeTextString(Spr *, s32, s32);
+void drawNumber(Spr *, s32, s32);
+void drawTextString(Spr *, s32, s32);
 void func_800667D0(Spr *, s32, s32);
-void func_8003256C(void *, s32, s32);
-void func_800322E0(Spr *, s32, s32);
+void drawPackedText(void *, s32, s32);
+void drawSignedNumber(Spr *, s32, s32);
 void func_80003D94(void *, Ctx *);
-void func_800622B4(void);
+void drawHudSegments(void);
 s32 func_80062CA4(s32);
 #define GFX(c) (c)->x1C[(c)->x2C], (c)->x2C
 
-void func_80006F84(O *o, Ctx *c) {
-    s32 t;
+/* Draws the in-game HUD: score or continue/quit menu text by session state, the timer and panel sprites, and the game-over message. */ void func_80006F84(O *game, Ctx *c) {
+    s32 rightX;
     Spr *s;
 
-    o->x28->vt->f1C(o->x28, c);
-    o->x38->vt->f1C(o->x38, c);
-    if (o->x28->x28 < 2) {
-        if (o->x18->x82 == 1) {
-            func_80032668(o->x44, D_800005B4);
+    game->x28->vt->f1C(game->x28, c);
+    game->x38->vt->f1C(game->x38, c);
+    if (game->x28->x28 < 2) {
+        if (game->x18->x82 == 1) {
+            setObjectText(game->x44, D_800005B4);
         } else {
-            func_80032668(o->x44, D_800005B8);
+            setObjectText(game->x44, D_800005B8);
         }
-        o->x18->xA0[o->x28->x20->x7A] = (o->x18->xA0[o->x28->x20->x7A] > 2000000000) ? 2000000000 : o->x18->xA0[o->x28->x20->x7A];
-        o->x54->x2C = o->x18->xA0[o->x28->x20->x7A];
-    } else if (o->x28->x28 == 2) {
-        if (o->x18->x58 != 0) {
-            func_80032668(o->x44, D_800005F0);
+        game->x18->xA0[game->x28->x20->x7A] = (game->x18->xA0[game->x28->x20->x7A] > 2000000000) ? 2000000000 : game->x18->xA0[game->x28->x20->x7A];
+        game->x54->x2C = game->x18->xA0[game->x28->x20->x7A];
+    } else if (game->x28->x28 == 2) {
+        if (game->x18->x58 != 0) {
+            setObjectText(game->x44, D_800005F0);
         } else {
-            func_80032668(o->x44, D_800005BC);
+            setObjectText(game->x44, D_800005BC);
         }
-        o->x54->x2C = o->x28->x24;
-    } else if (o->x28->x28 == 3) {
-        if (o->x28->x24 == 10) {
-            o->x60->x28 = 0;
+        game->x54->x2C = game->x28->x24;
+    } else if (game->x28->x28 == 3) {
+        if (game->x28->x24 == 10) {
+            game->x60->x28 = 0;
         } else {
-            o->x60->x28 = -0x10;
+            game->x60->x28 = -0x10;
         }
-        o->x60->xA = 0x20;
-        if (o->x18->x58 != 0) {
-            func_80032668(o->x44, D_800005F0);
+        game->x60->xA = 0x20;
+        if (game->x18->x58 != 0) {
+            setObjectText(game->x44, D_800005F0);
         } else {
-            func_80032668(o->x44, D_800005BC);
+            setObjectText(game->x44, D_800005BC);
         }
-        o->x54->x2C = o->x28->x24;
-        o->x60->x2C = o->x28->x24;
-        func_800333CC(o->x60, GFX(c));
-        func_80033148(o->x64, GFX(c));
+        game->x54->x2C = game->x28->x24;
+        game->x60->x2C = game->x28->x24;
+        drawHudNumber(game->x60, GFX(c));
+        drawLargeTextString(game->x64, GFX(c));
     }
     if (D_8007BA98 == 0) {
-        o->x54->x28 = D_8007C19E[o->x18->x82] - 0x3C;
-        o->x54->xA = D_8007BAA0;
-        o->x44->x28 = D_8007C19E[o->x18->x82] - 0x96;
-        o->x44->xA = D_8007BAA0;
-        o->x48->x28 = 0x36 - D_8007C1A2[o->x18->x82];
-        o->x48->xA = D_8007BAA0;
-        o->x4C->x28 = 0x36 - D_8007C1A2[o->x18->x82];
-        o->x4C->xA = D_8007BAA0;
-        o->x50->x28 = 0x36 - D_8007C1A2[o->x18->x82];
-        o->x50->xA = D_8007BAA0;
-        t = 0x36 - D_8007C1A2[o->x18->x82];
-        if (o->x18->x82 == 2) {
-            t -= 12;
+        game->x54->x28 = D_8007C19E[game->x18->x82] - 0x3C;
+        game->x54->xA = D_8007BAA0;
+        game->x44->x28 = D_8007C19E[game->x18->x82] - 0x96;
+        game->x44->xA = D_8007BAA0;
+        game->x48->x28 = 0x36 - D_8007C1A2[game->x18->x82];
+        game->x48->xA = D_8007BAA0;
+        game->x4C->x28 = 0x36 - D_8007C1A2[game->x18->x82];
+        game->x4C->xA = D_8007BAA0;
+        game->x50->x28 = 0x36 - D_8007C1A2[game->x18->x82];
+        game->x50->xA = D_8007BAA0;
+        rightX = 0x36 - D_8007C1A2[game->x18->x82];
+        if (game->x18->x82 == 2) {
+            rightX -= 12;
         }
-        o->x90->x28 = t;
-        o->x90->xA = D_8007BAA0;
-        if (o->x18->x58 != 0 || o->x28->x28 < 2) {
-            func_80032850(o->x54, GFX(c));
+        game->x90->x28 = rightX;
+        game->x90->xA = D_8007BAA0;
+        if (game->x18->x58 != 0 || game->x28->x28 < 2) {
+            drawNumber(game->x54, GFX(c));
         }
-        func_80032A44(o->x44, GFX(c));
-        if ((o->x4 & 0x3F) > 0x20) {
-            if (o->x18->x58 != 0 && D_8007C42C == 0) {
-                if (o->x28->x28 == 0 && o->x28->xEE == 0) {
-                    func_80032A44(o->x50, GFX(c));
+        drawTextString(game->x44, GFX(c));
+        if ((game->x4 & 0x3F) > 0x20) {
+            if (game->x18->x58 != 0 && D_8007C42C == 0) {
+                if (game->x28->x28 == 0 && game->x28->xEE == 0) {
+                    drawTextString(game->x50, GFX(c));
                 } else {
-                    func_80032A44(o->x90, GFX(c));
+                    drawTextString(game->x90, GFX(c));
                 }
             } else {
-                func_80032A44(o->x48, GFX(c));
+                drawTextString(game->x48, GFX(c));
             }
         }
-        if ((o->x4 & 0x3F) == 0) {
+        if ((game->x4 & 0x3F) == 0) {
             D_8007C42C = (D_8007C42C + 1) & 1;
         }
     }
-    if (D_8007C1AA[o->x28->x1BC] != 0 && o->x18->x838 == 0) {
-        func_800667D0(o->x40, GFX(c));
+    if (D_8007C1AA[game->x28->x1BC] != 0 && game->x18->x838 == 0) {
+        func_800667D0(game->x40, GFX(c));
     }
     if (D_8007BA9A != 0) {
-        func_8003256C(D_800B1638, GFX(c));
-        func_80003D94(o->x18->x84C, c);
+        drawPackedText(D_800B1638, GFX(c));
+        func_80003D94(game->x18->x84C, c);
         if (D_8007BA9C != 0) {
-            func_800622B4();
-            func_80003D94(o->x18->x850, c);
+            drawHudSegments();
+            func_80003D94(game->x18->x850, c);
         }
         if (D_8007BAA6 != 0) {
-            func_80003D94(o->x80, c);
-            func_8003256C(o->x84, GFX(c));
-            func_8003256C(o->x88, GFX(c));
-            func_80003D94(o->x7C, c);
+            func_80003D94(game->x80, c);
+            drawPackedText(game->x84, GFX(c));
+            drawPackedText(game->x88, GFX(c));
+            func_80003D94(game->x7C, c);
         }
     }
     if (func_80062CA4(D_800B1630) == 0) {
-        func_8003256C(D_800B1634, GFX(c));
+        drawPackedText(D_800B1634, GFX(c));
     }
-    o->x78->x2C = o->x18->x58;
-    func_8003256C(o->x74, GFX(c));
-    func_800322E0(o->x78, GFX(c));
+    game->x78->x2C = game->x18->x58;
+    drawPackedText(game->x74, GFX(c));
+    drawSignedNumber(game->x78, GFX(c));
 }
+

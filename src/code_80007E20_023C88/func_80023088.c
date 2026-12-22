@@ -1,5 +1,5 @@
-#include "common_local_source_201863463184.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x52];
     s16 u52[8];
@@ -30,30 +30,30 @@ typedef struct {
     s16 u1DA;
 } Obj23088;
 
-void func_8005CAC0(s32 seed);
-s32 func_8005CACC(void);
+void seedRandom(s32 seed);
+s32 nextRandom(void);
 
-void func_80023088(Obj23088 *obj) {
+/* Fills the board's 8-slot target colour list from the balls still on the grid, padding with random picks from the colours present. */ void func_80023088(Obj23088 *obj) {
     s32 i;
-    s32 j;
+    s32 row;
     Ball23088 *ball;
-    s16 mask;
-    s16 count;
+    s16 seenMask;
+    s16 specialCount;
 
-    count = 0;
-    mask = count;
+    specialCount = 0;
+    seenMask = specialCount;
     for (i = 0; i < 8; i++) {
         obj->b->u52[i] = 0;
     }
-    for (j = 11; j >= 0; j--) {
+    for (row = 11; row >= 0; row--) {
         for (i = 0; i < obj->w; i++) {
-            ball = (obj->grid + i)[j * obj->w].ball;
+            ball = (obj->grid + i)[row * obj->w].ball;
             if (ball != NULL) {
                 if (ball->u60 - 1 < 8) {
                     obj->b->u52[ball->u60 - 1] = ball->u60;
-                } else if (!((mask >> ball->u60) & 1)) {
-                    mask |= 1 << ball->u60;
-                    count++;
+                } else if (!((seenMask >> ball->u60) & 1)) {
+                    seenMask |= 1 << ball->u60;
+                    specialCount++;
                 }
             }
         }
@@ -69,20 +69,21 @@ void func_80023088(Obj23088 *obj) {
     } else {
         obj->u32 = 0;
     }
-    obj->u1DA += count;
-    if (obj->u1DA - count <= 0) {
+    obj->u1DA += specialCount;
+    if (obj->u1DA - specialCount <= 0) {
         for (i = 0; i < 8; i++) {
             obj->b->u52[i] = 2;
         }
     } else {
         for (i = 0; i < 8; i++) {
             if (obj->b->u52[i] == 0) {
-                func_8005CAC0(obj->u94);
+                seedRandom(obj->u94);
                 do {
-                    obj->u94 = func_8005CACC();
+                    obj->u94 = nextRandom();
                 } while (obj->b->u52[obj->u94 & 7] == 0);
                 obj->b->u52[i] = obj->b->u52[obj->u94 & 7];
             }
         }
     }
 }
+

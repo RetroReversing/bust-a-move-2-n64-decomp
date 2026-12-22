@@ -1,7 +1,45 @@
-#include "common_local_source_201863463563.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    u8 p[0x14];
+    u16 x;
+    u16 y;
+} SpritePos;
 
-typedef struct { u8 p[0x14]; u16 x,y; } S; typedef struct { u16 x,y; } V; typedef struct { u16 a[11]; } R;
-typedef struct { u8*v; u8 p[0x14]; S*x18; u8 q[0x28]; s32 x44,x48,x4C,x50; } P;
-void func_80003B10(P*,s32,s32,R*,s32); s32 func_8005C9D0(s32); s32 func_8005C9F0(s32); extern R D_8007F930[]; extern V D_8007F988[]; extern u8 D_8007F9A8[];
+typedef struct {
+    u16 x;
+    u16 y;
+} SpawnPoint;
 
-void func_80041E30(P*p,s32 a,s16 b,s16 c,s16 d){ func_80003B10(p,0,0,&D_8007F930[d],0); p->v=D_8007F9A8; p->x18->x=D_8007F988[a].x; p->x18->y=D_8007F988[a].y; p->x44=p->x48=0; p->x4C=-func_8005C9D0(b)*c; p->x50=func_8005C9F0(b)*c; }
+typedef struct {
+    u16 a[11];
+} SpriteInitData;
+
+typedef struct {
+    u8 *gfx;
+    u8 p4[0x14];
+    SpritePos *pos;
+    u8 p1C[0x28];
+    s32 posX;
+    s32 posY;
+    s32 dx;
+    s32 dy;
+} SpriteObj;
+
+void initSpriteObject(SpriteObj *sprite, s32 a, s32 b, SpriteInitData *init, s32 c);
+s32 lookupSinTable(s32 angle);
+s32 lookupCosTable(s32 angle);
+extern SpriteInitData D_8007F930[];
+extern SpawnPoint spawnPoints[];
+extern u8 D_8007F9A8[];
+
+// Spawns a sprite at a spawn point, moving it along an angle at a given speed.
+void func_80041E30(SpriteObj *sprite, s32 spawnId, s16 angle, s16 speed, s16 initId) {
+    initSpriteObject(sprite, 0, 0, &D_8007F930[initId], 0);
+    sprite->gfx = D_8007F9A8;
+    sprite->pos->x = spawnPoints[spawnId].x;
+    sprite->pos->y = spawnPoints[spawnId].y;
+    sprite->posX = sprite->posY = 0;
+    sprite->dx = -lookupSinTable(angle) * speed;
+    sprite->dy = lookupCosTable(angle) * speed;
+}

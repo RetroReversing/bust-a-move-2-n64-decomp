@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to _bnkfPatchBank in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _bnkfPatchBank in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _bnkfPatchBank in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@ void _bnkfPatchBank(void *arg0, s32 arg1, s32 arg2)
     }
   }
 }
+

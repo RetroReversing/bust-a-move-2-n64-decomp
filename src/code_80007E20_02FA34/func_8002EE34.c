@@ -1,8 +1,29 @@
-#include "common.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+struct Ball;
+typedef struct BallVT { void *p[2]; void (*f8)(struct Ball *, struct Ball *); void *q[6]; void (*f24)(struct Ball *, s32); } BallVT;
+typedef struct Ball { BallVT *vt; s32 x4; char a[0x20]; s16 x28, x2A; char b[0x36]; s16 x62; s32 x64, x68; } Ball;
+typedef struct BallCell { Ball *ball; s16 a, b; } BallCell;
+typedef struct BallGrid { char p[0xC0]; BallCell *cells; char r[0x30]; u8 columns; } BallGrid;
 
-/* identical to func_8001EF9C (matched), with its names changed by decompdecomp */
-struct O; typedef struct V { void *p[2]; void (*f8)(struct O *, struct O *); void *q[6]; void (*f24)(struct O *, s32); } V;
-typedef struct O { V *vt; s32 x4; char a[0x20]; s16 x28, x2A; char b[0x36]; s16 x62; s32 x64, x68; } O;
-typedef struct { O *o; s16 a, b; } C; typedef struct { char p[0xC0]; C *g; char r[0x30]; u8 w; } T;
-void func_80018370(O *); void func_8005A9DC(C *);
-void func_8002EE34(T *t) { s32 i, j; for (i = 0; i < t->w; i++) { for (j = 0; j < 13; j++) { if ((t->g + i)[j * t->w].o != 0) { func_80018370((t->g + i)[j * t->w].o); } (t->g + i)[j * t->w].o = 0; (t->g + i)[j * t->w].a = 0; (t->g + i)[j * t->w].b = 0; } } func_8005A9DC(t->g); }
+void freeBall(Ball *);
+void freeGameMemory(BallCell *);
+
+/* Frees every ball in the grid, clears each cell, then frees the grid's cell array. */
+void func_8002EE34(BallGrid *grid) {
+    s32 x;
+    s32 y;
+
+    for (x = 0; x < grid->columns; x++) {
+        for (y = 0; y < 13; y++) {
+            if ((grid->cells + x)[y * grid->columns].ball != NULL) {
+                freeBall((grid->cells + x)[y * grid->columns].ball);
+            }
+            (grid->cells + x)[y * grid->columns].ball = NULL;
+            (grid->cells + x)[y * grid->columns].a = 0;
+            (grid->cells + x)[y * grid->columns].b = 0;
+        }
+    }
+    freeGameMemory(grid->cells);
+}
+

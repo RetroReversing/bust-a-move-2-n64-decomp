@@ -1,5 +1,5 @@
-#include "common_local_source_201863464119.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 type;
     u32 flags;
@@ -19,22 +19,23 @@ typedef struct {
     u32 yield_data_size;
 } Task;
 
-extern Task *D_800EE26C;
-extern u8 D_80056AF0[];
-extern u8 D_80056BC0[];
+extern Task *gSpTask;
+extern u8 gRspBootUcode[];
+extern u8 gRspUcode[];
 extern u8 D_80056bc0[];
-extern u8 D_800AE460[];
-extern u8 D_800F7000[];
-extern u8 D_802E0000[];
+extern u8 gRspUcodeData[];
+extern u8 gOutputBuf[];
+extern u8 gDispListBuf[];
 
 void func_80062F70(void) {
-    Task *t = D_800EE26C;
+    Task *t = gSpTask;
 
-    t->ucode_boot = (u64 *)D_80056AF0;
-    t->ucode_boot_size = D_80056bc0 - D_80056AF0;
-    t->ucode = (u64 *)D_80056BC0;
-    t->ucode_data = (u64 *)D_800AE460;
-    t->output_buff = (u64 *)((u32)D_800F7000 & ~0x3F);
-    t->output_buff_size = (u64 *)(D_800F7000 + 0xFC0);
-    t->data_ptr = (u64 *)D_802E0000;
+    t->ucode_boot = (u64 *)gRspBootUcode;
+    t->ucode_boot_size = D_80056bc0 - gRspBootUcode;
+    t->ucode = (u64 *)gRspUcode;
+    t->ucode_data = (u64 *)gRspUcodeData;
+    t->output_buff = (u64 *)((u32)gOutputBuf & ~0x3F);
+    t->output_buff_size = (u64 *)(gOutputBuf + 0xFC0);
+    t->data_ptr = (u64 *)gDispListBuf;
 }
+

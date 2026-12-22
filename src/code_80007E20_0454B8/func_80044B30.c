@@ -1,12 +1,13 @@
-#include "common_local_source_201863464569.h"
-
-s32 func_8005A734(s32);
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+s32 allocGameMemory(s32);
 void func_80044B78(s32, s32);
 
 s32 func_80044B30(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_8005A734(0x48);
+    temp_v0 = allocGameMemory(0x48);
     func_80044B78(temp_v0, arg0);
     return temp_v0;
 }
+

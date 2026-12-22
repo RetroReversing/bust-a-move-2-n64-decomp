@@ -1,5 +1,5 @@
-#include "common_local_source_201863463379.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[4];
     s32 x4;
@@ -53,22 +53,22 @@ extern void *D_8007E4DC[];
 extern Pt35 D_8007E4E8[];
 extern s32 D_8007E514[];
 extern s32 D_800EF348;
-void func_8000430C(Spr35 *, s32, void *);
-s32 func_80065F60(s32);
-s32 func_80065E6C(s32, s32);
+void setSpriteAnimFrame(Spr35 *, s32, void *);
+s32 cdStreamOpen(s32);
+s32 cdStreamTick(s32, s32);
 void func_80052CE4(s32);
-void func_80065FE0(s32);
+void cdStreamApply(s32);
 void func_80065E00(s32);
-void func_80068218(s32, s32, s32);
-void func_8005AD70(s32, s32, u8 *);
-void func_8003CFF0(Obj35 *);
-void func_800683CC(s32);
+void playAudioCue(s32, s32, s32);
+void cdControl(s32, s32, u8 *);
+void stepScreen(Obj35 *);
+void stopAudioPlayer(s32);
 
-s32 func_800352BC(Obj35 *o, s16 idx, s32 arg2) {
-    s32 i;
+/* Places the stage-intro sprites from the layout table, sets up the slide-in path to the target point, then waits for the intro sound to finish. */ s32 func_800352BC(Obj35 *o, s16 idx, s32 arg2) {
+    s32 k;
     Ent35 *p;
     s32 *q;
-    s32 h;
+    s32 handle;
     u8 buf[8];
 
     o->x28 = 1;
@@ -76,13 +76,13 @@ s32 func_800352BC(Obj35 *o, s16 idx, s32 arg2) {
     o->x4 = 0;
     o->x5C = D_8007E478[idx].n;
     p = D_8007E478[idx].p;
-    for (i = 0; i < o->x5C; i++, p++) {
-        o->x34[i]->x28 = p->x;
-        o->x34[i]->x2A = p->y;
-        if (i != 0) {
-            func_8000430C(o->x34[i], p->a, D_8007E4DC[p->b]);
+    for (k = 0; k < o->x5C; k++, p++) {
+        o->x34[k]->x28 = p->x;
+        o->x34[k]->x2A = p->y;
+        if (k != 0) {
+            setSpriteAnimFrame(o->x34[k], p->a, D_8007E4DC[p->b]);
         } else {
-            func_8000430C(o->x34[0], p->a + (arg2 - 1) * 2, D_8007E4DC[p->b]);
+            setSpriteAnimFrame(o->x34[0], p->a + (arg2 - 1) * 2, D_8007E4DC[p->b]);
         }
     }
     o->x48 = o->x34[0]->x28;
@@ -105,20 +105,21 @@ s32 func_800352BC(Obj35 *o, s16 idx, s32 arg2) {
     } else {
         o->x34[0]->x18->x4 = 0;
     }
-    h = func_80065F60(D_8007E514[idx]);
+    handle = cdStreamOpen(D_8007E514[idx]);
     q = &D_8007E514[idx];
-    while (func_80065E6C(h, *q) != 0) {
+    while (cdStreamTick(handle, *q) != 0) {
         func_80052CE4(D_800EF348);
     }
-    func_80065FE0(h);
-    func_80065E00(h);
-    func_80068218(o->x18->x84, 3, 1);
+    cdStreamApply(handle);
+    func_80065E00(handle);
+    playAudioCue(o->x18->x84, 3, 1);
     do {
-        func_8005AD70(1, 0, buf);
+        cdControl(1, 0, buf);
     } while (!(buf[0] & 0x80));
     while (o->x28 != 0) {
-        func_8003CFF0(o);
+        stepScreen(o);
     }
-    func_800683CC(o->x18->x84);
+    stopAudioPlayer(o->x18->x84);
     return 0;
 }
+

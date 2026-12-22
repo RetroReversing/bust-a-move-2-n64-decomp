@@ -1,5 +1,5 @@
-#include "common_local_source_201863463791.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u16 x;
     u16 y;
@@ -44,43 +44,44 @@ typedef struct {
 extern EntList D_80080F48[];
 
 void func_80003D94(void *, Ctx *);
-void func_80032668(Spr *, s32);
-void func_8004DA34(Spr *, s32, s32);
-void func_8006617C(Spr *, s32, s32);
+void setObjectText(Spr *, s32);
+void drawSpriteString(Spr *, s32, s32);
+void drawSpriteObject(Spr *, s32, s32);
 void func_800667D0(Spr *, s32, s32);
 void func_8006694C(Spr *, s32, s32);
 
-void func_8004E7D4(Obj *arg0, Ctx *arg1) {
+/* Draws one object for its current state: the main sprites and their point lists in state 2, the side sprites in states 3-4, and the body sprite in states 5-6. */ void func_8004E7D4(Obj *obj, Ctx *ctx) {
     s32 i;
     s32 idx;
     s32 v;
 
-    v = arg1->tbl[arg1->idx];
-    idx = arg1->idx;
-    switch (arg0->state) {
+    v = ctx->tbl[ctx->idx];
+    idx = ctx->idx;
+    switch (obj->state) {
     case 2:
-        func_800667D0(arg0->x2C, v, idx);
-        for (i = 0; i < D_80080F48[arg0->x54].n; i++) {
-            arg0->x48->x = D_80080F48[arg0->x54].list[i].x;
-            arg0->x48->y = D_80080F48[arg0->x54].list[i].y;
-            func_80032668(arg0->x48, D_80080F48[arg0->x54].list[i].w);
-            func_8004DA34(arg0->x48, v, idx);
+        func_800667D0(obj->x2C, v, idx);
+        for (i = 0; i < D_80080F48[obj->x54].n; i++) {
+            obj->x48->x = D_80080F48[obj->x54].list[i].x;
+            obj->x48->y = D_80080F48[obj->x54].list[i].y;
+            setObjectText(obj->x48, D_80080F48[obj->x54].list[i].w);
+            drawSpriteString(obj->x48, v, idx);
         }
-        for (i = 0; i < arg0->x58; i++) {
-            func_80003D94(arg0->x38[i], arg1);
+        for (i = 0; i < obj->x58; i++) {
+            func_80003D94(obj->x38[i], ctx);
         }
         break;
     case 3:
     case 4:
-        if (arg0->x5A == 2) {
-            func_80003D94(arg0->x38[0], arg1);
+        if (obj->x5A == 2) {
+            func_80003D94(obj->x38[0], ctx);
         }
-        func_8006694C(arg0->x30, v, idx);
-        func_8006694C(arg0->x34, v, idx);
+        func_8006694C(obj->x30, v, idx);
+        func_8006694C(obj->x34, v, idx);
         break;
     case 5:
     case 6:
-        func_8006617C(arg0->x4C, v, idx);
+        drawSpriteObject(obj->x4C, v, idx);
         break;
     }
 }
+

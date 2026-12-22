@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A1158 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _allocatePVoice in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80048678 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -13,7 +13,7 @@ s32 alUnlink();
  * If both are empty, scans the active list for an idle voice (+0xD8 == 0) whose wave priority
  * (+0x16 of its wave at +8) is no greater than `prio` and returns the one with the lowest
  * priority. Returns 1 when a voice was picked from the active list, 0 otherwise. */
-s32 _allocatePVoice(u8 *pool, void **voiceOut, s16 prio)
+/* Takes a free or idle voice from a synth voice pool for a new note, preferring free voices and otherwise stealing the lowest-priority idle active voice. */ s32 _allocatePVoice(u8 *pool, void **voiceOut, s16 priority)
 {
     s32 found = 0;
     void *voice;
@@ -29,13 +29,14 @@ s32 _allocatePVoice(u8 *pool, void **voiceOut, s16 prio)
     } else {
         voice = *(void **)(pool + 0xC);
         while (voice != NULL) {
-            if (prio >= *(s16 *)(*(u8 **)((u8 *)voice + 8) + 0x16) && *(s32 *)((u8 *)voice + 0xD8) == 0) {
+            if (priority >= *(s16 *)(*(u8 **)((u8 *)voice + 8) + 0x16) && *(s32 *)((u8 *)voice + 0xD8) == 0) {
                 *voiceOut = voice;
                 found = 1;
-                prio = *(u16 *)(*(u8 **)((u8 *)voice + 8) + 0x16);
+                priority = *(u16 *)(*(u8 **)((u8 *)voice + 8) + 0x16);
             }
             voice = *(void **)voice;
         }
     }
     return found;
 }
+

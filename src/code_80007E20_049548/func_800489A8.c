@@ -1,5 +1,5 @@
-#include "common_local_source_201863463683.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[2]; s16 x2; } Slot;
 typedef struct { u8 p0[0x48]; u16 x48; } Ch;
 typedef struct { u8 p0[4]; Ch *x4; } Pl;
@@ -14,65 +14,65 @@ typedef struct {
     s16 x2A, x2C;
 } AI;
 extern s16 D_8007BA9A;
-extern s32 D_8007BA88[];
-void func_8001B528(void *, s32, Slot **, u8 **);
-s16 func_80049158(AI *, u8 *);
+extern s32 nameConfirmMasks[];
+void aiGetColumnCandidates(void *, s32, Slot **, u8 **);
+s16 aiScoreCell(AI *, u8 *);
 void func_80048CE0(AI *);
-void func_800490A8(AI *, s32);
+void aiPushKeys(AI *, s32);
 
-void func_800489A8(AI *o) {
-    Ch *ch;
-    s32 keys;
-    s32 t;
-    s16 tgt;
-    s16 n;
-    s32 i;
+/* Same column scan as aiUpdateAim, with the tie-break order changed, then steers the AI cursor toward the chosen column and fires. */ void func_800489A8(AI *o) {
+    Ch *chan;
+    s32 keyMask;
+    s32 side;
+    s16 targetCol;
+    s16 score;
+    s32 scanIdx;
     s32 pad[4];
-    Slot *slot;
-    u8 *cell;
+    Slot *rec;
+    u8 *cellData;
 
-    ch = o->x8->x4;
-    keys = 0x20000;
+    chan = o->x8->x4;
+    keyMask = 0x20000;
     if (D_8007BA9A != 0) {
         return;
     }
-    t = o->x4;
-    tgt = o->x18->x56;
+    side = o->x4;
+    targetCol = o->x18->x56;
     switch (o->x26) {
     case 0:
-        if (ch->x48 & 0x20) {
+        if (chan->x48 & 0x20) {
             break;
         }
-        for (i = 0; i < o->x2A && o->x1C < 0x3D; i++) {
-            func_8001B528(o->x18->x44, o->x1C, &slot, &cell);
-            n = func_80049158(o, cell);
-            if (o->x1E < n) {
-                o->x1E = n;
-                o->x20 = cell[1];
-                o->x22 = slot->x2;
+        for (scanIdx = 0; scanIdx < o->x2A && o->x1C < 0x3D; scanIdx++) {
+            aiGetColumnCandidates(o->x18->x44, o->x1C, &rec, &cellData);
+            score = aiScoreCell(o, cellData);
+            if (o->x1E < score) {
+                o->x1E = score;
+                o->x20 = cellData[1];
+                o->x22 = rec->x2;
                 o->x24 = o->x1C;
-                if (t & 1) {
+                if (side & 1) {
                     o->x24 = o->x24 + o->x2C > 60 ? 60 : o->x24 + o->x2C;
                 } else {
                     o->x24 = o->x24 - o->x2C < -60 ? -60 : o->x24 - o->x2C;
                 }
-            } else if (n >= o->x1E) {
-                if (o->x20 >= cell[1]) {
-                    if (o->x20 == cell[1]) {
-                        if (o->x22 > slot->x2) {
-                            o->x22 = slot->x2;
+            } else if (score >= o->x1E) {
+                if (o->x20 >= cellData[1]) {
+                    if (o->x20 == cellData[1]) {
+                        if (o->x22 > rec->x2) {
+                            o->x22 = rec->x2;
                             o->x24 = o->x1C;
-                            if (t & 1) {
+                            if (side & 1) {
                                 o->x24 = o->x24 + o->x2C > 60 ? 60 : o->x24 + o->x2C;
                             } else {
                                 o->x24 = o->x24 - o->x2C < -60 ? -60 : o->x24 - o->x2C;
                             }
                         }
                     } else {
-                        o->x20 = cell[1];
-                        o->x22 = slot->x2;
+                        o->x20 = cellData[1];
+                        o->x22 = rec->x2;
                         o->x24 = o->x1C;
-                        if (t & 1) {
+                        if (side & 1) {
                             o->x24 = o->x24 + o->x2C > 60 ? 60 : o->x24 + o->x2C;
                         } else {
                             o->x24 = o->x24 - o->x2C < -60 ? -60 : o->x24 - o->x2C;
@@ -82,31 +82,32 @@ void func_800489A8(AI *o) {
             }
             o->x1C++;
         }
-        if (o->x24 > tgt) {
-            keys |= 0x100;
-        } else if (o->x24 < tgt) {
-            keys |= 0x200;
+        if (o->x24 > targetCol) {
+            keyMask |= 0x100;
+        } else if (o->x24 < targetCol) {
+            keyMask |= 0x200;
         }
         if (o->x1C >= 0x3D) {
             o->x26 = 1;
         }
         break;
     case 1:
-        if (o->x24 == tgt) {
+        if (o->x24 == targetCol) {
             o->x26 = 2;
             o->x4 = 0;
-            keys |= D_8007BA88[0] | D_8007BA88[1];
-        } else if (o->x24 < tgt) {
-            keys |= 0x200;
+            keyMask |= nameConfirmMasks[0] | nameConfirmMasks[1];
+        } else if (o->x24 < targetCol) {
+            keyMask |= 0x200;
         } else {
-            keys |= 0x100;
+            keyMask |= 0x100;
         }
         break;
     case 2:
-        if (o->x22 < t * 2 && !(ch->x48 & 0xA0)) {
+        if (o->x22 < side * 2 && !(chan->x48 & 0xA0)) {
             func_80048CE0(o);
         }
         break;
     }
-    func_800490A8(o, keys);
+    aiPushKeys(o, keyMask);
 }
+

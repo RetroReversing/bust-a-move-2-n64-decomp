@@ -1,5 +1,5 @@
-#include "common_local_source_201863463731.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,13 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003252C(s32);                         /* extern */
-M2C_UNK func_8003CF88(void *);                      /* extern */
-M2C_UNK func_80065B60(s32);                         /* extern */
+M2C_UNK freeSpriteObject(s32);                         /* extern */
+M2C_UNK destroyLinkedObject(void *);                      /* extern */
+M2C_UNK freeGameBlock(s32);                         /* extern */
 
 void func_8004AC24(void *arg0) {
-    func_8003252C(M2C_FIELD(arg0, s32 *, 0x34));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x30));
-    func_80065B60(M2C_FIELD(arg0, s32 *, 0x2C));
-    func_8003CF88(arg0);
+    freeSpriteObject(M2C_FIELD(arg0, s32 *, 0x34));
+    freeGameBlock(M2C_FIELD(arg0, s32 *, 0x30));
+    freeGameBlock(M2C_FIELD(arg0, s32 *, 0x2C));
+    destroyLinkedObject(arg0);
 }
+

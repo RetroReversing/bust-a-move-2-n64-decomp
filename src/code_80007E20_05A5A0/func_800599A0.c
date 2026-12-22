@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1() __asm__ volatile("break 1" : : : "memory")
-#endif
-#include "common.h"
-
+#include "decompdecomp_sync_a6fd4b79d091f9ad2e30.h"
+#line 1 "func.c"
 /* identical to func_80002858 in EXCITEBIKE64 (matched), with its names changed by decompdecomp */
 /* identical to func_80075B78 in Extreme G 2 (matched), with its names changed by decompdecomp */
 /* identical to func_80075CDC in extremeg (matched), with its names changed by decompdecomp */
@@ -37,20 +33,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80058E18(s32 *, s32); /* matched callee */
-s32 func_80058E50(s32 *); /* matched callee */
+void piWriteWord(s32 *, s32); /* matched callee */
+s32 piReadRomWord(s32 *); /* matched callee */
 M2C_UNK func_80058E8C(M2C_UNK);                     /* extern */
 
-void func_800599A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_80058E18((s32 *)0xB1FFFFE4, arg1);
-    func_80058E18((s32 *)0xB1FFFFE8, arg2);
-    func_80058E18((s32 *)0xB1FFFFEC, arg3);
-    func_80058E18((s32 *)0xB1FFFFE0, arg0);
+/* Issues a 64DD ASIC command: writes the three parameter words, then the command register to start it, polls until the drive is idle, and breaks into the debugger on an error flag. */ void func_800599A0(s32 cmd, s32 param0, s32 param1, s32 param2) {
+    piWriteWord((s32 *)0xB1FFFFE4, param0);
+    piWriteWord((s32 *)0xB1FFFFE8, param1);
+    piWriteWord((s32 *)0xB1FFFFEC, param2);
+    piWriteWord((s32 *)0xB1FFFFE0, cmd);
     do {
         func_80058E8C(0x3E8);
-        if (func_80058E50((s32 *)0xB1FFFFF0) != 0) {
+        if (piReadRomWord((s32 *)0xB1FFFFF0) != 0) {
             __builtin_mips_debug_break_1();
         }
-    } while (func_80058E50((s32 *)0xB1FFFFE0) != 0);
-    func_80058E50((s32 *)0xB1FFFFDC);
+    } while (piReadRomWord((s32 *)0xB1FFFFE0) != 0);
+    piReadRomWord((s32 *)0xB1FFFFDC);
 }

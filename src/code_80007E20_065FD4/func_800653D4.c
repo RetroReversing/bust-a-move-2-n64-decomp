@@ -1,5 +1,5 @@
-#include "common_local_source_201863464148.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef u64 Acmd;
 typedef void *OSMesg;
 typedef struct { u8 data[0x18]; } OSMesgQueue;
@@ -41,8 +41,8 @@ typedef struct {
 } AMDMAState;
 
 extern Task *D_800E8680;
-extern u8 D_80056AF0[];
-extern u8 D_80056BC0[];
+extern u8 gRspBootUcode[];
+extern u8 gRspUcode[];
 extern u8 D_80057F90[];
 extern u64 D_800AEC60[];
 extern u64 D_800AEF20[];
@@ -57,7 +57,7 @@ extern s16 D_800B01C0[];
 extern s32 D_800E8694;
 extern s32 D_800B01AC;
 extern OSMesgQueue D_800B5F00;
-extern AMDMAState D_800F3B68;
+extern AMDMAState amDmaState;
 extern u32 D_800F1464;
 
 void func_80073E40(void *buf, u32 size);
@@ -68,15 +68,15 @@ void osSpTaskStartGo(Task *t);
 void alUnlink(ALLink *ln);
 void alLink(ALLink *ln, ALLink *to);
 
-void func_800653D4(void) {
+/* Builds the audio RSP task for this frame, starts it, and frees DMA buffers unused for two frames. */ void func_800653D4(void) {
     Task *t = D_800E8680;
     AMDMABuffer *dmaPtr;
     AMDMABuffer *nextPtr;
 
     t->type = 2;
     t->flags = 0;
-    t->ucode_boot = (u64 *)D_80056AF0;
-    t->ucode_boot_size = D_80056BC0 - D_80056AF0;
+    t->ucode_boot = (u64 *)gRspBootUcode;
+    t->ucode_boot_size = gRspUcode - gRspBootUcode;
     t->ucode = (u64 *)D_80057F90;
     t->ucode_data = D_800AEC60;
     t->ucode_size = 0x1000;
@@ -93,18 +93,18 @@ void func_800653D4(void) {
     osSpTaskLoad(D_800E8680);
     osSpTaskStartGo(D_800E8680);
 
-    dmaPtr = D_800F3B68.firstUsed;
+    dmaPtr = amDmaState.firstUsed;
     while (dmaPtr) {
         nextPtr = (AMDMABuffer *)dmaPtr->node.next;
         if (dmaPtr->lastFrame + 2 < D_800F1464) {
-            if (D_800F3B68.firstUsed == dmaPtr) {
-                D_800F3B68.firstUsed = (AMDMABuffer *)dmaPtr->node.next;
+            if (amDmaState.firstUsed == dmaPtr) {
+                amDmaState.firstUsed = (AMDMABuffer *)dmaPtr->node.next;
             }
             alUnlink((ALLink *)dmaPtr);
-            if (D_800F3B68.firstFree) {
-                alLink((ALLink *)dmaPtr, (ALLink *)D_800F3B68.firstFree);
+            if (amDmaState.firstFree) {
+                alLink((ALLink *)dmaPtr, (ALLink *)amDmaState.firstFree);
             } else {
-                D_800F3B68.firstFree = dmaPtr;
+                amDmaState.firstFree = dmaPtr;
                 dmaPtr->node.next = 0;
                 dmaPtr->node.prev = 0;
             }
@@ -116,3 +116,4 @@ void func_800653D4(void) {
     D_800B01B0 ^= 1;
     D_800B01BC++;
 }
+

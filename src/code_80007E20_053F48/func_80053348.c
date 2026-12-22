@@ -1,5 +1,5 @@
-#include "common_local_source_201863463859.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 a;
     s16 b;
@@ -66,20 +66,20 @@ typedef struct {
 
 void func_8003CF50(Obj53348 *obj, Arg53348 *arg1);
 void *func_80031B40(u8 *arg0);
-s32 func_80065E6C(void *arg0, u8 *arg1);
+s32 cdStreamTick(void *arg0, u8 *arg1);
 void func_80052CE4(s32 arg0);
 Game53348 *func_8001C130(Arg53348 *arg0, s32 arg1);
-void func_8005AF84(Rect53348 *arg0, u8 *arg1);
+void copyTileRect(Rect53348 *arg0, u8 *arg1);
 void func_8005CDC4(s32 arg0);
-Board53348 *func_80015D00(Obj53348 *arg0, s32 arg1, s32 arg2, Game53348 *arg3);
-void func_8001CD1C(Game53348 *arg0);
+Board53348 *createActor(Obj53348 *arg0, s32 arg1, s32 arg2, Game53348 *arg3);
+void initBoardLayout(Game53348 *arg0);
 void func_80015ED0(Board53348 *arg0, Obj53348 *arg1);
 void *func_800484A0(Sub53348 *arg0, u8 *arg1);
-void func_80065BC0(void *arg0, Board53348 *arg1);
+void linkObjects(void *arg0, Board53348 *arg1);
 Font53348 *func_80066670(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_800664F8(Font53348 *arg0, u8 *arg1);
-void *func_80032910(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4);
-void func_800619E4(void);
+s32 updateSpriteStreamLoad(Font53348 *arg0, u8 *arg1);
+void *createTextObj(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4);
+void enableSpriteDraw(void);
 
 extern u8 D_800ADFC8[];
 extern u8 D_800ADFC0[];
@@ -87,44 +87,45 @@ extern u8 D_800F2FA8[];
 extern s32 D_800EF348;
 extern u8 D_80002CE0[];
 
-void func_80053348(Obj53348 *obj, Arg53348 *arg1) {
+/* Sets up the demonstration (attract) screen: loads its stream, builds the board and layout, and adds the DEMONSTRATION label. */
+void func_80053348(Obj53348 *obj, Arg53348 *scene) {
     Rect53348 rect;
 
-    func_8003CF50(obj, arg1);
+    func_8003CF50(obj, scene);
     obj->vt = D_800ADFC8;
-    arg1->u14 = arg1->u94;
-    arg1->u9C = 0;
+    scene->u14 = scene->u94;
+    scene->u9C = 0;
     obj->u30 = func_80031B40(D_800F2FA8 + 0xB40);
-    while (func_80065E6C(obj->u30, D_800F2FA8 + 0xB40) != 0) {
+    while (cdStreamTick(obj->u30, D_800F2FA8 + 0xB40) != 0) {
         func_80052CE4(D_800EF348);
     }
-    obj->u2C = func_8001C130(arg1, 0);
+    obj->u2C = func_8001C130(scene, 0);
     obj->u2C->uF0 = obj->u30;
     rect.a = 0x30;
     rect.b = 0x1EE;
     rect.c = 0x10;
     rect.d = 1;
-    func_8005AF84(&rect, obj->u2C->u264);
+    copyTileRect(&rect, obj->u2C->u264);
     func_8005CDC4(0);
-    obj->u34 = func_80015D00(obj, 0, 0, obj->u2C);
+    obj->u34 = createActor(obj, 0, 0, obj->u2C);
     obj->u34->u4C = obj->u30;
     obj->u2C->u20 = obj->u34;
     obj->u34->u74->u54 = 0;
     obj->u2C->u1AE = 0;
     obj->u2C->u1BC = 1;
-    func_8001CD1C(obj->u2C);
+    initBoardLayout(obj->u2C);
     func_80015ED0(obj->u34, obj);
     obj->u34->u40 = 0;
     obj->u34->u48 = 0;
     obj->u38 = func_800484A0(obj->u34->u74, D_800ADFC0);
-    func_80065BC0(obj->u38, obj->u34);
+    linkObjects(obj->u38, obj->u34);
     obj->u3C = func_80066670(D_800F2FA8, 0, 0, 6);
-    while (func_800664F8(obj->u3C, D_800F2FA8) != 0) {
+    while (updateSpriteStreamLoad(obj->u3C, D_800F2FA8) != 0) {
         func_80052CE4(D_800EF348);
     }
     obj->u3C->u14 = 0;
     obj->u3C->u16 = 10;
-    obj->u40 = func_80032910(-0x34, 0, 0, D_80002CE0, 0);
+    obj->u40 = createTextObj(-0x34, 0, 0, D_80002CE0, 0);
     obj->u28 = 1;
-    func_800619E4();
+    enableSpriteDraw();
 }

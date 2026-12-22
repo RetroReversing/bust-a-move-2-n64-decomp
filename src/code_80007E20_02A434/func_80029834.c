@@ -1,5 +1,5 @@
-#include "common_local_source_201863463230.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad[8]; s16 x; s16 y; u8 padC[0x1C]; s16 x28; } Spr2D;
 typedef struct { u8 pad[0xA8]; u16 xA8[0x3C9]; s16 x83A; } Ctx2D;
 typedef struct { u8 pad[0x48]; s32 x48; s32 x4C; } Cam2D;
@@ -50,23 +50,23 @@ extern s16 D_8007DB3C[];
 extern s16 D_8007DBD4[];
 
 void func_8001ABA8(Obj2D *);
-void func_8002B5D4(Obj2D *);
-void func_80031EB4(Anim2D *, u8 *);
-void *func_8005A734(s32);
-void func_8002B6E0(Obj2D *);
-void func_8002B1DC(Obj2D *);
+void freeStageGrid(Obj2D *);
+void getFieldSize(Anim2D *, u8 *);
+void *allocGameMemory(s32);
+void spawnLevelBallsAlt(Obj2D *);
+void refreshColorSetForGameState(Obj2D *);
 
-void func_80029834(Obj2D *o) {
+/* Resets the board for a new round: rebuilds the cell grid and camera bounds, places the 23 sprites and ball slots, and sets the starting speed and score offset. */ void func_80029834(Obj2D *o) {
     s32 i;
 
     func_8001ABA8(o);
     if (o->cells != NULL) {
-        func_8002B5D4(o);
+        freeStageGrid(o);
     }
     o->anim->xC = o->x1AE;
-    func_80031EB4(o->anim, &o->w);
-    o->cells = func_8005A734(o->w * o->h * 8);
-    func_8002B6E0(o);
+    getFieldSize(o->anim, &o->w);
+    o->cells = allocGameMemory(o->w * o->h * 8);
+    spawnLevelBallsAlt(o);
     o->plr->cam->x48 = (8 - D_8007DBB8[o->w / 17] / 2) << 12;
     o->plr->cam->x4C = (D_8007DBB8[o->w / 17] / 2 - 8) << 12;
     o->ctx->xA8[o->plr->x7A] = D_8007DB58[o->x1BC] * 5 + 1 + o->x1AE;
@@ -102,6 +102,7 @@ void func_80029834(Obj2D *o) {
         o->q[i].a = (D_8007DB20[i] << 13) / 9;
         o->q[i].b = 0x400;
     }
-    func_8002B1DC(o);
+    refreshColorSetForGameState(o);
     o->x2C = o->x1DA + D_8007DBD4[o->ctx->x83A];
 }
+

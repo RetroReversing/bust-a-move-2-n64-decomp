@@ -1,41 +1,42 @@
-#include "common_local_source_201863463043.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Node { struct { char pad0[0x28]; s32 (*unk28)(struct Node *, s32); } *vt; char pad4[0x5C]; s16 unk60; s16 unk62; char unk64[4]; } Node;
-Node *func_8001B664(s32, void *);
-Node *func_8001B6A4(s32, void *);
-Node *func_8001B710(s32, void *);
-Node *func_8001B77C(s32, void *);
-Node *func_8001B7B8(s32, void *);
-Node *func_8001B820(s32, void *);
+Node *getNeighborRight(s32, void *);
+Node *getNeighborDownRight(s32, void *);
+Node *getNeighborDownLeft(s32, void *);
+Node *getNeighborLeft(s32, void *);
+Node *getNeighborUpLeft(s32, void *);
+Node *getNeighborUpRight(s32, void *);
 
-s32 func_80018E70(Node *arg0, s32 arg1) {
-    s32 n = 0;
-    Node *o;
+/* Counts this ball plus every connected ball of the same colour, marking each visited ball so the walk does not revisit it. */ s32 func_80018E70(Node *ball, s32 board) {
+    s32 count = 0;
+    Node *neighbour;
 
-    arg0->unk62 = 1;
-    o = func_8001B664(arg1, arg0->unk64);
-    if (o != NULL && arg0->unk60 == o->unk60 && o->unk62 == 0) {
-        n += o->vt->unk28(o, arg1);
+    ball->unk62 = 1;
+    neighbour = getNeighborRight(board, ball->unk64);
+    if (neighbour != NULL && ball->unk60 == neighbour->unk60 && neighbour->unk62 == 0) {
+        count += neighbour->vt->unk28(neighbour, board);
     }
-    o = func_8001B6A4(arg1, arg0->unk64);
-    if (o != NULL && arg0->unk60 == o->unk60 && o->unk62 == 0) {
-        n += o->vt->unk28(o, arg1);
+    neighbour = getNeighborDownRight(board, ball->unk64);
+    if (neighbour != NULL && ball->unk60 == neighbour->unk60 && neighbour->unk62 == 0) {
+        count += neighbour->vt->unk28(neighbour, board);
     }
-    o = func_8001B710(arg1, arg0->unk64);
-    if (o != NULL && arg0->unk60 == o->unk60 && o->unk62 == 0) {
-        n += o->vt->unk28(o, arg1);
+    neighbour = getNeighborDownLeft(board, ball->unk64);
+    if (neighbour != NULL && ball->unk60 == neighbour->unk60 && neighbour->unk62 == 0) {
+        count += neighbour->vt->unk28(neighbour, board);
     }
-    o = func_8001B77C(arg1, arg0->unk64);
-    if (o != NULL && arg0->unk60 == o->unk60 && o->unk62 == 0) {
-        n += o->vt->unk28(o, arg1);
+    neighbour = getNeighborLeft(board, ball->unk64);
+    if (neighbour != NULL && ball->unk60 == neighbour->unk60 && neighbour->unk62 == 0) {
+        count += neighbour->vt->unk28(neighbour, board);
     }
-    o = func_8001B7B8(arg1, arg0->unk64);
-    if (o != NULL && arg0->unk60 == o->unk60 && o->unk62 == 0) {
-        n += o->vt->unk28(o, arg1);
+    neighbour = getNeighborUpLeft(board, ball->unk64);
+    if (neighbour != NULL && ball->unk60 == neighbour->unk60 && neighbour->unk62 == 0) {
+        count += neighbour->vt->unk28(neighbour, board);
     }
-    o = func_8001B820(arg1, arg0->unk64);
-    if (o != NULL && arg0->unk60 == o->unk60 && o->unk62 == 0) {
-        n += o->vt->unk28(o, arg1);
+    neighbour = getNeighborUpRight(board, ball->unk64);
+    if (neighbour != NULL && ball->unk60 == neighbour->unk60 && neighbour->unk62 == 0) {
+        count += neighbour->vt->unk28(neighbour, board);
     }
-    return n + 1;
+    return count + 1;
 }
+

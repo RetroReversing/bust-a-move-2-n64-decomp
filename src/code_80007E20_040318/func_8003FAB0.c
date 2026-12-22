@@ -1,5 +1,5 @@
-#include "common_local_source_201863463541.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x18]; u8 x18, x19, x1A; } Sub;
 typedef struct { u8 p0[0x18]; Sub *x18; u8 p1C[0xC]; s16 x28, x2A; } Spr;
 typedef struct { u8 p0[0x1C]; void *x1C[4]; s32 x2C; } Ctx;
@@ -22,80 +22,81 @@ typedef struct {
 } O;
 void func_8006645C(Spr *, void *, s32);
 void func_8006694C(Spr *, void *, s32);
-void func_8006617C(Spr *, void *, s32);
-void func_8003256C(Spr *, void *, s32);
-void func_80041620(Spr *, s32);
+void drawSpriteObject(Spr *, void *, s32);
+void drawPackedText(Spr *, void *, s32);
+void setSpriteAnimStep(Spr *, s32);
 void func_80003D94(Spr *, Ctx *);
 
-void func_8003FAB0(O *o, Ctx *c) {
+/* Draws one frame of the selection menu: the four fixed sprites, then the option row for the current state, with the selected option drawn brighter. */ void func_8003FAB0(O *menu, Ctx *ctx) {
     s32 i;
-    s32 idx;
-    void *gfx;
-    Spr **p;
+    s32 slot;
+    void *dl;
+    Spr **sprPtr;
 
-    gfx = c->x1C[c->x2C];
-    idx = c->x2C;
-    p = o->x30;
-    for (i = 0; i < 4; p++, i++) {
-        func_8006645C(*p, gfx, idx);
+    dl = ctx->x1C[ctx->x2C];
+    slot = ctx->x2C;
+    sprPtr = menu->x30;
+    for (i = 0; i < 4; sprPtr++, i++) {
+        func_8006645C(*sprPtr, dl, slot);
     }
-    func_8006694C(o->x2C, gfx, idx);
-    switch (o->state) {
+    func_8006694C(menu->x2C, dl, slot);
+    switch (menu->state) {
     case 1:
-        func_8006617C(o->x44, gfx, idx);
-        func_8003256C(o->x48, gfx, idx);
-        func_8003256C(o->x4C, gfx, idx);
-        if (o->x4 & 0x20) {
-            func_8003256C(o->x50, gfx, idx);
+        drawSpriteObject(menu->x44, dl, slot);
+        drawPackedText(menu->x48, dl, slot);
+        drawPackedText(menu->x4C, dl, slot);
+        if (menu->x4 & 0x20) {
+            drawPackedText(menu->x50, dl, slot);
         }
         break;
     case 2:
-        o->x40->x28 = -0xA0;
-        o->x40->x2A = o->x5E * 20 - 0x6F;
-        o->x40->x18->x18 = 0x80;
-        o->x40->x18->x19 = 0x80;
-        o->x40->x18->x1A = 0x80;
-        func_80041620(o->x40, 7);
-        func_80003D94(o->x40, c);
+        menu->x40->x28 = -0xA0;
+        menu->x40->x2A = menu->x5E * 20 - 0x6F;
+        menu->x40->x18->x18 = 0x80;
+        menu->x40->x18->x19 = 0x80;
+        menu->x40->x18->x1A = 0x80;
+        setSpriteAnimStep(menu->x40, 7);
+        func_80003D94(menu->x40, ctx);
         for (i = 0; i < 3; i++) {
-            o->x40->x28 = -0xA0;
-            o->x40->x2A = -0x70;
-            if (o->x5E == i) {
-                o->x40->x18->x18 = 0x80;
-                o->x40->x18->x19 = 0x80;
-                o->x40->x18->x1A = 0x80;
+            menu->x40->x28 = -0xA0;
+            menu->x40->x2A = -0x70;
+            if (menu->x5E == i) {
+                menu->x40->x18->x18 = 0x80;
+                menu->x40->x18->x19 = 0x80;
+                menu->x40->x18->x1A = 0x80;
             } else {
-                o->x40->x18->x18 = 0x50;
-                o->x40->x18->x19 = 0x50;
-                o->x40->x18->x1A = 0x80;
+                menu->x40->x18->x18 = 0x50;
+                menu->x40->x18->x19 = 0x50;
+                menu->x40->x18->x1A = 0x80;
             }
-            func_80041620(o->x40, i + 4);
-            func_80003D94(o->x40, c);
+            setSpriteAnimStep(menu->x40, i + 4);
+            func_80003D94(menu->x40, ctx);
         }
         break;
     case 3:
-        o->x40->x28 = -0xA0;
-        o->x40->x2A = o->x60 * 20 - 0x6F;
-        o->x40->x18->x18 = 0x80;
-        o->x40->x18->x19 = 0x80;
-        o->x40->x18->x1A = 0x80;
-        func_80041620(o->x40, 7);
-        func_80003D94(o->x40, c);
+        menu->x40->x28 = -0xA0;
+        menu->x40->x2A = menu->x60 * 20 - 0x6F;
+        menu->x40->x18->x18 = 0x80;
+        menu->x40->x18->x19 = 0x80;
+        menu->x40->x18->x1A = 0x80;
+        setSpriteAnimStep(menu->x40, 7);
+        func_80003D94(menu->x40, ctx);
         for (i = 0; i < 2; i++) {
-            o->x40->x28 = -0xA0;
-            o->x40->x2A = -0x70;
-            if (o->x60 == i) {
-                o->x40->x18->x18 = 0x80;
-                o->x40->x18->x19 = 0x80;
-                o->x40->x18->x1A = 0x80;
+            menu->x40->x28 = -0xA0;
+            menu->x40->x2A = -0x70;
+            if (menu->x60 == i) {
+                menu->x40->x18->x18 = 0x80;
+                menu->x40->x18->x19 = 0x80;
+                menu->x40->x18->x1A = 0x80;
             } else {
-                o->x40->x18->x18 = 0x50;
-                o->x40->x18->x19 = 0x50;
-                o->x40->x18->x1A = 0x80;
+                menu->x40->x18->x18 = 0x50;
+                menu->x40->x18->x19 = 0x50;
+                menu->x40->x18->x1A = 0x80;
             }
-            func_80041620(o->x40, i + 9);
-            func_80003D94(o->x40, c);
+            setSpriteAnimStep(menu->x40, i + 9);
+            func_80003D94(menu->x40, ctx);
         }
         break;
     }
 }
+
