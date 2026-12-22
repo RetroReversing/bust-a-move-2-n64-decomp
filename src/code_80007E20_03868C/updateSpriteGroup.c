@@ -1,5 +1,5 @@
-#include "common_local_source_201863463441.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x; s16 y; } Vec;
 typedef struct Spr { s32 unk0; s32 unk4; u8 pad8[0x10]; s32 unk18; s32 unk1C; u8 pad20[8]; s16 x; s16 y; u8 pad2C[8]; s16 unk34; } Spr;
 typedef struct {
@@ -122,3 +122,4 @@ static inline void GetPos(Obj *o, s16 *x, s16 *y) { *x = o->x; *y = o->y; }
         }
     }
 }
+

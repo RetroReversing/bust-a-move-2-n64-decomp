@@ -1,5 +1,5 @@
-#include "common_local_source_201863463004.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 pad0;
     s32 counter;
@@ -9,7 +9,7 @@ typedef struct {
     s16 timer;
 } Task;
 void func_800159C8(Task *, s32);
-void func_800159F8(Task *, s32);
+void updateSlotDrop(Task *, s32);
 void tickTimerSlot(Task *, s32);
 void func_80015B44(Task *, s32);
 
@@ -23,7 +23,7 @@ void func_80015B44(Task *, s32);
             func_800159C8(task, slot);
             break;
         case 1:
-            func_800159F8(task, slot);
+            updateSlotDrop(task, slot);
             break;
         case 2:
             tickTimerSlot(task, slot);
@@ -35,3 +35,4 @@ void func_80015B44(Task *, s32);
     }
     task->timer--;
 }
+

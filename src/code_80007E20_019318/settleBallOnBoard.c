@@ -1,5 +1,5 @@
-#include "common_local_source_201863463042.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -253,3 +253,4 @@ void settleBallOnBoard(Piece *a, Scene *sc) {
         a->pos.y = a->tgt.y;
     }
 }
+

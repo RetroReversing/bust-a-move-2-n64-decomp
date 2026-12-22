@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __unmapVoice in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800434AC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __unmapVoice in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -35,3 +35,4 @@ void __unmapVoice(u8 *arg0, s32 arg1) {
         v0 = (u8 *)v1 + 4;
     } while (v1 != NULL);
 }
+

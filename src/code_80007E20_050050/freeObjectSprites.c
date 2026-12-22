@@ -1,5 +1,5 @@
-#include "common_local_source_201863463808.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x2C]; s32 x2C, x30, x34, x38, x3C, x40[11], x6C[3], x78[2], x80[4], x90[3], x9C[3], xA8, xAC[8], xCC; } Obj;
 void freeGameBlock(s32);
 void releaseObject(s32);
@@ -38,3 +38,4 @@ void destroyLinkedObject(Obj *);
     func_80066798(obj->x2C);
     destroyLinkedObject(obj);
 }
+

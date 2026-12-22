@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to fillBoardCells in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinApprox in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinf in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -3500,3 +3500,4 @@ static const fu	zero = {0x00000000};
 
     return (zero.f);
 }
+

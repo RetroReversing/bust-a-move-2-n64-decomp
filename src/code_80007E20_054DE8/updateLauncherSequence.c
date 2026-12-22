@@ -1,5 +1,5 @@
-#include "common_local_source_201863463872.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Vt { char pad0[0x24]; void (*unk24)(void *, s32); } Vt;
 typedef struct { Vt *vt; } Base;
 typedef struct { char pad0[0x2C]; s16 unk2C; char pad2E[0xC0]; s16 unkEE; } A;
@@ -44,3 +44,4 @@ void updateLauncherSequence(Obj *launcher, s32 inputState) {
         MOVE(launcher->unk5C, 1, 0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463003.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,3 +32,4 @@ M2C_UNK wrapAnimCounters(s32, s32, s32);               /* extern */
     frame4 = M2C_FIELD(anim, s32 *, 0x2C);
     drawSpriteObject(M2C_FIELD(obj, s32 *, 0x4C), M2C_FIELD(((frame4 * 4) + anim), s32 *, 0x1C), frame4);
 }
+

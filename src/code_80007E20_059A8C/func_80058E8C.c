@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_80001C5C in EXCITEBIKE64 (matched), with its names changed by decompdecomp */
 /* identical to func_80063EDC in NBA COURTSIDE (matched), with its names changed by decompdecomp */
 /* identical to spinDelay in Toy Story 2 (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ extern volatile s32 D_800B1730;
         ++D_800B1730;
     }
 }
+

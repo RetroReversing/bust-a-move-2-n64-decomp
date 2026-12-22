@@ -1,5 +1,5 @@
-#include "common_local_source_201863464242.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 func_8005AD08(s32 *);
 s32 cdControl(s32, void *, void *);
 extern s32 cdEventHandler;

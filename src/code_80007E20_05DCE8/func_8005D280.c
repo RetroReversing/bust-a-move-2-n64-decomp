@@ -1,5 +1,5 @@
-#include "common_local_source_201863464045.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -25,3 +25,4 @@ void func_8005D280(void) {
         g->w1 = 0;
     }
 }
+

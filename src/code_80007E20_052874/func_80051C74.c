@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800252FC in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,3 +20,4 @@ M2C_UNK drawSpriteObject(s32);                         /* extern */
 void func_80051C74(void *arg0) {
     drawSpriteObject(M2C_FIELD(arg0, s32 *, 4));
 }
+

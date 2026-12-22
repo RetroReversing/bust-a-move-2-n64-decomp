@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to pi_read_word in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 pad00[5];
@@ -15,14 +15,14 @@ typedef struct {
 extern PiDev *sPiCurrentDev[];
 extern u8 D_80003900;
 extern u8 func_80003904;
-void func_8006D160(void *, void *, s32);
+void osAssert(void *, void *, s32);
 
 /* Reads a 32-bit word from cart space through PI domain dev: waits for the PI to go idle, reprograms the domain timing registers if dev differs from the current device, then loads the word at dev->addr + offset. */ s32 piReadWord(PiDev *dev, s32 offset, s32 *outWord) {
     PiDev *prevDev;
     s32 slot;
 
     if (outWord == NULL) {
-        func_8006D160(&D_80003900, &func_80003904, 0x2B);
+        osAssert(&D_80003900, &func_80003904, 0x2B);
     }
     if (*(volatile u32 *)0xA4600010 & 3) {
         do {
@@ -63,3 +63,4 @@ void func_8006D160(void *, void *, s32);
     *outWord = *(volatile s32 *)((dev->addr | offset) | 0xA0000000);
     return 0;
 }
+

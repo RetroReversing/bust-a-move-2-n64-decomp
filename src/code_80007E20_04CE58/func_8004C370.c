@@ -1,5 +1,5 @@
-#include "common_local_source_201863463750.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,13 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004C3B8(s32, s32);                    /* extern */
+M2C_UNK initBouncingSprite(s32, s32);                    /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 func_8004C370(s32 arg0) {
+/* Allocates a 0x44-byte sprite object and initializes it as a bouncing sprite for the given data handle. */ s32 func_8004C370(s32 dataHandle) {
     s32 temp_v0;
 
     temp_v0 = allocGameMemory(0x44);
-    func_8004C3B8(temp_v0, arg0);
+    initBouncingSprite(temp_v0, dataHandle);
     return temp_v0;
 }
+

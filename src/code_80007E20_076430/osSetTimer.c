@@ -1,8 +1,5 @@
-#include "common.h"
-
-/* identical to osSetTimer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetTimer in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetTimer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef u64 OSTime;
 typedef void *OSMesg;
 typedef struct OSMesgQueue_s OSMesgQueue;
@@ -18,7 +15,7 @@ extern OSTimer *D_800B0730;
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osSetTimerIntr(OSTime);
 
-/* Arms timer t. A zero countdown means "first fire after one interval". The timer is linked into the
+/* Arms a timer. A zero countdown means "first fire after one interval". The timer is linked into the
  * timer list; if it is now the head, the hardware timer interrupt is reprogrammed to its time. */
 int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
     OSTime time;

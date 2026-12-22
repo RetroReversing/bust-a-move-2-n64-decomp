@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Link { struct Link *next; void *owner; } Link;
 
 void unlinkObjects(u8 *arg0, u8 *arg1) {
@@ -31,3 +31,4 @@ void unlinkObjects(u8 *arg0, u8 *arg1) {
         node = node->next;
     }
 }
+

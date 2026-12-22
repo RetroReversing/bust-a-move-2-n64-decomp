@@ -1,5 +1,5 @@
-#include "common_local_source_201863463631.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x1C]; s32 frameSprites[4]; s32 frame; } AnimState;
 typedef struct { u8 pad0[0x28]; s16 mode; s32 spriteA; s32 spriteB; s32 spriteC; s32 spriteD; s32 spriteE; } SpriteObj;
 void drawSpriteObject(s32, s32, s32);

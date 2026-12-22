@@ -1,5 +1,5 @@
-#include "common_local_source_201863464105.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 osPfsRepairId();
 extern s16 D_800AF1C6;
 extern char pakHandles[];
@@ -13,3 +13,4 @@ void func_80062A00(s32 arg0) {
         D_800AF1C6 = -1;
     }
 }
+

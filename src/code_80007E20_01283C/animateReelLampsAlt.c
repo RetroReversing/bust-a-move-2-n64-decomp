@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x20];
     u16 colorA;
@@ -67,3 +67,4 @@ void animateReelLampsAlt(ReelLampsObj *obj) {
     obj->lamps[3]->colorA = (u16) obj->brightness;
     obj->lamps[3]->colorB = (u16) obj->brightness;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alFxPull in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alFxPull in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct { u32 w0, w1; } Acmd;
@@ -53,7 +53,7 @@ typedef struct {
 
 extern char D_800037F0[];
 extern char D_800037F4[];
-void func_8006D160(char *, char *, s32);
+void osAssert(char *, char *, s32);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
@@ -69,7 +69,7 @@ Acmd *writeFilterBufferCmds(void *lp, s32 buff, s32 count, Acmd *p);
     ALDelay *d;
 
     if (!source) {
-        func_8006D160(D_800037F0, D_800037F4, 0x4B);
+        osAssert(D_800037F0, D_800037F4, 0x4B);
     }
     ptr = (*source->handler)(source, outp, outCount, sampleOffset, p);
 
@@ -128,3 +128,4 @@ Acmd *writeFilterBufferCmds(void *lp, s32 buff, s32 count, Acmd *p);
     aDMEMMove(ptr++, output, 0x6C0, outCount << 1);
     return ptr;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463857.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct CueChild { u8 p0[0x52]; s16 x52; } CueChild;
 typedef struct CueHost { u8 p0[0x84]; s32 audioPlayer; } CueHost;
 typedef struct CueScreen {

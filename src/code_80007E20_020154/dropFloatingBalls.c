@@ -1,5 +1,5 @@
-#include "common_local_source_201863463164.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Thing2BCF8 Thing2BCF8;
 
 typedef struct {
@@ -127,3 +127,4 @@ void dropFloatingBalls(Obj2BCF8 *obj, Thing2BCF8 *fx, s16 chain) {
         }
     }
 }
+

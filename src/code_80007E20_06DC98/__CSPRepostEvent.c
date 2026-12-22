@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __CSPRepostEvent in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800421D8 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __CSPRepostEvent in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -8,35 +8,36 @@
 extern s32 func_80069FF0(s32);
 extern void alLink(void *arg0, void *arg1);
 
-void __CSPRepostEvent(u8 *arg0, u8 *arg1) {
-    u8 **var;
-    u8 *temp_a2;
-    s32 temp_s0;
-    s32 a0v;
-    s32 v1v;
+/* Inserts an event into a delta-time queue, reducing the delay of the entries it passes so each delay stays relative to the one before it. */
+void __CSPRepostEvent(u8 *queue, u8 *event) {
+    u8 **link;
+    u8 *next;
+    s32 prevIntState;
+    s32 eventDelta;
+    s32 nextDelta;
 
-    temp_s0 = func_80069FF0(1);
-    var = (u8 **)(arg0 + 8);
-    if (var != 0) {
+    prevIntState = func_80069FF0(1);
+    link = (u8 **)(queue + 8);
+    if (link != 0) {
         for (;;) {
-            temp_a2 = *var;
-            if (temp_a2 == 0) {
-                alLink(arg1, var);
+            next = *link;
+            if (next == 0) {
+                alLink(event, link);
                 break;
             }
-            a0v = *(s32 *)(arg1 + 8);
-            v1v = *(s32 *)(temp_a2 + 8);
-            if (a0v < v1v) {
-                *(s32 *)(temp_a2 + 8) = v1v - a0v;
-                alLink(arg1, var);
+            eventDelta = *(s32 *)(event + 8);
+            nextDelta = *(s32 *)(next + 8);
+            if (eventDelta < nextDelta) {
+                *(s32 *)(next + 8) = nextDelta - eventDelta;
+                alLink(event, link);
                 break;
             }
-            *(s32 *)(arg1 + 8) = a0v - v1v;
-            var = (u8 **)*var;
-            if (var == 0) {
+            *(s32 *)(event + 8) = eventDelta - nextDelta;
+            link = (u8 **)*link;
+            if (link == 0) {
                 break;
             }
         }
     }
-    func_80069FF0(temp_s0);
+    func_80069FF0(prevIntState);
 }

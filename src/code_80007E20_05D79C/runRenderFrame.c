@@ -1,5 +1,5 @@
-#include "common_local_source_201863464036.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Cmd { s32 type; s16 x4; u16 x6; void *x8; struct Cmd *next; } Cmd;
 extern Cmd *drawList;
 extern s16 spriteOverlayEnabled;
@@ -86,3 +86,4 @@ s32 osSendMesg(void *, void *, s32);
     spriteDrawEnabled = 0;
     readControllerPads();
 }
+

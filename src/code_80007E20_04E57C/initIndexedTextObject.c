@@ -1,5 +1,5 @@
-#include "common_local_source_201863463779.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 tag; s16 x4, x6, x8, xA; u8 xC, xD, xE, xF; } X;
 typedef struct { u8 p0[0xA]; s16 unkA; s16 unkC; u8 pE[2]; s16 x; s16 y; u8 p14[6]; s16 unk1A; } Spr;
 typedef struct { void *vt; Spr s; } Obj;
@@ -22,3 +22,4 @@ void initIndexedTextObject(Obj *obj, s16 x, s16 y, s16 attr, s32 text, s16 index
     s->x = D_80080BA0[index].x;
     s->y = D_80080BA0[index].y;
 }
+

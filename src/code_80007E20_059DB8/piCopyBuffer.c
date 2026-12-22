@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80078F38 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80300C08 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in piCopyBuffer in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */

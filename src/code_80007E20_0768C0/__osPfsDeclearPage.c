@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A3760 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsDeclearPage in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsDeclearPage in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -67,3 +67,4 @@ s32 __osClearPage(u8 *, s32, s32, u8);
     *lastPageOut = 0;
     return ret;
 }
+

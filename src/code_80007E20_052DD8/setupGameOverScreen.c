@@ -1,5 +1,5 @@
-#include "common_local_source_201863463841.h"
-
+#include "decompdecomp_sync_3168912fe571b316a126.h"
+#line 1 "func.c"
 /* Sets up the game-over / name-entry screen: sprites, title text and a full-screen dark backdrop quad. */
 void *createTextObj(s16, s16, s16, void *, s32);
 void *createIndexedIconObj(s16, s16, s16, void *, s32);
@@ -47,3 +47,4 @@ void setupGameOverScreen(GameOverScreen *screen, s32 unused, s32 mode) {
     screen->unk40.b0 = 1;
     screen->unk40.code |= 2;
 }
+

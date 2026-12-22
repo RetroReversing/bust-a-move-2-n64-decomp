@@ -1,5 +1,5 @@
-#include "common_local_source_201863463194.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u16 x, y; } Pos;
 typedef struct { char pad0[0xA]; u16 y; char padC[0x1C]; u16 x; } Ball;
 typedef struct { s16 x, y; } Vel;

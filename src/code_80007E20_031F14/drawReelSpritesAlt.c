@@ -1,5 +1,5 @@
-#include "common_local_source_201863463292.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x44]; void *unk44[5]; void *unk58[16]; s16 unk98; s16 unk9A; s16 unk9C; } Reel;
 typedef struct { char pad0[0x1C]; void *unk1C[4]; s32 unk2C; } Draw;
 void drawSpriteObject(void *, void *, s32);
@@ -18,3 +18,4 @@ void drawSpriteObject(void *, void *, s32);
         }
     }
 }
+

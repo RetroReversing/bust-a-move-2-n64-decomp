@@ -1,5 +1,5 @@
-#include "common_local_source_201863463736.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 a;
     s16 b;
@@ -165,3 +165,4 @@ void initScoreScreen(Obj4A *screen, s32 stage, Ent4A *cfg, s32 value, s16 mode) 
     screen->x1F4->x4 = 0;
     screen->x28 = 1;
 }
+

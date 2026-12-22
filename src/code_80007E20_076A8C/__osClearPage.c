@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A392C in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osClearPage in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osClearPage in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -8,57 +8,19 @@
 s32 __osContRamWrite(s32, s32, s32, void *, s32);
 s32 __osPfsSelectBank(u8 *);
 
-s32 func_80009C68(u16 *arg0, u16 *arg1, u16 *arg2) {
-    u16 *end = arg0 + 14;
-    u16 v;
-
-    *arg2 = 0;
-    *arg1 = 0;
-    do {
-        v = *arg0;
-        *arg1 += v;
-        *arg2 += ~v;
-        arg0++;
-    } while (arg0 < end);
-    return 0;
-}
-
-s32 func_80009C30(u8 *arg0, s32 arg1) {
-    s32 i = 0;
-    u16 sum = 0;
-
-    if (arg1 > 0) {
-        do {
-            sum += *arg0;
-            arg0++;
-            i++;
-        } while (i < arg1);
-    }
-    return sum;
-}
-
-void __osClearPage(u8 *p, s32 arg1, s32 arg2, u8 arg3) {
+/* Writes one controller pak page from bufAddr in the given bank: selects the bank, writes eight blocks, then deselects it. */
+void __osClearPage(u8 *handle, s32 page, s32 bufAddr, u8 bank) {
     s32 i;
 
-    p[0x65] = arg3;
-    if (__osPfsSelectBank(p) == 0) {
+    handle[0x65] = bank;
+    if (__osPfsSelectBank(handle) == 0) {
         for (i = 0; i < 8; i++) {
-            if (__osContRamWrite(*(s32 *)(p + 4), *(s32 *)(p + 8),
-                              ((arg1 * 8) + i) & 0xFFFF, (void *)arg2, 0) != 0) {
+            if (__osContRamWrite(*(s32 *)(handle + 4), *(s32 *)(handle + 8),
+                              ((page * 8) + i) & 0xFFFF, (void *)bufAddr, 0) != 0) {
                 break;
             }
         }
-        p[0x65] = 0;
-        __osPfsSelectBank(p);
+        handle[0x65] = 0;
+        __osPfsSelectBank(handle);
     }
-}
-
-s32 __osPfsSelectBank(u8 *arg0) {
-    u8 buf[32];
-    s32 i;
-
-    for (i = 0; i < 32; i++) {
-        buf[i] = arg0[0x65];
-    }
-    return __osContRamWrite(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 0x400, buf, 0);
 }

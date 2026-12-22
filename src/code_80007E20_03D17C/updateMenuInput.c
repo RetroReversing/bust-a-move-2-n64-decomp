@@ -1,5 +1,5 @@
-#include "common_local_source_201863463499.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x18]; s32 unk18; char pad1C[0x24]; s32 unk40[2]; s16 unk48; s16 unk4A; u16 unk4C; s16 unk4E; s16 unk50[2]; } Obj;
 void setMenuElementFrame(s32, s32);
 void func_80065A74(void);
@@ -36,3 +36,4 @@ extern s32 D_8007F218[];
     }
     menu->unk40[player] = buttons;
 }
+

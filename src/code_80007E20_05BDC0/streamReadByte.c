@@ -1,5 +1,5 @@
-#include "common_local_source_201863464017.h"
-
+#include "decompdecomp_sync_c9f95c77d002ee69cbef.h"
+#line 1 "func.c"
 extern void *sStreamBufs[];
 extern s32 sStreamPendingDma;
 extern u8 sStreamPiHandle[];
@@ -45,3 +45,4 @@ s32 streamReadByte(DmaStream *s) {
     }
     return ((u8 *)sStreamBufs[s->bufIndex])[s->bufPos++];
 }
+

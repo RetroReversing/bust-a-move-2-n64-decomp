@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to stepBoardClearSweep (matched), with its names changed by decompdecomp */
 typedef struct { char pad0[4]; s32 unk4; char pad8[0x20]; s16 unk28; } Sprite;
 typedef struct Ball Ball;
@@ -55,3 +55,4 @@ void stepBoardSweep(Board *arg0) {
     }
     arg0->unkC8--;
 }
+

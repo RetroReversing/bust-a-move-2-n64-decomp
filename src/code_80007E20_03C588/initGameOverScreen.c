@@ -1,5 +1,5 @@
-#include "common_local_source_201863463484.h"
-
+#include "decompdecomp_sync_9c3602adcc579bfc82cb.h"
+#line 1 "func.c"
 void func_8003CF50(ScreenObj *, s32);
 void enableSpriteDraw(void);
 void func_80065AF0(void);

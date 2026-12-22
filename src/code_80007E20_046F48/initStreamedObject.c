@@ -1,5 +1,5 @@
-#include "common_local_source_201863463649.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 x0, x4; } Sub;
 typedef struct { void *vt; u8 p4[0x28]; s32 x2C, x30, x34; Sub *x38[2]; s32 x40; } Obj;
 void func_8003CF50(Obj *, s32);

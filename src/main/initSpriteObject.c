@@ -1,5 +1,5 @@
-#include "common_local_source_201863462915.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 x0, x4; } Spr;
 typedef struct { u8 p0[0x18]; Spr *x18; s32 x1C, x20, x24; s16 x28, x2A, x2C, x2E, x30, x32, x34; u8 p36[6]; s16 x3C; } Obj;
 void func_80065BB0(Obj *);
@@ -42,3 +42,4 @@ extern s32 D_800EF348;
     obj->x32 = 0;
     obj->x30 = 0;
 }
+

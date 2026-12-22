@@ -1,5 +1,5 @@
-#include "common_local_source_201863463544.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[8];
     s32 x8;
@@ -112,3 +112,4 @@ s32 func_80042390(s16, s32);
     }
     menu->xAC = createTextObj(-0x90, 0x58, 0, D_80001104, 0);
 }
+

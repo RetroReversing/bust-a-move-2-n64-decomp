@@ -1,5 +1,5 @@
-#include "common_local_source_201863462928.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 n;
     void *buf;
@@ -119,3 +119,4 @@ void *func_800321A0(s32, s32, s32, s32);
     func_8006134C();
     scene->x30 = func_800321A0(0x91, -0x69, 0, 0);
 }
+

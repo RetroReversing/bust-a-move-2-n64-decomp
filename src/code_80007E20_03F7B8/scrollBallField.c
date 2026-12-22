@@ -1,5 +1,5 @@
-#include "common_local_source_201863463533.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0xA]; s16 unkA; char padC[0x1C]; s16 unk28; } Ball;
 typedef struct { char pad0[4]; u32 unk4; char pad8[0x20]; s16 unk28; char pad2A[2];
     Ball *r0[2][5]; Ball *r1[2][5]; Ball *r2[2][5]; Ball *r3[3][2]; Ball *r4[2][5]; Ball *r5[2][5]; } Obj;
@@ -26,3 +26,4 @@ typedef struct { char pad0[4]; u32 unk4; char pad8[0x20]; s16 unk28; char pad2A[
         movePos(field->r3[0][i], 0, -1);
     }
 }
+

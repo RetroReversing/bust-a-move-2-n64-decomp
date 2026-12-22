@@ -1,5 +1,5 @@
-#include "common_local_source_201863463047.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x88]; s16 used; u8 p2[10]; } SpriteSlot;
 extern SpriteSlot *spriteSlotPool; extern s32 spriteSlotCount; extern u8 defaultSpriteDesc[];
 void initSpriteObject(void *, s16, s16, void *, s32); void *allocGameMemory(s32);

@@ -1,5 +1,5 @@
-#include "common_local_source_201863464020.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #define N_CHAR 0x13A
 #define T (N_CHAR * 2 - 1)
 #define R (T - 1)
@@ -29,3 +29,4 @@ extern s16 lzhufSon[];
     lzhufFreq[T] = 0xFFFF;
     lzhufPrnt[R] = 0;
 }
+

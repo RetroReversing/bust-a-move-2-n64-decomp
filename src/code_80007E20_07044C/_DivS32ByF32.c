@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006D160(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK osAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_80003620;
 extern M2C_UNK D_80003624;
 extern f64 D_80003630;
@@ -24,7 +24,7 @@ extern f64 D_80003630;
     s32 result;
 
     if (divisor == 0.0f) {
-        func_8006D160(&D_80003620, &D_80003624, 0x11D);
+        osAssert(&D_80003620, &D_80003624, 0x11D);
     }
     quotient = (f64) ((f32) numerator / divisor);
     if (D_80003630 < quotient) {
@@ -34,3 +34,4 @@ extern f64 D_80003630;
     }
     return result;
 }
+

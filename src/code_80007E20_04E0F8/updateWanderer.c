@@ -1,5 +1,5 @@
-#include "common_local_source_201863463774.h"
-
+#include "decompdecomp_sync_8f8eec32b157785afe0a.h"
+#line 1 "func.c"
 void advanceSpriteAnim(Wanderer *);
 s32 nextRandom(void);
 s32 lookupCosTable(s32);
@@ -47,3 +47,4 @@ void updateWanderer(Wanderer *wanderer) {
         break;
     }
 }
+

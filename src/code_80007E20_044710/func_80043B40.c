@@ -1,22 +1,37 @@
-#include "common_local_source_201863463585.h"
-
-typedef struct { u8 p0[0x1C]; s32 x1C; u8 p20[8]; s16 x28; s16 x2A; u8 p2C[8]; s16 x34; u8 p36[0xE]; s32 x44, x48, x4C, x50; s16 x54; } Obj;
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct {
+    u8 pad0[0x1C];
+    s32 active;
+    u8 pad20[8];
+    s16 screenX;
+    s16 screenY;
+    u8 pad2C[8];
+    s16 unk34;
+    u8 pad36[0xE];
+    s32 posX;
+    s32 posY;
+    s32 velX;
+    s32 velY;
+    s16 unk54;
+} Ball;
 extern s16 D_8007BA9A;
-void advanceSpriteAnim(Obj *);
-void clearBallLinks(Obj *);
-void func_80043B40(Obj *p) {
+void advanceSpriteAnim(Ball *);
+void clearBallLinks(Ball *);
+/* Drops a ball one frame under gravity; when it falls past the bottom of the play area it is deactivated and unlinked. */
+void func_80043B40(Ball *ball) {
     if (D_8007BA9A == 0) {
-        advanceSpriteAnim(p);
-        p->x44 += p->x4C;
-        p->x48 += p->x50;
-        p->x28 = p->x44 >> 16;
-        p->x2A = p->x48 >> 16;
-        p->x50 += 0x1FFF;
-        if ((p->x48 >> 16) > 0xA0) {
-            p->x1C = 0;
-            clearBallLinks(p);
-            p->x34 = 0;
-            p->x54 = 0;
+        advanceSpriteAnim(ball);
+        ball->posX += ball->velX;
+        ball->posY += ball->velY;
+        ball->screenX = ball->posX >> 16;
+        ball->screenY = ball->posY >> 16;
+        ball->velY += 0x1FFF;
+        if ((ball->posY >> 16) > 0xA0) {
+            ball->active = 0;
+            clearBallLinks(ball);
+            ball->unk34 = 0;
+            ball->unk54 = 0;
         }
     }
 }

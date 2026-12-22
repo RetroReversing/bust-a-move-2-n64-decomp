@@ -1,5 +1,5 @@
-#include "common_local_source_201863463348.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u16 x, y; } Pair;
 extern s16 D_8007BA9A;
 extern Pair D_8007E118[];

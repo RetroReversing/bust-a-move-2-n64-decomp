@@ -1,5 +1,5 @@
-#include "common_local_source_201863462965.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { u8 p0[4]; void (*f4)(); void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); void (*f24)(); } VT;
 typedef struct { VT *vt; } Any;
 typedef struct Node { struct Node *next; Any *obj; } Node;
@@ -68,10 +68,10 @@ s32 nextRandom(void);
 void runSceneFrame(Any *, O *);
 Brd *createActor(O *, s32, s32, Game *);
 void func_80015ED0(Brd *, O *);
-void func_80016240(Brd *);
+void destroyObjectTree(Brd *);
 Brd *func_800169F0(O *, s32, s32, Game *);
 void func_80016BBC(Brd *, O *);
-void func_80016F34(Brd *);
+void destroySubObject(Brd *);
 void resetBoardState(Game *);
 void setupBoard(Game *);
 s32 func_80031B40(u8 *);
@@ -244,14 +244,14 @@ s16 func_8000BF54(O *o) {
             o->x18->x8->vt->fC(o->x18->x8, o->x38);
             o->x18->x8->vt->fC(o->x18->x8, o->x28);
             func_80065B80(m);
-            func_80016F34(o->x34);
+            destroySubObject(o->x34);
             o->x18->xA4 = 0;
         } else {
             o->x18->xC->vt->fC(o->x18->xC, o->x34);
             o->x18->xC->vt->fC(o->x18->xC, o->x38);
             o->x18->xC->vt->fC(o->x18->xC, o->x2C);
             func_80065B80(m);
-            func_80016240(o->x30);
+            destroyObjectTree(o->x30);
             o->x18->xA0 = 0;
         }
         D_800EE24A[0] = 0x78;
@@ -275,10 +275,11 @@ s16 func_8000BF54(O *o) {
     }
     func_80065E00(o->x68);
     if (o->x18->x82 == 1) {
-        func_80016240(o->x30);
+        destroyObjectTree(o->x30);
     } else {
-        func_80016F34(o->x34);
+        destroySubObject(o->x34);
     }
     func_80035080(sel);
     return o->x28->x26;
 }
+

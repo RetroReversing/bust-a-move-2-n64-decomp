@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alSynNew in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynNew in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -4084,7 +4084,7 @@ typedef struct ALMainBus_s {
 
 void    alMainBusNew(ALMainBus *m, void *ptr, s32 len);
 Acmd    *alMainBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_800724A0(void *filter, s32 paramID, void *param);
+s32     alFxAddParam(void *filter, s32 paramID, void *param);
 
 
 
@@ -4288,7 +4288,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
          
 
 
-    	func_800724A0(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
+    	alFxAddParam(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
 
      
 
@@ -4335,3 +4335,4 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
 
     drvr->heap = hp;
 }
+

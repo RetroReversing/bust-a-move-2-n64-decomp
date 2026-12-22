@@ -1,5 +1,5 @@
-#include "common_local_source_201863463582.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 *vt; u8 pad4[0x50]; s16 x54; u8 pad56[2]; } Obj;
 extern Obj *spriteObjectPool;
 extern s32 spriteObjectCount;
@@ -18,3 +18,4 @@ Obj *func_80043A00(s16 arg0, s32 arg1) {
     }
     return NULL;
 }
+

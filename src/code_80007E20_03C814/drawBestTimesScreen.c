@@ -1,5 +1,5 @@
-#include "common_local_source_201863463488.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0xA]; s16 xA; char padC[0x1C]; s16 x28; char pad2A[2]; s32 x2C; } Txt;
 typedef struct { char pad0[0xB0]; char names[1][3][4]; } Bank0;
 typedef struct { char pad0[0x1C]; s32 x1C[4]; s32 x2C; } Ctx;
@@ -57,3 +57,4 @@ extern char *D_8007F150[];
     wrapAnimCounters(screen->x40, layer, viewIndex);
     screen->x2C->vt->f1C(screen->x2C, ctx);
 }
+

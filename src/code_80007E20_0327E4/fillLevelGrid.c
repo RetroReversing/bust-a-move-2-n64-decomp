@@ -1,5 +1,5 @@
-#include "common_local_source_201863463301.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { void *ball; s16 x4, x6; } Cell;
 typedef struct { u8 p0[4]; u8 *data; u8 p8[4]; s16 xC; s16 grid[1][13]; } Rule;
 s32 nextRandom(void);
@@ -50,3 +50,4 @@ s32 nextRandom(void);
         }
     }
 }
+

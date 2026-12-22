@@ -1,5 +1,5 @@
-#include "common_local_source_201863463386.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0, unk4; u8 pad8[0x2C]; s16 animTimer; u8 pad36[0x10]; s16 idleEnabled; } SpriteObj;
 extern s16 D_8007BA9A;
 extern u8 D_8007E5B0[];

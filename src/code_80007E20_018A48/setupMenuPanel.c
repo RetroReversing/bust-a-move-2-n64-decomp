@@ -1,5 +1,5 @@
-#include "common_local_source_201863463036.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -129,3 +129,4 @@ void initMenuPanel(Obj *, Rec *, s32);
     initMenuPanel(panel, recs, type);
     panel->vt = D_8007CD70;
 }
+

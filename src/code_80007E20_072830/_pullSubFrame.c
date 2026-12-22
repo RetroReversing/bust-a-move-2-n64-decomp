@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to _pullSubFrame in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct ALFilter_s {
     struct ALFilter_s *source;
@@ -37,7 +37,7 @@ typedef struct {
 typedef struct { u32 w0; u32 w1; } Acmd;
 
 extern s32 osVirtualToPhysical(void *);
-extern void func_8006D160(void *, void *, s32);
+extern void osAssert(void *, void *, s32);
 extern s16 computeRampRate(f64, f64, s32, u16 *);
 extern s16 D_800B05E0[];
 extern u8 D_800036C0[];
@@ -56,7 +56,7 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
         return cmd;
     }
     if (!srcFilter) {
-        func_8006D160(D_800036C0, D_800036C4, 0x16F);
+        osAssert(D_800036C0, D_800036C4, 0x16F);
     }
     cmd = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))srcFilter->handler)(srcFilter, inp, outCount, sampleOffset, cmd);
 
@@ -116,3 +116,4 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
     env->delta += outCount;
     return cmd;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463668.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[8]; s16 x; s16 y; u8 padC[0xC]; u8 r; u8 g; u8 b; u8 pad1B; s16 unk1C; s16 unk1E; s16 unk20; s16 unk22; u8 pad24[4]; s16 unk28; } Spr;
 typedef struct { s16 x; s16 y; u8 r; u8 g; u8 b; u8 *str; } Line;
 typedef struct { u8 pad0[0x1C]; s32 unk1C[4]; s32 cur; } Gfx;
@@ -103,3 +103,4 @@ void updateMessageBox(Obj *box, Gfx *gfxState) {
     drawSpriteObject(box->unkBC, gfxId, cur);
     drawSpritePair(box, gfxState);
 }
+

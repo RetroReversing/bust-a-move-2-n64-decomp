@@ -1,5 +1,5 @@
-#include "common_local_source_201863463730.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 x0, x4; } Sub;
 typedef struct { void *vt; u8 p4[0x24]; s16 x28; Sub *x2C; Sub *x30; s32 x34; } Obj;
 void func_8003CF50(Obj *);
@@ -30,3 +30,4 @@ extern s32 D_800EF348;
     func_80065E00(stream);
     screen->x28 = 1;
 }
+

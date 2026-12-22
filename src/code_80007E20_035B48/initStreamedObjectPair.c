@@ -1,5 +1,5 @@
-#include "common_local_source_201863463374.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 *vt; char pad4[0x28]; s32 x2C; s32 x30; s32 x34[5];
 } Obj;
@@ -47,3 +47,4 @@ void initStreamedObjectPair(Obj *obj, s32 arg1) {
     cdStreamApply(streamHandle);
     func_80065E00(streamHandle);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863462971.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[8]; s16 unk8; s16 unkA; } Pos;
 typedef struct {
     char pad0[0x7C]; Pos *unk7C[29]; s16 unkF0; s16 unkF2; char padF4[0x10]; s16 unkF4[4]; s32 unkFC[4]; s32 unk10C[4];
@@ -28,3 +28,4 @@ extern s16 D_8007C620[];
         wheel->unk7C[i]->unkA = (wheel->unk10C[i] >> 16) - 0x78;
     }
 }
+

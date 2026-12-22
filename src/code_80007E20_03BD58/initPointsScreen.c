@@ -1,5 +1,5 @@
-#include "common_local_source_201863463477.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char unk0[0x16]; } Rec;
 typedef struct { s32 unk0, unk4; char pad8[0x20]; s16 unk28; } Info;
 typedef struct { char pad0[0x18]; Info *unk18; char pad1C[0xC]; s16 x, y; } Spr;
@@ -60,3 +60,4 @@ extern s32 D_800F3260[];
     screen->unk40.b0 = 1;
     screen->unk40.code |= 2;
 }
+

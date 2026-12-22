@@ -1,5 +1,5 @@
-#include "common_local_source_201863463871.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -26,7 +26,7 @@ typedef struct {
     s32 unk68;
 } ObjChildren;
 
-M2C_UNK func_80016240(s32);
+M2C_UNK destroyObjectTree(s32);
 M2C_UNK freeBoard(s32);
 M2C_UNK freeSpriteObject(s32);
 M2C_UNK releaseObject(s32);
@@ -48,8 +48,9 @@ void freeObjectChildren(ObjChildren *obj) {
         releaseObject(obj->objects[i]);
     }
     func_8006750C(obj->unk38);
-    func_80016240(obj->unk34);
+    destroyObjectTree(obj->unk34);
     freeBoard(obj->board);
     func_80065E00(obj->unk30);
     destroyLinkedObject(obj);
 }
+

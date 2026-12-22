@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_801CF710 in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B780 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80019A90 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
@@ -48,14 +48,14 @@ void func_8029C610(void) ;
 
 extern s32 D_800038C0;
 extern s32 D_800038C4;
-s32 func_8006D160(void *, void *, s32);
+s32 osAssert(void *, void *, s32);
 s32 osVirtualToPhysical(s32);
 s32 osInvalDCache(s32, s32);
 s32 osWritebackDCache(s32, s32);
 
 /* Starts a DMA between RAM and the PIF over the serial interface; direction 0 reads from the PIF, 1 writes to it. Returns -1 if the SI is busy. */ s32 __osSiRawStartDma(s32 direction, s32 dramAddr) {
     if (dramAddr & 3) {
-        func_8006D160(&D_800038C0, &D_800038C4, 0x37);
+        osAssert(&D_800038C0, &D_800038C4, 0x37);
     }
     if (__osSiDeviceBusy() != 0) {
         return -1;
@@ -81,3 +81,13 @@ s32 func_8029D588(void *, void *, s32);
 s32 func_8029DC78(void *, void *, s32);
 
 void func_8029C5A4(void) ;
+             
+
+                          
+                       
+                                                            
+                                         
+     
+                                         
+ 
+

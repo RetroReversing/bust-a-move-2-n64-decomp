@@ -1,5 +1,5 @@
-#include "common_local_source_201863463028.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char data[0x16]; } SpriteDesc;
 typedef struct { s32 unk0; s32 flags; } Spr;
 typedef struct { void *unk0; char pad4[0x3C]; Spr *unk40; Spr *unk44[9]; Spr *unk68; Spr *unk6C; char pad70[0xE]; s16 style; } Obj;

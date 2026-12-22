@@ -1,5 +1,5 @@
-#include "common_local_source_201863463852.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p[0x16]; } SprDef;
 typedef struct { s32 x0, x4; } Spr;
 typedef struct Act { u8 p0[0x18]; struct Act *x18; u8 p1C[0xC]; s16 x28, x2A; } Act;
@@ -85,3 +85,4 @@ extern SprDef D_8007FF40[];
     menu->x5A = 1;
     menu->x5B |= 2;
 }
+

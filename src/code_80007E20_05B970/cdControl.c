@@ -1,32 +1,33 @@
-#include "common_local_source_201863464004.h"
-
-void func_800659C0(void);
-void func_800659E0(void);
-s32 func_80065834(s32 *, s32);
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+void resetMusicState(void);
+void endMusicTrack(void);
+s32 requestMusicTrack(s32 *, s32);
 extern s32 D_800F62D0;
 
-void cdControl(s32 arg0, s32 *arg1, s16 *arg2) {
-    s32 var_a1;
+/* Sound command dispatcher: 1 reports the status byte, 2 stores a value, 3 requests a music track with an optional volume, 8 and 9 reset or end the music. */
+void cdControl(s32 command, s32 *data, s16 *extra) {
+    s32 volume;
 
-    switch (arg0) {
+    switch (command) {
     case 1:
-        *(u8 *)arg2 = 0x80;
+        *(u8 *)extra = 0x80;
         return;
     case 2:
-        D_800F62D0 = *arg1;
+        D_800F62D0 = *data;
         return;
     case 3:
-        var_a1 = 0;
-        if (arg2 != NULL) {
-            var_a1 = *arg2;
+        volume = 0;
+        if (extra != NULL) {
+            volume = *extra;
         }
-        func_80065834(arg1, var_a1);
+        requestMusicTrack(data, volume);
         return;
     case 8:
-        func_800659C0();
+        resetMusicState();
         return;
     case 9:
-        func_800659E0();
+        endMusicTrack();
         return;
     default:
         return;

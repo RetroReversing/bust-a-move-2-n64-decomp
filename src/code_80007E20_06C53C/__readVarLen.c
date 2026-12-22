@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __readVarLen in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80040ADC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __readVarLen in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -21,3 +21,4 @@ s32 __readVarLen(s32 arg0, s32 arg1) {
     }
     return var_s0;
 }
+

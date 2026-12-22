@@ -1,5 +1,5 @@
-#include "common_local_source_201863463019.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Shot16 Shot16;
 typedef struct {
     u8 pad[8];
@@ -144,3 +144,4 @@ static inline void fire16(Pl16 *o) {
     }
     o->x8C = btn;
 }
+

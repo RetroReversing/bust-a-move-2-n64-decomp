@@ -1,5 +1,5 @@
-#include "common_local_source_201863463278.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[8]; s16 x; s16 y; } Part;
 typedef struct { s16 x; s16 y; } Vel;
 typedef struct {
@@ -28,3 +28,4 @@ extern Vel hudPartOffsetsB[];
     hud->state = hud->unk9A = hud->unk9C = 0;
     hud->unkA0 = 0xFFFF;
 }
+

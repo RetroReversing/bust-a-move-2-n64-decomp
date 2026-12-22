@@ -1,5 +1,5 @@
-#include "common_local_source_201863462966.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } R;
 typedef struct {
     u8 p0[8];
@@ -251,3 +251,4 @@ void func_8000CAD8(O *o, R *r) {
     drawPackedText(o->x12C, GFX(r));
     drawSignedNumber(o->x130, GFX(r));
 }
+

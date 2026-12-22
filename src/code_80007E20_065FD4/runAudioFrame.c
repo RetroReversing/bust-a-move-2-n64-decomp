@@ -1,5 +1,5 @@
-#include "common_local_source_201863464148.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef u64 Acmd;
 typedef void *OSMesg;
 typedef struct { u8 data[0x18]; } OSMesgQueue;
@@ -60,7 +60,7 @@ extern OSMesgQueue D_800B5F00;
 extern AMDMAState amDmaState;
 extern u32 amDmaFrameCount;
 
-void func_80073E40(void *buf, u32 size);
+void audioDmaStart(void *buf, u32 size);
 s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flag);
 void osWritebackDCacheAll(void);
 void osSpTaskLoad(Task *t);
@@ -85,7 +85,7 @@ void alLink(ALLink *ln, ALLink *to);
     t->data_ptr = D_800E85E0[D_800B01B0];
     t->data_size = (D_800E867C - D_800E85E0[D_800B01B0]) * sizeof(Acmd);
     D_800E8690 = (D_800B01BC - 1) % 3;
-    func_80073E40(D_800E85F0[D_800E8690], D_800B01C0[D_800E8690] << 2);
+    audioDmaStart(D_800E85F0[D_800E8690], D_800B01C0[D_800E8690] << 2);
     for (sfxQueueIndex = 0; sfxQueueIndex < D_800B01AC; sfxQueueIndex++) {
         osRecvMesg(&D_800B5F00, NULL, 0);
     }
@@ -116,3 +116,4 @@ void alLink(ALLink *ln, ALLink *to);
     D_800B01B0 ^= 1;
     D_800B01BC++;
 }
+

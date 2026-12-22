@@ -1,5 +1,5 @@
-#include "common_local_source_201863463566.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char unk0[0x18]; } StreamDesc;
 typedef struct { void *vt; char pad4[0x3C]; void *stream40; void *stream44; } Obj;
 void initSpriteObject(Obj *, s16, s16, s32, void *);

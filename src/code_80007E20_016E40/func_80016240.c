@@ -1,5 +1,5 @@
-#include "common_local_source_201863463015.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,22 +22,23 @@ M2C_UNK destroyObject(s32);                         /* extern */
 M2C_UNK func_80015CB8(void *);                      /* extern */
 M2C_UNK func_800177F0(s32);                         /* extern */
 
-void func_80016240(void *arg0) {
-    void **temp_a0;
-    void **temp_a0_2;
-    void **temp_a0_3;
+/* Destroys an object and its attached sub-objects: calls each one's destructor (vtable slot 1), then frees the rest. */
+void func_80016240(void *obj) {
+    void **mainChild;
+    void **optChildA;
+    void **optChildB;
 
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x90);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 4)(temp_a0);
-    destroyObject(M2C_FIELD(arg0, s32 *, 0x74));
-    temp_a0_2 = M2C_FIELD(arg0, void ***, 0x84);
-    if (temp_a0_2 != NULL) {
-        M2C_FIELD(*temp_a0_2, M2C_UNK (**)(void **), 4)(temp_a0_2);
+    mainChild = M2C_FIELD(obj, void ***, 0x90);
+    M2C_FIELD(*mainChild, M2C_UNK (**)(void **), 4)(mainChild);
+    destroyObject(M2C_FIELD(obj, s32 *, 0x74));
+    optChildA = M2C_FIELD(obj, void ***, 0x84);
+    if (optChildA != NULL) {
+        M2C_FIELD(*optChildA, M2C_UNK (**)(void **), 4)(optChildA);
     }
-    temp_a0_3 = M2C_FIELD(arg0, void ***, 0x88);
-    if (temp_a0_3 != NULL) {
-        M2C_FIELD(*temp_a0_3, M2C_UNK (**)(void **), 4)(temp_a0_3);
+    optChildB = M2C_FIELD(obj, void ***, 0x88);
+    if (optChildB != NULL) {
+        M2C_FIELD(*optChildB, M2C_UNK (**)(void **), 4)(optChildB);
     }
-    func_800177F0(M2C_FIELD(arg0, s32 *, 0x80));
-    func_80015CB8(arg0);
+    func_800177F0(M2C_FIELD(obj, s32 *, 0x80));
+    func_80015CB8(obj);
 }

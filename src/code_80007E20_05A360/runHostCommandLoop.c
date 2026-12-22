@@ -1,5 +1,5 @@
-#include "common_local_source_201863463934.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void piWriteWord(s32 *, s32);
 s32 piReadRomWord(s32 *);
 void func_80058E8C(s32);
@@ -74,3 +74,4 @@ extern s32 D_800B18B8;
         }
     } while (keepRunning || D_800B1A62 == 0);
 }
+

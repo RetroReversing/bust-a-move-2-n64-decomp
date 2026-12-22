@@ -1,5 +1,5 @@
-#include "common_local_source_201863464044.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -65,3 +65,4 @@ void setSpriteTint(s32 r, s32 g, s32 b) {
     cmd6->w0 = 0xFC50D2A1;
     cmd6->w1 = 0xFFA7FFFF;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463577.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, w, h; } R;
 extern R stageLabelRect;
 void copyTileRectData(R *, u8 *);
@@ -55,3 +55,4 @@ typedef struct {
     freeGameBlockObject(display->x2C);
     destroyLinkedObject(display);
 }
+

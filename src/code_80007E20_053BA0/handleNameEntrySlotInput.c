@@ -1,5 +1,5 @@
-#include "common_local_source_201863463855.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x52]; s16 x52; } Sub;
 typedef struct { u8 p0[0x28]; s16 x28; u8 p2A[0x16]; Sub *x40[11]; s32 x6C[2]; } Obj;
 extern s32 nameBackMasks[];
@@ -19,3 +19,4 @@ void handleNameEntrySlotInput(Obj *entry, s32 input) {
     }
     entry->x6C[i] = input;
 }
+

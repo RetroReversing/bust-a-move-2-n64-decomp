@@ -1,5 +1,5 @@
-#include "common_local_source_201863463522.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x24]; s16 x24; s16 x26; } Spr;
 typedef struct { Spr *s[4]; } Grp;
 typedef struct { u8 p0[0x84]; void *x84; } Own;
@@ -78,3 +78,4 @@ void playAudioCue(void *, s32, u16);
         break;
     }
 }
+

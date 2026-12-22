@@ -1,5 +1,5 @@
-#include "common_local_source_201863464572.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; } SpriteInfo;
 typedef struct {
     s32 *unk0; char pad4[0x14]; SpriteInfo *unk18; char pad1C[0xC]; s16 unk28; s16 unk2A; char pad2C[0x14];
@@ -16,3 +16,4 @@ s32 func_80035AD0(s32 arg0, s32 arg1) {
     loadActorStreamedAlt(temp_v0, arg0, arg1);
     return temp_v0;
 }
+

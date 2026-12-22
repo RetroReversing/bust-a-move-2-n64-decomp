@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to layoutWheelItems (matched), with its names changed by decompdecomp */
 typedef struct { char pad0[8]; s16 x; s16 y; } WheelItem;
 typedef struct { char pad0[0x8C]; WheelItem *items[8]; s16 angle; char padAE[0x42]; s16 index; } Wheel;

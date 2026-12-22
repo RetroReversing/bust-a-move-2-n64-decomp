@@ -1,5 +1,5 @@
-#include "common_local_source_201863463646.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,16 +17,17 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80003D94();                 /* extern */
 M2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */
 
-void func_80046130(void *arg0, void *arg1) {
-    s32 temp_s1;
-    s32 temp_s3;
-    s32 temp_s4;
+/* Runs the update on two child objects, then draws the sprites at 0x38 and 0x3C with the current graphic and index. */ void func_80046130(void *obj, void *ctx) {
+    s32 firstChild;
+    s32 idx;
+    s32 gfx;
 
-    temp_s3 = M2C_FIELD(arg1, s32 *, 0x2C);
-    temp_s1 = M2C_FIELD(arg0, s32 *, 0x30);
-    temp_s4 = M2C_FIELD(((temp_s3 * 4) + arg1), s32 *, 0x1C);
-    func_80003D94(M2C_FIELD(arg0, s32 *, 0x34));
-    func_80003D94(temp_s1, arg1);
-    drawSpriteObject(M2C_FIELD(arg0, s32 *, 0x38), temp_s4, temp_s3);
-    drawSpriteObject(M2C_FIELD(arg0, s32 *, 0x3C), temp_s4, temp_s3);
+    idx = M2C_FIELD(ctx, s32 *, 0x2C);
+    firstChild = M2C_FIELD(obj, s32 *, 0x30);
+    gfx = M2C_FIELD(((idx * 4) + ctx), s32 *, 0x1C);
+    func_80003D94(M2C_FIELD(obj, s32 *, 0x34));
+    func_80003D94(firstChild, ctx);
+    drawSpriteObject(M2C_FIELD(obj, s32 *, 0x38), gfx, idx);
+    drawSpriteObject(M2C_FIELD(obj, s32 *, 0x3C), gfx, idx);
 }
+

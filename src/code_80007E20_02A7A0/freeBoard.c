@@ -1,5 +1,5 @@
-#include "common_local_source_201863463231.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     void *ball;
     s32 pad4;
@@ -118,3 +118,4 @@ void func_8001B208(Obj29BA0 *arg0);
     }
     func_8001B208(board);
 }
+

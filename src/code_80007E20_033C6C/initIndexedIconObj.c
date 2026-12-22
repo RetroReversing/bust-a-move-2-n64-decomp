@@ -1,5 +1,5 @@
-#include "common_local_source_201863463329.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void initTextObject(void *, s16, s16, s16, s32);
 s32 func_8005ACE8(void);
 typedef struct { u16 x, y; } V; extern V iconPositions[]; extern u8 iconVtable[];
@@ -15,3 +15,4 @@ typedef struct { void *vt; S s; } O;
     s->cx = s->w >> 1; s->cy = s->h >> 1;
     s->x = iconPositions[index].x; s->y = iconPositions[index].y;
 }
+

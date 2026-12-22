@@ -1,5 +1,5 @@
-#include "common_local_source_201863463351.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void initSpriteObject(void *, s16, s16, void *, s32); void resetSpriteAnim(void *); void *allocSpriteFromDesc(void *);
 extern u16 D_8007E1A0[]; extern u8 D_8007E1D8[], D_8007E1F0[];
 typedef struct { void *vtbl; u8 pad0[0x14]; void *sprite; s32 animFrame; u8 pad1[8]; s16 x, y; u8 pad2[0x1A]; s16 unk46; s32 unk48; } SpriteObj;

@@ -1,5 +1,5 @@
-#include "common_local_source_201863462952.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { u8 p0[8]; void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); } VT;
 typedef struct { VT *vt; } Any;
 typedef struct Node { struct Node *next; Any *obj; } Node;
@@ -81,15 +81,15 @@ void func_80016BBC(Brd *, O *);
 void func_80066A7C(Any *, O *);
 void func_80066B7C(Any *, O *);
 void runSceneFrame(Any *, O *);
-void func_80016240(Brd *);
-void func_80016F34(Brd *);
+void destroyObjectTree(Brd *);
+void destroySubObject(Brd *);
 
 #define DONE(o) (((s16)o->x28->x2A & 1) || ((s16)o->x2C->x2A & 1) || ((s16)o->x28->x2A & 0x4000) || (((Game **)o)[10]->x2A & 0x8000) || \
                  ((s16)o->x2C->x2A & 0x4000) || (((Game **)o)[11]->x2A & 0x8000))
 
 Sel *func_80052CF0(Ctx *, s32);
 void runAudioCueScreen(Sel *);
-void func_80052FA0(Sel *);
+void destroyActorObject(Sel *);
 s32 func_80067490(u8 *);
 s32 resolveStreamTable(s32, u8 *);
 void func_8006750C(s32);
@@ -127,7 +127,7 @@ s16 func_80008A70(O *o) {
         runAudioCueScreen(c);
         sel[0] = c->x40->x4E;
         sel[1] = c->x44->x4E;
-        func_80052FA0(c);
+        destroyActorObject(c);
     }
     if (D_8007C1E0[sel[0]] != D_8007C1E0[sel[1]] && D_8007C1E0[sel[1]] >= 2) {
         while (cdStreamTick(h, D_8007C504[D_8007C1E0[sel[1]]]) != 0) {
@@ -211,8 +211,9 @@ s16 func_80008A70(O *o) {
         func_80065E00(o->x68);
     }
     o->x18->x8->vt->fC(o->x18->x8, o);
-    func_80016240(o->x30);
-    func_80016F34(o->x34);
+    destroyObjectTree(o->x30);
+    destroySubObject(o->x34);
     D_800EE24A[0] = 0x78;
     return o->x28->x26;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463317.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Glyph {
     u8 pad0[4];
     u16 x;
@@ -17,7 +17,7 @@ typedef struct TextLabel {
     u8 *text;            /* 0x2C: zero-terminated packed characters */
 } TextLabel;
 
-void func_8005CF90(void *, s16, s32);
+void addPackedTextNode(void *, s16, s32);
 void queueSprite(void *, s32, u16);
 
 /* Draws a label: each packed character (5-bit column, 3-bit row) becomes a glyph, advancing 8 pixels per character. Characters 'a' and 'b' take the other glyph path; the last glyph before 'a' or the end of text is flagged. */
@@ -36,7 +36,7 @@ void drawPackedText(TextLabel *label, s32 arg1) {
             if (p[1] == 0 || p[1] == 'a') {
                 last = 1;
             }
-            func_8005CF90(glyph, label->baseY, last);
+            addPackedTextNode(glyph, label->baseY, last);
         }
         glyph->x += 8;
     }

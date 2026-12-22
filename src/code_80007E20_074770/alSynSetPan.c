@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A1610 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynSetPan in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynSetPan in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -57,3 +57,4 @@ void alSynSetPan(void *synth, void *voice, s32 pan)
     }
   }
 }
+

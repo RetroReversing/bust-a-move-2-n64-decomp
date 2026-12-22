@@ -1,5 +1,5 @@
-#include "common_local_source_201863462945.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { u8 p0[8]; void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); } VT;
 typedef struct { VT *vt; } Any;
 typedef struct Node { struct Node *next; Any *obj; } Node;
@@ -64,10 +64,10 @@ void setSpriteAnimFrame(s32, s32, s32);
 void runSceneFrame(Any *, O *);
 Brd *createActor(O *, s32, s32, Game *);
 void func_80015ED0(Brd *, O *);
-void func_80016240(Brd *);
+void destroyObjectTree(Brd *);
 Brd *func_800169F0(O *, s32, s32, Game *);
 void func_80016BBC(Brd *, O *);
-void func_80016F34(Brd *);
+void destroySubObject(Brd *);
 void initBoardLayout(Game *);
 s32 func_80031B40(u8 *);
 Sel *func_800424D0(Ctx *);
@@ -255,12 +255,13 @@ s16 func_80006448(O *o) {
         func_8004948C(r);
     }
     if (o->x30 != 0) {
-        func_80016240(o->x30);
+        destroyObjectTree(o->x30);
     }
     if (o->x34 != 0) {
-        func_80016F34(o->x34);
+        destroySubObject(o->x34);
     }
     D_800EE1C0 = sel->x78;
     freeStageDisplay(sel);
     return o->x28->x26;
 }
+

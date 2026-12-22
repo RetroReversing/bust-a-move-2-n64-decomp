@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alUnlink in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alUnlink in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alUnlink in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ void alUnlink(void *arg0) {
         *temp_v1_2 = M2C_FIELD(arg0, void **, 0);
     }
 }
+

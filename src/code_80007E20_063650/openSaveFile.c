@@ -1,5 +1,5 @@
-#include "common_local_source_201863464106.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 data[0x68]; } OSPfs;
 
 extern OSPfs pakHandles[];
@@ -39,3 +39,4 @@ s32 openSaveFile(s32 channel, s32 flags) {
     return -4;
     return 0;
 }
+

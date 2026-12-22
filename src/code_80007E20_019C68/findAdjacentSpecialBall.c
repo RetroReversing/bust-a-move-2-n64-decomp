@@ -1,5 +1,5 @@
-#include "common_local_source_201863463044.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void *getNeighborRight(void *arg0, void *arg1);
 void *getNeighborDownRight(void *arg0, void *arg1);
 void *getNeighborDownLeft(void *arg0, void *arg1);
@@ -39,3 +39,4 @@ void *getNeighborUpRight(void *arg0, void *arg1);
 end:
     return found;
 }
+

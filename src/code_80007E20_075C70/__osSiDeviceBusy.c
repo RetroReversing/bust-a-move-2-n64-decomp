@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_8007F500 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801CF4A0 in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060780 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
@@ -54,3 +54,4 @@
 s32 __osSiDeviceBusy(void) {
     return (*(volatile s32 *)0xA4800018 & 3) != 0;
 }
+

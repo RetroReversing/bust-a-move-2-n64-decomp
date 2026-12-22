@@ -1,5 +1,5 @@
-#include "common_local_source_201863464095.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void *_memset(void *, s32, s32);
 s32 addDrawNode(s32, s32, void *);
 
@@ -48,3 +48,4 @@ typedef struct {
     seg.f6 = x2 + 0x10;
     addDrawNode(2, 0, &seg);
 }
+

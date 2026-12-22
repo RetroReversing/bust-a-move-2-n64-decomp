@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __nextSampleTime in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __nextSampleTime in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __nextSampleTime in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006D160(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK osAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 
 /* Finds the queued synth event due soonest after the current sample position, stores it in *nextEvent (NULL if none), and returns its time. */ s32 __nextSampleTime(void *synth, void **nextEvent) {
     s32 minDelta;
@@ -26,7 +26,7 @@ M2C_UNK func_8006D160(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 
     minDelta = 0x7FFFFFFF;
     if (M2C_FIELD(synth, void **, 0) == NULL) {
-        func_8006D160("EX", "synthesizer.c", 0x133);
+        osAssert("EX", "synthesizer.c", 0x133);
     }
     *nextEvent = NULL;
     event = M2C_FIELD(synth, void **, 0);
@@ -41,3 +41,4 @@ M2C_UNK func_8006D160(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
     }
     return M2C_FIELD(*nextEvent, s32 *, 0x10);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to guMtxF2L in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -3413,21 +3413,22 @@ extern float	__libm_qnan_f;
 void guMtxL2F(float mf[4][4], Mtx *m);
 void guMtxIdentF(float mf[4][4]);
 void guMtxIdent(Mtx *m);
-void guMtxF2L(float mf[4][4], Mtx *m)
+/* Converts a float 4x4 matrix to the N64 fixed-point Mtx format: integer halves go in the first 8 words, fractional halves in the last 8. */ void guMtxF2L(float mf[4][4], Mtx *m)
 {
-	int	i, j;
-	int	e1,e2;
-	int	*ai,*af;
+	int i, j;
+	int fixed0, fixed1;
+	int *intPart, *fracPart;
 
 
-	ai=(int *) &m->m[0][0];
-	af=(int *) &m->m[2][0];
+	intPart = (int *) &m->m[0][0];
+	fracPart = (int *) &m->m[2][0];
 
-	for (i=0; i<4; i++)
-	for (j=0; j<2; j++) {
-		e1= (long)(( mf[i][j*2] ) * (float)0x00010000) ;
-		e2= (long)(( mf[i][j*2+1] ) * (float)0x00010000) ;
-		*(ai++) = ( e1 & 0xffff0000 ) | ((e2 >> 16)&0xffff);
-		*(af++) = ((e1 << 16) & 0xffff0000) | (e2 & 0xffff);
+	for (i = 0; i < 4; i++)
+	for (j = 0; j < 2; j++) {
+		fixed0 = (long) ((mf[i][j*2]) * (float) 0x00010000);
+		fixed1 = (long) ((mf[i][j*2+1]) * (float) 0x00010000);
+		*(intPart++) = (fixed0 & 0xffff0000) | ((fixed1 >> 16) & 0xffff);
+		*(fracPart++) = ((fixed0 << 16) & 0xffff0000) | (fixed1 & 0xffff);
 	}
 }
+

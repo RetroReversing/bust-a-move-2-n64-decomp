@@ -1,5 +1,5 @@
-#include "common_local_source_201863462990.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { u8 p0[8]; void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); } VT;
 typedef struct { VT *vt; } Any;
 typedef struct Node { struct Node *next; Any *obj; } Node;
@@ -72,8 +72,8 @@ void func_80016BBC(Brd *, O *);
 void func_80066A7C(Any *, O *);
 void func_80066B7C(Any *, O *);
 void runSceneFrame(Any *, O *);
-void func_80016240(Brd *);
-void func_80016F34(Brd *);
+void destroyObjectTree(Brd *);
+void destroySubObject(Brd *);
 
 #define DONE(o) (((s16)o->x28->x2A & 1) || ((s16)o->x2C->x2A & 1) || ((s16)o->x28->x2A & 0x4000) || (((Game **)o)[10]->x2A & 0x8000) || \
                  ((s16)o->x2C->x2A & 0x4000) || (((Game **)o)[11]->x2A & 0x8000))
@@ -176,8 +176,9 @@ s16 func_80012988(O *o) {
         func_80065E00(o->x68);
     }
     o->x18->x8->vt->fC(o->x18->x8, o);
-    func_80016240(o->x30);
-    func_80016F34(o->x34);
+    destroyObjectTree(o->x30);
+    destroySubObject(o->x34);
     D_800EE24A[0] = 0x78;
     return o->x28->x26;
 }
+

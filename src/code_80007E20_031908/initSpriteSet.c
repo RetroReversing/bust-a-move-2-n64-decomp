@@ -1,5 +1,5 @@
-#include "common_local_source_201863463288.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u16 x, y;
     s16 w, h;
@@ -173,3 +173,4 @@ extern u8 D_8007DEA4[];
     obj->x6C = createSpriteFromDesc(&d);
     resetTaskParts(obj);
 }
+

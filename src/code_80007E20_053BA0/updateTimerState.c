@@ -1,5 +1,5 @@
-#include "common_local_source_201863463854.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct TickMarker { u8 p0[0x14]; u16 x14; u16 x16; } TickMarker;
 typedef struct TickChild { u8 p0[0x52]; s16 x52; } TickChild;
 typedef struct TickObj {

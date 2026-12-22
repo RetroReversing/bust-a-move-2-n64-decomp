@@ -1,5 +1,5 @@
-#include "common_local_source_201863463021.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct V { struct VT *vt; u8 p[0x14]; void *f18; } V; struct VT { void *a, *b; void (*f8)(V *, void *); };
 typedef struct { u8 p[0x28]; s16 x, y; u8 q[0x28]; s16 f54; } S; typedef struct { u8 p[0x9C]; s16 f9C, f9E; } T;
 typedef struct { void *vt; u8 p[0x40]; T *f44; u8 q[0x2C]; S *f74; s16 f78, f7A; s32 f7C; void *f80; s32 f84, f88, f8C; void *f90; } O;
@@ -22,3 +22,4 @@ void initMenuIcon(O *icon, V *parent, s32 kind, s32 side, s32 index) {
     if (icon->f44->f9E) icon->f74->f54 = 0; else icon->f74->f54 = 1;
     icon->f7A = 1; icon->f8C = 0;
 }
+

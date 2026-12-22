@@ -1,5 +1,5 @@
-#include "common_local_source_201863463861.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x14]; u16 x, y; } CursorSprite;
 typedef struct { u8 pad[0xEE]; s16 state; } Channel;
 typedef struct { s32 unk0; u32 frameCount; u8 pad[0x20]; s16 mode, unk2A; Channel *channel; s32 unk30; s32 unk34; s32 aiState; CursorSprite *cursor; } AiPlayer;

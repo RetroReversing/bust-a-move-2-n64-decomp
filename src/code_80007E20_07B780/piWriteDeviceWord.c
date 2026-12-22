@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_80041A70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80093640 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 #define PI_STATUS_REG      (*(volatile u32 *)0xA4600010)
@@ -46,3 +46,4 @@ s32 piWriteDeviceWord(PiDevCfg *cfg, s32 offset, s32 value) {
     *(volatile u32 *)((cfg->base_addr | offset | 0xA0000000) ) = value;
     return 0;
 }
+

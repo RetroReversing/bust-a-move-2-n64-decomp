@@ -1,5 +1,5 @@
-#include "common_local_source_201863463856.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x1C]; s32 unk1C[4]; s32 unk2C; } Ctx;
 typedef struct { char pad0[0x2C]; void *unk2C[2]; void *unk34[2]; void *unk3C; char pad40[0xC]; void *unk4C; void *unk50; char unk54[4]; } Obj;
 void func_80003D94(void *, Ctx *);
@@ -23,3 +23,4 @@ void wrapAnimCounters(void *, s32, s32);
     }
     wrapAnimCounters(obj->unk3C, gfxHandle, bufferIndex);
 }
+

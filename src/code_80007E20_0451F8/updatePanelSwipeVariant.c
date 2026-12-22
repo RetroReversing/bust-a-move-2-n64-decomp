@@ -1,5 +1,5 @@
-#include "common_local_source_201863463609.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Sprite {
     s32 unk0; s32 unk4; char pad8[0x10]; void *info; char pad1C[0xC]; s16 x; s16 y; char pad2C[8]; s16 playing;
 } Sprite;
@@ -42,3 +42,4 @@ void updatePanelSwipeVariant(PanelSwipe *self, s32 animSpeed) {
     advanceSpriteAnim(left, animSpeed);
     advanceSpriteAnim(right, animSpeed);
 }
+

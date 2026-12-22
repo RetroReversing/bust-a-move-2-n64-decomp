@@ -1,5 +1,5 @@
-#include "common_local_source_201863462987.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Spr { u16 x, y, w, h; s16 a; u8 u, v; s16 c, d, e, f, g; } Spr;
 typedef struct Pos2 { u8 pad[0x14]; s16 x14; u16 x16; } Pos2;
 typedef struct Img { u8 pad[0x20]; s16 x20; s16 x22; } Img;
@@ -316,3 +316,4 @@ void func_80011DD8(Obj *o, Par *p) {
     o->xF2 = o->x18->xAE;
     func_80012694(o);
 }
+

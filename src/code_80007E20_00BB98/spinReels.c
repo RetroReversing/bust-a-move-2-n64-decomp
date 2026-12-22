@@ -1,5 +1,5 @@
-#include "common_local_source_201863462958.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[8]; s16 x; s16 y; } Pos;
 typedef struct {
     char pad0[0x7C]; Pos *reelSprite[29]; s16 scrollIndex; s16 unkF2; s16 stopDelay[4]; s32 speed[4]; s32 offset[4];

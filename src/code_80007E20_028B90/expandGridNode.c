@@ -1,5 +1,5 @@
-#include "common_local_source_201863463221.h"
-
+#include "decompdecomp_sync_52b3ad49b2dc912e1c49.h"
+#line 1 "func.c"
 s32 getNeighborRight(void *, void *);
 s32 getNeighborDownRight(void *, void *);
 s32 getNeighborDownLeft(void *, void *);
@@ -47,3 +47,4 @@ s32 expandGridNode(GridMap *map, GridNode *node) {
     (map->cells + node->pos[0])[node->pos[1] * map->width].processed = 1;
     return 1;
 }
+

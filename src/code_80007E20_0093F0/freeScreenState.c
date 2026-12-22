@@ -1,5 +1,5 @@
-#include "common_local_source_201863462951.h"
-
+#include "decompdecomp_sync_a731002a260651124afb.h"
+#line 1 "func.c"
 extern s16 stickScaleEnableMask;
 extern s32 D_800B1640;
 extern s32 D_800B1644;

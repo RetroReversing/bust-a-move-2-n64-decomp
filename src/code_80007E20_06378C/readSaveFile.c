@@ -1,5 +1,5 @@
-#include "common_local_source_201863464107.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 osPfsReadWriteFile();
 extern s32 saveFileNo;
 extern s16 saveChannel;
@@ -11,3 +11,4 @@ s32 readSaveFile(s32 arg0, s32 arg1, s32 arg2) {
     }
     return arg2;
 }
+

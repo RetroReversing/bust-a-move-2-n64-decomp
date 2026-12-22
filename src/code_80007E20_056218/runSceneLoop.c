@@ -1,5 +1,5 @@
-#include "common_local_source_201863463897.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef void (*Fn)(void *, void *);
 typedef struct ObjVT { void *unk0; void *unk4; Fn init; void *unk0C; void *unk10; Fn update; } ObjVT;
 typedef struct GameObj { ObjVT *vt; } GameObj;

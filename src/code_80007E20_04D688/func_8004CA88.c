@@ -1,22 +1,20 @@
-#include "common_local_source_201863463761.h"
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
+typedef struct { s32 unk0; s32 unk4; } Spr;
+typedef struct { void *vtable; u8 pad4[0x14]; Spr *sprite; u8 pad1C[0xC]; s16 x; s16 y; u8 pad2C[0x14]; s16 dirX; s16 unk42; } Obj;
+extern u8 bouncingSpriteAltVtable[];
+s32 nextRandom(void);
+void initSpriteActor(Obj *, s32);
+void setSpriteAnimFrame(Obj *, s32, void *);
 
-typedef struct { char pad0[4]; s32 unk4; } SpriteInfo;
-typedef struct {
-    s32 *unk0; char pad4[0x14]; SpriteInfo *unk18; char pad1C[0xC]; s16 unk28; s16 unk2A; char pad2C[0x14];
-    s16 unk40; s16 unk42;
-} Actor;
-s32 setSpriteAnimFrame();
-s32 func_80035708();
-s32 nextRandom();
-extern s32 D_80080AA8[];
-
-void func_8004CA88(Actor *arg0, s32 arg1) {
-    func_80035708(arg0, arg1);
-    arg0->unk0 = D_80080AA8;
-    arg0->unk40 = ((nextRandom() & 3) - 2 < 0) ? -1 : 1;
-    arg0->unk18->unk4 = 0x800000;
-    arg0->unk28 = -0x128 - (nextRandom() & 7) * 8;
-    arg0->unk2A = -0x17;
-    arg0->unk42 = 0;
-    setSpriteAnimFrame(arg0, 9, 0);
+/* Sets up the alternate bouncing sprite: same start as initBouncingSprite, but it uses its own vtable, animation frame 9 and no animation descriptor. */
+void func_8004CA88(Obj *obj, s32 dataHandle) {
+    initSpriteActor(obj, dataHandle);
+    obj->vtable = bouncingSpriteAltVtable;
+    obj->dirX = (nextRandom() & 3) - 2 < 0 ? -1 : 1;
+    obj->sprite->unk4 = 0x800000;
+    obj->x = -0x128 - (nextRandom() & 7) * 8;
+    obj->y = -0x17;
+    obj->unk42 = 0;
+    setSpriteAnimFrame(obj, 9, 0);
 }

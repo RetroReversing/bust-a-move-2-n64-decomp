@@ -1,5 +1,5 @@
-#include "common_local_source_201863463692.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Vec2;
 typedef struct { u8 p0[0x60]; s16 x60, x62; } Ball;
 typedef struct Bd { struct BdVt *vt; u8 p4[0xF0]; u8 xF4, xF5; } Bd;
@@ -66,3 +66,4 @@ s32 countConnectedBalls(Ball *, Bd *);
     }
     return score;
 }
+

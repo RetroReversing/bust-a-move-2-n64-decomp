@@ -1,5 +1,5 @@
-#include "common_local_source_201863463124.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } P;
 typedef struct { u8 p0[0x60]; s16 kind; s16 p62; P pos; } B;
 typedef struct { u8 p0[0x90]; P p90; } G;
@@ -82,3 +82,4 @@ static inline void sety(P *p, s16 x, s16 y) { p->y = y; p->x = x; }
     }
     set(&board->p90, -1, -1);
 }
+

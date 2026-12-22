@@ -1,5 +1,5 @@
-#include "common_local_source_201863464134.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Formats a block count (capped at 999) as three font glyphs, with leading zeros shown as blanks. */ void formatBlocks(u16 blocks, u8 *glyphs) {
     u16 hundreds;
     u32 remainder;
@@ -15,3 +15,4 @@
     tens = remainder / 10;
     glyphs[1] = tens + 0xF + (blocks >= 10);
 }
+

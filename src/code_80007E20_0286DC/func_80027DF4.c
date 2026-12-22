@@ -1,5 +1,5 @@
-#include "common_local_source_201863463217.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x62]; s16 unk62; } GridItem;
 typedef struct { GridItem *obj; s16 unk4; s16 unk6; } GridCell;
 typedef struct { char pad0[0xC0]; GridCell *cells; char padC4[0x30]; u8 columns; } GridOwner;
@@ -18,3 +18,4 @@ void func_80027DF4(GridOwner *arg0) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463497.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { void *unk0; char pad4[0x24]; void *unk28, *unk2C, *unk30, *unk34, *unk38, *unk3C; } Obj;
 void func_800055C0(Obj *);
 void *func_80067490(void *);
@@ -29,3 +29,4 @@ extern u8 D_80000E88[];
     noControllerText = createTextObject(-0x34, -0x5C, 0, D_80000E88);
     arg0->unk3C = func_800321A0(0x85, 0x64, 0, 0);
 }
+

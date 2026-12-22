@@ -1,5 +1,5 @@
-#include "common_local_source_201863462967.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 b[8]; } Name;
 typedef struct VT { void (*f[16])(); } VT;
 typedef struct { VT *vt; } VObj;
@@ -116,7 +116,7 @@ void resetBoardState(Pl *);
 void setupBoard(Pl *);
 void func_80015ED0(Ctl *, s32);
 void func_80016BBC(Ctl *, s32);
-void func_8000EA38(G *);
+void tickWheelCountdown(G *);
 void func_8000E9E0();
 s32 func_80054B80(Sys *, s32, s32);
 void func_800551A4(s32);
@@ -392,7 +392,7 @@ void func_8000D280(G *g, s32 arg1) {
         }
         if ((g->x28->x28 >= 4 && g->x28->x28 <= 6) || (g->x2C->x28 >= 4 && g->x2C->x28 <= 6)
             || g->x28->x28 == 10 || g->x2C->x28 == 10) {
-            func_8000EA38(g);
+            tickWheelCountdown(g);
             g->x28->x20->x48 |= 0x20;
             g->x2C->x20->x48 |= 0x20;
         }
@@ -414,3 +414,4 @@ void func_8000D280(G *g, s32 arg1) {
         }
     }
 }
+

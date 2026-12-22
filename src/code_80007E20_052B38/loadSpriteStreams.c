@@ -1,5 +1,5 @@
-#include "common_local_source_201863463835.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void func_8003CF50(void *); void func_80065E00(s32); s32 cdStreamOpen(u8*);void cdStreamApply(s32);
 s32 func_80066880(u8*,s32,s32,s32); s32 cdStreamTick(s32,u8*); s32 updateSpriteStreamLoad(s32,u8*);
 extern u8 D_80081660[],cdStreamRequest[],spriteStreamRequest[];

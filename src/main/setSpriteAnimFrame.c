@@ -1,5 +1,5 @@
-#include "common_local_source_201863462919.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 void setSpriteAnimFrame(void *arg0, s32 arg1, void *arg2) {
     if (F(void *, arg0, 0x1C) != NULL) {
@@ -14,3 +14,4 @@ void setSpriteAnimFrame(void *arg0, s32 arg1, void *arg2) {
         }
     }
 }
+

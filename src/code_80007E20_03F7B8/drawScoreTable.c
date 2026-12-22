@@ -1,5 +1,5 @@
-#include "common_local_source_201863463534.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x2C];
     s32 x2C;
@@ -60,3 +60,4 @@ void drawNumber(Sprite *, s32, s32);
         drawTextString(panel->d[i], value, idx);
     }
 }
+

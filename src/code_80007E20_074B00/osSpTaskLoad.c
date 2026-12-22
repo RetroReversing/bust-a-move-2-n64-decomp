@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_80032680 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to rspStartTask in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80039820 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to guMtxIdent in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdent in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdent in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ static __inline__ void f2l(float mf[4][4], Mtx *m)
   identF(mf);
   f2l(mf, m);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463635.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[4]; s32 unk4; char pad8[0x8b]; s32 unk84; } SpriteInfo;
 typedef struct { char pad0[0x14]; s16 unk14; s16 unk16; } Offset;
 typedef struct Actor {
@@ -43,3 +43,4 @@ void updateSlidePairSlow(Actor *pair, s32 animStep) {
         pair->unk44->unk16 += 0;
     }
 }
+

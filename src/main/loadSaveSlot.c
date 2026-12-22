@@ -1,5 +1,5 @@
-#include "common_local_source_201863462925.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 p0[0x100];
     s32 sum;
@@ -109,3 +109,4 @@ s32 loadSaveSlot(GameState *state, s16 slot) {
     freeGameMemory(save);
     return result;
 }
+

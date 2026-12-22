@@ -1,5 +1,5 @@
-#include "common_local_source_201863462943.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[8];
     s32 x8;
@@ -178,3 +178,4 @@ void setSpriteAnimFrame(Spr05 *, s32, s32);
     o->x88 = createTextObject(-0x1E, -0x20, 0, D_80000604);
     o->x70 = o->x18->xAE;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463669.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0, unk4; char pad8[0x10]; u8 r, g, b; char pad1B[0xD]; s16 unk28; } Info;
 typedef struct { char pad0[0x18]; Info *unk18; char pad1C[0xC]; s16 x, y; } Spr;
 typedef struct { s32 unk0, unk4; char pad8[0x20]; s16 unk28; char pad2A[6]; Spr *unk30, *unk34; char pad38[0x74]; Spr *unkAC; s32 unkB0; Spr *unkB4; char padB8[8]; s16 unkC0, unkC2, unkC4, unkC6, unkC8; } Obj;
@@ -67,3 +67,4 @@ extern s16 messageSeenCount;
     }
     return 0;
 }
+

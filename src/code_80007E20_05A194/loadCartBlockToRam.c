@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800645E4 in NBA COURTSIDE (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80044204_program_80000400 in Madden NFL 2000 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_802A2008_code_802892D8 in Turok 2: Seeds of Ev (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ void func_80058E8C(s32);
     func_80058E8C(0x7D0);
     piWriteWord((s32 *)0xB1FFFFF4, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463512.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 r, g, b, a; } Color;
 typedef struct { s32 confirm, back; } ButtonPreset;
 typedef struct {
@@ -131,3 +131,4 @@ end:
     func_80062CF4();
     saveMenuOpened = 1;
 }
+

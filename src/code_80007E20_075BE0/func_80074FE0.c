@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_8003B680 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to si_read_word in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80074FE0 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_80003890[];
 extern char D_80003894[];
 
-void func_8006D160(char *, char *, s32);
+void osAssert(char *, char *, s32);
 s32 __osSiDeviceBusy(void);
 
 /* Reads one 32-bit word from a physical address through the uncached segment, once the
@@ -16,10 +16,10 @@ s32 func_80074FE0(s32 addr, s32 *out) {
     s32 val;
 
     if (addr & 3) {
-        func_8006D160(D_80003890, D_80003894, 0x33);
+        osAssert(D_80003890, D_80003894, 0x33);
     }
     if (out == NULL) {
-        func_8006D160(D_80003890, D_80003894, 0x34);
+        osAssert(D_80003890, D_80003894, 0x34);
     }
     if (__osSiDeviceBusy() != 0) {
         return -1;
@@ -28,3 +28,4 @@ s32 func_80074FE0(s32 addr, s32 *out) {
     *out = val;
     return 0;
 }
+

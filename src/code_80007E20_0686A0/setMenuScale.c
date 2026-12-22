@@ -1,5 +1,5 @@
-#include "common_local_source_201863464231.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 func_80065A00();
 extern s32 menuScaleTable;
 

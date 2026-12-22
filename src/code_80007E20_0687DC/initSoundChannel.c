@@ -1,5 +1,5 @@
-#include "common_local_source_201863464233.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { void *vt; u8 p[0xC]; s16 f10; } O;
 void func_80065E40(void *, s32); void func_8005AC70(void); void func_8005AC78(void); void func_8005AC80(s32); void func_8005AC88(void); void func_8005AC90(s32); void func_8005AC98(void); void func_8005ACA0(s32);
 s32 func_8005ACC8(u32, s32, s32, void *); void func_8005ACD0(s32);
@@ -23,3 +23,4 @@ extern s16 soundInitCount; extern u8 D_800B0390[]; extern s32 D_800E86B0[4], D_8
     }
     soundInitCount++;
 }
+

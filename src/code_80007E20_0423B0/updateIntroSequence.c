@@ -1,5 +1,5 @@
-#include "common_local_source_201863463558.h"
-
+#include "decompdecomp_sync_5499c616dfc8384038a8.h"
+#line 1 "func.c"
 void advanceSpriteAnim(IntroObj *, s32);
 s32 updateDropAnimation(IntroObj *, s32, s32, s32);
 void setSpriteAnimFrame(IntroObj *, s32, void *);

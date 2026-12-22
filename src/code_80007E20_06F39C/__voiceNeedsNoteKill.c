@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Voice Voice;
 struct Voice
 {
@@ -60,3 +60,4 @@ s32 __voiceNeedsNoteKill(void *channel, s32 key, s32 ticks)
     return result;
   }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463467.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x; s16 y; } Vec2s;
 typedef struct { u8 pad0[8]; s16 x; s16 y; u8 padC[6]; u8 unk12; u8 unk13; s16 u; s16 v; u8 pad18[0x10]; s16 tx; s16 ty; s32 num; } Spr;
 typedef struct { u8 pad0[0x1C]; s32 unk1C[4]; s32 cur; } Gfx;
@@ -154,3 +154,4 @@ void func_80039378(Obj *arg0, Gfx *arg1) {
         MOVET(arg0->unk50, 0, 0x28);
     }
 }
+

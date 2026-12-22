@@ -1,5 +1,5 @@
-#include "common_local_source_201863463255.h"
-
+#include "decompdecomp_sync_aa392ec9d465a20929df.h"
+#line 1 "func.c"
 void freeGameBlock(void *arg0);
 void freeSpriteObject(void *arg0);
 void freeBall(void *arg0);

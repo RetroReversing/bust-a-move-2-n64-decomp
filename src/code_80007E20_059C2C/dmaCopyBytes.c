@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 u32 piReadRomWord(u32);
 s32 piReadByte(u32);
 void writeRamByte(u32, u8);

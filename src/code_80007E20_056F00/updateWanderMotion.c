@@ -1,5 +1,5 @@
-#include "common_local_source_201863463914.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x0, x2, x4, x6, x8, xA; s32 xC, x10, x14, x18, x1C, x20, x24; } M;
 s32 nextRandom(void);
 
@@ -28,3 +28,4 @@ s32 nextRandom(void);
     }
     mover->xC += mover->x10;
 }
+

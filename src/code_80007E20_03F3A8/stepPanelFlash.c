@@ -1,5 +1,5 @@
-#include "common_local_source_201863463527.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x18]; u8 r, g, b; } Handle;
 typedef struct { s32 *unk0; u32 unk4; char pad8[0x20]; s16 unk28; s16 unk2A; Handle *unk2C; Handle *unk30; void *unk34; } Actor;
 void setSpriteAnimStep(void *, s32);
@@ -44,3 +44,4 @@ void setSpriteAnimStep(void *, s32);
         break;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463487.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct MenuView MenuView;
 struct MenuViewVT { void *r[8]; void (*refresh)(MenuView *); };
 struct MenuView { struct MenuViewVT *vt; u8 pad04[0x1AA]; s16 selected; };
@@ -37,3 +37,4 @@ void updateMenuCursorInput(MenuState *menu, s32 buttons) {
     }
     menu->prevButtons = buttons;
 }
+

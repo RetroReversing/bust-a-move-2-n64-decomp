@@ -1,5 +1,5 @@
-#include "common_local_source_201863464019.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 src;
     u32 remain;
@@ -115,3 +115,4 @@ static inline void dma5B(u32 src, void *dst, s32 size) {
         } while (--sStreamPendingDma > 0);
     }
 }
+

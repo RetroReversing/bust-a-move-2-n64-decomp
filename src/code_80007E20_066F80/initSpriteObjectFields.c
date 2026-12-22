@@ -1,5 +1,5 @@
-#include "common_local_source_201863464190.h"
-
+#include "decompdecomp_sync_9ae1ed00546959b30f4c.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -38,3 +38,4 @@ void initSpriteObjectFields(SpriteObject *obj, s32 drawParam, s16 x, s16 y, s32 
     obj->state = 0;
     obj->frame = (s16) frame;
 }
+

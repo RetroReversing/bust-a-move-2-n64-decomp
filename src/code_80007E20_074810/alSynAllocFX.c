@@ -1,11 +1,5 @@
-#include "common.h"
-
-/* identical to func_800A16B0 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynAllocFX in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynAllocFX in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80048BE0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006C934 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynAllocFX in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,17 +15,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alFxNew(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_800724A0(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_80072B30(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK alFxAddParam(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK alFxSetValue(s32, M2C_UNK, s32);           /* extern */
 
-s32 alSynAllocFX(void *arg0, s16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    s32 temp_a2;
-    s32 temp_s0;
+/* Takes FX entry `index` (0x4C bytes each) from the pool at synth+0x34, initializes it,
+ * links it into the list at synth+0x30, and returns its data pointer. */
+s32 alSynAllocFX(void *synth, s16 index, M2C_UNK param2, M2C_UNK param3) {
+    s32 entry;
+    s32 entryOffset;
 
-    temp_s0 = arg1 * 0x4C;
-    alFxNew(M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20, arg2, arg3);
-    temp_a2 = M2C_FIELD(arg0, s32 *, 0x34) + temp_s0;
-    func_80072B30(temp_a2 + 0x20, 1, temp_a2);
-    func_800724A0(M2C_FIELD(arg0, s32 *, 0x30), 2, M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20);
-    return M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20;
+    entryOffset = index * 0x4C;
+    alFxNew(M2C_FIELD(synth, s32 *, 0x34) + entryOffset + 0x20, param2, param3);
+    entry = M2C_FIELD(synth, s32 *, 0x34) + entryOffset;
+    alFxSetValue(entry + 0x20, 1, entry);
+    alFxAddParam(M2C_FIELD(synth, s32 *, 0x30), 2, M2C_FIELD(synth, s32 *, 0x34) + entryOffset + 0x20);
+    return M2C_FIELD(synth, s32 *, 0x34) + entryOffset + 0x20;
 }

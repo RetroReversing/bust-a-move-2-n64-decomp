@@ -1,5 +1,5 @@
-#include "common_local_source_201863463868.h"
-
+#include "decompdecomp_sync_267a22004a93c5b7dbd6.h"
+#line 1 "func.c"
 extern s16 D_8007BA98;
 extern s16 D_800EE24A[];
 s32 stepScreen(Screen *screen);

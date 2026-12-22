@@ -1,6 +1,5 @@
-#include "common_local_source_201863464032.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,29 +18,25 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK guNormalize(f32 *, f32 *, f32 *);           /* extern */
-extern f32 D_80002FD0;
+extern f32 fixedPointScale;
 
 typedef struct {
-    s32 m0;
-    s32 m4;
-    s32 m8;
-} Rec_func_8005CA30_arg0;
-typedef struct {
-    s32 m0;
-    s32 m4;
-    s32 m8;
-} Rec_func_8005CA30_arg1;
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec3i;
 
-void func_8005CA30(void *arg0, void *arg1) {
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
+/* Normalizes the integer vector in src and writes it to dst as fixed-point values scaled by fixedPointScale (4096). */
+void func_8005CA30(void *src, void *dst) {
+    f32 x;
+    f32 y;
+    f32 z;
 
-    sp10 = (f32) (((Rec_func_8005CA30_arg0 *) arg0)->m0);
-    sp14 = (f32) (((Rec_func_8005CA30_arg0 *) arg0)->m4);
-    sp18 = (f32) (((Rec_func_8005CA30_arg0 *) arg0)->m8);
-    guNormalize(&sp10, &sp14, &sp18);
-    (((Rec_func_8005CA30_arg1 *) arg1)->m0) = (s32) (sp10 * D_80002FD0);
-    (((Rec_func_8005CA30_arg1 *) arg1)->m4) = (s32) (sp14 * D_80002FD0);
-    (((Rec_func_8005CA30_arg1 *) arg1)->m8) = (s32) (sp18 * D_80002FD0);
+    x = (f32) (((Vec3i *) src)->x);
+    y = (f32) (((Vec3i *) src)->y);
+    z = (f32) (((Vec3i *) src)->z);
+    guNormalize(&x, &y, &z);
+    (((Vec3i *) dst)->x) = (s32) (x * fixedPointScale);
+    (((Vec3i *) dst)->y) = (s32) (y * fixedPointScale);
+    (((Vec3i *) dst)->z) = (s32) (z * fixedPointScale);
 }

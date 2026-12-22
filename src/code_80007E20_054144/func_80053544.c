@@ -1,5 +1,5 @@
-#include "common_local_source_201863463860.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016240(s32);                         /* extern */
+M2C_UNK destroyObjectTree(s32);                         /* extern */
 M2C_UNK freeBoardPartial(s32);                         /* extern */
 M2C_UNK freeSpriteObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
@@ -27,9 +27,10 @@ void func_80053544(void *arg0) {
     freeSpriteObject(M2C_FIELD(arg0, s32 *, 0x40));
     func_80066798(M2C_FIELD(arg0, s32 *, 0x3C));
     unlinkTwoNextNodes(M2C_FIELD(arg0, s32 *, 0x38));
-    func_80016240(M2C_FIELD(arg0, s32 *, 0x34));
+    destroyObjectTree(M2C_FIELD(arg0, s32 *, 0x34));
     freeBoardPartial(M2C_FIELD(arg0, s32 *, 0x2C));
     func_80065E00(M2C_FIELD(arg0, s32 *, 0x30));
     destroyLinkedObject(arg0);
     func_80065AE0();
 }
+

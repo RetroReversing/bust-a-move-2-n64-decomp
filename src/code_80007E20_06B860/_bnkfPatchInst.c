@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to _bnkfPatchInst in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _bnkfPatchInst in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _bnkfPatchInst in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -19,28 +19,29 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK _bnkfPatchSound(s32, s32, M2C_UNK);           /* extern */
 
-void _bnkfPatchInst(void *arg0, s32 arg1, M2C_UNK arg2) {
+/* Patches one bank instance once: sets its patched flag, then relocates each sound offset by base and patches the sound. */ void _bnkfPatchInst(void *inst, s32 base, M2C_UNK table) {
 int __repair_literal;
 
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+    s32 value;
+    s32 i;
+    void *entry;
 
-    if (M2C_FIELD(arg0, u8 *, 3) == 0) {
-        var_s1 = 0;
-        M2C_FIELD(arg0, u8 *, 3) = 1U;
+    if (M2C_FIELD(inst, u8 *, 3) == 0) {
+        i = 0;
+        M2C_FIELD(inst, u8 *, 3) = 1U;
 __repair_literal = 0;
 
-        if (M2C_FIELD(arg0, s16 *, 0xE) > __repair_literal) {
-            var_s0 = arg0;
+        if (M2C_FIELD(inst, s16 *, 0xE) > __repair_literal) {
+            entry = inst;
             __repair_rows: {
-                temp_a0 = M2C_FIELD(var_s0, s32 *, 0x10) + arg1;
-                M2C_FIELD(var_s0, s32 *, 0x10) = temp_a0;
-                _bnkfPatchSound(temp_a0, arg1, arg2);
-                var_s1 += 1;
-                var_s0 += 4;
+                value = M2C_FIELD(entry, s32 *, 0x10) + base;
+                M2C_FIELD(entry, s32 *, 0x10) = value;
+                _bnkfPatchSound(value, base, table);
+                i += 1;
+                entry += 4;
             }
-if (var_s1 < M2C_FIELD(arg0, s16 *, 0xE)) goto __repair_rows;
+if (i < M2C_FIELD(inst, s16 *, 0xE)) goto __repair_rows;
         }
     }
 }
+

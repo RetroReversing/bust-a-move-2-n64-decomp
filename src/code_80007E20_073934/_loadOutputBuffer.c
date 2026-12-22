@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A07D4 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -8232,3 +8232,4 @@ f32 _doModFunc(ALDelay *d, s32 count);
 
     return ptr;
 }
+

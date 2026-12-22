@@ -1,5 +1,5 @@
-#include "common_local_source_201863463667.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x14]; s16 unk14; s16 unk16; u8 r; u8 g; u8 b; } Gfx;
 typedef struct { u8 pad0[0x18]; Gfx *gfx; u8 pad1C[0xC]; s16 x; s16 y; u8 pad2C[8]; s16 unk34; u8 pad36[0xA]; s32 unk40; s32 unk44; } Spr;
 typedef struct {
@@ -81,3 +81,4 @@ extern u8 D_80080098[];
         }
     }
 }
+

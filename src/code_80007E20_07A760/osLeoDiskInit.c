@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to osLeoDiskInit in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 extern u8 D_800F1374[];
 extern s32 D_800F137C;
@@ -36,3 +36,4 @@ void __osRestoreInt(s32);
     __osRestoreInt(intState);
     return p - 4;
 }
+

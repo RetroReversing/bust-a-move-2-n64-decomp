@@ -1,5 +1,5 @@
-#include "common_local_source_201863463506.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x18]; u8 r, g, b; } Spr;
 typedef struct { void *unk0; char pad4[0x24]; s16 unk28; char pad2A[0xA]; Spr *unk34[11]; } Obj;
 typedef struct { s16 x, y; } Pos;
@@ -21,3 +21,4 @@ extern Pos D_8007F4FC[11];
     }
     menu->unk28 = 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863462984.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[8]; s16 unk8; s16 unkA; } Pos;
 typedef struct { char pad0[0x8C]; Pos *unk8C[8]; s16 unkAC; char padAE[0x42]; s16 unkF0; } Wheel;
 s32 lookupSinTable();
@@ -14,3 +14,4 @@ extern s16 D_8007C954[];
         wheel->unk8C[slot]->unkA = lookupSinTable(wheel->unkAC * 0x14) * 0x14 / 4096 - 0x23;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463542.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 stepScreen(void *); void func_80065AF0(void); void linkObjects(void *, void *); void unlinkObjects(void *, void *);
 typedef struct { u8 p[0x18]; u8 r, g, b; } Col; typedef struct { u8 p[0x18]; Col *c; } Spr;
 typedef struct { u8 p[8]; void *a, *b; } G; typedef struct { u8 p[0x28]; Spr *s; } C;
@@ -14,3 +14,4 @@ typedef struct { s32 f0, f4; u8 p[0x10]; G *g; u8 q[0xC]; s16 f28; u8 r[0x16]; S
     if (o->f5E != 1) o->f60 = 0;
     return o->f5E;
 }
+

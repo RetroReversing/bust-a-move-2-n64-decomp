@@ -1,5 +1,5 @@
-#include "common_local_source_201863464087.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -95,3 +95,4 @@ void drawSpriteList(void) {
                 texT << 5, 1 << 10, 1 << 10);
     }
 }
+

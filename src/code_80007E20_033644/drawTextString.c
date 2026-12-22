@@ -1,5 +1,5 @@
-#include "common_local_source_201863463324.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s16 x, y; s16 w, h, pad; u8 u, v; } Rect;
 typedef struct { s32 unk0; Rect glyph; char pad14[0x14]; s16 x; u16 unk2A; u8 *text; } TextObj;
 typedef struct { s16 x, y; } Pos;
@@ -39,3 +39,4 @@ void drawTextString(TextObj *label, s32 arg1) {
         glyph->x += 8;
     }
 }
+

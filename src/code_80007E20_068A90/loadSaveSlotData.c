@@ -1,5 +1,5 @@
-#include "common_local_source_201863464235.h"
-
+#include "decompdecomp_sync_28f1d96cdd948feac86c.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -46,3 +46,4 @@ s32 initSaveSlotPak();
     closeSaveFile(M2C_FIELD(slot, s32 *, 0xC));
     return ret;
 }
+

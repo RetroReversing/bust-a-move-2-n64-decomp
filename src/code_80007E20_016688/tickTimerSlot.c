@@ -1,5 +1,5 @@
-#include "common_local_source_201863463007.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Ticks one timed slot: bumps its counter, shrinks its timer and its bar by timer/5, copies both to the slot's sprite, and at timer 20 moves the marker sprite. When the timer drops under 5 it is cleared and the slot's state is set to 3. */
 /* Ticks one timed slot: bumps its counter, counts its timer down by one and its bar down by timer/5, copies both to the slot's sprite, and at timer 20 moves the marker sprite. Under 5 the timer is cleared and the slot's state is set to 3. */ void tickTimerSlot(void *obj, s32 slot) {
     u8 *base;

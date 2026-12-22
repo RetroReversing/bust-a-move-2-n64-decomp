@@ -1,5 +1,5 @@
-#include "common_local_source_201863463804.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u16 x, y; } V;
 typedef struct Obj { char pad0[4]; u32 frameCount; char pad8[0x20]; u16 x; u16 y; char pad2C[0x14]; struct Obj *children[14]; } Obj;
 void advanceSpriteAnim();
