@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeGameMemory(void *);                      /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
-M2C_UNK unlinkTwoNextNodes(void *);                      /* extern */
+M2C_UNK clearBallLinksAndFree(void *);                      /* extern */
 
 /* Releases everything an object owns: its game block, the sub-buffers under its fields at 0x1C to 0x28, and its links to neighbouring nodes. */ void releaseObjectBuffers(void *obj) {
     freeGameBlock(M2C_FIELD(obj, s32 *, 0x30));
@@ -24,5 +24,5 @@ M2C_UNK unlinkTwoNextNodes(void *);                      /* extern */
     freeGameMemory(M2C_FIELD(obj, void **, 0x24));
     freeGameMemory(M2C_FIELD(obj, void **, 0x20));
     freeGameMemory(M2C_FIELD(obj, void **, 0x1C));
-    unlinkTwoNextNodes(obj);
+    clearBallLinksAndFree(obj);
 }

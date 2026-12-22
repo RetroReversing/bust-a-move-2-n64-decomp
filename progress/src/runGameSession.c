@@ -64,8 +64,8 @@ s16 runLoadingScreen(s32);
 void destroyGameSession(s32);
 void initGameState(Game *);
 void func_80015ED0(Brd *, O *);
-void func_80066A7C(Any *, O *);
-void func_80066B7C(Any *, O *);
+void dispatchControllerInput(Any *, O *);
+void drawLinkedObjects(Any *, O *);
 void runSceneFrame(Any *, O *);
 void destroyObjectTree(Brd *);
 
@@ -147,8 +147,8 @@ void destroyObjectTree(Brd *);
         o->x20 = o->x24 = 0xFFFF;
         o->vt->f8(o, o);
         while (!(FLAGS(o->x28) & 0x4001) && !(o->x28->x2A & 0x8000)) {
-            func_80066A7C(o->x18->x8, o);
-            func_80066B7C(o->x18->xC, o);
+            dispatchControllerInput(o->x18->x8, o);
+            drawLinkedObjects(o->x18->xC, o);
             listNode = o->x8;
             while (listNode != 0) {
                 Any *obj = listNode->obj;

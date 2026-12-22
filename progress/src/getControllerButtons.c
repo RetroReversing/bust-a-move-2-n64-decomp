@@ -12,15 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 initObjectBase();
-s32 func_8001AA98();
-extern char D_8007D4E4[];
-extern char D_8007D4FC[];
+extern M2C_UNK controllerButtons;
 
-void func_8001AA14(void *arg0, s32 arg1, s32 arg2) {
-    initObjectBase(arg0, D_8007D4E4, arg1, arg2);
-    M2C_FIELD(arg0, s32 **, 0) = D_8007D4FC;
-    M2C_FIELD(arg0, s16 *, 0x60) = 0xF;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0x10000;
-    func_8001AA98(arg0, 0);
+s32 getControllerButtons(void) {
+    return M2C_FIELD(&controllerButtons, u16 *, 0) | (M2C_FIELD(&controllerButtons, u16 *, 2) << 0x10);
 }

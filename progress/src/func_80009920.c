@@ -125,7 +125,7 @@ void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
 s32 updateVersusRound(G *);
 void func_8000ADC8();
-s32 func_80054B80(Sys *, s32, s32);
+s32 createStarfieldObj(Sys *, s32, s32);
 void runScreen(s32);
 void freeScreen(s32);
 
@@ -355,7 +355,7 @@ void func_80009920(G *g, s32 arg1) {
         g->x38->vt->f[5](g->x38, arg1);
     } else if (g->x18->xAC != -1) {
         if (--g->xF2 == 0) {
-            s = func_80054B80(g->x18, g->x30->x90->x1C, g->x34->x90->x1C);
+            s = createStarfieldObj(g->x18, g->x30->x90->x1C, g->x34->x90->x1C);
             runScreen(s);
             freeScreen(s);
         }

@@ -76,8 +76,8 @@ void initGameState(Game *);
 void initPlayfield(Game *);
 void func_80015ED0(Brd *, O *);
 void func_80016BBC(Brd *, O *);
-void func_80066A7C(Any *, O *);
-void func_80066B7C(Any *, O *);
+void dispatchControllerInput(Any *, O *);
+void drawLinkedObjects(Any *, O *);
 void runSceneFrame(Any *, O *);
 void destroyObjectTree(Brd *);
 void destroySubObject(Brd *);
@@ -195,8 +195,8 @@ s16 func_80008A70(O *o) {
         o->x2C->x2A |= 8;
         o->x20 = o->x24 = 0xFFFF;
         while (!DONE(o)) {
-            func_80066A7C(o->x18->x8, o);
-            func_80066B7C(o->x18->xC, o);
+            dispatchControllerInput(o->x18->x8, o);
+            drawLinkedObjects(o->x18->xC, o);
             node = o->x8;
             while (node != 0) {
                 Any *obj = node->obj;

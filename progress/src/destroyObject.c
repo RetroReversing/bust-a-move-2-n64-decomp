@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK unlinkTwoNextNodes(void *);                      /* extern */
+M2C_UNK clearBallLinksAndFree(void *);                      /* extern */
 M2C_UNK freeObjectChildList(s32);                         /* extern */
 
 void destroyObject(void *arg0) {
@@ -27,5 +27,5 @@ void destroyObject(void *arg0) {
     if (temp_a0_2 != 0) {
         freeObjectChildList(temp_a0_2);
     }
-    unlinkTwoNextNodes(arg0);
+    clearBallLinksAndFree(arg0);
 }

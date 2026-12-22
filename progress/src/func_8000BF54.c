@@ -80,7 +80,7 @@ s32 func_800496C0(Ctx *, s16);
 void runStreamedScene(s32);
 s32 func_80051EF0(Ctx *);
 void func_80051FD8(s32);
-void func_80052114(s32);
+void runScreenUntilDone(s32);
 void func_80052CE4(s32);
 void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
@@ -90,8 +90,8 @@ s32 cdStreamTick(s32, u8 *);
 s32 cdStreamOpen(u8 *);
 void cdStreamApply(s32);
 void loadStreamTableEntry(s32, s32);
-void func_80066A7C(Any *, O *);
-void func_80066B7C(Any *, O *);
+void dispatchControllerInput(Any *, O *);
+void drawLinkedObjects(Any *, O *);
 
 #define DONE(o, m) ((*(s32 *)&(o)->x28->x28 & (m)) || ((s16)(o)->x28->x2A & 0x8000) || \
                     ((o)->x2C->x2A & 0x4000) || ((s16)(o)->x2C->x2A & 0x8000))
@@ -223,8 +223,8 @@ s16 func_8000BF54(O *o) {
         o->x28->x20->x78 = o->x2C->x20->x78 = nextRandom();
         o->x28->x94 = o->x2C->x94 = nextRandom();
         while (!DONE(o, 0x4005)) {
-            func_80066A7C(o->x18->x8, o);
-            func_80066B7C(o->x18->xC, o);
+            dispatchControllerInput(o->x18->x8, o);
+            drawLinkedObjects(o->x18->xC, o);
             node = o->x8;
             while (node != 0) {
                 Any *obj = node->obj;
@@ -258,7 +258,7 @@ s16 func_8000BF54(O *o) {
         if (o->x28->x2A & 4) {
             if (o->x6C == 0x10) {
                 r = func_80051EF0(o->x18);
-                func_80052114(r);
+                runScreenUntilDone(r);
                 func_80051FD8(r);
                 o->x28->x2A = 1;
                 o->x18->xA8[o->x18->x82 - 1] = 0x12;

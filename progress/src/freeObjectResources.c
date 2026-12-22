@@ -21,7 +21,7 @@ M2C_UNK func_800344CC(s32);                         /* extern */
 M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK func_80065AE0();                            /* extern */
-M2C_UNK unlinkTwoNextNodes(s32);                         /* extern */
+M2C_UNK clearBallLinksAndFree(s32);                         /* extern */
 M2C_UNK func_80065E00(s32);                         /* extern */
 M2C_UNK freeObjectBlock(s32);                         /* extern */
 M2C_UNK freeObjectChildList(s32);                         /* extern */
@@ -34,8 +34,8 @@ M2C_UNK freeObjectChildList(s32);                         /* extern */
     freeObjectChildList(M2C_FIELD(obj, s32 *, 0x50));
     freeSpriteObject(M2C_FIELD(obj, s32 *, 0x4C));
     freeObjectBlock(M2C_FIELD(obj, s32 *, 0x48));
-    unlinkTwoNextNodes(M2C_FIELD(obj, s32 *, 0x44));
-    unlinkTwoNextNodes(M2C_FIELD(obj, s32 *, 0x40));
+    clearBallLinksAndFree(M2C_FIELD(obj, s32 *, 0x44));
+    clearBallLinksAndFree(M2C_FIELD(obj, s32 *, 0x40));
     destroySubObject(M2C_FIELD(obj, s32 *, 0x3C));
     destroyObjectTree(M2C_FIELD(obj, s32 *, 0x38));
     freeBallBoardAlt(M2C_FIELD(obj, s32 *, 0x30));

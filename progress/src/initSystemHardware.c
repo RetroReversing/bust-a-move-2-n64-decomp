@@ -1,12 +1,12 @@
 typedef struct { u32 a, b; } Hp;
-extern s32 osTvType; extern u8 D_800B00A0[], D_800B07B0[], D_800B1070[], retraceMsgQueue[], contMsgQueue[], sStreamDmaQueue[], D_800EF344[], D_800F14F0[]; extern void *gSpTask; extern s32 D_800EF364; extern Hp frameBuffers;
+extern s32 osTvType; extern u8 D_800B00A0[], D_800B07B0[], D_800B1070[], retraceMsgQueue[], contMsgQueue[], sStreamDmaQueue[], retraceMsgBuf[], streamDmaMsgBuf[]; extern void *gSpTask; extern s32 D_800EF364; extern Hp frameBuffers;
 void func_8005AC04(void *, s32, s32, void *); void func_800613D4(void); void startAudioThread(void); void func_80003920(void); void initControllers(void); void initDisplayMatrices(void); void initAudioSystem(void);
 void func_8006391C(void *, void *); void osCreateMesgQueue(void *, void *, s32); void osViBlack(u8); void osViSetEvent(void *, s32, u32); void osViSetMode(void *); void osViSetSpecialFeatures(u32);
 /* Boot-time setup: creates the message queues, picks the VI mode by region, initialises audio and display, and sets up the 0x80280000 framebuffer region. */ /* Boot-time setup: creates the message queues, picks the VI mode by region, initialises audio and display, and clears the framebuffer. */ void initSystemHardware(void) {
     initDisplayMatrices();
     gSpTask = D_800B00A0;
-    osCreateMesgQueue(sStreamDmaQueue, D_800F14F0, 1);
-    osCreateMesgQueue(retraceMsgQueue, D_800EF344, 1);
+    osCreateMesgQueue(sStreamDmaQueue, streamDmaMsgBuf, 1);
+    osCreateMesgQueue(retraceMsgQueue, retraceMsgBuf, 1);
     osViSetEvent(retraceMsgQueue, D_800EF364, 1);
     initControllers();
     func_8006391C(contMsgQueue, retraceMsgQueue);

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK clearAndDestroySlot(s32);                         /* extern */
-M2C_UNK unlinkTwoNextNodes(void *);                      /* extern */
+M2C_UNK clearBallLinksAndFree(void *);                      /* extern */
 M2C_UNK freeObjectChildList(s32);                         /* extern */
 
 /* Frees the 20 slot objects, the child list and unlinks the object. */ void freeObjectSlots(void *obj) {
@@ -30,5 +30,5 @@ M2C_UNK freeObjectChildList(s32);                         /* extern */
         clearAndDestroySlot(slot);
     } while (i < 0x14);
     freeObjectChildList(M2C_FIELD(obj, s32 *, 0x8C));
-    unlinkTwoNextNodes(obj);
+    clearBallLinksAndFree(obj);
 }

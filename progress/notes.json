@@ -1869,7 +1869,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:8e32059728d8c9fbe910c1a2df36dce2ef2e507f86868c1c5f07b0fad79b0c62"
  },
  {
-  "function": "func_80062764",
+  "function": "getControllerButtons",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 310 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 500 under its own settings (the saved C: 220); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743615.843564,
@@ -2436,7 +2436,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:cf55bb0fc21847194e52ee541d8514baf9500e47d95dc2653504d8d555c89c34"
  },
  {
-  "function": "func_8001AA98",
+  "function": "setAnimFrameByIndex",
   "text": "Profile probe: this saved C scores 995 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743698.512356,
@@ -2715,7 +2715,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a261014245d15d16024484fd1834081ad566bf9ee59d6501d69b4cb503b24e80"
  },
  {
-  "function": "func_8003EA54",
+  "function": "queueFrameSprites",
   "text": "Profile probe: this saved C scores 235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743745.465566,
@@ -2724,7 +2724,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a3a3548f606b26525e071ebbd108ad48212c202d6ed998abbf8996610cf40932"
  },
  {
-  "function": "func_8003DE98",
+  "function": "updateBackdropFrame",
   "text": "Profile probe: this saved C scores 235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743745.508167,
@@ -2733,7 +2733,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:7096e456fedabcb6b2448c0ebc02a04d66742744af00ff401f4d32037170cb04"
  },
  {
-  "function": "func_80046F24",
+  "function": "destroyRowObjects",
   "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743745.8127732,
@@ -2742,7 +2742,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c436053e7b40cbc881a665563ee2eeda0df2dc7124d0038a0436bb1c4c6b0957"
  },
  {
-  "function": "func_80049DCC",
+  "function": "destroyStreamedObjectParts",
   "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743745.916137,
@@ -2751,7 +2751,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a063c15943e3fc37e8f66c1fc4d62fd7f63a2d909cca9dc13f99d423d186075f"
  },
  {
-  "function": "func_80062E50",
+  "function": "initRetraceAndDmaQueues",
   "text": "Profile probe: this saved C scores 70 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743746.671909,
@@ -2760,7 +2760,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:7c8d7efe1a656e2262f6ee66021035bae7d9c8d3da9e6008920f0858d1791176"
  },
  {
-  "function": "func_80066B7C",
+  "function": "drawLinkedObjects",
   "text": "Profile probe: this saved C scores 630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743746.773061,
@@ -2769,7 +2769,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f6715e55eedf7b5df83af780d485d82303da1c0100ce9ec300f10a50435c9cf2"
  },
  {
-  "function": "func_80066A7C",
+  "function": "dispatchControllerInput",
   "text": "Profile probe: this saved C scores 630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743746.9796429,
@@ -5316,7 +5316,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:4f5f6df12558fce7dd2811da96b6fab73c15e30505329348cefa54a1cbe232eb"
  },
  {
-  "function": "func_8001F470",
+  "function": "clearGridCellUnk6",
   "text": "Best C scores 420 (83%): outer for i<13 with n=arg0[0xF4] (u8), guarded inner do/while over j<n, store *(s16*)(*(u8**)(arg0+0xC0) + j*8 + (i*n)*8 + 6)=0, n reloaded each inner iteration. Remaining diff: target does mflo at loop top (product from mult placed after the reloaded n at loop bottom) and no pre-loop mflo; ours computes i*n pre-loop. Tried: explicit lo var assigned pre-loop and at bottom (865, pre-loop mflo extra); while form without guard (565, extra stack frame). Next step: declare lo outside the loop, assign only at loop bottom so gcc emits mflo at top of body.",
   "by": "claude-haiku-129",
   "created_at": 1797875618.5157828,
@@ -5878,7 +5878,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a261014245d15d16024484fd1834081ad566bf9ee59d6501d69b4cb503b24e80"
  },
  {
-  "function": "func_80062F70",
+  "function": "setupSpTask",
   "text": "Not matched. Best current compile scores 950 (saved best 670 from an earlier attempt). Target shape: store-only function, 7 sw to *(p+off) where p=D_800EE26C loaded first. Target loads D_80056AF0 into v1 before computing D_80056BC0 - D_80056AF0 in v0, then reuses v1 for the 0x8 store. Candidates tried: (1) inline draft, (2) reordered stores 0xC,0x10,0x8,0x18,0x28,0x2C,0x30, (3) local a = D_80056AF0. All keep the first lui in $a0 or $a1 instead of $v0, and the D_80056BC0 loads land in $v1 not $v0. Order of stores in target: 0xC, 0x10, 0x18 is after 0x8 (0x8 at index 14). Next step: try a local p with explicit store order 0xC,0x10,0x8,0x18 and check whether the compiler reuses a single D_80056BC0 load for both 0xC and 0x10 (target loads it twice).",
   "by": "claude-haiku-129",
   "created_at": 1797880266.508259,
@@ -5887,7 +5887,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:4a5eb438321cfb6f9db59d6ea9dbc6e0d08449e50de4f507d799c3643718df95"
  },
  {
-  "function": "func_80066A7C",
+  "function": "dispatchControllerInput",
   "text": "Best 220 (91.5%, revision 1e2b0257553b61fd4462): calls func_80062764(1) (arg 1 in target), masks & 0xFFFF | 0x10000, walks list at arg0+8 (node->+4 is an object whose vtable slot 0x18 is called with (obj, flags); node->+0 is next). Remaining diff: the target's tail has a jr $ra + nop (delay slot) which mine lacks (25 vs 26 insns), and the first list load ordering vs the call/lui/andi window. while-loop form gave same 220. Next step: try a for-loop or an explicit local copy of arg0 (s0 = arg0 before the call) so the loads follow the target's register flow.\nwhile-loop form; direct vtable call via temp pointer\n220 unchanged for while form",
   "by": "claude-haiku-128",
   "created_at": 1797880421.292235,
@@ -5905,7 +5905,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c69d041c0c82b1b090956b108d006f41fda88fe397cd3a66d5b35ae87a26dcce"
  },
  {
-  "function": "func_80066B7C",
+  "function": "drawLinkedObjects",
   "text": "Not matched. Best saved is 220 (91.5%). Shape: save arg0 in s0 across call to func_80062764(1), then node = arg0->8 loop; for each node call (*node->4)->vtable[0x18](obj, flags) and node = node->0 until NULL. Working version: `node = (void**)arg0; flags = (func_80062764(1)>>16)|0x20000; node = *(node+8); do-while`. Remaining diff: target does `srl`, `lui 2`, then `lw s0,8(s0)`, `beqz` with the or in the delay slot. Ours loads node before lui (row 7). Tried: moving flags after null check (810), splitting or with 0x20000 after node load (235), node load before call (790). Next step: try `if (node)` nested around do-while with flags computed in the same statement as node load, or compile_variants over those orderings.\ncopy arg0 to node, call func_80062764(1) before reading arg0+8, do-while loop\nscore 220 (91.5%); remaining diff is the position of lw s0,8(s0) relative to lui v1,2",
   "by": "claude-haiku-129",
   "created_at": 1797880932.0605628,

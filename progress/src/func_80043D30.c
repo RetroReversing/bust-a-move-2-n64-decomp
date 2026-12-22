@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800192C4();                                /* extern */
+s32 allocSpriteSlot();                                /* extern */
 M2C_UNK initBallObject(s32, s32, M2C_UNK);           /* extern */
 
 s32 func_80043D30(s32 arg0, M2C_UNK arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_800192C4();
+    temp_v0 = allocSpriteSlot();
     initBallObject(temp_v0, arg0, arg1);
     return temp_v0;
 }

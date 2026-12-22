@@ -116,7 +116,7 @@ void func_80015ED0(Ctl *, s32);
 void func_80016BBC(Ctl *, s32);
 void tickWheelCountdown(G *);
 void func_8000E9E0();
-s32 func_80054B80(Sys *, s32, s32);
+s32 createStarfieldObj(Sys *, s32, s32);
 void runScreen(s32);
 void freeScreen(s32);
 
@@ -406,7 +406,7 @@ void func_8000D280(G *g, s32 arg1) {
         }
     } else if (g->x18->xAC != -1) {
         if (--g->xF2 == 0) {
-            s = func_80054B80(g->x18, g->x30->x90->x1C, g->x34->x90->x1C);
+            s = createStarfieldObj(g->x18, g->x30->x90->x1C, g->x34->x90->x1C);
             runScreen(s);
             freeScreen(s);
         }

@@ -21,7 +21,7 @@ void releaseObject(void *); /* matched callee */
 void func_800414A4(void *); /* matched callee */
 void freeGameBlock(s32); /* matched callee */
 void freeObjectChildList(void *); /* matched callee */
-void unlinkTwoNextNodes(s32); /* matched callee */
+void clearBallLinksAndFree(s32); /* matched callee */
 extern void *noControllerText;
 
 /* Frees a credit screen's sprites, objects and block, then unlinks the two nodes after it. */ void freeCreditScreen(void *screen) {
@@ -32,5 +32,5 @@ extern void *noControllerText;
     releaseObject(M2C_FIELD(screen, M2C_UNK **, 0x2C));
     func_800414A4(M2C_FIELD(screen, M2C_UNK **, 0x28));
     freeObjectChildList(M2C_FIELD(screen, M2C_UNK **, 0x30));
-    unlinkTwoNextNodes((s32) screen);
+    clearBallLinksAndFree((s32) screen);
 }

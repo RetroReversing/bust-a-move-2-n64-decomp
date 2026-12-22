@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void unlinkTwoNextNodes(s32); /* matched callee */
+void clearBallLinksAndFree(s32); /* matched callee */
 s32 unlinkObjects();
 
 /* Destroys obj's links: detaches it from the objects it is linked to, calls each linked object's destroy method (vtable slot 1), then unlinks the two following nodes. */
@@ -35,5 +35,5 @@ void destroyObjectLinks(void *obj) {
             destroy(linkedObj);
         } while (link != NULL);
     }
-    unlinkTwoNextNodes((s32) obj);
+    clearBallLinksAndFree((s32) obj);
 }

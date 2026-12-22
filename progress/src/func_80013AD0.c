@@ -121,7 +121,7 @@ void initPlayfield(Pl *);
 void applySpriteAnimFrame(Sub68 *);
 void *func_8003B100(Sys *, W *);
 void runCursorScreen(void *);
-void *func_80054B80(Sys *, s32, s32);
+void *createStarfieldObj(Sys *, s32, s32);
 void playAudioCue(s32, s16, s32);
 
 void func_80013AD0(Obj *o, s32 arg1) {
@@ -352,7 +352,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
         }
     } else if (o->x18->xAC != -1) {
         if (--o->xF2 == 0) {
-            p = func_80054B80(o->x18, ((A90 *)o->x30->x90)->x1C, ((A90 *)o->x34->x90)->x1C);
+            p = createStarfieldObj(o->x18, ((A90 *)o->x30->x90)->x1C, ((A90 *)o->x34->x90)->x1C);
             runScreen(p);
             freeScreen(p);
         }

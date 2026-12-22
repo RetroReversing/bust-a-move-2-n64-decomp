@@ -81,8 +81,8 @@ void func_80065E00(s32);
 s32 cdStreamTick(s32, u8 *);
 s32 cdStreamOpen(u8 *);
 void cdStreamApply(s32);
-void func_80066A7C(Any *, O *);
-void func_80066B7C(Any *, O *);
+void dispatchControllerInput(Any *, O *);
+void drawLinkedObjects(Any *, O *);
 
 #define DONE(g, m) ((*(s32 *)&(g)->x28 & (m)) || ((s16)(g)->x2A & 0x8000))
 
@@ -214,8 +214,8 @@ s16 func_80006448(O *o) {
         o->x20 = o->x24 = 0xFFFF;
         D_800EE24A[0] = D_8007BA9E[0];
         while (!DONE(o->x28, 0x4805)) {
-            func_80066A7C(o->x18->x8, o);
-            func_80066B7C(o->x18->xC, o);
+            dispatchControllerInput(o->x18->x8, o);
+            drawLinkedObjects(o->x18->xC, o);
             node = o->x8;
             while (node != 0) {
                 Any *obj = node->obj;

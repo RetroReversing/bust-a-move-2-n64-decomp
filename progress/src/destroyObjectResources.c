@@ -17,14 +17,14 @@ M2C_UNK freeBoardPartial(s32);                         /* extern */
 M2C_UNK freeSpriteObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
 M2C_UNK func_80065AE0();                            /* extern */
-M2C_UNK unlinkTwoNextNodes(s32);                         /* extern */
+M2C_UNK clearBallLinksAndFree(s32);                         /* extern */
 M2C_UNK func_80065E00(s32);                         /* extern */
 M2C_UNK freeObjectBlock(s32);                         /* extern */
 
 /* Releases the sprite object, tree, board and linked resources held by an object, then destroys the object. */ void destroyObjectResources(void *obj) {
     freeSpriteObject(M2C_FIELD(obj, s32 *, 0x40));
     freeObjectBlock(M2C_FIELD(obj, s32 *, 0x3C));
-    unlinkTwoNextNodes(M2C_FIELD(obj, s32 *, 0x38));
+    clearBallLinksAndFree(M2C_FIELD(obj, s32 *, 0x38));
     destroyObjectTree(M2C_FIELD(obj, s32 *, 0x34));
     freeBoardPartial(M2C_FIELD(obj, s32 *, 0x2C));
     func_80065E00(M2C_FIELD(obj, s32 *, 0x30));
