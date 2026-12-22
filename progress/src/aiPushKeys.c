@@ -12,25 +12,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void aiPushKeys(void *arg0, s32 arg1) {
-    s32 var_s2;
-    u16 temp_v0;
-    void **temp_s0;
-    void *var_s1;
+/* Advances the AI frame counter, then passes the button mask to each player in the AI's list; flagged players get the high mask bits cleared and the ai's 0x20 hook called first. */ void aiPushKeys(void *ai, s32 keyMask) {
+    s32 pressMask;
+    u16 flags;
+    void **player;
+    void *node;
 
-    var_s2 = arg1;
-    var_s1 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
-    if (var_s1 != NULL) {
+    pressMask = keyMask;
+    node = M2C_FIELD(ai, void **, 8);
+    M2C_FIELD(ai, s32 *, 4) = (s32) (M2C_FIELD(ai, s32 *, 4) + 1);
+    if (node != NULL) {
         do {
-            temp_s0 = M2C_FIELD(var_s1, void ***, 4);
-            temp_v0 = M2C_FIELD(temp_s0, u16 *, 0x48);
-            var_s1 = M2C_FIELD(var_s1, void **, 0);
-            if (temp_v0 & 0x26) {
-                var_s2 &= 0xFFFF0000;
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *), 0x20)(arg0);
+            player = M2C_FIELD(node, void ***, 4);
+            flags = M2C_FIELD(player, u16 *, 0x48);
+            node = M2C_FIELD(node, void **, 0);
+            if (flags & 0x26) {
+                pressMask &= 0xFFFF0000;
+                M2C_FIELD(M2C_FIELD(ai, void **, 0), M2C_UNK (**)(void *), 0x20)(ai);
             }
-            M2C_FIELD(M2C_FIELD(temp_s0, void **, 0), M2C_UNK (**)(void **, s32), 0x18)(temp_s0, var_s2);
-        } while (var_s1 != NULL);
+            M2C_FIELD(M2C_FIELD(player, void **, 0), M2C_UNK (**)(void **, s32), 0x18)(player, pressMask);
+        } while (node != NULL);
     }
 }

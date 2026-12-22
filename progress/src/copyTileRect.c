@@ -1,2 +1,25 @@
-typedef struct { s16 x,y,w,h; } R; extern u8 D_80300000[];
-void copyTileRect(R*r,u8*d){ s32 i,j,o=0; s32 x=r->x; s32 y=r->y; u8*s; if (x&0x200){ x&=0x1FF; o=0x80000; } s=(u8*)&((u16*)(D_80300000+o))[x]+y*0x400; for(i=0;i<r->h;i++){ for(j=0;j<r->w*2;j++) d[j]=s[j]; s+=0x400; d+=r->w*2; } }
+typedef struct { s16 x, y, w, h; } TileRect;
+extern u8 D_80300000[];
+
+/* Copies a w x h block of 16-bit texels from the tile buffer into dst. An x with bit 0x200 set reads the buffer's second half (offset 0x80000); rows are 0x400 bytes apart. */
+void copyTileRect(TileRect *rect, u8 *dst) {
+    s32 row;
+    s32 col;
+    s32 bufOffset = 0;
+    s32 x = rect->x;
+    s32 y = rect->y;
+    u8 *src;
+
+    if (x & 0x200) {
+        x &= 0x1FF;
+        bufOffset = 0x80000;
+    }
+    src = (u8 *)&((u16 *)(D_80300000 + bufOffset))[x] + y * 0x400;
+    for (row = 0; row < rect->h; row++) {
+        for (col = 0; col < rect->w * 2; col++) {
+            dst[col] = src[col];
+        }
+        src += 0x400;
+        dst += rect->w * 2;
+    }
+}

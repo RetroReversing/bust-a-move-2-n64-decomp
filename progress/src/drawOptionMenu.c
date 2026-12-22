@@ -10,7 +10,7 @@ void drawTextString(Spr *, s32, s32);
 void drawLargeTextString(Spr *, s32, s32);
 void func_8005FFF4();
 void drawSpriteObject(Spr *, s32, s32);
-void func_800667D0(Spr *, s32, s32);
+void wrapAnimCounters(Spr *, s32, s32);
 
 /* Draws the two option rows (highlighted when selected), the value text, and the menu sprites. */ void drawOptionMenu(Obj *arg0, Gfx *arg1) {
     s32 gfx = arg1->unk1C[arg1->cur];
@@ -46,5 +46,5 @@ void func_800667D0(Spr *, s32, s32);
         drawSpriteObject(arg0->unk2C[row], gfx, cur);
         drawSpriteObject(arg0->unk34[row], gfx, cur);
     }
-    func_800667D0(arg0->unk3C, gfx, cur);
+    wrapAnimCounters(arg0->unk3C, gfx, cur);
 }

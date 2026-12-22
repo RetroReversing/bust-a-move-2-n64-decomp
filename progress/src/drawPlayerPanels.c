@@ -29,7 +29,7 @@ void setObjectText(Sprite *, char *);
 void drawLargeTextString(Sprite *, void *, s32);
 void drawSpriteObject(Sprite *, void *, s32);
 void func_8005FFF4(void *, void *, s32);
-void func_800667D0(Sprite *, void *, s32);
+void wrapAnimCounters(Sprite *, void *, s32);
 
 /* Draws both players' panels. A player still entering gets its name and label sprites; a
    ready player gets the done marker. Then the shared frame sprites are drawn. */
@@ -78,5 +78,5 @@ void drawPlayerPanels(PanelScreen *screen, DrawCtx *ctx) {
         drawSpriteObject(screen->x2C[i], gfx, frameIndex);
         drawSpriteObject(screen->x34[i], gfx, frameIndex);
     }
-    func_800667D0(screen->x3C, gfx, frameIndex);
+    wrapAnimCounters(screen->x3C, gfx, frameIndex);
 }

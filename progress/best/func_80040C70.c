@@ -58,7 +58,7 @@ typedef struct {
 
 void drawSpriteObject(void *, s32, s32);
 void drawNumber(void *, s32, s32);
-void func_800667D0(void *, s32, s32);
+void wrapAnimCounters(void *, s32, s32);
 void func_8006694C(void *, s32, s32);
 void drawTextString(void *, s32, s32);
 void drawLargeTextString(void *, s32, s32);
@@ -76,7 +76,7 @@ void func_80040C70(Obj40 *o, Ctx40 *c) {
     idx = c->x2C;
     drawSpriteObject(o->x74, dl, idx);
     drawNumber(o->x78, dl, idx);
-    func_800667D0(o->x2C, dl, idx);
+    wrapAnimCounters(o->x2C, dl, idx);
     func_8006694C(o->x30, dl, idx);
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {

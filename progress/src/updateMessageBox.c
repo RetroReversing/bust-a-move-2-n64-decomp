@@ -14,7 +14,7 @@ void func_8005AAD4(u8 *, u8 *, s32);
 void setMenuElementFrame(s32, s32);
 void func_800662CC(Spr *, s32, s32);
 void func_80003D94(Spr *, Gfx *);
-void func_800667D0(Spr *, s32, s32);
+void wrapAnimCounters(Spr *, s32, s32);
 void drawSpriteObject(Spr *, s32, s32);
 void func_80046558(Obj *, Gfx *);
 #define MOVE(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))
@@ -96,7 +96,7 @@ void updateMessageBox(Obj *box, Gfx *gfxState) {
     if (time >= 0x23B) {
         func_80003D94(box->unkAC, gfxState);
     }
-    func_800667D0(box->unk44, gfxId, cur);
+    wrapAnimCounters(box->unk44, gfxId, cur);
     drawSpriteObject(box->unkB8, gfxId, cur);
     drawSpriteObject(box->unkBC, gfxId, cur);
     func_80046558(box, gfxState);

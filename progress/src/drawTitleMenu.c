@@ -43,7 +43,7 @@ extern Range D_800AE174[];
 void func_80003D94(Child *, Ctx *);
 void drawPlayField(void *, Ctx *);
 void func_80016594(void *, Ctx *);
-void func_800667D0(Spr *, s32, s32);
+void wrapAnimCounters(Spr *, s32, s32);
 void drawSpriteObject(Spr *, s32, s32);
 void setObjectText(Spr *, void *);
 void drawTextString(Spr *, s32, s32);
@@ -68,7 +68,7 @@ void drawTitleMenu(Obj *menu, Ctx *ctx) {
     }
     drawPlayField(menu->x2C, ctx);
     func_80016594(menu->x34, ctx);
-    func_800667D0(menu->x5C, value, index);
+    wrapAnimCounters(menu->x5C, value, index);
     drawSpriteObject(menu->x60, value, index);
     drawSpriteObject(menu->x64, value, index);
     menu->x68->x = 8;

@@ -3,7 +3,7 @@ typedef struct { char pad0[0x2C]; void *unk2C[2]; void *unk34[2]; void *unk3C; c
 void func_80003D94(void *, Ctx *);
 void func_8005FFF4(void *, s32, s32);
 void drawSpriteObject(void *, s32, s32);
-void func_800667D0(void *, s32, s32);
+void wrapAnimCounters(void *, s32, s32);
 /* Draws one scene object: its two child objects, then its sprite pairs and its final layer, all for the current buffer. */ void drawSceneObject(Obj *obj, Ctx *ctx) {
     s32 i;
     s32 gfxHandle;
@@ -19,5 +19,5 @@ void func_800667D0(void *, s32, s32);
         drawSpriteObject(obj->unk2C[i], gfxHandle, bufferIndex);
         drawSpriteObject(obj->unk34[i], gfxHandle, bufferIndex);
     }
-    func_800667D0(obj->unk3C, gfxHandle, bufferIndex);
+    wrapAnimCounters(obj->unk3C, gfxHandle, bufferIndex);
 }

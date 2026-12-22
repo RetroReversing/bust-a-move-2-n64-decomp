@@ -22,7 +22,7 @@ M2C_UNK func_80017290(s32, void *);                 /* extern */
 M2C_UNK drawLeftBoardObjects(s32);                         /* extern */
 M2C_UNK drawBoardObjects(s32, void *);                 /* extern */
 M2C_UNK drawTextString(s32, s32, s32);               /* extern */
-M2C_UNK func_800667D0(s32, s32, s32);               /* extern */
+M2C_UNK wrapAnimCounters(s32, s32, s32);               /* extern */
 
 /* Draws everything on a board: the left and main board objects, the two overlay sprites, and the board's text and score sprites when its text flag is set. */ void drawBoardContent(void *board, void *ctx) {
     s32 idx;
@@ -34,7 +34,7 @@ M2C_UNK func_800667D0(s32, s32, s32);               /* extern */
     drawBoardObjects(M2C_FIELD(board, s32 *, 0x30), ctx);
     func_80016594(M2C_FIELD(board, s32 *, 0x38), ctx);
     func_80017290(M2C_FIELD(board, s32 *, 0x3C), ctx);
-    func_800667D0(M2C_FIELD(board, s32 *, 0x48), slotValue, idx);
+    wrapAnimCounters(M2C_FIELD(board, s32 *, 0x48), slotValue, idx);
     if (M2C_FIELD(board, s32 *, 4) & 0x20) {
         drawTextString(M2C_FIELD(board, s32 *, 0x4C), slotValue, idx);
     }

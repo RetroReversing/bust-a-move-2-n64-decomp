@@ -86,7 +86,7 @@ void func_80016F34(Brd *);
                  ((s16)o->x2C->x2A & 0x4000) || (((Game **)o)[11]->x2A & 0x8000))
 
 Sel *func_80052CF0(Ctx *, s32);
-void func_8005324C(Sel *);
+void runAudioCueScreen(Sel *);
 void func_80052FA0(Sel *);
 s32 func_80067490(u8 *);
 s32 resolveStreamTable(s32, u8 *);
@@ -122,7 +122,7 @@ s16 func_80008A70(O *o) {
         c = func_80052CF0(o->x18, o->x40);
         o->x18->x8->vt->f8(o->x18->x8, c);
         o->x18->xC->vt->f8(o->x18->xC, c);
-        func_8005324C(c);
+        runAudioCueScreen(c);
         sel[0] = c->x40->x4E;
         sel[1] = c->x44->x4E;
         func_80052FA0(c);

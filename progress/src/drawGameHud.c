@@ -78,7 +78,7 @@ void drawHudNumber(Spr *, s32, s32);
 void drawLargeTextString(Spr *, s32, s32);
 void drawNumber(Spr *, s32, s32);
 void drawTextString(Spr *, s32, s32);
-void func_800667D0(Spr *, s32, s32);
+void wrapAnimCounters(Spr *, s32, s32);
 void drawPackedText(void *, s32, s32);
 void drawSignedNumber(Spr *, s32, s32);
 void func_80003D94(void *, Ctx *);
@@ -161,7 +161,7 @@ s32 func_80062CA4(s32);
         }
     }
     if (D_8007C1AA[game->x28->x1BC] != 0 && game->x18->x838 == 0) {
-        func_800667D0(game->x40, GFX(c));
+        wrapAnimCounters(game->x40, GFX(c));
     }
     if (D_8007BA9A != 0) {
         drawPackedText(D_800B1638, GFX(c));

@@ -45,7 +45,7 @@ void func_80003D94(void *, Ctx *);
 void setObjectText(Spr *, s32);
 void drawSpriteString(Spr *, s32, s32);
 void drawSpriteObject(Spr *, s32, s32);
-void func_800667D0(Spr *, s32, s32);
+void wrapAnimCounters(Spr *, s32, s32);
 void func_8006694C(Spr *, s32, s32);
 
 /* Draws one object for its current state: the main sprites and their point lists in state 2, the side sprites in states 3-4, and the body sprite in states 5-6. */ void drawObjectByState(Obj *obj, Ctx *ctx) {
@@ -57,7 +57,7 @@ void func_8006694C(Spr *, s32, s32);
     idx = ctx->idx;
     switch (obj->state) {
     case 2:
-        func_800667D0(obj->x2C, v, idx);
+        wrapAnimCounters(obj->x2C, v, idx);
         for (i = 0; i < D_80080F48[obj->x54].n; i++) {
             obj->x48->x = D_80080F48[obj->x54].list[i].x;
             obj->x48->y = D_80080F48[obj->x54].list[i].y;

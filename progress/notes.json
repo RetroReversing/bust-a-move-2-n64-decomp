@@ -3705,7 +3705,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2cfd0827074a77c85948c5b2bbeb77a9d62fb434f0904dde3f89c2ecc6b8765f"
  },
  {
-  "function": "func_80015824",
+  "function": "drawSpriteParts",
   "text": "Profile probe: this saved C scores 235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1670 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743776.7740228,
@@ -3750,7 +3750,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:077a9a36d5b974db0f43e192bebfc0cebd6dd0494376a315c1de889d269eed56"
  },
  {
-  "function": "func_80045608",
+  "function": "drawObjectOverlaySprites",
   "text": "Profile probe: this saved C scores 1340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743779.1518888,
@@ -3768,7 +3768,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:678b5cecb57141097ec26ec40e05a56eac5520520b1a68675e96b782a002f488"
  },
  {
-  "function": "func_80066380",
+  "function": "initSpriteObjectFields",
   "text": "Profile probe: this saved C scores 310 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743779.434101,
@@ -3786,7 +3786,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a23786cdf2b73809c9a3c3ca18947ca630abaa8b0335a9db56a93404edadf090"
  },
  {
-  "function": "func_8003772C",
+  "function": "updateMenuItemSprite",
   "text": "Profile probe: this saved C scores 100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743779.436948,
@@ -3804,7 +3804,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:47cd0ef23b00489dba743487abb3dd37d42c63601dfd91a06271e1a48cfcfaaf"
  },
  {
-  "function": "func_800667D0",
+  "function": "wrapAnimCounters",
   "text": "Profile probe: this saved C scores 715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743779.609947,
@@ -3813,7 +3813,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f889647b57816fc4034dacd548b442c638bd9f551e51ffa3bdb0206119e81d4f"
  },
  {
-  "function": "func_80047568",
+  "function": "freeGameObject",
   "text": "Profile probe: this saved C scores 300 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 1100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743779.712459,
@@ -3822,7 +3822,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:79b907cec404948801705b89941a27c7924bf5fb82b6908107009903dbf7ba5b"
  },
  {
-  "function": "func_8004A01C",
+  "function": "runScreenPhase",
   "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743779.8206022,
@@ -3840,7 +3840,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:fd8d628e093d93b72a915b012dc0f00ae18704e44440f63f54f8c67b043b48ca"
  },
  {
-  "function": "func_8005324C",
+  "function": "runAudioCueScreen",
   "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (65 functions of this project were built with it), 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743780.2226062,
@@ -5406,7 +5406,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f847ceeba13d55d13f634745e4f0d1fcf03b91a4258b2d23b6e63cf0c24be557"
  },
  {
-  "function": "func_8002281C",
+  "function": "updateBubbleGridRows",
   "text": "Best candidate revision 64e13b592ccf3459cb6c, score 275 (machine draft 480 rechecked). Structure is right: outer do-while i=12..0 with n=arg0[0xF4] read at each outer pass and reloaded at inner loop bottom; inner loop calls obj=*(base+j*8+idx*8) then (*(VFn**)obj)[9](obj,0,idx). Remaining differences are register and order only: target loads base straight into $a0 from 0xC0 and uses $v1 for n; mine loads base into $v0 and holds n in $a2. Also target computes sll(j*8) before mflo(idx), then adds idx*8. Tried: base+j*8 first then +idx*8 via temp (score 300, worse); local_repairs variants 1-6 (best was variant 4, the temp form, 275). Next step: from 64e13b, try naming base's register by using base only once (inline lw into the null-check), or try n as the variable reloaded with arg0[0xF4] in the condition only.\nbase+j*8 first via temp, then +idx*8 (300); temp=base+idx*8 then +j*8 (variant 4, 275)\n275 best; ordering of j*8 and idx*8 matters, but register allocation of base/n still differs",
   "by": "claude-haiku-128",
   "created_at": 1797876683.833407,
@@ -6103,7 +6103,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a23786cdf2b73809c9a3c3ca18947ca630abaa8b0335a9db56a93404edadf090"
  },
  {
-  "function": "func_80041A90",
+  "function": "drawObjectSpriteSlots",
   "text": "Best C scores 240 (94.2%). Structure is right: func_80003D94(); v1 = arg0 s16 @0x62; s0 = 0 if v1 in 1..3, arg0 s16 @0x64 if v1==4, else 3 (also 3 when v1<=0); if (s0 < 3) { s1 = (s0<<2)+arg0; do { func_8006617C(*(s32*)(s1+0x44), *(s32*)(arg1+0x1C+a2*4), a2) with a2 = *(s32*)(arg1+0x2C); s1+=4; s0++; } while (s0<3); }. Remaining diff is register/scheduling only: target computes s1 = (s0<<2)+s1 with addu operands swapped (variant with (s0<<2)+(s32)arg0 gave the 245->240 gain), and loads *(s1+0x44) into $a0 before *(arg1+0x2C) into $a2 (ours does the reverse). A temp for the first load did not change the order. Tried: branch orientation (605, 445, 245 via s0=0 first). Next step: untested, try a single expression for the call args, e.g. func_8006617C(*(s32*)(s1+0x44), *(s32*)(arg1+0x1C+(*(s32*)(arg1+0x2C))*4), *(s32*)(arg1+0x2C)), or move the s1 += 4 to the top of the loop body.",
   "by": "claude-haiku-129",
   "created_at": 1797882640.7440488,

@@ -12,30 +12,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 stepScreen(void *arg0) {
+/* Runs one frame of a screen: resets its two panels, calls the update hook on each item in the screen's list, then the frame object's hook; returns 0. */ s32 stepScreen(void *screen) {
     M2C_UNK (*temp_v0)(void **, void *);
-    void **temp_a0;
-    void **temp_a0_2;
-    void **temp_a0_3;
-    void **temp_s0;
-    void *temp_v1;
-    void *var_s0;
+    void **panelA;
+    void **item;
+    void **frameObj;
+    void **panelB;
+    void *frame;
+    void *node;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x18);
-    temp_a0 = M2C_FIELD(temp_v1, void ***, 8);
-    temp_s0 = M2C_FIELD(temp_v1, void ***, 0xC);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK), 0x14)(temp_a0, 0);
-    M2C_FIELD(*temp_s0, M2C_UNK (**)(void **, M2C_UNK), 0x14)(temp_s0, 0);
-    var_s0 = M2C_FIELD(arg0, void **, 8);
-    if (var_s0 != NULL) {
+    frame = M2C_FIELD(screen, void **, 0x18);
+    panelA = M2C_FIELD(frame, void ***, 8);
+    panelB = M2C_FIELD(frame, void ***, 0xC);
+    M2C_FIELD(*panelA, M2C_UNK (**)(void **, M2C_UNK), 0x14)(panelA, 0);
+    M2C_FIELD(*panelB, M2C_UNK (**)(void **, M2C_UNK), 0x14)(panelB, 0);
+    node = M2C_FIELD(screen, void **, 8);
+    if (node != NULL) {
         do {
-            temp_a0_2 = M2C_FIELD(var_s0, void ***, 4);
-            temp_v0 = M2C_FIELD(*temp_a0_2, M2C_UNK (**)(void **, void *), 0x14);
-            var_s0 = M2C_FIELD(var_s0, void **, 0);
-            temp_v0(temp_a0_2, arg0);
-        } while (var_s0 != NULL);
+            item = M2C_FIELD(node, void ***, 4);
+            temp_v0 = M2C_FIELD(*item, M2C_UNK (**)(void **, void *), 0x14);
+            node = M2C_FIELD(node, void **, 0);
+            temp_v0(item, screen);
+        } while (node != NULL);
     }
-    temp_a0_3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void ***, 4);
-    M2C_FIELD(*temp_a0_3, M2C_UNK (**)(void **, void *), 0x14)(temp_a0_3, arg0);
+    frameObj = M2C_FIELD(M2C_FIELD(screen, void **, 0x18), void ***, 4);
+    M2C_FIELD(*frameObj, M2C_UNK (**)(void **, void *), 0x14)(frameObj, screen);
     return 0;
 }

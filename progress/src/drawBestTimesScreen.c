@@ -17,7 +17,7 @@ void drawElapsedTime(Txt *, s32, s32);
 void func_80003D94(void *, Ctx *);
 void func_8005FFF4(void *, s32, s32);
 void drawSpriteObject(void *, s32, s32);
-void func_800667D0(void *, s32, s32);
+void wrapAnimCounters(void *, s32, s32);
 extern char *D_8007F150[];
 
 /* Draws the best-times screen for the current stage: title, three ranked rows of name and elapsed time, optional footer, then the sprite and text layers. */ void drawBestTimesScreen(Obj *screen, Ctx *ctx) {
@@ -52,6 +52,6 @@ extern char *D_8007F150[];
         drawSpriteObject(screen->x30[rank], layer, viewIndex);
         drawSpriteObject(screen->x38[rank], layer, viewIndex);
     }
-    func_800667D0(screen->x40, layer, viewIndex);
+    wrapAnimCounters(screen->x40, layer, viewIndex);
     screen->x2C->vt->f1C(screen->x2C, ctx);
 }
