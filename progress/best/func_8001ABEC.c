@@ -53,7 +53,7 @@ typedef struct {
 } O;
 extern s16 D_8007D560[];
 extern Lim D_8007D530[][2];
-void func_8001B274(O *, B *);
+void findSnapTarget(O *, B *);
 
 static inline s16 POSX(O *o, s32 c, s32 r) {
     s16 x = c * 16;
@@ -104,7 +104,7 @@ void func_8001ABEC(O *o, B *b, Any *arg2) {
                 b->x8E = POSX(o, p->col, p->row);
                 b->x90 = p->row * 14 - 0x58;
                 if (CELL(o, p->col, p->row)->obj->x60 == 10 || CELL(o, p->col, p->row)->obj->x60 == 12) {
-                    func_8001B274(o, b);
+                    findSnapTarget(o, b);
                     return;
                 }
                 o->x90 = p->col;

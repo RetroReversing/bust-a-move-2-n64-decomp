@@ -14,16 +14,16 @@ typedef struct {
     s16 x40;
     s16 x42;
 } O;
-extern void *D_80081520[];
-extern s16 D_80081570[];
+extern void *stringBlockOffsets[];
+extern s16 stringBlockSizes[];
 extern s16 D_800AF1C6;
-extern s16 D_800AF200;
-extern s32 D_800EE280[];
+extern s16 pakFormatPending;
+extern s32 saveSlots[];
 extern s32 D_800EE0F4[];
-void func_80004ACC(void *, s32);
+void setMenuElementFrame(void *, s32);
 void func_80062A00(s32);
-void func_80051C98(void *, void *, s32);
-s32 func_80068048(s32, s32);
+void renderStringBlock(void *, void *, s32);
+s32 initSaveSlotPak(s32, s32);
 s16 func_8006806C(s32);
 
 #define TRIG(m) (!(o->x34[p] & (m)) && (pad & (m)))
@@ -38,12 +38,12 @@ void func_80050B60(O *o, s32 pad) {
             break;
         case 17:
             if (TRIG(0x8000)) {
-                func_80004ACC(o->x18, 3);
+                setMenuElementFrame(o->x18, 3);
                 o->x28 = 2;
                 o->x40 = 0;
             }
             if (TRIG(0x4000)) {
-                func_80004ACC(o->x18, 3);
+                setMenuElementFrame(o->x18, 3);
                 o->x28 = 2;
                 o->x40 = 1;
             }
@@ -51,7 +51,7 @@ void func_80050B60(O *o, s32 pad) {
         case 18:
         case 19:
             if (TRIG(0x8000)) {
-                func_80004ACC(o->x18, 3);
+                setMenuElementFrame(o->x18, 3);
                 o->x28 = 2;
                 o->x40 = 1;
                 D_800AF1C6 = 0;
@@ -59,10 +59,10 @@ void func_80050B60(O *o, s32 pad) {
             break;
         case 16:
             if (TRIG(0x8000)) {
-                func_80004ACC(o->x18, 3);
+                setMenuElementFrame(o->x18, 3);
                 o->x28 = 2;
                 o->x40 = 1;
-                D_800AF200 = 0;
+                pakFormatPending = 0;
             }
             break;
         case 15:
@@ -70,15 +70,15 @@ void func_80050B60(O *o, s32 pad) {
                 if (--o->x42 < 0) {
                     o->x42 = 2;
                 }
-                func_80004ACC(o->x18, 3);
+                setMenuElementFrame(o->x18, 3);
             } else if (TRIG(0x400)) {
                 if (++o->x42 >= 3) {
                     o->x42 = 0;
                 }
-                func_80004ACC(o->x18, 3);
+                setMenuElementFrame(o->x18, 3);
             }
             if (TRIG(0x8000)) {
-                func_80004ACC(o->x18, 3);
+                setMenuElementFrame(o->x18, 3);
                 o->x28 = 2;
                 o->x40 = 1;
                 if (o->x42 == 1) {
@@ -94,14 +94,14 @@ void func_80050B60(O *o, s32 pad) {
         case 11:
             if (TRIG(0x800)) {
                 o->x42 = (o->x42 - 1) & 1;
-                func_80004ACC(o->x18, 3);
+                setMenuElementFrame(o->x18, 3);
             } else if (TRIG(0x400)) {
                 o->x42 = (o->x42 + 1) & 1;
-                func_80004ACC(o->x18, 3);
+                setMenuElementFrame(o->x18, 3);
             }
             if (TRIG(0x8000)) {
                 if (o->x42 == 0) {
-                    func_80004ACC(o->x18, 3);
+                    setMenuElementFrame(o->x18, 3);
                     if (o->x3E == 3) {
                         o->x40 = 1;
                         o->x28 = 2;
@@ -109,16 +109,16 @@ void func_80050B60(O *o, s32 pad) {
                         o->x3E = -1;
                     } else if (o->x3E == 11) {
                         o->x3E = 0;
-                        func_80051C98(o->x2C, D_80081520[0], D_80081570[0]);
+                        renderStringBlock(o->x2C, stringBlockOffsets[0], stringBlockSizes[0]);
                     } else {
                         o->x3E = 3;
-                        func_80051C98(o->x2C, D_80081520[3], D_80081570[3]);
+                        renderStringBlock(o->x2C, stringBlockOffsets[3], stringBlockSizes[3]);
                     }
                 } else {
                     o->x42 = 0;
                     if (o->x3E == 3) {
                         o->x3E = 8;
-                        func_80051C98(o->x2C, D_80081520[8], D_80081570[8]);
+                        renderStringBlock(o->x2C, stringBlockOffsets[8], stringBlockSizes[8]);
                     } else if (o->x3E == 11) {
                         o->x28 = 2;
                         o->x40 = 0;
@@ -127,7 +127,7 @@ void func_80050B60(O *o, s32 pad) {
                     } else {
                         o->x3E = 9;
                         o->x4 = 0;
-                        func_80051C98(o->x2C, D_80081520[13], D_80081570[13]);
+                        renderStringBlock(o->x2C, stringBlockOffsets[13], stringBlockSizes[13]);
                     }
                 }
             }
@@ -135,15 +135,15 @@ void func_80050B60(O *o, s32 pad) {
         case 9:
             if (o->x4 > 0x30) {
                 for (i = 0; i < 2; i++) {
-                    r = func_80068048(D_800EE280[i], 8);
+                    r = initSaveSlotPak(saveSlots[i], 8);
                     if (r == -3) {
-                        func_80051C98(o->x2C, D_80081520[9], D_80081570[9]);
+                        renderStringBlock(o->x2C, stringBlockOffsets[9], stringBlockSizes[9]);
                         o->x4 = 0;
                         o->x3E = i + 99;
                         break;
                     }
                     if (r == 1) {
-                        func_80051C98(o->x2C, D_80081520[14], D_80081570[14]);
+                        renderStringBlock(o->x2C, stringBlockOffsets[14], stringBlockSizes[14]);
                         o->x4 = 0;
                         o->x3E = 0x100;
                         break;
@@ -171,7 +171,7 @@ void func_80050B60(O *o, s32 pad) {
             } else if (TRIG(0x4000)) {
                 if (o->x3E == 0) {
                     o->x3E = 11;
-                    func_80051C98(o->x2C, D_80081520[11], D_80081570[11]);
+                    renderStringBlock(o->x2C, stringBlockOffsets[11], stringBlockSizes[11]);
                 } else {
                     o->x28 = 2;
                     o->x40 = 0;
@@ -189,7 +189,7 @@ void func_80050B60(O *o, s32 pad) {
                     o->x3E = -1;
                 } else {
                     o->x3E = 1;
-                    func_80051C98(o->x2C, D_80081520[1], D_80081570[1]);
+                    renderStringBlock(o->x2C, stringBlockOffsets[1], stringBlockSizes[1]);
                 }
             }
             break;

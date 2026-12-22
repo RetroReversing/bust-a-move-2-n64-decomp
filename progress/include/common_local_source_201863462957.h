@@ -21,3 +21,28 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Versus round state: one per match, passed to the round update functions. */
+typedef struct SystemState { u8 p0[0x88]; s16 roundResult; } SystemState;
+typedef struct Player { u8 p0[0x28]; s16 state; } Player;
+typedef struct VersusGame {
+    u8 p0[0x18];
+    SystemState *sys;
+    u8 p1C[0xC];
+    Player *p1;
+    Player *p2;
+    u8 p30[0x7C];
+    s16 spinTicks;
+    s16 holdTicks;
+    s16 phase;
+    s16 lampPhase;
+    s16 lampState;
+    s16 roundDone;
+    u8 pB8[0x1C];
+    s16 p1Pick;
+    s16 p2Pick;
+    u8 pD8[0x1C];
+    s16 reelDelay[4];
+    s32 reelSpeed[4];
+    s32 reelPos[4];
+} VersusGame;

@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003C84(void *);             /* extern */
-M2C_UNK func_8000430C(void *, s16, M2C_UNK *);      /* extern */
-s32 func_8005C9D0();         /* extern */
+M2C_UNK advanceSpriteAnim(void *);             /* extern */
+M2C_UNK setSpriteAnimFrame(void *, s16, M2C_UNK *);      /* extern */
+s32 lookupSinTable();         /* extern */
 extern M2C_UNK D_80080110;
 
 void func_80048080(void *arg0) {
@@ -40,12 +40,12 @@ void func_80048080(void *arg0) {
         M2C_FIELD(arg0, u16 *, 0x54) = temp_v0;
         if (temp_v0 & 0x8000) {
             M2C_FIELD(arg0, s16 *, 0x58) = 1;
-            func_8000430C(arg0, M2C_FIELD(arg0, s16 *, 0x56), &D_80080110);
+            setSpriteAnimFrame(arg0, M2C_FIELD(arg0, s16 *, 0x56), &D_80080110);
             return;
         }
         return;
     case 1:
-        func_80003C84(arg0);
+        advanceSpriteAnim(arg0);
         temp_v1_2 = M2C_FIELD(arg0, s16 *, 0x28);
         temp_a1 = M2C_FIELD(arg0, s16 *, 0x2A);
         sp14 = (s32) temp_a1;
@@ -57,7 +57,7 @@ void func_80048080(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x2A) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x2A) + (s16) M2C_FIELD(arg0, s32 *, 0x44));
         M2C_FIELD(arg0, s32 *, 0x40) = (s32) temp_a1_2;
         M2C_FIELD(arg0, s32 *, 0x44) = (s32) temp_a2;
-        M2C_FIELD(arg0, s16 *, 0x2A) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x2A) + (func_8005C9D0(temp_s1 << 8, (s16) temp_a1_2, temp_a2, (u16) M2C_FIELD(arg0, s16 *, 0x28), (s32) temp_v1_2) / 4096));
+        M2C_FIELD(arg0, s16 *, 0x2A) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x2A) + (lookupSinTable(temp_s1 << 8, (s16) temp_a1_2, temp_a2, (u16) M2C_FIELD(arg0, s16 *, 0x28), (s32) temp_v1_2) / 4096));
         if ((M2C_FIELD(arg0, s16 *, 0x5A) + 0x80) < 0x1001) {
             var_a1 = (u16) M2C_FIELD(arg0, s16 *, 0x5A) + 0x80;
         } else {
@@ -74,7 +74,7 @@ void func_80048080(void *arg0) {
         }
         break;
     case 2:
-        func_80003C84(arg0);
+        advanceSpriteAnim(arg0);
         temp_a1_3 = M2C_FIELD(arg0, s16 *, 0x2A);
         sp14 = (s32) temp_a1_3;
         M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) + ((s32) ((M2C_FIELD(arg0, s16 *, 0x50) - M2C_FIELD(arg0, s16 *, 0x28)) << 0x10) >> 5));
@@ -94,7 +94,7 @@ void func_80048080(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x2E) = var_a1_2;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s16 *, 0x20) = var_a1_2;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u16 *, 0x22) = (u16) M2C_FIELD(arg0, s16 *, 0x5A);
-        var_v1 = func_8005C9D0(temp_s1 << 8, var_a1_2, temp_a2_2);
+        var_v1 = lookupSinTable(temp_s1 << 8, var_a1_2, temp_a2_2);
         if (var_v1 < 0) {
             var_v1 += 0xFFF;
         }

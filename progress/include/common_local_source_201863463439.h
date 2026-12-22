@@ -21,3 +21,19 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct Sprite {
+    char pad0[0x28];
+    s16 x, y;
+    char pad2C[8];
+    s16 unk34;
+} Sprite;
+
+typedef struct StageObject {
+    char pad0[0x28];
+    s16 x, y;
+    char pad2C[0x18];
+    Sprite *unk44, *unk48, *unk4C, *unk50;
+    Sprite *unk54[4];
+    s16 index, state, unk68, unk6A;
+} StageObject;

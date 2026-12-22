@@ -56,30 +56,30 @@ extern u8 *D_8007F258[][12][3];
 extern s32 D_800EE134;
 extern s16 D_800AF1C6;
 extern s16 D_800AF1C8;
-extern s16 D_800AF200;
-extern s16 D_800AF202;
+extern s16 pakFormatPending;
+extern s16 pakReady;
 extern s16 D_8007BA98;
-s32 func_80065F60(u8 *);
-s32 func_80065E6C(s32, u8 *);
+s32 cdStreamOpen(u8 *);
+s32 cdStreamTick(s32, u8 *);
 void func_80052CE4(s32);
-void func_80065FE0(s32);
+void cdStreamApply(s32);
 void func_80065E00(s32);
-void func_8000430C(Spr *, s32, u8 *);
-void func_80065BC0(void *, void *);
-void func_80065C38(void *, void *);
+void setSpriteAnimFrame(Spr *, s32, u8 *);
+void linkObjects(void *, void *);
+void unlinkObjects(void *, void *);
 void func_8005ACF8(void);
 Mode *func_8003F530(Ctx *);
-s32 func_8003FDE4(Mode *, O *);
+s32 runModalScreen(Mode *, O *);
 void *func_8004F0F0(Ctx *);
-void func_800505D8(void *);
-void func_8004F450(void *);
-s32 func_80004E4C(Ctx *, s32);
-s32 func_800512C4(s32, s16, s32);
-s32 func_8005A734(s32);
-void func_8005AF84(s16 *, s32);
+void runOptionsScreen(void *);
+void freeObjectSprites(void *);
+s32 writeSaveSlot(Ctx *, s32);
+s32 runStringScreen(s32, s16, s32);
+s32 allocGameMemory(s32);
+void copyTileRect(s16 *, s32);
 void func_8005CDC4(s32);
-void func_8005B028(s16 *, s32);
-void func_8005A9DC(s32);
+void copyTileRectData(s16 *, s32);
+void freeGameMemory(s32);
 void func_80062CF4(void);
 void func_8003F718(Mode *);
 
@@ -107,16 +107,16 @@ s32 func_8003C834(O *o) {
     s32 s;
     s32 c;
 
-    h[0] = func_80065F60(D_800F1A60);
-    while (func_80065E6C(h[0], D_800F1A60) != 0) {
+    h[0] = cdStreamOpen(D_800F1A60);
+    while (cdStreamTick(h[0], D_800F1A60) != 0) {
         func_80052CE4(D_800EF348);
     }
-    func_80065FE0(h[0]);
+    cdStreamApply(h[0]);
     func_80065E00(h[0]);
     o->x40 = o->x44 = 0xFFFF;
     o->x50 = o->x52 = 0;
     o->x4C = o->x18->x838;
-    func_8000430C(o->x34, 3, D_8007F210);
+    setSpriteAnimFrame(o->x34, 3, D_8007F210);
     o->x48 = 1;
     do {
         i = 0;
@@ -132,22 +132,22 @@ s32 func_8003C834(O *o) {
             done = 0;
             m = D_8007F228[i](o->x18, o->x54, o->x56);
             m->vt->f8(m, o);
-            func_80065BC0(o->x18->x8, o);
-            func_80065BC0(o->x18->xC, o);
+            linkObjects(o->x18->x8, o);
+            linkObjects(o->x18->xC, o);
             LAYOUT(o);
             h[0] = h[1] = h[2] = 0;
             j = 0;
             if (D_8007F258[o->x54][i][0] != 0) {
-                h[0] = func_80065F60(D_8007F258[o->x54][i][0]);
+                h[0] = cdStreamOpen(D_8007F258[o->x54][i][0]);
                 busy[j] = -1;
             } else {
                 busy[j] = 0;
             }
             do {
                 do { if (busy[j] != 0) {
-                    if ((busy[j] = func_80065E6C(h[j], D_8007F258[o->x54][i][j])) == 0) {
+                    if ((busy[j] = cdStreamTick(h[j], D_8007F258[o->x54][i][j])) == 0) {
                         if (++j < 3 && D_8007F258[o->x54][i][j] != 0) {
-                            h[j] = func_80065F60(D_8007F258[o->x54][i][j]);
+                            h[j] = cdStreamOpen(D_8007F258[o->x54][i][j]);
                             busy[j] = -1;
                         } else {
                             j--;
@@ -162,13 +162,13 @@ s32 func_8003C834(O *o) {
             for (c = 0; c < 3; c++) {
                 if (h[c] != 0) {
                     if (o->x48 != 3) {
-                        func_80065FE0(h[c]);
+                        cdStreamApply(h[c]);
                     }
                     func_80065E00(h[c]);
                 }
             }
-            func_80065C38(o->x18->xC, o);
-            func_80065C38(o->x18->x8, o);
+            unlinkObjects(o->x18->xC, o);
+            unlinkObjects(o->x18->x8, o);
             m->vt->fC(m, o);
             i++;
             m->vt->f4(m);
@@ -177,49 +177,49 @@ s32 func_8003C834(O *o) {
             }
         }
         LAYOUT(o);
-        func_80065BC0(o->x18->x8, o);
-        func_80065BC0(o->x18->xC, o);
-        h[0] = func_80065F60(D_800F1A60);
-        while (func_80065E6C(h[0], D_800F1A60) != 0) {
+        linkObjects(o->x18->x8, o);
+        linkObjects(o->x18->xC, o);
+        h[0] = cdStreamOpen(D_800F1A60);
+        while (cdStreamTick(h[0], D_800F1A60) != 0) {
             func_80052CE4(D_800EF348);
         }
-        func_80065FE0(h[0]);
+        cdStreamApply(h[0]);
         func_80065E00(h[0]);
         m = func_8003F530(o->x18);
-        func_80065BC0(m, o);
-        while (func_8003FDE4(m, o) == 2) {
+        linkObjects(m, o);
+        while (runModalScreen(m, o) == 2) {
             n = 0;
             p = func_8004F0F0(o->x18);
-            func_80065BC0(p, o);
-            func_800505D8(p);
-            func_80065C38(p, o);
-            func_8004F450(p);
+            linkObjects(p, o);
+            runOptionsScreen(p);
+            unlinkObjects(p, o);
+            freeObjectSprites(p);
             D_800AF1C8 = 0;
             do {
                 k = n;
                 do {
                     if (D_800AF1C6 == 1) {
-                        func_800512C4(D_800EE134, 0x12, -1);
+                        runStringScreen(D_800EE134, 0x12, -1);
                     }
                     if (D_800AF1C6 == -1) {
-                        func_800512C4(D_800EE134, 0x13, -1);
+                        runStringScreen(D_800EE134, 0x13, -1);
                     }
-                    r = func_80004E4C(o->x18, k);
+                    r = writeSaveSlot(o->x18, k);
                     if (r != -2) {
                         if (r >= 0) {
                             k = 2;
                         } else {
-                            s = func_8005A734(0x20000);
+                            s = allocGameMemory(0x20000);
                             rect[0] = 0x140;
                             rect[1] = 0x100;
                             rect[2] = 0x100;
                             rect[3] = 0x100;
-                            func_8005AF84(rect, s);
+                            copyTileRect(rect, s);
                             func_8005CDC4(0);
-                            r = func_800512C4(D_800EE134, -r, -1);
-                            func_8005B028(rect, s);
+                            r = runStringScreen(D_800EE134, -r, -1);
+                            copyTileRectData(rect, s);
                             func_8005CDC4(0);
-                            func_8005A9DC(s);
+                            freeGameMemory(s);
                             if (r != 0) {
                                 k = -1;
                             } else {
@@ -230,13 +230,13 @@ s32 func_8003C834(O *o) {
                         n++;
                     }
                 } while (++k < 2);
-                if (n != 2 || D_800AF202 == 0 || func_800512C4(D_800EE134, 0x11, -1) != 0) {
+                if (n != 2 || pakReady == 0 || runStringScreen(D_800EE134, 0x11, -1) != 0) {
                     break;
                 }
                 n = 0;
             } while (1);
-            if (D_800AF1C8 != 0 && D_800AF200 != 0 && D_800AF202 != 0) {
-                func_800512C4(D_800EE134, 0x10, -1);
+            if (D_800AF1C8 != 0 && pakFormatPending != 0 && pakReady != 0) {
+                runStringScreen(D_800EE134, 0x10, -1);
             }
             func_80062CF4();
         }
@@ -246,9 +246,9 @@ s32 func_8003C834(O *o) {
             o->x4E = m->x60;
             o->x48 = 0;
         }
-        func_80065C38(o->x18->xC, o);
-        func_80065C38(o->x18->x8, o);
-        func_80065C38(m, o);
+        unlinkObjects(o->x18->xC, o);
+        unlinkObjects(o->x18->x8, o);
+        unlinkObjects(m, o);
         func_8003F718(m);
     } while (o->x48 != 0);
     D_8007BA98 = 0;

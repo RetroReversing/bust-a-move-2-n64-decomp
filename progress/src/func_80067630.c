@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005A734(M2C_UNK);                         /* extern */
-M2C_UNK func_80067678(s32, s32);                    /* extern */
+s32 allocGameMemory(M2C_UNK);                         /* extern */
+M2C_UNK buildRecordIndex(s32, s32);                    /* extern */
 
 s32 func_80067630(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_8005A734(0xC);
-    func_80067678(temp_v0, arg0);
+    temp_v0 = allocGameMemory(0xC);
+    buildRecordIndex(temp_v0, arg0);
     return temp_v0;
 }

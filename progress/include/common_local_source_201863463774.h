@@ -21,3 +21,18 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct Vec2s { s16 x, y; } Vec2s;
+typedef struct DrawState { s32 unk0; s32 drawFlags; } DrawState;
+typedef struct Wanderer {
+    s32 unk0;
+    s32 unk4;
+    u8 p8[0x10];
+    DrawState *draw;
+    void *unk1C;
+    u8 p20[8];
+    Vec2s pos;
+    u8 p2C[0x14];
+    s16 velX, velY;
+    s16 mode;
+} Wanderer;

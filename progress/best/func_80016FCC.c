@@ -7,8 +7,8 @@ extern u8 D_8007CC30[];
 extern u8 D_8007E118[];
 
 s16 func_80031EE0(void *a, s16 b);
-s16 func_8005CACC(void);
-void func_8005CAC0(s16 a);
+s16 nextRandom(void);
+void seedRandom(s16 a);
 
 void func_80016FCC(void *arg0, void **arg1) {
     s32 s1;
@@ -45,8 +45,8 @@ void func_80016FCC(void *arg0, void **arg1) {
 
         ret = func_80031EE0(F(void *, arg0, 0x4C), F(s16, arg0, 0x4A));
         if (ret == 0) {
-            func_8005CAC0(F(s16, arg0, 0x78));
-            v = func_8005CACC();
+            seedRandom(F(s16, arg0, 0x78));
+            v = nextRandom();
             F(s16, arg0, 0x78) = v;
             t = (s16)(((u16 *)((u8 *)arg0 + 0x52))[v % 8] - 1);
             if (t < 0) {

@@ -6,13 +6,13 @@
 /* identical to siWriteWordChecked in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in PENNY RACERS (matched), with its names changed by decompdecomp */
 void func_8006D160(char *, char *, s32);
-s32 func_80075070(void);
+s32 __osSiDeviceBusy(void);
 
 s32 siWriteWordChecked(s32 arg0, s32 arg1) {
     if (arg0 & 3) {
         func_8006D160("EX", "sirawwrite.c", 0x34);
     }
-    if (func_80075070() != 0) {
+    if (__osSiDeviceBusy() != 0) {
         return -1;
     }
     *(vs32 *)(arg0 | 0xA0000000) = arg1;

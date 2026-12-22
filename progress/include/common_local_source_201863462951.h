@@ -21,3 +21,50 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct ScreenVt { s32 unk0; void (*unk4)(void *); } ScreenVt;
+typedef struct ScreenBase { ScreenVt *vt; } ScreenBase;
+typedef struct ScreenState {
+    char pad0[0x28];
+    ScreenBase *unk28;
+    ScreenBase *unk2C;
+    char pad30[0x8];
+    void *u38;
+    char pad3C[0x4];
+    void *u40;
+    void *u44;
+    void *u48;
+    void *u4C;
+    void *u50;
+    void *u54;
+    char pad58[0x8];
+    void *u60;
+    void *u64;
+    char pad68[0xC];
+    void *u74;
+    void *u78;
+    s32 unk7C[4];
+    s32 unk8C[4];
+    void *u9C;
+    void *uA0;
+    s32 unkA4[2];
+    char padAC[0xC];
+    s32 unkB8[2][3];
+    void *uD0;
+    char padD4[0x8];
+    void *uDC;
+    void *uE0;
+    void *uE4;
+    void *uE8;
+    void *uEC;
+    char padF0[0x2C];
+    void *u11C;
+    void *u120;
+    void *u124;
+    void *u128;
+    void *u12C;
+    void *u130;
+    void *u134;
+    void *u138;
+    void *u13C;
+} ScreenState;

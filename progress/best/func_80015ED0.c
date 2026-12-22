@@ -42,14 +42,14 @@ typedef struct {
 
 typedef Ball15 *(*Spawn15)(s32, s32, s32);
 extern Spawn15 D_8007CB28[2][14];
-extern u16 D_8007CB20[];
+extern u16 actorSideX[];
 extern Pair15 D_8007E118[];
 
 void func_80015C98(Pl15 *);
-void func_800177DC(void *);
+void clearPanelState(void *);
 s32 func_80031EE0(s32, s16);
-void func_8005CAC0(s32);
-s32 func_8005CACC(void);
+void seedRandom(s32);
+s32 nextRandom(void);
 
 void func_80015ED0(Pl15 *o, VObj15 *list) {
     s16 k;
@@ -57,7 +57,7 @@ void func_80015ED0(Pl15 *o, VObj15 *list) {
     s16 i;
 
     func_80015C98(o);
-    func_800177DC(o->x80);
+    clearPanelState(o->x80);
     k = 0;
     o->x90->vt->f20(o->x90);
     if (o->x44->x9C != 0) {
@@ -71,8 +71,8 @@ void func_80015ED0(Pl15 *o, VObj15 *list) {
     }
     c = func_80031EE0(o->x4C, o->x4A);
     if (c == 0) {
-        func_8005CAC0(o->x78);
-        o->x78 = func_8005CACC();
+        seedRandom(o->x78);
+        o->x78 = nextRandom();
         i = o->x78 % 8;
         c = o->x52[i] - 1;
         o->x84 = D_8007CB28[k][c](o->x44->x14, o->x70, k);
@@ -81,8 +81,8 @@ void func_80015ED0(Pl15 *o, VObj15 *list) {
     }
     c = func_80031EE0(o->x4C, ++o->x4A);
     if (c == 0) {
-        func_8005CAC0(o->x78);
-        o->x78 = func_8005CACC();
+        seedRandom(o->x78);
+        o->x78 = nextRandom();
         i = o->x78 % 8;
         c = o->x52[i] - 1;
         o->x88 = D_8007CB28[k][c](o->x44->x14, o->x70, k);
@@ -90,9 +90,9 @@ void func_80015ED0(Pl15 *o, VObj15 *list) {
         o->x88 = (*(D_8007CB28 + k))[c - 1](o->x44->x14, o->x70, k);
     }
     o->x4A++;
-    o->x84->x28 = D_8007CB20[o->x6E] - 8;
+    o->x84->x28 = actorSideX[o->x6E] - 8;
     o->x84->x2A = 0x48;
-    o->x88->x28 = D_8007CB20[o->x6E] + 0x20;
+    o->x88->x28 = actorSideX[o->x6E] + 0x20;
     o->x88->x2A = 0x58;
     o->x74->x18->x14 = D_8007E118[o->x84->x60 - 1].x;
     o->x74->x18->x16 = D_8007E118[o->x84->x60 - 1].y;

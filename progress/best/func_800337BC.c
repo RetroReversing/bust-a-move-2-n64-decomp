@@ -28,9 +28,9 @@ typedef struct {
 
 extern u8 D_8007E040[];
 extern u16 D_8007E020[];
-void func_80003B10(Obj33 *, s32, s32, s32, s32);
+void initSpriteObject(Obj33 *, s32, s32, s32, s32);
 Dig33 *func_80033BD0(char *, s16);
-void func_80003C28(Obj33 *);
+void destroyObject(Obj33 *);
 
 void func_800337BC(Obj33 *o, Lst33 *l, s32 n, s16 kind) {
     char buf[8];
@@ -41,7 +41,7 @@ void func_800337BC(Obj33 *o, Lst33 *l, s32 n, s16 kind) {
     Dig33 *d;
 
     o->x4C = kind;
-    func_80003B10(o, 0, 0, 0, 0);
+    initSpriteObject(o, 0, 0, 0, 0);
     o->vt = D_8007E040;
     len = 0;
     do {
@@ -95,6 +95,6 @@ void func_800337BC(Obj33 *o, Lst33 *l, s32 n, s16 kind) {
         } while (--j >= 0);
     }
     d->x4E = 1;
-    func_80003C28(o);
+    destroyObject(o);
 }
 

@@ -1,5 +1,0 @@
-/* adapted from similar verified C in order_post_wakeup in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern char D_800E5AE0[];
-void osSendMesg(char *a, int b, int c);
-/* Posts a zero-valued blocking message to the order state's message queue. */
-/* Wakes the order thread by posting a zero message to the queue at D_800E5AE0+0x87A8 (no wait). */ void func_8007AD90(void) { osSendMesg(D_800E5AE0 + 0x87A8, 0, 0); }

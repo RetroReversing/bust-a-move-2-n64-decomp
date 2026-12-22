@@ -111,18 +111,18 @@ void func_80034518(void *, s32);
 void func_8003B358(void *);
 void func_80054DF0(void *);
 s32 func_800551A4(void *);
-s32 func_8005CACC(void);
-void func_800146D4(Obj *, s32);
-void func_80015070(Obj *);
+s32 nextRandom(void);
+void insertHighScoreEntry(Obj *, s32);
+void updateWheelAnim(Obj *);
 void func_80015ED0(Brd *, s32);
 void func_80016BBC(Brd *, s32);
-void func_80029834(Pl *);
-void func_8002D290(Pl *);
-void func_800335CC(Sub68 *);
+void initGameState(Pl *);
+void initPlayfield(Pl *);
+void applySpriteAnimFrame(Sub68 *);
 void *func_8003B100(Sys *, W *);
-void func_8003B844(void *);
+void runCursorScreen(void *);
 void *func_80054B80(Sys *, s32, s32);
-void func_80068218(s32, s16, s32);
+void playAudioCue(s32, s16, s32);
 
 void func_80013AD0(Obj *o, s32 arg1) {
     s32 i;
@@ -137,7 +137,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
             o->xF4 += o->xF4 <= 0x57E3E;
         }
         if (o->xE8->x34 == 0) {
-            func_80034518(o->xE8, func_8005CACC() % 6);
+            func_80034518(o->xE8, nextRandom() % 6);
         }
         func_800344EC(o->xE8, arg1);
     }
@@ -147,18 +147,18 @@ void func_80013AD0(Obj *o, s32 arg1) {
         if ((o->x28->x2A & 0x2000) && (o->x2C->x2A & 0x2000)) {
             if (o->x28->xEC == 0xEF) {
                 o->x136++;
-                o->x28->x20->x78 = o->x2C->x20->x78 = func_8005CACC();
-                o->x28->x94 = o->x2C->x94 = func_8005CACC();
+                o->x28->x20->x78 = o->x2C->x20->x78 = nextRandom();
+                o->x28->x94 = o->x2C->x94 = nextRandom();
             }
             if (o->x136 == o->x18->x856) {
-                o->x28->x1AE = o->x2C->x1AE = func_8005CACC() % (o->x18->x854 - 1);
+                o->x28->x1AE = o->x2C->x1AE = nextRandom() % (o->x18->x854 - 1);
                 o->x136 = 0;
             }
             o->x28->xEE = 6;
             o->x2C->xEE = 6;
         }
         if (o->x28->xEE == 1) {
-            func_800146D4(o, 0);
+            insertHighScoreEntry(o, 0);
             o->x136 = 0;
             o->x30->x74->x54 = 0;
             o->x34->x74->x54 = 0;
@@ -169,9 +169,9 @@ void func_80013AD0(Obj *o, s32 arg1) {
             o->x2C->x20->x40 = 1;
             o->x28->xEE = 2;
             o->x28->x20->x68->x46 = 2;
-            func_800335CC(o->x28->x20->x68);
+            applySpriteAnimFrame(o->x28->x20->x68);
             o->x2C->x20->x68->x46 = 2;
-            func_800335CC(o->x2C->x20->x68);
+            applySpriteAnimFrame(o->x2C->x20->x68);
             o->xD4++;
             if (o->x2C->xEE < 2) {
                 o->x30->x90->vt->f[9](o->x30->x90, 8);
@@ -192,7 +192,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
                 o->x28->x240 = o->x2C->x240 = 0;
             }
         } else if (o->x2C->xEE == 1) {
-            func_800146D4(o, 1);
+            insertHighScoreEntry(o, 1);
             o->x136 = 0;
             o->x30->x74->x54 = 0;
             o->x34->x74->x54 = 0;
@@ -203,9 +203,9 @@ void func_80013AD0(Obj *o, s32 arg1) {
             o->x2C->x20->x40 = 1;
             o->x2C->xEE = 2;
             o->x28->x20->x68->x46 = 2;
-            func_800335CC(o->x28->x20->x68);
+            applySpriteAnimFrame(o->x28->x20->x68);
             o->x2C->x20->x68->x46 = 2;
-            func_800335CC(o->x2C->x20->x68);
+            applySpriteAnimFrame(o->x2C->x20->x68);
             o->xD6++;
             if (o->x28->xEE < 2) {
                 o->x30->x90->vt->f[9](o->x30->x90, 9);
@@ -233,22 +233,22 @@ void func_80013AD0(Obj *o, s32 arg1) {
                 p = func_8003B100(o->x18, o->x40);
                 o->x18->x8->vt->f[2](o->x18->x8, p);
                 o->x18->xC->vt->f[2](o->x18->xC, p);
-                func_8003B844(p);
+                runCursorScreen(p);
                 func_8003B358(p);
                 o->xDA = 0;
                 o->xD8 = 0;
                 o->xDC->x2C = 0;
                 o->xE0->x2C = o->xDA;
             }
-            o->x28->x20->x78 = o->x2C->x20->x78 = func_8005CACC();
-            o->x28->x94 = o->x2C->x94 = func_8005CACC();
-            o->x28->x1AE = o->x2C->x1AE = func_8005CACC() % (o->x18->x854 - 1);
-            func_80029834(o->x28);
+            o->x28->x20->x78 = o->x2C->x20->x78 = nextRandom();
+            o->x28->x94 = o->x2C->x94 = nextRandom();
+            o->x28->x1AE = o->x2C->x1AE = nextRandom() % (o->x18->x854 - 1);
+            initGameState(o->x28);
             func_80015ED0(o->x28->x20, arg1);
             o->x28->xEE = 0;
             o->x28->x2A |= 8;
             o->x28->x20->x90->vt->f[9](o->x28->x20->x90, 0);
-            func_8002D290(o->x2C);
+            initPlayfield(o->x2C);
             func_80016BBC(o->x2C->x20, arg1);
             o->x2C->xEE = 0;
             o->x2C->x2A |= 8;
@@ -261,22 +261,22 @@ void func_80013AD0(Obj *o, s32 arg1) {
                 p = func_8003B100(o->x18, o->x40);
                 o->x18->x8->vt->f[2](o->x18->x8, p);
                 o->x18->xC->vt->f[2](o->x18->xC, p);
-                func_8003B844(p);
+                runCursorScreen(p);
                 func_8003B358(p);
                 o->xDA = 0;
                 o->xD8 = 0;
                 o->xDC->x2C = 0;
                 o->xE0->x2C = o->xDA;
             }
-            o->x28->x20->x78 = o->x2C->x20->x78 = func_8005CACC();
-            o->x28->x94 = o->x2C->x94 = func_8005CACC();
-            o->x28->x1AE = o->x2C->x1AE = func_8005CACC() % (o->x18->x854 - 1);
-            func_80029834(o->x28);
+            o->x28->x20->x78 = o->x2C->x20->x78 = nextRandom();
+            o->x28->x94 = o->x2C->x94 = nextRandom();
+            o->x28->x1AE = o->x2C->x1AE = nextRandom() % (o->x18->x854 - 1);
+            initGameState(o->x28);
             func_80015ED0(o->x28->x20, arg1);
             o->x28->xEE = 0;
             o->x28->x2A |= 8;
             o->x28->x20->x90->vt->f[9](o->x28->x20->x90, 0);
-            func_8002D290(o->x2C);
+            initPlayfield(o->x2C);
             func_80016BBC(o->x2C->x20, arg1);
             o->x2C->xEE = 0;
             o->x2C->x2A |= 8;
@@ -286,15 +286,15 @@ void func_80013AD0(Obj *o, s32 arg1) {
             a->x2A = b->x2A = 8;
         } else if ((a->x2A & 2) || (b->x2A & 2)) {
             o->xD4 = o->xD6 = 0;
-            o->x28->x20->x78 = o->x2C->x20->x78 = func_8005CACC();
-            o->x28->x94 = o->x2C->x94 = func_8005CACC();
+            o->x28->x20->x78 = o->x2C->x20->x78 = nextRandom();
+            o->x28->x94 = o->x2C->x94 = nextRandom();
             o->x18->vt->f[2](o->x18, 0xB);
-            func_80029834(o->x28);
+            initGameState(o->x28);
             func_80015ED0(o->x28->x20, arg1);
             o->x28->xEE = 0;
             o->x28->x2A |= 8;
             o->x28->x20->x90->vt->f[9](o->x28->x20->x90, 0);
-            func_8002D290(o->x2C);
+            initPlayfield(o->x2C);
             func_80016BBC(o->x2C->x20, arg1);
             o->x2C->xEE = 0;
             o->x2C->x2A |= 8;
@@ -326,14 +326,14 @@ void func_80013AD0(Obj *o, s32 arg1) {
                 o->x150[i] = 0xFFF00000;
                 o->x140[i] = 0x30000;
             }
-            o->x28->x20->x78 = o->x2C->x20->x78 = func_8005CACC();
-            o->x28->x94 = o->x2C->x94 = func_8005CACC();
+            o->x28->x20->x78 = o->x2C->x20->x78 = nextRandom();
+            o->x28->x94 = o->x2C->x94 = nextRandom();
             func_80034518(o->xE8, 0);
             if (o->x18->x9E == 0) {
                 o->x30->x74->x54 = 1;
                 o->x34->x74->x54 = 1;
             }
-            func_80068218(o->x18->x84, D_8007CA28[func_8005CACC() % 5], 1);
+            playAudioCue(o->x18->x84, D_8007CA28[nextRandom() % 5], 1);
             o->x38->vt->f[8](o->x38);
             o->x28->x2A = 0;
             o->x2C->x2A = 0;
@@ -343,7 +343,7 @@ void func_80013AD0(Obj *o, s32 arg1) {
             o->x34->x90->vt->f[9](o->x34->x90, 1);
         }
         if (o->x28->xEE == 5 || o->x2C->xEE == 5) {
-            func_80015070(o);
+            updateWheelAnim(o);
         }
         o->x38->vt->f[5](o->x38, arg1);
         if (o->x4 % 6 == 0) {

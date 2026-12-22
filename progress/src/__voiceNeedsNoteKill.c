@@ -1,62 +1,60 @@
-/* identical to __voiceNeedsNoteKill in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004382C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __voiceNeedsNoteKill in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct Voice Voice;
 struct Voice
 {
   Voice *next;
   u8 pad04[4];
-  s32 field08;
-  s16 field0C;
+  s32 delta;
+  s16 state;
   s16 pad0E;
-  s32 field10;
+  s32 key;
 };
 void alUnlink(Voice *node);
 void alLink(Voice *node, Voice **list);
-s32 __voiceNeedsNoteKill(void *arg0, s32 arg1, s32 arg2)
+
+/* Walks the channel's active voice list looking for voice key arg1. Once arg2 ticks have passed it moves that voice to the free list. Returns 1 when no note kill is needed. */
+s32 __voiceNeedsNoteKill(void *channel, s32 key, s32 ticks)
 {
-  Voice *v = *((Voice **) (((u8 *) arg0) + 0x50));
-  s32 total = 0;
-  s32 ret = 1;
-  s32 d;
-  while (v != NULL)
+  Voice *voice = *((Voice **) (((u8 *) channel) + 0x50));
+  s32 elapsed = 0;
+  s32 result = 1;
+  s32 delta;
+  while (voice != NULL)
   {
-    Voice *next;
-    next = (*v).next;
-    d = v->field08;
-    total += d;
-    if ((v->field0C == 5) && ((*v).field10 == arg1))
+    Voice *nextVoice;
+    nextVoice = (*voice).next;
+    delta = voice->delta;
+    elapsed += delta;
+    if ((voice->state == 5) && ((*voice).key == key))
     {
-      if (arg2 < total)
+      if (ticks < elapsed)
       {
-        if (next != NULL)
+        if (nextVoice != NULL)
         {
-          if (arg0)
+          if (channel)
           {
-            next->field08 += d;
+            nextVoice->delta += delta;
           }
           else
           {
-            next->field08 += d;
+            nextVoice->delta += delta;
           }
         }
-        alUnlink(v);
-        alLink(v, (Voice **) (((u8 *) arg0) + 0x48));
-        return ret;
+        alUnlink(voice);
+        alLink(voice, (Voice **) (((u8 *) channel) + 0x48));
+        return result;
       }
-      ret = 0;
+      result = 0;
       break;
     }
-    v = next;
+    voice = nextVoice;
   }
 
-  if ((*v).field10 || total)
+  if ((*voice).key || elapsed)
   {
-    return ret;
+    return result;
   }
   else
   {
-    return ret;
+    return result;
   }
 }
-

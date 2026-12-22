@@ -1,9 +1,0 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80046348();
-extern char D_8007FE28[];
-extern char D_800F3380[];
-
-void func_80044E38(s32 **arg0, s32 arg1) {
-    func_80046348(arg0, arg1, D_800F3380, D_800F3380 - 0x918);
-    *arg0 = D_8007FE28;
-}

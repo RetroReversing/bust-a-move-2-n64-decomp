@@ -21,3 +21,20 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct IntroHandle { char pad0[0x18]; u8 r, g, b; } IntroHandle;
+typedef struct IntroObj {
+    s32 unk0;
+    u32 timer;
+    char pad8[0x20];
+    s16 posX;
+    s16 posY;
+    char pad2C[0x18];
+    IntroHandle *fadeHandles[3];
+    char pad50[8];
+    s32 offsetX;
+    s32 offsetY;
+    char pad60[2];
+    s16 state;
+    s16 step;
+} IntroObj;

@@ -21,9 +21,9 @@ extern u16 D_800AF1C0;
 extern u32 D_80300000[];
 extern u32 D_80300000[];
 extern s32 D_800B00F0;
-extern s32 D_800F14B0[16];
-extern OSPfsState D_800F5D70[16];
-extern u16 *D_800F3D60;
+extern s32 slotStatus[16];
+extern OSPfsState memCardFiles[16];
+extern u16 *fbDrawPtr;
 extern u16 D_800B0110[];
 extern u8 D_80003054[];
 extern u8 D_8000306C[];
@@ -49,11 +49,11 @@ s32 osPfsDeleteFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, 
 void osWritebackDCacheAll(void);
 void osViSwapBuffer(void *frameBufPtr);
 void osViBlack(u8 active);
-void func_80064350(void *dst);
-void func_80064598(u8 *str, s32 len, u16 fg, u16 bg);
-void func_80064500(s32 c, u16 fg, u16 bg);
-void func_8006444C(u16 n, u8 *out);
-void func_800635B0(s32 kind, s32 idx, u16 fg, u16 fg2, u16 bg);
+void unpackFontGlyphs(void *dst);
+void drawText(u8 *str, s32 len, u16 fg, u16 bg);
+void drawGlyph(s32 c, u16 fg, u16 bg);
+void formatBlocks(u16 n, u8 *out);
+void drawMemCardRow(s32 kind, s32 idx, u16 fg, u16 fg2, u16 bg);
 
 s32 func_8006391C(OSMesgQueue *siMq, OSMesgQueue *viMq) {
     OSContPad pads[4];
@@ -102,25 +102,25 @@ s32 func_8006391C(OSMesgQueue *siMq, OSMesgQueue *viMq) {
         return 0;
     }
     last = pads[D_800B00F0].button;
-    func_80064350((void *)0x80200000);
+    unpackFontGlyphs((void *)0x80200000);
     for (i = 0; i < 0x96000 / sizeof(u32); i++) {
         D_80300000[i] = 0;
     }
     osViSwapBuffer((void *)0x80300000);
     osViBlack(0);
     if (ret == 10) {
-        D_800F3D60 = (u16 *)0x8032BD40;
-        func_80064598(D_80003054, 0x14, 0xF801, 0x52BF);
-        D_800F3D60 = (u16 *)0x80351500;
-        func_80064598(D_8000306C, 0x18, 0x52BF, 0x52BF);
-        D_800F3D60 = (u16 *)0x803578C0;
-        func_80064598(D_80003088, 0x16, 0x52BF, 0x52BF);
-        D_800F3D60 = (u16 *)0x8036A520;
-        func_80064598(D_800030A0, 0x16, 0x52BF, 0x52BF);
-        D_800F3D60 = (u16 *)0x80370870;
-        func_80064598(D_800030B8, 0x20, 0x52BF, 0x52BF);
-        D_800F3D60 = (u16 *)0x8035DC80;
-        func_80064598(D_800030DC, 0x15, 0x52BF, 0x52BF);
+        fbDrawPtr = (u16 *)0x8032BD40;
+        drawText(D_80003054, 0x14, 0xF801, 0x52BF);
+        fbDrawPtr = (u16 *)0x80351500;
+        drawText(D_8000306C, 0x18, 0x52BF, 0x52BF);
+        fbDrawPtr = (u16 *)0x803578C0;
+        drawText(D_80003088, 0x16, 0x52BF, 0x52BF);
+        fbDrawPtr = (u16 *)0x8036A520;
+        drawText(D_800030A0, 0x16, 0x52BF, 0x52BF);
+        fbDrawPtr = (u16 *)0x80370870;
+        drawText(D_800030B8, 0x20, 0x52BF, 0x52BF);
+        fbDrawPtr = (u16 *)0x8035DC80;
+        drawText(D_800030DC, 0x15, 0x52BF, 0x52BF);
         osWritebackDCacheAll();
         osRecvMesg(viMq, &msg, 1);
         do {
@@ -141,7 +141,7 @@ s32 func_8006391C(OSMesgQueue *siMq, OSMesgQueue *viMq) {
         return 0;
     }
     for (i = 0; i < 16; i++) {
-        D_800F14B0[i] = osPfsFileState(&pfs, i, &D_800F5D70[i]);
+        slotStatus[i] = osPfsFileState(&pfs, i, &memCardFiles[i]);
     }
     if (osPfsFreeBlocks(&pfs, &freeBytes) != 0) {
         return 0;
@@ -157,19 +157,19 @@ redraw:
     }
     if (ok != 0) {
         if (ok == 1) {
-            D_800F3D60 = (u16 *)0x8030B4C0;
-            func_80064598(D_800030F4, 0x13, 0x52BF, 1);
-            D_800F3D60 = (u16 *)0x8030B790;
-            func_80064598(D_80003108, 4, 0x52BF, 1);
-            func_80064500(0x12, 0x52BF, 1);
-            func_80064500(0x3C, 0x52BF, 1);
-            func_80064500(0x10, 0x52BF, 1);
-            D_800F3D60 = (u16 *)0x803140C0;
-            func_80064598(D_80003110, 0x17, 0xFFFF, 1);
-            D_800F3D60 = (u16 *)0x8037FA24;
-            func_80064598(D_80003128, 9, 0xFFFF, 1);
-            func_8006444C(freeBytes, digits);
-            D_800F3D60 = (u16 *)0x8037FB2C;
+            fbDrawPtr = (u16 *)0x8030B4C0;
+            drawText(D_800030F4, 0x13, 0x52BF, 1);
+            fbDrawPtr = (u16 *)0x8030B790;
+            drawText(D_80003108, 4, 0x52BF, 1);
+            drawGlyph(0x12, 0x52BF, 1);
+            drawGlyph(0x3C, 0x52BF, 1);
+            drawGlyph(0x10, 0x52BF, 1);
+            fbDrawPtr = (u16 *)0x803140C0;
+            drawText(D_80003110, 0x17, 0xFFFF, 1);
+            fbDrawPtr = (u16 *)0x8037FA24;
+            drawText(D_80003128, 9, 0xFFFF, 1);
+            formatBlocks(freeBytes, digits);
+            fbDrawPtr = (u16 *)0x8037FB2C;
             {
                 s32 y, x;
 
@@ -179,14 +179,14 @@ redraw:
                     }
                 }
             }
-            func_80064598(digits, 3, 0xFFFF, 1);
+            drawText(digits, 3, 0xFFFF, 1);
             for (i = 0; i < 17; i++) {
-                func_800635B0(0, i, 0xFFFF, 1, 1);
+                drawMemCardRow(0, i, 0xFFFF, 1, 1);
             }
         }
     } else {
-        D_800F3D60 = (u16 *)0x8033E940;
-        func_80064598(D_80003134, 0x10, 0x52BF, 0x52BF);
+        fbDrawPtr = (u16 *)0x8033E940;
+        drawText(D_80003134, 0x10, 0x52BF, 0x52BF);
         filesUsed = 0;
     }
     hold = 0;
@@ -210,12 +210,12 @@ redraw:
                         return 3;
                     }
                     for (i = 0; i < 17; i++) {
-                        func_800635B0(0, i, 0x843, 1, 1);
+                        drawMemCardRow(0, i, 0x843, 1, 1);
                     }
                     ret = 2;
                 } else if ((btn | rep) & 0x800) {
                     sel--;
-                    while (D_800F14B0[sel] != 0 && sel >= 0) {
+                    while (slotStatus[sel] != 0 && sel >= 0) {
                         sel--;
                     }
                     if (sel == -1) {
@@ -227,7 +227,7 @@ redraw:
                         sel = -1;
                     }
                     sel++;
-                    while (D_800F14B0[sel] != 0 && sel < 16) {
+                    while (slotStatus[sel] != 0 && sel < 16) {
                         sel++;
                     }
                 } else if (btn & 0x4000) {
@@ -242,18 +242,18 @@ redraw:
                     ret = 0;
                 }
                 if (btn & 0x8000) {
-                    if (osPfsDeleteFile(&pfs, D_800F5D70[sel].company_code, D_800F5D70[sel].game_code,
-                                        (u8 *)D_800F5D70[sel].game_name, (u8 *)D_800F5D70[sel].ext_name) != 0) {
+                    if (osPfsDeleteFile(&pfs, memCardFiles[sel].company_code, memCardFiles[sel].game_code,
+                                        (u8 *)memCardFiles[sel].game_name, (u8 *)memCardFiles[sel].ext_name) != 0) {
                         ok = 0;
                         goto redraw;
                     }
-                    func_800635B0(1, sel, 1, 1, 1);
-                    func_800635B0(2, sel, 1, 1, 1);
+                    drawMemCardRow(1, sel, 1, 1, 1);
+                    drawMemCardRow(2, sel, 1, 1, 1);
                     ret = 0;
-                    D_800F14B0[sel] = -1;
-                    freeBytes += (u8)((D_800F5D70[sel].file_size + 0xFF) >> 8);
-                    func_8006444C(freeBytes, digits);
-                    D_800F3D60 = (u16 *)0x8037FB2C;
+                    slotStatus[sel] = -1;
+                    freeBytes += (u8)((memCardFiles[sel].file_size + 0xFF) >> 8);
+                    formatBlocks(freeBytes, digits);
+                    fbDrawPtr = (u16 *)0x8037FB2C;
                     {
                         s32 y, x;
 
@@ -263,7 +263,7 @@ redraw:
                             }
                         }
                     }
-                    func_80064598(digits, 3, 0xFFFF, 1);
+                    drawText(digits, 3, 0xFFFF, 1);
                     goto next;
                 }
                 break;
@@ -283,19 +283,19 @@ redraw:
             c = 0xFFFF;
             if (ret == 0) {
                 for (i = 0; i < 17; i++) {
-                    func_800635B0(0, i, 0xFFFF, 1, 1);
+                    drawMemCardRow(0, i, 0xFFFF, 1, 1);
                 }
                 c = 1;
             }
-            func_800635B0(1, prevSel, 0xFFFF, c, 1);
-            func_800635B0(2, prevSel, 0xFFFF, c, 1);
+            drawMemCardRow(1, prevSel, 0xFFFF, c, 1);
+            drawMemCardRow(2, prevSel, 0xFFFF, c, 1);
             blink = 0;
         } else if (sel != prevSel) {
-            func_800635B0(0, prevSel, 0xFFFF, 1, 1);
+            drawMemCardRow(0, prevSel, 0xFFFF, 1, 1);
             blink = 0;
         }
         v = D_800B0110[blink / 3];
-        func_800635B0(ret, sel, v, v, v);
+        drawMemCardRow(ret, sel, v, v, v);
         blink++;
         if (blink == 30) {
             blink = 0;

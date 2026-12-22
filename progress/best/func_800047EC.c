@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80004E4C(void *, s32);                     /* extern */
+s32 writeSaveSlot(void *, s32);                     /* extern */
 s32 func_80005610(void *);                          /* extern */
 M2C_UNK func_8000568C(s32);                         /* extern */
 M2C_UNK func_800056AC(s32, s16);                    /* extern */
@@ -20,19 +20,19 @@ void *func_8003C3B0(void *);                        /* extern */
 M2C_UNK func_8003C4F8(void *, u16);                 /* extern */
 s32 func_8003C834(void *);                          /* extern */
 s32 func_80050A20(void *);                          /* extern */
-s32 func_800512C4(s32, s16, M2C_UNK);               /* extern */
+s32 runStringScreen(s32, s16, M2C_UNK);               /* extern */
 M2C_UNK func_80052CE4(s32);                         /* extern */
 M2C_UNK func_80062CF4();                            /* extern */
 s32 func_80067490(M2C_UNK *);                       /* extern */
-s32 func_80067580(s32, M2C_UNK *);                  /* extern */
+s32 resolveStreamTable(s32, M2C_UNK *);                  /* extern */
 s32 func_80067770(M2C_UNK *, void *);               /* extern */
-M2C_UNK func_80067878(s32, M2C_UNK *, void *);      /* extern */
-s32 func_800680B0(M2C_UNK);                         /* extern */
+M2C_UNK cdStreamUpdate(s32, M2C_UNK *, void *);      /* extern */
+s32 createRecord(M2C_UNK);                         /* extern */
 extern s16 D_8007BAA4;
 extern s16 D_800AF1C6;
 extern s16 D_800AF1C8;
-extern s16 D_800AF200;
-extern s16 D_800AF202;
+extern s16 pakFormatPending;
+extern s16 pakReady;
 extern s32 D_800EE134;
 extern M2C_UNK D_800EE1C0;
 extern s16 D_800EE2C0;
@@ -63,19 +63,19 @@ void func_800047EC(void *arg0) {
     temp_s1 = &D_800F3788 + 0x48;
     temp_v0 = func_80067770(&D_800F3788, temp_s1);
     M2C_FIELD(arg0, s32 *, 0x10) = temp_v0;
-    func_80067878(temp_v0, &D_800F3788, temp_s1);
+    cdStreamUpdate(temp_v0, &D_800F3788, temp_s1);
     temp_s1_2 = &D_800F3788 - 0x618;
     temp_v0_2 = func_80067490(temp_s1_2);
     M2C_FIELD(arg0, s32 *, 0x94) = temp_v0_2;
     M2C_FIELD(arg0, s32 *, 0x14) = temp_v0_2;
-    func_80067580(temp_v0_2, temp_s1_2);
+    resolveStreamTable(temp_v0_2, temp_s1_2);
     M2C_FIELD(arg0, s32 *, 0x98) = func_80067490(&D_800F3788 - 0x498);
 loop_1:
-    if (func_80067580(M2C_FIELD(arg0, s32 *, 0x98), &D_800F32F0) != 0) {
+    if (resolveStreamTable(M2C_FIELD(arg0, s32 *, 0x98), &D_800F32F0) != 0) {
         func_80052CE4(D_800EF348);
         goto loop_1;
     }
-    M2C_FIELD(arg0, s32 *, 0x84) = func_800680B0(0x17);
+    M2C_FIELD(arg0, s32 *, 0x84) = createRecord(0x17);
     D_800EE134 = func_80050A20(arg0);
 loop_4:
     D_8007BAA4 = 1;
@@ -110,19 +110,19 @@ loop_7:
     do {
         temp_v0_6 = D_800AF1C6;
         if (temp_v0_6 == 1) {
-            func_800512C4(D_800EE134, 0x12, -1);
+            runStringScreen(D_800EE134, 0x12, -1);
         }
         if (temp_v0_6 == -1) {
-            func_800512C4(D_800EE134, 0x13, -1);
+            runStringScreen(D_800EE134, 0x13, -1);
         }
-        temp_v0_7 = func_80004E4C(arg0, var_s0_2);
+        temp_v0_7 = writeSaveSlot(arg0, var_s0_2);
         if (temp_v0_7 == -2) {
             var_s1 += 1;
             goto block_20;
         }
         var_s0_2 = 2;
         if (temp_v0_7 < 0) {
-            if (func_800512C4(D_800EE134, (s16) (temp_v0_7 * -1), -1) > 0) {
+            if (runStringScreen(D_800EE134, (s16) (temp_v0_7 * -1), -1) > 0) {
                 var_s0_2 = -1;
                 goto block_20;
             }
@@ -132,14 +132,14 @@ block_20:
             var_s0_2 += 1;
         }
     } while (var_s0_2 < 2);
-    if ((var_s1 == 2) && (D_800AF202 != 0)) {
+    if ((var_s1 == 2) && (pakReady != 0)) {
         var_s1 = 0;
-        if (func_800512C4(D_800EE134, 0x11, -1) == 0) {
+        if (runStringScreen(D_800EE134, 0x11, -1) == 0) {
             goto loop_7;
         }
     }
-    if ((D_800AF1C8 != 0) && (D_800AF200 != 0) && (D_800AF202 != 0)) {
-        func_800512C4(D_800EE134, 0x10, -1);
+    if ((D_800AF1C8 != 0) && (pakFormatPending != 0) && (pakReady != 0)) {
+        runStringScreen(D_800EE134, 0x10, -1);
     }
     func_80062CF4();
     goto loop_4;

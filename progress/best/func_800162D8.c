@@ -1,13 +1,13 @@
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 
 extern s16 D_8007BA9A;
-extern u8 D_8007CB20[];
+extern u8 actorSideX[];
 extern u8 D_8007CB28[];
 extern u8 D_8007E118[];
 
 s16 func_80031EE0(void *a, s16 b);
-s16 func_8005CACC(void);
-void func_8005CAC0(s16 a);
+s16 nextRandom(void);
+void seedRandom(s16 a);
 
 void func_800162D8(void *arg0, void **arg1) {
     s32 s1;
@@ -44,8 +44,8 @@ void func_800162D8(void *arg0, void **arg1) {
 
         ret = func_80031EE0(F(void *, arg0, 0x4C), F(s16, arg0, 0x4A));
         if (ret == 0) {
-            func_8005CAC0(F(s16, arg0, 0x78));
-            v = func_8005CACC();
+            seedRandom(F(s16, arg0, 0x78));
+            v = nextRandom();
             F(s16, arg0, 0x78) = v;
             t = (s16)(((u16 *)((u8 *)arg0 + 0x52))[v % 8] - 1);
             if (t < 0) {
@@ -58,9 +58,9 @@ void func_800162D8(void *arg0, void **arg1) {
         F(void *, arg0, 0x88) = ((void *(*)(void *, void *, s32, void *))(*(void **)(D_8007CB28 + off + s1 * 56)))(
             F(void *, F(void *, arg0, 0x44), 0x14), F(void *, arg0, 0x70), s1, D_8007CB28);
         F(u16, arg0, 0x4A) += 1;
-        F(s16, F(void *, arg0, 0x84), 0x28) = *(u16 *)(D_8007CB20 + F(s16, arg0, 0x6E) * 2) - 8;
+        F(s16, F(void *, arg0, 0x84), 0x28) = *(u16 *)(actorSideX + F(s16, arg0, 0x6E) * 2) - 8;
         F(s16, F(void *, arg0, 0x84), 0x2A) = 0x48;
-        F(s16, F(void *, arg0, 0x88), 0x28) = *(u16 *)(D_8007CB20 + F(s16, arg0, 0x6E) * 2) + 0x20;
+        F(s16, F(void *, arg0, 0x88), 0x28) = *(u16 *)(actorSideX + F(s16, arg0, 0x6E) * 2) + 0x20;
         F(s16, F(void *, arg0, 0x88), 0x2A) = 0x58;
         ((void (*)(void *, void *))F(void *, *arg1, 8))(arg1, F(void *, arg0, 0x88));
     }

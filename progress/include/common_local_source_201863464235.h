@@ -21,3 +21,12 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Save slot used by loadSaveSlot: a data buffer plus the controller pak channel and file status. */
+typedef struct SaveSlot {
+    s32 unk00;
+    void *data;        /* 0x04: save data buffer */
+    s32 unk08;
+    s32 fileStatus;    /* 0x0C: result of openSaveFile */
+    s16 channel;       /* 0x10: controller pak channel */
+} SaveSlot;

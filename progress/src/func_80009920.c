@@ -101,29 +101,29 @@ extern s32 D_8007C48C[];
 extern s32 D_8007C4CC[];
 extern s32 D_800EF348;
 
-void func_80003C84();
-void func_8000430C(Spr *, s32, s32);
-s32 func_8005CACC(void);
+void advanceSpriteAnim();
+void setSpriteAnimFrame(Spr *, s32, s32);
+s32 nextRandom(void);
 void func_80034518(TE8 *, s32);
 void func_800344EC(TE8 *, s32);
 void func_800346CC(void *, s32);
 void func_800346F8(void *, s32);
-void func_800335CC(T68 *);
-void func_800683CC(s32);
-void func_80068218(s32, s32, s32);
-void func_80020994(Pl *);
-void func_80025088(Pl *);
+void applySpriteAnimFrame(T68 *);
+void stopAudioPlayer(s32);
+void playAudioCue(s32, s32, s32);
+void resetBoardState(Pl *);
+void setupBoard(Pl *);
 void func_80015ED0(Ctl *, s32);
 void func_80016BBC(Ctl *, s32);
-s32 func_80065F60(s32);
-s32 func_80065E6C(s32, s32);
+s32 cdStreamOpen(s32);
+s32 cdStreamTick(s32, s32);
 void func_80052CE4(s32);
-void func_80065FE0(s32);
+void cdStreamApply(s32);
 void func_80066084(s32, s32);
 void func_80065E00(s32);
 void func_8005AF48(Name *, s32, s32);
 void func_8005CDC4(s32);
-s32 func_8000AE20(G *);
+s32 updateVersusRound(G *);
 void func_8000ADC8();
 s32 func_80054B80(Sys *, s32, s32);
 void func_800551A4(s32);
@@ -137,24 +137,24 @@ void func_80009920(G *g, s32 arg1) {
     s32 s;
 
     if (D_8007BA9A == 0) {
-        func_80003C84(g->x120);
-        func_80003C84(g->x124, arg1);
+        advanceSpriteAnim(g->x120);
+        advanceSpriteAnim(g->x124, arg1);
         if (g->x28->x254 == 0x10) {
-            func_8000430C(g->x120, 2, 0);
+            setSpriteAnimFrame(g->x120, 2, 0);
         }
         if (g->x2C->x254 == 0x10) {
-            func_8000430C(g->x124, 2, 0);
+            setSpriteAnimFrame(g->x124, 2, 0);
             g->x124->x28 = -0x50;
             g->x124->x2A = -0x70;
             g->x124->x18->x4 = 0x800040;
         }
         if (g->x28->x254 == 0) {
-            func_8000430C(g->x120, 0, 0);
+            setSpriteAnimFrame(g->x120, 0, 0);
         } else {
             g->x28->x254--;
         }
         if (g->x2C->x254 == 0) {
-            func_8000430C(g->x124, 1, 0);
+            setSpriteAnimFrame(g->x124, 1, 0);
             g->x124->x28 = -0xB0;
             g->x124->x2A = -0x70;
             g->x124->x18->x4 = 0x40;
@@ -163,7 +163,7 @@ void func_80009920(G *g, s32 arg1) {
         }
         g->x4++;
         if (g->xE8->x34 == 0) {
-            func_80034518(g->xE8, func_8005CACC() % 6);
+            func_80034518(g->xE8, nextRandom() % 6);
         }
         func_800344EC(g->xE8, arg1);
         for (i = 0; i < 2; i++) {
@@ -180,14 +180,14 @@ void func_80009920(G *g, s32 arg1) {
         if ((g->x28->x2A & 0x20) && g->x2C->x28 == 0 && !(g->x2C->x2A & 0x30)) {
             D_800EE2C0 = 2;
             g->x28->x20->x68->x46 = 2;
-            func_800335CC(g->x28->x20->x68);
+            applySpriteAnimFrame(g->x28->x20->x68);
             g->x2C->x20->x68->x46 = 2;
-            func_800335CC(g->x2C->x20->x68);
+            applySpriteAnimFrame(g->x2C->x20->x68);
             g->x28->x20->x48 |= 0x20;
             g->x2C->x20->x48 |= 0x24;
             g->x30->x74->x54 = 0;
             g->x34->x74->x54 = 0;
-            func_800683CC(g->x18->x84);
+            stopAudioPlayer(g->x18->x84);
             g->x34->x90->vt->f[10](g->x34->x90, 3);
             g->x2C->x2A |= 0x10;
             g->x30->x48 |= 0x20;
@@ -205,14 +205,14 @@ void func_80009920(G *g, s32 arg1) {
         if ((g->x2C->x2A & 0x20) && g->x28->x28 == 0 && !(g->x28->x2A & 0x30)) {
             D_800EE2C0 = 1;
             g->x28->x20->x68->x46 = 2;
-            func_800335CC(g->x28->x20->x68);
+            applySpriteAnimFrame(g->x28->x20->x68);
             g->x2C->x20->x68->x46 = 2;
-            func_800335CC(g->x2C->x20->x68);
+            applySpriteAnimFrame(g->x2C->x20->x68);
             g->x28->x20->x48 |= 0x24;
             g->x2C->x20->x48 |= 0x20;
             g->x30->x74->x54 = 0;
             g->x34->x74->x54 = 0;
-            func_800683CC(g->x18->x84);
+            stopAudioPlayer(g->x18->x84);
             g->x30->x90->vt->f[10](g->x30->x90, 3);
             g->x28->x2A |= 0x10;
             g->x30->x48 |= 0x20;
@@ -239,10 +239,10 @@ void func_80009920(G *g, s32 arg1) {
             if (g->xB6 != 0) {
                 if (g->x18->x88 != g->xD4 && g->x18->x88 != g->xD6) {
                     g->x28->x28 = g->x2C->x28 = 7;
-                    g->x28->x20->x78 = g->x2C->x20->x78 = func_8005CACC();
-                    g->x28->x94 = g->x2C->x94 = func_8005CACC();
+                    g->x28->x20->x78 = g->x2C->x20->x78 = nextRandom();
+                    g->x28->x94 = g->x2C->x94 = nextRandom();
                 } else {
-                    func_80068218(g->x18->x84, 0xC, 1);
+                    playAudioCue(g->x18->x84, 0xC, 1);
                     g->x28->x28 = g->x2C->x28 = 8;
                 }
                 g->x28->x2A = 0;
@@ -252,10 +252,10 @@ void func_80009920(G *g, s32 arg1) {
             if (g->xB6 != 0) {
                 if (g->x18->x88 != g->xD4 && g->x18->x88 != g->xD6) {
                     g->x2C->x28 = g->x28->x28 = 7;
-                    g->x28->x20->x78 = g->x2C->x20->x78 = func_8005CACC();
-                    g->x28->x94 = g->x2C->x94 = func_8005CACC();
+                    g->x28->x20->x78 = g->x2C->x20->x78 = nextRandom();
+                    g->x28->x94 = g->x2C->x94 = nextRandom();
                 } else {
-                    func_80068218(g->x18->x84, 0xC, 1);
+                    playAudioCue(g->x18->x84, 0xC, 1);
                     g->x28->x28 = g->x2C->x28 = 8;
                 }
                 g->x28->x2A = 0;
@@ -271,30 +271,30 @@ void func_80009920(G *g, s32 arg1) {
                 }
             }
             g->x18->xA0 = g->x18->xA4 = 0;
-            g->x28->x20->x78 = g->x2C->x20->x78 = func_8005CACC();
-            g->x28->x94 = g->x2C->x94 = func_8005CACC();
-            g->x6C = func_8005CACC() % 16;
+            g->x28->x20->x78 = g->x2C->x20->x78 = nextRandom();
+            g->x28->x94 = g->x2C->x94 = nextRandom();
+            g->x6C = nextRandom() % 16;
             g->x28->x1AE = g->x6C;
             g->x2C->x1AE = g->x6C;
             g->x28->x1BC = g->x6C;
             g->x2C->x1BC = g->x6C;
             g->x18->vt->f[2](g->x18, 0xB);
-            func_80020994(g->x28);
+            resetBoardState(g->x28);
             func_80015ED0(g->x28->x20, arg1);
             g->x28->xEE = 0;
             g->x28->x2A |= 8;
             g->x28->x20->x90->vt->f[9](g->x28->x20->x90, 0);
-            func_80025088(g->x2C);
+            setupBoard(g->x2C);
             func_80016BBC(g->x2C->x20, arg1);
             g->x2C->xEE = 0;
             g->x2C->x2A |= 8;
             g->x2C->x20->x90->vt->f[9](g->x2C->x20->x90, 0);
-            s = func_80065F60(D_8007C48C[g->x6C & 0xF]);
-            while (func_80065E6C(s, D_8007C48C[g->x6C & 0xF]) != 0) {
+            s = cdStreamOpen(D_8007C48C[g->x6C & 0xF]);
+            while (cdStreamTick(s, D_8007C48C[g->x6C & 0xF]) != 0) {
                 func_80052CE4(D_800EF348);
             }
-            func_80065FE0(s);
-            while (func_80065E6C(s, D_8007C4CC[g->x6C & 0xF]) != 0) {
+            cdStreamApply(s);
+            while (cdStreamTick(s, D_8007C4CC[g->x6C & 0xF]) != 0) {
                 func_80052CE4(D_800EF348);
             }
             func_80066084(s, 1);
@@ -321,14 +321,14 @@ void func_80009920(G *g, s32 arg1) {
                 g->x10C[k] = 0xFFF00000;
                 g->xFC[k] = 0x30000;
             }
-            g->x28->x20->x78 = g->x2C->x20->x78 = func_8005CACC();
-            g->x28->x94 = g->x2C->x94 = func_8005CACC();
+            g->x28->x20->x78 = g->x2C->x20->x78 = nextRandom();
+            g->x28->x94 = g->x2C->x94 = nextRandom();
             func_80034518(g->xE8, 0);
             if (g->x18->x9E == 0) {
                 g->x30->x74->x54 = 1;
                 g->x34->x74->x54 = 1;
             }
-            func_80068218(g->x18->x84, 7, 1);
+            playAudioCue(g->x18->x84, 7, 1);
             g->x38->vt->f[8](g->x38);
             g->x28->x2A = 0;
             g->x2C->x2A = 0;
@@ -339,7 +339,7 @@ void func_80009920(G *g, s32 arg1) {
         }
         if ((g->x28->x28 >= 4 && g->x28->x28 <= 6) || (g->x2C->x28 >= 4 && g->x2C->x28 <= 6)
             || g->x28->x28 == 10 || g->x2C->x28 == 10) {
-            func_8000AE20(g);
+            updateVersusRound(g);
         }
         if (g->x28->xEE != 0 || g->x2C->xEE != 0 || g->x28->x28 != 0 || g->x2C->x28 != 0) {
             g->x28->x20->x48 |= 0x20;

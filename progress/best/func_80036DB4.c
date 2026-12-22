@@ -36,9 +36,9 @@ typedef struct {
 
 extern s16 D_8007BA9A;
 extern u8 D_8007EAD8[];
-void func_80003C84(void *, void *);
-void func_8000430C(O *, s32, void *);
-void func_800370E0(O *, s32);
+void advanceSpriteAnim(void *, void *);
+void setSpriteAnimFrame(O *, s32, void *);
+void setObjState(O *, s32);
 
 static inline void move(O *o, s16 dx, s16 dy) {
     o->x28 += dx;
@@ -68,7 +68,7 @@ void func_80036DB4(O *o, void *arg1) {
     if (D_8007BA9A != 0) {
         return;
     }
-    func_80003C84(o, arg1);
+    advanceSpriteAnim(o, arg1);
     flags = o->flags;
     switch (o->x4C) {
     case 1:
@@ -88,7 +88,7 @@ void func_80036DB4(O *o, void *arg1) {
         default:
         reset:
             o->x34 = 0;
-            func_800370E0(o, o->x4C);
+            setObjState(o, o->x4C);
         }
     skip:
         if (o->x34 != 4) {
@@ -122,15 +122,15 @@ void func_80036DB4(O *o, void *arg1) {
         } else {
             o->x18->x4 = 0x800040;
         }
-        func_8000430C(o, 5, 0);
+        setSpriteAnimFrame(o, 5, 0);
         break;
     case 0x63:
-        func_80003C84(o->x44, arg1);
+        advanceSpriteAnim(o->x44, arg1);
         if (flags & 1) {
             mv50(o, 0);
         }
         if (o->x34 == 0) {
-            func_8000430C(o, 9, D_8007EAD8);
+            setSpriteAnimFrame(o, 9, D_8007EAD8);
             {
                 S44 *s;
                 s16 x;

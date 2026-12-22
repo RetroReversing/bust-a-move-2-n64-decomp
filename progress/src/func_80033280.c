@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003331C(s32, s16, s16, s16, s32, s32); /* extern */
-s32 func_8005A734(M2C_UNK);                         /* extern */
+M2C_UNK createSizedSpriteObject(s32, s16, s16, s16, s32, s32); /* extern */
+s32 allocGameMemory(M2C_UNK);                         /* extern */
 
 s32 func_80033280(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    temp_v0 = func_8005A734(0x30);
-    func_8003331C(temp_v0, arg0, arg1, arg2, arg3, (s32) (s16) arg4);
+    temp_v0 = allocGameMemory(0x30);
+    createSizedSpriteObject(temp_v0, arg0, arg1, arg2, arg3, (s32) (s16) arg4);
     return temp_v0;
 }

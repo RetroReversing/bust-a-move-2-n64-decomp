@@ -56,12 +56,12 @@ typedef struct {
     u16 xBE;
 } Obj40;
 
-void func_8006617C(void *, s32, s32);
-void func_80032850(void *, s32, s32);
+void drawSpriteObject(void *, s32, s32);
+void drawNumber(void *, s32, s32);
 void func_800667D0(void *, s32, s32);
 void func_8006694C(void *, s32, s32);
-void func_80032A44(void *, s32, s32);
-void func_80033148(void *, s32, s32);
+void drawTextString(void *, s32, s32);
+void drawLargeTextString(void *, s32, s32);
 
 void func_80040C70(Obj40 *o, Ctx40 *c) {
     s32 idx;
@@ -74,8 +74,8 @@ void func_80040C70(Obj40 *o, Ctx40 *c) {
 
     dl = c->x1C[c->x2C];
     idx = c->x2C;
-    func_8006617C(o->x74, dl, idx);
-    func_80032850(o->x78, dl, idx);
+    drawSpriteObject(o->x74, dl, idx);
+    drawNumber(o->x78, dl, idx);
     func_800667D0(o->x2C, dl, idx);
     func_8006694C(o->x30, dl, idx);
     for (i = 0; i < 3; i++) {
@@ -89,7 +89,7 @@ void func_80040C70(Obj40 *o, Ctx40 *c) {
                 o->x38[i][j]->g = 0x80;
                 o->x38[i][j]->b = 0x80;
             }
-            func_80032A44(o->x38[i][j], dl, idx);
+            drawTextString(o->x38[i][j], dl, idx);
         }
     }
     func_8006694C(o->x34, dl, idx);
@@ -103,7 +103,7 @@ void func_80040C70(Obj40 *o, Ctx40 *c) {
                 o->x38[o->xB8 + 2][i]->g = 0x80;
             }
             o->x38[o->xB8 + 2][i]->b = 0x80;
-            func_80033148(o->x38[o->xB8 + 2][i], dl, idx);
+            drawLargeTextString(o->x38[o->xB8 + 2][i], dl, idx);
         }
     }
     if ((o->x4 & 8) && o->x28 != 2 && o->x28 != 5 && o->x28 != 6) {
@@ -114,12 +114,12 @@ void func_80040C70(Obj40 *o, Ctx40 *c) {
         if (o->xB8 != 0) {
             o->x80->x8 = p.x - 0x40;
             o->x80->xA = p.y - 8;
-            func_8006617C(o->x80, dl, idx);
+            drawSpriteObject(o->x80, dl, idx);
         }
         if (o->xB8 != 2) {
             o->x84->x8 = p.x + 0x30;
             o->x84->xA = p.y - 8;
-            func_8006617C(o->x84, dl, idx);
+            drawSpriteObject(o->x84, dl, idx);
         }
         py = o->x7C->x44->xE;
         px = o->x7C->x44->xC;
@@ -128,17 +128,17 @@ void func_80040C70(Obj40 *o, Ctx40 *c) {
         if (o->xBA != 0) {
             o->x88->x8 = p.x - 8;
             o->x88->xA = p.y - 0x30;
-            func_8006617C(o->x88, dl, idx);
+            drawSpriteObject(o->x88, dl, idx);
         }
         if (o->xBA != 2) {
             o->x8C->x8 = p.x - 8;
             o->x8C->xA = p.y + 0x20;
-            func_8006617C(o->x8C, dl, idx);
+            drawSpriteObject(o->x8C, dl, idx);
         }
     }
-    func_80033148(o->x94[0], dl, idx);
+    drawLargeTextString(o->x94[0], dl, idx);
     if (o->xB8 != 0) {
-        func_80033148(o->x94[o->xB8], dl, idx);
+        drawLargeTextString(o->x94[o->xB8], dl, idx);
     }
     if (*(s32 *)&o->xB8 == 0x10000) {
         px = o->x7C->x44->xC;
@@ -148,11 +148,11 @@ void func_80040C70(Obj40 *o, Ctx40 *c) {
         o->x90->x8 = p.x + 0x50;
         o->x90->xA = p.y - 0x30;
         if (o->x28 != 6 || (o->xBE & 1)) {
-            func_8006617C(o->x90, dl, idx);
+            drawSpriteObject(o->x90, dl, idx);
         }
     }
     if (o->x18->x838 != 0) {
-        func_80032A44(o->xAC, dl, idx);
+        drawTextString(o->xAC, dl, idx);
     }
 }
 

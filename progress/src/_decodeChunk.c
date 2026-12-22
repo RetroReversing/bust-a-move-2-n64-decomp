@@ -7916,34 +7916,33 @@ alLoadParam(void *filter, s32 paramID, void *param);
 
 
 
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags)
+/* Emits the audio commands that DMA one chunk of ADPCM data into RSP memory and decode it, then returns the advanced command list pointer. */ Acmd *_decodeChunk(Acmd *cmd, ALLoadFilter *filter, s32 numSamples, s32 numBytes, s16 outOffset, s16 inOffset, u32 flags)
 
 {
 
     s32
-        dramAlign,
-        dramLoc;
+        dramMisalign,
+        dramAddr;
 
-    if (nbytes > 0){
-        dramLoc = (f->dma)(f->memin, nbytes, f->dmaState);
-         
-
+    if (numBytes > 0){
+        dramAddr = (filter->dma)(filter->memin, numBytes, filter->dmaState);
 
 
-        dramAlign = dramLoc & 0x7;
-        nbytes += dramAlign;
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inp  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   nbytes + 8 - (nbytes & 0x7)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  dramLoc - dramAlign );	} ;
+
+        dramMisalign = dramAddr & 0x7;
+        numBytes += dramMisalign;
+        {	Acmd *acmd = (Acmd *) cmd++ ;	acmd->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inOffset  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); acmd->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   numBytes + 8 - (numBytes & 0x7)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        {	Acmd *acmd = (Acmd *) cmd++ ;	acmd->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	acmd->words.w1 = (unsigned int)(  dramAddr - dramMisalign );	} ;
     } else
-        dramAlign = 0;
+        dramMisalign = 0;
 
     if (flags & 0x02 ){
-        { Acmd *_a = (Acmd *) ptr++ ; _a->words.w0 = ((unsigned int) (((unsigned int)( 15  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ; _a->words.w1 = (unsigned int)(  ((u32)( f->lstate )&0x1FFFFFFF)  ); } ;
+        { Acmd *acmd = (Acmd *) cmd++ ; acmd->words.w0 = ((unsigned int) (((unsigned int)( 15  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ; acmd->words.w1 = (unsigned int)(  ((u32)( filter->lstate )&0x1FFFFFFF)  ); } ;
     }
 
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inp + dramAlign  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   tsam<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 1  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   flags  ) & ((0x01 << (  8 )) - 1)) << (  16 ))) ; _a->words.w1 = (unsigned int)(  ((u32)( f->state )&0x1FFFFFFF)  );	} ;
-    f->first = 0;
+    {	Acmd *acmd = (Acmd *) cmd++ ;	acmd->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inOffset + dramMisalign  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); acmd->words.w1 = ((unsigned int) (((unsigned int)(   outOffset  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   numSamples<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+    {	Acmd *acmd = (Acmd *) cmd++ ;	acmd->words.w0 = ((unsigned int) (((unsigned int)( 1  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   flags  ) & ((0x01 << (  8 )) - 1)) << (  16 ))) ; acmd->words.w1 = (unsigned int)(  ((u32)( filter->state )&0x1FFFFFFF)  );	} ;
+    filter->first = 0;
 
-    return ptr;
+    return cmd;
 }

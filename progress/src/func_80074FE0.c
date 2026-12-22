@@ -5,7 +5,7 @@ extern char D_80003890[];
 extern char D_80003894[];
 
 void func_8006D160(char *, char *, s32);
-s32 func_80075070(void);
+s32 __osSiDeviceBusy(void);
 
 /* Reads one 32-bit word from a physical address through the uncached segment, once the
  * serial interface is idle. Returns 0 and stores the word in *out, or -1 if the SI is busy.
@@ -19,7 +19,7 @@ s32 func_80074FE0(s32 addr, s32 *out) {
     if (out == NULL) {
         func_8006D160(D_80003890, D_80003894, 0x34);
     }
-    if (func_80075070() != 0) {
+    if (__osSiDeviceBusy() != 0) {
         return -1;
     }
     val = *(s32 *)(addr | 0xA0000000);

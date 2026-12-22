@@ -21,3 +21,13 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct CdStream {
+    s32 unk0;
+    u8 *readBuf;     /* buffer holding the block being played */
+    s16 state;       /* 0 idle, 1 CD read in flight (see cdStreamTick) */
+    u8 *pendingBuf;  /* next block, loaded ahead of time */
+    u8 *dataA;       /* readBuf + 0x20 */
+    u8 *dataB;       /* readBuf + 0x820 */
+    s16 sectors;     /* sector count of the current block, <0 when no block is active */
+} CdStream;

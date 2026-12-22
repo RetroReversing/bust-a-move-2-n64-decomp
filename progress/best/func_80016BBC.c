@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80015C98(void *); /* matched callee */
-void func_800177DC(void *); /* matched callee */
-s32 func_8005CACC(void); /* matched callee */
+void clearPanelState(void *); /* matched callee */
+s32 nextRandom(void); /* matched callee */
 s16 func_80031EE0(s32, s16);                        /* extern */
-M2C_UNK func_8005CAC0(s16);                         /* extern */
+M2C_UNK seedRandom(s16);                         /* extern */
 extern M2C_UNK D_8007CC20;
 extern M2C_UNK D_8007CC28;
 extern M2C_UNK D_8007CC30;
@@ -46,7 +46,7 @@ void func_80016BBC(void *arg0, void **arg1) {
 
     func_80015C98(arg0);
     var_s1 = 0;
-    func_800177DC(M2C_FIELD(arg0, M2C_UNK **, 0x80));
+    clearPanelState(M2C_FIELD(arg0, M2C_UNK **, 0x80));
     temp_a0 = M2C_FIELD(arg0, void ***, 0x90);
     M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 0x20)(temp_a0);
     temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x44), s16 *, 0x9C);
@@ -63,8 +63,8 @@ void func_80016BBC(void *arg0, void **arg1) {
     }
     temp_v0_2 = func_80031EE0(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s16 *, 0x4A));
     if (temp_v0_2 == 0) {
-        func_8005CAC0(M2C_FIELD(arg0, s16 *, 0x78));
-        temp_v0_3 = func_8005CACC();
+        seedRandom(M2C_FIELD(arg0, s16 *, 0x78));
+        temp_v0_3 = nextRandom();
         var_a0 = temp_v0_3;
         M2C_FIELD(arg0, s16 *, 0x78) = temp_v0_3;
         if (temp_v0_3 < 0) {
@@ -81,8 +81,8 @@ void func_80016BBC(void *arg0, void **arg1) {
     M2C_FIELD(arg0, s16 *, 0x4A) = temp_v0_4;
     temp_v0_5 = func_80031EE0(M2C_FIELD(arg0, s32 *, 0x4C), temp_v0_4);
     if (temp_v0_5 == 0) {
-        func_8005CAC0(M2C_FIELD(arg0, s16 *, 0x78));
-        temp_v0_6 = func_8005CACC();
+        seedRandom(M2C_FIELD(arg0, s16 *, 0x78));
+        temp_v0_6 = nextRandom();
         var_a0_3 = temp_v0_6;
         M2C_FIELD(arg0, s16 *, 0x78) = temp_v0_6;
         if (temp_v0_6 < 0) {

@@ -21,3 +21,27 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct DangerVt { void *a, *b; void (*unk8)(void *, s32); u8 pC[0x18]; void (*unk24)(void *, s32); } DangerVt;
+typedef struct DangerObj { DangerVt *vt; } DangerObj;
+typedef struct DangerBall { u8 p0[0x46]; s16 unk46; u8 p48[0x18]; s16 unk60; u8 p62[6]; s32 flags; } DangerBall;
+typedef struct DangerCell { DangerBall *ball; s32 unk4; } DangerCell;
+typedef struct DangerSub { u8 p0[0x46]; u16 unk46; } DangerSub;
+typedef struct DangerChild { u8 p0[0x48]; s16 flags48; u8 p4A[0x1E]; DangerSub *sub; u8 p6C[0x24]; DangerObj *sound; } DangerChild;
+typedef struct DangerBoard {
+    u8 p0[0x18];
+    DangerObj *audio;
+    s16 ceilingRow;
+    u8 p1E[2];
+    DangerChild *indicator;
+    u8 p24[4];
+    s16 warning;
+    u8 p2A[8];
+    s16 stackActive;
+    u8 p34[0x8C];
+    DangerCell *cells;
+    u8 pC4[0x2A];
+    s16 idleCount;
+    u8 pF0[4];
+    u8 gridWidth;
+} DangerBoard;

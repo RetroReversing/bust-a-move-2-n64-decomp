@@ -17,15 +17,15 @@ void __osEnqueueThread(void *, s32);
 /* Pushes the word at D_800E6CCE+0x763E onto the ring at D_800E6CCE+0x763A
  * when it has room, then wakes the waiter (__osEnqueueThread on D_800A2518) if
  * the ring's wake flag is set. */
-void __osLeoResume(void) {
+/* Pushes the word from the LEO buffer onto the ring when there is room, then wakes the waiting thread if the ring's wake flag is set. */ void __osLeoResume(void) {
     Ring *ring;
-    s32 idx;
+    s32 slot;
 
     ring = *(Ring **)(D_800E6CCE + 0x763A);
     if (ring != NULL) {
         if (ring->count < ring->capacity) {
-            idx = (ring->head + ring->count) % ring->capacity;
-            ring->items[idx] = *(s32 *)(D_800E6CCE + 0x763E);
+            slot = (ring->head + ring->count) % ring->capacity;
+            ring->items[slot] = *(s32 *)(D_800E6CCE + 0x763E);
             ring->count++;
             if (*ring->wakeFlag != 0) {
                 __osEnqueueThread(D_800B0428, __osPopThread(ring, ring));

@@ -2,7 +2,7 @@ typedef struct { s16 x, y; } Pos;
 typedef struct { s32 x, y, z; } Vec3;
 static inline void set(Pos *p, s16 x, s16 y) { p->x = x; p->y = y; }
 typedef struct { s32 unk0, unk4; char pad8[0x20]; Pos pos; char pad2C[0x1C]; s32 unk48, unk4C; s16 unk50, unk52; } Obj;
-void func_80003C84(Obj *);
+void advanceSpriteAnim(Obj *);
 void func_8005CA30(Vec3 *, Vec3 *);
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -12,7 +12,7 @@ void func_80042124(Obj *arg0) {
     Pos p;
     s32 v;
 
-    func_80003C84(arg0);
+    advanceSpriteAnim(arg0);
     set(&p, arg0->pos.x, arg0->pos.y);
     if (arg0->unk50 != p.x || arg0->unk52 != p.y) {
         d.x = arg0->unk50 - p.x;
