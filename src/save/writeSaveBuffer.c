@@ -1,5 +1,5 @@
-#include "common_local_source_201863464108.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x68]; } Pfs;
 s32 osPfsReadWriteFile(Pfs *, s32, s32, s32, s32, void *);
 extern s16 saveWriteDone;
@@ -13,3 +13,4 @@ extern Pfs pakHandles[];
     saveWriteDone = 1;
     return size;
 }
+

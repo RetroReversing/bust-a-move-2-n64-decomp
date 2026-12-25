@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Copies size bytes from src to dest, handling overlap by copying backwards when dest is above src. */ void memmoveBytes(u8 *dest, u8 *src, s32 size)
 {
   s32 offset;
@@ -41,3 +41,4 @@
     while (offset >= 0);
   }
 }
+

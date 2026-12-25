@@ -1,5 +1,5 @@
-#include "common_local_source_201863464039.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct DrawNode {
     s32 kind;
     s32 pri;
@@ -75,3 +75,4 @@ void addDrawNode(s32 kind, s32 pri, s32 payload) {
     insertDrawNode(drawNodeCursor);
     drawNodeCursor++;
 }
+

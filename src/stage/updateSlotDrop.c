@@ -1,5 +1,5 @@
-#include "common_local_source_201863463006.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[8]; s16 x; s16 y; } Part;
 typedef struct { u8 pad0[0x44]; Part *landPart; Part *slotPart[2]; s16 x[2]; s16 y[2]; s16 state[2]; s16 fallFrames[2]; } Task;
 

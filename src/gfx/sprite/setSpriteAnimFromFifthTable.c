@@ -1,5 +1,5 @@
-#include "common_local_source_201863463097.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,3 +20,4 @@ extern s16 D_8007D250[];
 /* Sets the sprite's animation frame to the entry at tableIndex in D_8007D250, with no animData. */ void setSpriteAnimFromFifthTable(void *sprite, s32 tableIndex) {
     setSpriteAnimFrame(sprite, D_8007D250[tableIndex], 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463654.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char *vtable; char p[0x28]; s32 x2C; char q[0x14]; s32 mainSprite; s32 childSprites[16]; s32 x88; } SpriteGroup;
 s32 createSpriteChild(s32);
 void initStreamedObject(SpriteGroup *, s32, char *, char *);

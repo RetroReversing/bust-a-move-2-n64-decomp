@@ -1,5 +1,5 @@
-#include "common_local_source_201863463009.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern s32 D_800EF348;
 extern u32 D_800F3218;
 
@@ -43,3 +43,4 @@ typedef struct {
     obj->x78 = 0x1000;
     resetPooledObjectState(obj);
 }
+

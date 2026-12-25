@@ -1,5 +1,5 @@
-#include "common_local_source_201863464577.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 allocGameMemory(s32);
 void initAltFixedStreamedObject(void **, s32);
@@ -12,3 +12,4 @@ s32 createAltFixedStreamedObject(s32 slot) {
     initAltFixedStreamedObject(obj, slot);
     return obj;
 }
+

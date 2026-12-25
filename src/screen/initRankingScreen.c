@@ -1,5 +1,5 @@
-#include "common_local_source_201863463531.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 p0[0x1C];
     s32 x1C[5];
@@ -85,3 +85,4 @@ s32 createTextObj(s32, s32, s32, char *, s32);
     screen->xB8 = createTextObj(0, 0, 0, D_80001014, 2);
     screen->x28 = 1;
 }
+

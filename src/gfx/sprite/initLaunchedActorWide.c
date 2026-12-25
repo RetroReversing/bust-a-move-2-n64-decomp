@@ -1,5 +1,5 @@
-#include "common_local_source_201863463754.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; } Sub;
 typedef struct { void *vt; u8 pad4[0x14]; Sub *unk18; u8 pad1C[0xC]; s16 x; s16 y; u8 pad2C[0x14]; s16 unk40; } Obj;
 extern u8 D_80080A10[];
@@ -17,3 +17,4 @@ void setSpriteAnimFrame(Obj *, s32, void *);
     actor->y = -0x17;
     setSpriteAnimFrame(actor, 0, D_80080A10);
 }
+

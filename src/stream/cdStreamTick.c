@@ -1,5 +1,5 @@
-#include "common_local_source_201863464176.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 w[6];
 } Blk6;
@@ -29,3 +29,4 @@ void stopMusicAndLoadBlock(u32, s32, s32);
         *(s16 *)((u8 *)stream + 8) = 0;
     }
 }
+

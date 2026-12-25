@@ -1,5 +1,5 @@
-#include "common_local_source_201863463532.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 header[0x2C];
     void *blocks2C[2][5], *blocks54[2][5], *blocks7C[2][5];

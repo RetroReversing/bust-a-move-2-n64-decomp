@@ -1,5 +1,5 @@
-#include "common_local_source_201863463514.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad[8]; s16 w, h; u8 q[8]; s16 offsetX, offsetY; } Sprite;
 typedef struct { void *vt; u8 p[0x24]; s16 state; Sprite *sprite, *gridSprite; s32 unk34; s32 *cells; s16 timer; } TileBoard;
 void initSelfLinkedObject(void *); Sprite *createTileMap(void *, s16, s16, s16); Sprite *allocSmallSpriteObject(void *, s16, s16, s16); void *allocGameMemory(s32);

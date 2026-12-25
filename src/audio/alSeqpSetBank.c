@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 alEvtqPostEvent(void *arg0, void *arg1, s32 arg2);
 
 typedef union {
@@ -38,3 +38,4 @@ void alSeqpSetVol(s32 arg0, s16 arg1) {
     evt.msg.vol = arg1;
     alEvtqPostEvent((void *)(arg0 + 0x48), &evt, 0);
 }
+

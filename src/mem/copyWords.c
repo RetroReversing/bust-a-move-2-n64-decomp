@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008CC88 in Bust A Move '99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 /* Copies size bytes from src to dst one 32-bit word at a time; size is rounded down to whole words. */ void copyWords(s32 *dst, s32 *src, s32 size) {
@@ -21,3 +21,4 @@
         } while (wordCount != 0);
     }
 }
+

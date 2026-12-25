@@ -1,5 +1,5 @@
-#include "common_local_source_201863463244.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 o; s16 a, b; } Cell;
 typedef struct { char pad0[0x1C]; s16 row; char pad1[0xC0-0x1E]; Cell *cells; char pad2[0x30]; u8 width; } Grid;
 void expandTileNode(Grid *, s32);
@@ -15,3 +15,4 @@ void expandCurrentRow(Grid *grid) {
         }
     }
 }
+

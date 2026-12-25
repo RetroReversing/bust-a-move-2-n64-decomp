@@ -1,5 +1,5 @@
-#include "common_local_source_201863463439.h"
-
+#include "decompdecomp_sync_b51b44c5f4b5d64a089e.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x28]; s16 x, y; char pad2C[8]; s16 unk34; } Spr;
 typedef struct { char pad0[0x28]; s16 x, y; char pad2C[0x18]; Spr *unk44, *unk48, *unk4C, *unk50; Spr *unk54[4]; s16 unk64, unk66, unk68, unk6A; } Obj;
 #define SET(p, a, b) { (p)->x = (a); (p)->y = (b); }
@@ -22,3 +22,4 @@ void setSpriteState(Obj *, s32);
         obj->unk54[i]->unk34 = 0;
     }
 }
+

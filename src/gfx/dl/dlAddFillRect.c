@@ -1,5 +1,5 @@
-#include "common_local_source_201863464121.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 extern Gfx *gfxCursor;
 #define gDPWords(p, a, b) { Gfx *_g = (Gfx *)(p); _g->w0 = (a); _g->w1 = (b); }
@@ -14,3 +14,4 @@ extern Gfx *gfxCursor;
     gDPWords(gfxCursor++, 0xB900031D, 0x0F0A4000);
     gDPWords(gfxCursor++, 0xE7000000, 0);
 }
+

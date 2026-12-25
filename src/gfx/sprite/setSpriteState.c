@@ -1,5 +1,5 @@
-#include "common_local_source_201863463444.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Obj {
     char pad0[0x1C]; void *x1C; char pad20[0x14]; s16 x34; char pad36[0xE];
     struct Obj *x44; struct Obj *x48; struct Obj *x4C; char pad50[0x16]; s16 x66;
@@ -48,3 +48,4 @@ extern s16 D_8007ED6C[];
     }
     obj->x66 = state;
 }
+

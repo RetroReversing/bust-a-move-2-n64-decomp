@@ -1,5 +1,5 @@
-#include "common_local_source_201863462924.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 typedef struct { s8 pad; s8 b[6]; s8 last; } Rec;
 void drawMenuElementFrame(s32, s16 *, s32);
@@ -15,3 +15,4 @@ extern Rec menuFrameTable[];
     params[5] = menuFrameTable[frameNum].b[5];
     drawMenuElementFrame(F(s32, element, 0x10), params, menuFrameTable[frameNum].last);
 }
+

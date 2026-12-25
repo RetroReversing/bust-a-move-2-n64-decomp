@@ -1,5 +1,5 @@
-#include "common_local_source_201863464146.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef void *OSMesg;
 typedef struct { u8 data[0x18]; } OSMesgQueue;
 typedef struct { u8 data[0x18]; } OSIoMesg;
@@ -182,3 +182,4 @@ void amDmaNew(void);
     D_800E85F0[1] = alHeapDBAlloc(playseqFileName, 0x19C, &D_800E8600, 1, 0xC00);
     D_800E85F0[2] = alHeapDBAlloc(playseqFileName, 0x19D, &D_800E8600, 1, 0xC00);
 }
+

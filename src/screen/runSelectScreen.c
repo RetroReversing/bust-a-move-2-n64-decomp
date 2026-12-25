@@ -1,5 +1,5 @@
-#include "common_local_source_201863463549.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0xC]; s16 xC, xE; u8 p10[4]; s16 x14, x16; } Lyr;
 typedef struct { u8 p0[8]; s16 x8, xA; u8 pC[0x1C]; s16 x28, x2A; } Spr;
 typedef struct { u8 p0[0x28]; s16 x28, x2A; u8 p2C[0x14]; Lyr *x40; Lyr *x44; u8 p48[8]; s16 x50, x52, x54; } Win;
@@ -111,3 +111,4 @@ void stopAudioPlayer(s32);
     stopAudioPlayer(sel->x18->x84);
     return 0;
 }
+

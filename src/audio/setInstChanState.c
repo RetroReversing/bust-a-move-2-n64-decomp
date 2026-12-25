@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Points the channel-state slot for `channel` at an instrument record and
  * copies its bank, program and volume bytes and its halfword field into the slot. */
 void setInstChanState(u8 *player, u8 *inst, s32 channel) {

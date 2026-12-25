@@ -1,5 +1,5 @@
-#include "common_local_source_201863463593.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern s16 ballUpdatesPaused;
 extern s16 ballRestAnimFrame;
 void setSpriteAnimFrame(u8 *, s16, s32);
@@ -15,3 +15,4 @@ void updateBallObject(void *, s32);
         updateBallObject(ball, step);
     }
 }
+

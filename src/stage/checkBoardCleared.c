@@ -1,5 +1,5 @@
-#include "common_local_source_201863463156.h"
-
+#include "decompdecomp_sync_3b41193aa947a7cfd233.h"
+#line 1 "func.c"
 #define BUBBLE_TYPE_EMPTY 10
 #define SPECIAL_ITEM_KIND 0x51121
 
@@ -34,3 +34,4 @@ void checkBoardCleared(PlayerBoard *board, BubbleList *items) {
         board->owner->task->methods->notify(board->owner->task, 3);
     }
 }
+

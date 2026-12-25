@@ -1,5 +1,5 @@
-#include "common_local_source_201863464172.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 typedef struct { s32 a; s32 b; } Node;
 Node *allocGameMemory(s32);
@@ -19,3 +19,4 @@ extern s32 linkPoolSize;
     }
     return linkPoolPtr;
 }
+

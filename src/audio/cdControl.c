@@ -1,5 +1,5 @@
-#include "common_local_source_201863464004.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void resetMusicState(void);
 void endMusicTrack(void);
 s32 requestMusicTrack(s32 *, s32);

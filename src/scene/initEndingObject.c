@@ -1,5 +1,5 @@
-#include "common_local_source_201863463788.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern char D_80001E60[];
 extern char D_800810E8[];
 extern char D_80081108[];
@@ -56,3 +56,4 @@ void *createAnimatedSprite(s32 arg0);
     *(s16 *)(arg0 + 0x5A) = arg2;
     *(s16 *)(arg0 + 0x28) = 1;
 }
+

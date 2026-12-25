@@ -1,5 +1,5 @@
-#include "common_local_source_201863464229.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 emptySfxStep(s16); void queueSfxFromTable(s16, s16, s16, s16, s16, s16, s16); void queueMenuSfx(s16, s16, s16, s16, s16, s16, s16, s16);
 typedef struct { s16 x, y; } P; extern P menuScaleTable[];
 typedef struct { u8 p[0x18]; s16 id; } O;
@@ -10,3 +10,4 @@ typedef struct { u8 p[0x18]; s16 id; } O;
     emptySfxStep(scaleIdx);
     queueMenuSfx(scaleIdx, element->id, frame[0], frame[1], frame[2], frame[3], x, y);
 }
+

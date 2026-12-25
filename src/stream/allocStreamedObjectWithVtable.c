@@ -1,5 +1,5 @@
-#include "common_local_source_201863464566.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void *allocGameMemory(s32);
 void initStreamedObjectWithVtable(void *, s32);
 
@@ -8,3 +8,4 @@ void initStreamedObjectWithVtable(void *, s32);
     initStreamedObjectWithVtable(obj, streamType);
     return obj;
 }
+

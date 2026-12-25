@@ -1,5 +1,5 @@
-#include "common_local_source_201863463468.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     char s[4];
 } Name;
@@ -104,3 +104,4 @@ s32 runHighScoreEntry(NameEntryPort *entry) {
     stopAudioPlayer(entry->highScores->x84);
     return 0;
 }
+

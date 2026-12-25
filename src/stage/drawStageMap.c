@@ -1,5 +1,5 @@
-#include "common_local_source_201863463580.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Vec2;
 typedef struct { s16 x, y; s32 pad; } Off;
 typedef struct { s16 on; u16 flags; } Mark;
@@ -83,3 +83,4 @@ void addObjectDrawNode(Spr *, s32, s32);
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863464210.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 u32 func_80062764(s32);
 
 /* Calls the slot 0x18 hook of every linked object in the list at +0x8, passing a flags word built from the current input state. */
@@ -21,3 +21,4 @@ void drawLinkedObjects(char *obj) {
         } while (node != NULL);
     }
 }
+

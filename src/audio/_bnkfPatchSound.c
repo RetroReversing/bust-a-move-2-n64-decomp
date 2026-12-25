@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 envelope;
     u32 keymap;
@@ -21,3 +21,4 @@ void _bnkfPatchSound(PR_BankSound *sound, u32 bankBase, u32 waveBase) {
         patchWaveTable(sound->wavetable, bankBase, waveBase);
     }
 }
+

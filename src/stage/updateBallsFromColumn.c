@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to updateBallsFromX (matched), with its names changed by decompdecomp */
 typedef struct Ball Ball;
 typedef struct { char pad0[0x24]; void (*unk24)(Ball *, s32); } Methods;
@@ -24,3 +24,4 @@ typedef struct { char pad0[0xC0]; Cell *unkC0; char padC4[0x30]; u8 unkF4; } Boa
         }
     }
 }
+

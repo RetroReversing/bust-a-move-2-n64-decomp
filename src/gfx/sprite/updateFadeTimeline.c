@@ -1,5 +1,5 @@
-#include "common_local_source_201863463784.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x14];
     s16 x;
@@ -83,3 +83,4 @@ static inline void movePos(Spr *s, s32 dx, s32 dy) {
         obj->x2C->x += 0; obj->x2C->y += 1;
     }
 }
+

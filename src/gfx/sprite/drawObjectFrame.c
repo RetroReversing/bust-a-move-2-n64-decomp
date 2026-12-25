@@ -1,5 +1,5 @@
-#include "common_local_source_201863463710.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } R;
 typedef struct { u8 p0[4]; s32 x4; u8 p8[0x24]; s32 x2C; s32 x30; s32 x34; } Obj;
 void drawSpriteObject(s32, s32, s32);
@@ -15,3 +15,4 @@ void drawSpriteString(s32, s32, s32);
     }
     drawSpriteString(obj->x34, frame, index);
 }
+

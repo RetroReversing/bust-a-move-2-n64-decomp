@@ -1,5 +1,5 @@
-#include "common_local_source_201863463582.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 *vt;
     u8 pad4[0x50];

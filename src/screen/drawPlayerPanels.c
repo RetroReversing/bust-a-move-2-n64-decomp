@@ -1,5 +1,5 @@
-#include "common_local_source_201863463845.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; s32 pad; } Pos8;
 typedef struct { s16 x, y; } Pos4;
 typedef struct { u8 p0[8]; s16 x8, xA; u8 pC[6]; u8 x12, x13; s16 x14, x16; u8 p18[0x10]; s16 x28; } Sprite;
@@ -82,3 +82,4 @@ void drawPlayerPanels(PanelScreen *screen, DrawCtx *ctx) {
     }
     wrapAnimCounters(screen->x3C, gfx, frameIndex);
 }
+

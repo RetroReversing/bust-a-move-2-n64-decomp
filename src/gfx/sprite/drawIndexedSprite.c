@@ -1,5 +1,5 @@
-#include "common_local_source_201863464049.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[8]; u16 w; u16 h; char padC[2]; u8 xoff; u8 yoff; } Sprite;
 extern s16 spriteDrawEnabled;
 extern s16 spriteOffsetY;
@@ -47,3 +47,4 @@ void drawIndexedSprite(s32 dstX, s32 dstY, u8 *pixels, u16 *paletteSrc, Sprite *
         }
     }
 }
+

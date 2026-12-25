@@ -1,5 +1,5 @@
-#include "common_local_source_201863463663.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[4];
     s32 x4;
@@ -110,3 +110,4 @@ void stepScreen(Obj *);
     }
     return 0;
 }
+

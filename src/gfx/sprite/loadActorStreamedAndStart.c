@@ -1,5 +1,5 @@
-#include "common_local_source_201863463419.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 *unk0; char pad4[0x18]; s32 unk1C; char pad20[0x20];
     s32 unk40; s32 unk44; s16 unk48; s16 unk4A;
@@ -41,3 +41,4 @@ extern u8 D_800F3590[];
     freeGameBlockWithPayload(streamHandle);
     setSpriteFacing(actor);
 }
+

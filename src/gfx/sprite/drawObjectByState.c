@@ -1,5 +1,5 @@
-#include "common_local_source_201863463791.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u16 x;
     u16 y;
@@ -84,3 +84,4 @@ void queueAnimatedSprite(Spr *, s32, s32);
         break;
     }
 }
+

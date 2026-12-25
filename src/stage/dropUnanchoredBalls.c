@@ -1,5 +1,5 @@
-#include "common_local_source_201863463246.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Thing2BCF8 Thing2BCF8;
 
 typedef struct {
@@ -125,3 +125,4 @@ void spawnScorePopup(Thing2BCF8 *arg0, s32 arg1, s32 arg2);
         }
     }
 }
+

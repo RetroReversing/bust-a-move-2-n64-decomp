@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __initFromBank in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800438DC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __initFromBank in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -47,3 +47,4 @@ __repair_literal = 0;
         setInstChanState(player, M2C_FIELD(bank, s32 *, 8), 9);
     }
 }
+

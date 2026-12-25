@@ -1,5 +1,5 @@
-#include "common_local_source_201863463219.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
@@ -18,3 +18,4 @@ void resetGridCells(GridOwner *grid) {
         }
     }
 }
+

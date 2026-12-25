@@ -1,5 +1,5 @@
-#include "common_local_source_201863463489.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 stepScreen(void *);
 s32 cdControl(s32, u8 *, u8 *);
 void playAudioCue(s32, s32, s32);
@@ -41,3 +41,4 @@ s16 runLoadingScreen(LoadingScreen *screen) {
     frameTimerPaused = 0;
     return screen->result;
 }
+

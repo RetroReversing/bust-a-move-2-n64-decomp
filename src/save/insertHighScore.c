@@ -1,5 +1,5 @@
-#include "common_local_source_201863462980.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xB0];
     u8 names[80][3][4];

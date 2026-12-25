@@ -1,5 +1,5 @@
-#include "common_local_source_201863464023.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Src;
 extern Src lzhufSource;
 extern Src *lzhufSourcePtr;
@@ -45,3 +45,4 @@ void initLzhufStream(s32 srcAddr) {
     sMatchLen = 0;
     sMatchIdx = 0;
 }
+

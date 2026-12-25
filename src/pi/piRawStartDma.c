@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A7430 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005FF80 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D3E0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -47,3 +47,4 @@ extern s32 osVirtualToPhysical(void *);
     *lengthReg = length - 1;
     return 0;
 }
+

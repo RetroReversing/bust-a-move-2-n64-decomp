@@ -1,5 +1,5 @@
-#include "common_local_source_201863464021.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern u16 lzhufFreq[];
 extern s16 lzhufPrnt[];
 extern s16 lzhufSon[];
@@ -39,3 +39,4 @@ void reconstructHuffmanTree(void) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463642.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[4]; s32 unk4; char pad8[0x7C]; s32 unk84; } SpriteInfo;
 typedef struct Actor {
     s32 unk0; s32 unk4; char pad8[0x10]; SpriteInfo *unk18; char pad1C[0xC]; s16 unk28; s16 unk2A; char pad2C[4];
@@ -50,3 +50,4 @@ s32 enableSpriteDraw();
     }
     return 0;
 }
+

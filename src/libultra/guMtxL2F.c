@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to guMtxL2F in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxL2F in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxL2F in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -40,3 +40,4 @@
         mf += 4;
     } while (row < 4);
 }
+

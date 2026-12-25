@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to createStreamedActor (matched), with its names changed by decompdecomp */
 extern s32 initIndexedSpriteObject(s32, s32, s32);
 extern s32 allocGameMemory(s32);
@@ -11,3 +11,4 @@ extern s32 allocGameMemory(s32);
     initIndexedSpriteObject(actor, animIndex, resetFlags);
     return actor;
 }
+

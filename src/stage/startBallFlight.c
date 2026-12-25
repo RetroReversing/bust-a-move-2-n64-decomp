@@ -1,5 +1,5 @@
-#include "common_local_source_201863463368.h"
-
+#include "decompdecomp_sync_29aaff8bcd3eaf5caf60.h"
+#line 1 "func.c"
 extern Vec2s D_8007E2D8[];
 extern u8 D_8007E2D0[], D_8007E2E0[];
 s32 nextRandom(void);

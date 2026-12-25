@@ -1,5 +1,5 @@
-#include "common_local_source_201863463529.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p[0x28]; s16 x, y; } Sprite;
 typedef struct { s32 unk0; u32 timer; u8 p[0x20]; s16 state; s16 unk2A; s32 unk2C; s32 unk30; Sprite *leftSprite; Sprite *rightSprite; } Screen;
 typedef struct { u8 p[0x28]; Sprite *sprite; } Req;
@@ -30,3 +30,4 @@ s32 updateScreenSlide(Screen *screen, Req *req) {
     }
     return done;
 }
+

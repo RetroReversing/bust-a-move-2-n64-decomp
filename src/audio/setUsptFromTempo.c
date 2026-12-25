@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Sets the sequence's USPT (microseconds per tick) from its tempo, or to the 0x1E8 default when it has no tempo source. */
 void setUsptFromTempo(void *seq, f32 tempo) {
     void *tempoSrc;

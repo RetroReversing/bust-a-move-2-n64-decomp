@@ -1,5 +1,5 @@
-#include "common_local_source_201863463271.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Obj { struct Vt { u8 pad0[8]; void (*f8)(struct Obj *, s32); } *vt; } Obj;
 typedef struct { u8 pad0[0x48]; u16 unk48; } Sub;
 typedef struct {
@@ -22,3 +22,4 @@ extern s32 fireButtonMasks[];
     }
     player->unkE8 = buttons;
 }
+

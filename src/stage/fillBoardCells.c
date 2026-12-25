@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0xC]; s16 level; u16 tiles[8][13]; } TileMap;
 typedef struct { void *ball; s16 type; s16 aux; } Cell;
 

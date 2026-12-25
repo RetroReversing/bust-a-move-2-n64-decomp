@@ -1,5 +1,5 @@
-#include "common_local_source_201863463336.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Sprite {
     u8 pad0[0x44];
     s16 unk44;
@@ -14,3 +14,4 @@ void applySpriteAnimFrame(Sprite *sprite) {
     sprite->unk44 = 0x180;
     setSpriteAnimFrame(sprite, D_8007DFD8[sprite->frameSlot], NULL);
 }
+

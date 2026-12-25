@@ -1,5 +1,5 @@
-#include "common_local_source_201863463349.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Pos34;
 typedef struct { s32 x, y; } Vec34;
 typedef struct { u8 pad[0x60]; s16 color; } Ball34;
@@ -146,3 +146,4 @@ void updateAimGuide(AimGuide *guide, AimArgs *args) {
         } while (i < guide->count);
     }
 }
+

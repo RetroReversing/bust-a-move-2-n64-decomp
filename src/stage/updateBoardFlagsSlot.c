@@ -1,5 +1,5 @@
-#include "common_local_source_201863463223.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Stores new flags on the board; same logic as updateBoardFlags, reached through a function table. */ void updateBoardFlagsSlot(u8 *board, s32 flags) {
     u8 *task;
     task = *(u8 **)(board + 0x18);

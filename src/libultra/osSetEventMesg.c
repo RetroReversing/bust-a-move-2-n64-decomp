@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to osSetEventMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 __osDisableInt();
 void __osRestoreInt(s32);
@@ -16,3 +16,4 @@ extern char D_800E6CCE[];
   *((s32 *) (((char *) eventState) + 4)) = message;
   __osRestoreInt(savedInt);
 }
+

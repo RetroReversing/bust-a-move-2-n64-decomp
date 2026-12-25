@@ -1,5 +1,5 @@
-#include "common_local_source_201863464040.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 addDrawNode(s32, s32, void *);
 extern u16 spriteOffsetX;
 extern u16 D_800F6AEA;
@@ -25,3 +25,4 @@ typedef struct {
     node.s[4] = *(u16 *)(rec + 0x12);
     addDrawNode(6, layer, &node);
 }
+

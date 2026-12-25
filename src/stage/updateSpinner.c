@@ -1,5 +1,5 @@
-#include "common_local_source_201863463038.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x1C]; s32 frames[4]; s32 frame; } Anim;
 typedef struct { u8 pad0[0x24]; s32 angle; } Part;
 typedef struct { u8 pad0[0x40]; Part *hub; Part *spokes[11]; u32 step; } Spinner;

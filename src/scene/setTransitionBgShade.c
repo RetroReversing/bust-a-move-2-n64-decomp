@@ -1,5 +1,5 @@
-#include "common_local_source_201863464094.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x14];
     u8 unk14;
@@ -13,3 +13,4 @@ extern Unk800EE0F0 transitionBg;
     transitionBg.unk15 = shade;
     transitionBg.unk14 = shade;
 }
+

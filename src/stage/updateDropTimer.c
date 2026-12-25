@@ -1,5 +1,5 @@
-#include "common_local_source_201863463338.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct O { struct { u8 p[8]; void (*f)(struct O*,s32); void (*g)(struct O*,void*);}*v; } O;
 typedef struct { u8 p[0x44]; s16 timer; s16 state; O*parent; s16 animIndex; } Actor; void advanceSpriteAnim(Actor*,O*); void setSpriteAnimFrame(Actor*,s32,s32); extern s16 ballUpdatesPaused; extern s16 D_8007DFD8[];
 

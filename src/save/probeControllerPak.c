@@ -1,5 +1,5 @@
-#include "common_local_source_201863464103.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 data[0x18]; } OSMesgQueue;
 typedef struct { u8 data[0x68]; } OSPfs;
 
@@ -23,3 +23,4 @@ s32 osPfsInitPak(OSMesgQueue *mq, OSPfs *pfs, s32 channel);
     }
     pakStatus[channel] = status;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80078EC0 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8000C230 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* identical to piWriteByte in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ s32 piReadRomWord(s32);                             /* extern */
     addr &= ~3;
     piWriteWord(addr, (piReadRomWord(addr) & ~(0xFF << shift)) | (value << shift));
 }
+

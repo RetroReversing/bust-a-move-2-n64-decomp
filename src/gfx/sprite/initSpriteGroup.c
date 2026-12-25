@@ -1,5 +1,5 @@
-#include "common_local_source_201863463824.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { void *vt; u8 p4[0x18]; s32 unk1C; u8 p20[0x20]; void *childA; void *childB; s32 unk48; u8 p4C[2]; s16 unk4E; s16 unk50; } SpriteGroup;
 void initSpriteObject(void *, s32, s32, u8 *, s32);
 s32 createDescSprite(u8 *);

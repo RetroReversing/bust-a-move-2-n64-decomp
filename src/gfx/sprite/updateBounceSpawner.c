@@ -1,5 +1,5 @@
-#include "common_local_source_201863463757.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Pos;
 typedef struct { s32 unk0, unk4; } Spr;
 static inline void set(Pos *p, s16 x, s16 y) { p->x = x; p->y = y; }

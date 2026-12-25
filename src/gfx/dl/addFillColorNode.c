@@ -1,5 +1,5 @@
-#include "common_local_source_201863464043.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,3 +22,4 @@ M2C_UNK addDrawNode(M2C_UNK, M2C_UNK, s32);       /* extern */
     pixel = ((r << 8) & 0xF800) | ((g * 8) & 0x7C0) | ((b >> 2) & 0x3E) | 1;
     addDrawNode(0, 0x7FFF, pixel | (pixel << 0x10));
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to initStreamedActor (matched), with its names changed by decompdecomp */
 typedef struct { char pad0[4]; s32 unk4; } Sprite;
 typedef struct { void *unk0; char pad4[0x14]; Sprite *unk18; char pad1C[0xC]; s16 unk28; s16 unk2A; char pad2C[0x14]; s32 unk40; s16 unk44; } Actor;
@@ -30,3 +30,4 @@ extern char D_800F3200[];
     }
     obj->unk44 = index;
 }
+

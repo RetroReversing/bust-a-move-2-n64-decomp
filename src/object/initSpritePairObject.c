@@ -1,5 +1,5 @@
-#include "common_local_source_201863463884.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 void initSelfLinkedObject(void *);
 s32 createSpriteFromDesc(u8 *);
@@ -13,3 +13,4 @@ extern u8 D_800AE21C[];
         (&F(s32, obj, 0x2C))[spriteIndex] = createSpriteFromDesc(D_800AE1F0[spriteIndex]);
     }
 }
+

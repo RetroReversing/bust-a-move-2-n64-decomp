@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,3 +17,4 @@ typedef s32 M2C_UNK32;
 /* Returns the word stored at offset 0x0C of a sequence structure used by the sequence event handlers. */ s32 getSeqWord0C(void *seq) {
     return M2C_FIELD(seq, s32 *, 0xC);
 }
+

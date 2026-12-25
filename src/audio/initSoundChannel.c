@@ -1,5 +1,5 @@
-#include "common_local_source_201863464233.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { void *vt; u8 p[0xC]; s16 f10; } O;
 void resetCdStreamObject(void *, s32); void emptySoundHook(void); void emptySoundStep(void); void emptySoundInitStep(s32); void emptySoundSetupStep(void); void emptySoundInitStep2(s32); void emptySoundChannelStep(void); void emptySoundInitStep3(s32);
 s32 emptySoundDmaHook(u32, s32, s32, void *); void emptySoundDmaHook2(s32);
@@ -23,3 +23,4 @@ extern s16 soundInitCount; extern u8 D_800B0390[]; extern s32 D_800E86B0[4], D_8
     }
     soundInitCount++;
 }
+

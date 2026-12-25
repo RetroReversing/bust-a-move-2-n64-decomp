@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u16 x, y; } Point;
 typedef struct { char pad0[0xA]; u16 y; char padC[0x1C]; u16 x; } Ball;
 typedef struct { s16 x, y; } Velocity;
@@ -34,3 +34,4 @@ void updateDroppingBallsCopy(Board *board) {
         }
     }
 }
+

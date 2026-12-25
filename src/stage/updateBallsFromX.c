@@ -1,5 +1,5 @@
-#include "common_local_source_201863463179.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball Ball;
 typedef struct { char pad0[0x24]; void (*unk24)(Ball *, s32); } Methods;
 struct Ball { Methods *methods; };

@@ -1,5 +1,5 @@
-#include "common_local_source_201863464051.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0xE]; u8 u, v; } Tex;
 void drawTexturedRect(s32, s32, s32, s32, s32, s32, s32);
 /* Draws a panel frame from textured strips: a top bar, side borders (swapped when mirrored) and a bottom bar. */ void drawFramedPanel(s32 left, s32 top, s32 colour, s32 mirrored, Tex *tex) {
@@ -16,3 +16,4 @@ void drawTexturedRect(s32, s32, s32, s32, s32, s32, s32);
     }
     drawTexturedRect(left, top + 0xE0, 0xA0, 8, u, v + 0xE0, colour);
 }
+

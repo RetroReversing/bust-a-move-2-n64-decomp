@@ -1,5 +1,5 @@
-#include "common_local_source_201863464086.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct SpriteNode {
     s16 x;
     s16 y;

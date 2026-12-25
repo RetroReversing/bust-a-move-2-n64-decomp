@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void *__allocParam();
 
 /* Queues a pan change for a voice: allocates a parameter block of type 0xC with the pan byte and a timestamp, then sends it to the voice's handler (message 3). The timestamp is the synth time (+0x1C) plus the voice object's +0xD8 field. */

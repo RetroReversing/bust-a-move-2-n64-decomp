@@ -1,5 +1,5 @@
-#include "common_local_source_201863463026.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ typedef s32 M2C_UNK32;
     layerB = M2C_FIELD(board, void ***, 0x90);
     M2C_FIELD(*layerB, M2C_UNK (**)(void **, M2C_UNK), 0x1C)(layerB, drawCtx);
 }
+

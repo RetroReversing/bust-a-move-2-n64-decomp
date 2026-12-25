@@ -1,5 +1,5 @@
-#include "common_local_source_201863463183.h"
-
+#include "decompdecomp_sync_59fe25cb17ff6e21fe13.h"
+#line 1 "func.c"
 extern s16 frameTimerPaused;
 /* Alt of updateDangerIndicator: also marks the peer board's indicator when it is in danger. */
 void updateDangerIndicatorAlt(DangerBoard *board, DangerBoard *peer) {

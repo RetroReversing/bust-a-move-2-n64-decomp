@@ -1,5 +1,5 @@
-#include "common_local_source_201863463761.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; } Spr;
 typedef struct { void *vtable; u8 pad4[0x14]; Spr *sprite; u8 pad1C[0xC]; s16 x; s16 y; u8 pad2C[0x14]; s16 dirX; s16 unk42; } Obj;
 extern u8 bouncingSpriteAltVtable[];

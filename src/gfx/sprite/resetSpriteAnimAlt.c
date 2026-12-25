@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_8008743C in FIFA 99 (matched), with its names changed by decompdecomp */
 /* identical to func_80013634 in Toy Story 2 (matched), with its names changed by decompdecomp */
 /* identical to func_80041050 in RAINBOW SIX (matched), with its names changed by decompdecomp */
@@ -14,3 +14,4 @@ s32 setSpriteAnimFrameWithAltData();
 /* Restarts a sprite's animation at frame 0, using the alternate animation table. */ void resetSpriteAnimAlt(s32 sprite) {
     setSpriteAnimFrameWithAltData(sprite, 0);
 }
+

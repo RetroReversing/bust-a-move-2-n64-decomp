@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void enableSpriteDraw(void);
 void clearSfxMuteRequest(void);
 void updateBallsFromX(s32, void *, s32);

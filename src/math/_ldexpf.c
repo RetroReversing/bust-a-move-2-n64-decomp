@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_8009FAB0 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _ldexpf in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _ldexpf in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ typedef s32 M2C_UNK32;
     }
     return result;
 }
+

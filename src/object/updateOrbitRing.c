@@ -1,5 +1,5 @@
-#include "common_local_source_201863463907.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[8]; s16 x, y; char padC[0x1C]; s16 unk28; char pad2A[2]; } RingSprite;
 typedef struct { char pad0[0x40]; char wanderState[0xC]; s32 radius; char pad50[0x18]; char swayState[2]; s16 count; char pad6C[0x10]; s32 angle; char pad80[8]; s16 trailPhase; s16 unk8A; RingSprite *ringStart; RingSprite *ringCursor; s16 ringIndex; } OrbitRing;
 
@@ -32,3 +32,4 @@ void updateOrbitRing(OrbitRing *ring) {
         }
     }
 }
+

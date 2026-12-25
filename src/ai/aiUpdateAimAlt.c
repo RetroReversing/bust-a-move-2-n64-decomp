@@ -1,5 +1,5 @@
-#include "common_local_source_201863463683.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[2]; s16 x2; } Slot;
 typedef struct { u8 p0[0x48]; u16 x48; } Ch;
 typedef struct { u8 p0[4]; Ch *x4; } Pl;
@@ -110,3 +110,4 @@ void aiPushKeys(AI *, s32);
     }
     aiPushKeys(o, keyMask);
 }
+

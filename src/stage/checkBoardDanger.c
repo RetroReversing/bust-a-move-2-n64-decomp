@@ -1,5 +1,5 @@
-#include "common_local_source_201863463212.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct V { struct VT *vt; } V;
 struct VT { void *a, *b; void (*f8)(V *, s32); u8 pC[0x18]; void (*f24)(V *, s32); };
 typedef struct { u8 p0[0x46]; s16 x46; u8 p48[0x18]; s16 x60; u8 p62[6]; s32 x68; } Ball;
@@ -74,3 +74,4 @@ extern s16 frameTimerPaused;
         board->x20->x48 = 0x100;
     }
 }
+

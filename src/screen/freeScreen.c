@@ -1,5 +1,5 @@
-#include "common_local_source_201863463878.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x2C]; s32 blocks[128]; s32 objects[8]; } ScreenObj;
 void releaseObject(s32); void destroyLinkedObject(ScreenObj *); void freeGameBlock(s32);
 
@@ -15,3 +15,4 @@ void freeScreen(ScreenObj *screen) {
     }
     destroyLinkedObject(screen);
 }
+

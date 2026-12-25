@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* CRC-8 (polynomial 0x85) over a 32-byte controller pak block plus its trailing CRC byte. Returns the CRC. */
 s32 controllerDataCrc(u8 *data) {
     u8 crc = 0;

@@ -1,5 +1,5 @@
-#include "common_local_source_201863464118.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[8];
     s32 validCount;
@@ -33,3 +33,4 @@ void osRecvMesg(void *, s32, s32);
     *bufIndex = (u16) *bufIndex ^ 1;
     frameTicks = osGetCount() - startTicks;
 }
+

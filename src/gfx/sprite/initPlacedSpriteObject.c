@@ -1,5 +1,5 @@
-#include "common_local_source_201863463357.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { void *unk0; char pad4[0x14]; void *unk18; s32 unk1C; char pad20[8]; s16 x; s16 y; char pad2C[0x1A]; s16 unk46; s32 unk48; s16 unk4C; } Obj;
 void initSpriteObject(Obj *, s16, s16, s32, s32);
 void *createDescSprite(void *);

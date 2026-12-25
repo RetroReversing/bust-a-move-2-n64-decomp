@@ -1,5 +1,5 @@
-#include "common_local_source_201863464126.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void osInvalDCache(void *addr, s32 size);
 void osPiStartDma(void *mb, s32 priority, s32 direction, s32 devAddr, void *dramAddr, s32 size, void *mq);
 void osRecvMesg(void *mq, void *msg, s32 flags);

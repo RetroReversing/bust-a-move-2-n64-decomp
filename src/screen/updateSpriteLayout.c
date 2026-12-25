@@ -1,5 +1,5 @@
-#include "common_local_source_201863463535.h"
-
+#include "decompdecomp_sync_15b0630283c6cecc92c2.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Vec2;
 s32 stepScreen(LayoutState *);
 extern Vec2 D_8007F640, D_8007F644, D_8007F648, D_8007F64C, D_8007F650, D_8007F654, D_8007F658;

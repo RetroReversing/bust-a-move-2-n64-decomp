@@ -1,5 +1,5 @@
-#include "common_local_source_201863462995.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0xAC]; s16 xAC, xAE, xB0, xB2, xB4, xB6; } Obj;
 void updateScalePulse(Obj *);
 void updateWheelSwingSecond(Obj *);
@@ -28,3 +28,4 @@ void layoutWheelItemsSecond(Obj *);
     }
     return 0;
 }
+

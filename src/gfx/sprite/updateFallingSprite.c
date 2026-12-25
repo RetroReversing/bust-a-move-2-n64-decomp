@@ -1,5 +1,5 @@
-#include "common_local_source_201863463797.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x20]; s16 x, y; } Spr;
 typedef struct { char pad0[0x18]; Spr *linkedSprite; char pad1C[0xC]; s16 x, y, sx, sy; char pad30[0x10]; s32 fallDrift; s16 waitTimer; } Obj;
 #define MOVE(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))

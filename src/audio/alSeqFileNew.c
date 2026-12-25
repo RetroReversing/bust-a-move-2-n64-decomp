@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alSeqFileNew in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSeqFileNew in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSeqFileNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ __repair_literal = 0;
 if (i < M2C_FIELD(seqFile, s16 *, 2)) goto __repair_rows;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863464098.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errno; } OSContPad;
 
@@ -76,3 +76,4 @@ extern OSContPad contPadData[];
     }
     padResetRequested = 0;
 }
+

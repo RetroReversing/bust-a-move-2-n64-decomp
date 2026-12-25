@@ -1,5 +1,5 @@
-#include "common_local_source_201863463661.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x28]; s16 x, y; u8 p2C[8]; s16 x34; } Act;
 typedef struct { s32 x0, x4; u8 p8[0x20]; s16 x28; u8 p2A[6]; Act *x30, *x34; u8 p38[0xC]; s32 x44[16]; s16 x84; } Obj;
 void advanceSpriteAnim(Act *, s32);
@@ -39,3 +39,4 @@ void func_80048080(s32, s32);
     advanceSpriteAnim(spriteA, timeStep);
     advanceSpriteAnim(spriteB, timeStep);
 }
+

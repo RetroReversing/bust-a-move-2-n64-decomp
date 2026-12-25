@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to _timeToSamplesNoRound in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _timeToSamplesNoRound in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800451B4 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@ extern f64 roundingBias;
 /* Converts a duration in microseconds to a sample count using the stream's sample rate (field at 0x44), rounding half up. */ s32 _timeToSamplesNoRound(void *stream, s32 usec) {
     return (s32) (f32) (((f64) ((f32) usec * (f32) M2C_FIELD(stream, s32 *, 0x44)) / usecPerSecond) + roundingBias);
 }
+

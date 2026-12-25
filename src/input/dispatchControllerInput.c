@@ -1,5 +1,5 @@
-#include "common_local_source_201863464206.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 getControllerButtons(s32);
 
 /* Reads the controller buttons (tagged with bit 16) and calls each handler in the list at mgr+8 through its vtable slot 6, passing the handler's object and the buttons. */
@@ -20,3 +20,4 @@ void dispatchControllerInput(void *mgr) {
         } while (node != NULL);
     }
 }
+

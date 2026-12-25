@@ -1,5 +1,5 @@
-#include "common_local_source_201863463954.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern u8 gameHeapBase[];
 extern u8 *heapBase;
 extern s32 heapSize;
@@ -15,3 +15,4 @@ void initGameHeap(void) {
     heapBase = gameHeapBase;
     heapSize = 0x178000;
 }
+

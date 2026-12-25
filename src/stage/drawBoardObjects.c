@@ -1,5 +1,5 @@
-#include "common_local_source_201863463204.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball20 Ball20;
 typedef struct {
     u8 pad[0x10];
@@ -150,3 +150,4 @@ void drawSpriteRecords(Spr20 *, Ctx20 *);
         drawNumber(o->x1B8, c->x1C[c->x2C], c->x2C);
     }
 }
+

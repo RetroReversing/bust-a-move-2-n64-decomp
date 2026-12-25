@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to osContGetReadData in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetReadData in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ extern u8 __osMaxControllers;
         pad->stick_y = channelRead.stick_y;
     }
 }
+

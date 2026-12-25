@@ -1,5 +1,5 @@
-#include "common_local_source_201863463043.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Node { struct { char pad0[0x28]; s32 (*unk28)(struct Node *, s32); } *vt; char pad4[0x5C]; s16 unk60; s16 unk62; char unk64[4]; } Node;
 Node *getNeighborRight(s32, void *);
 Node *getNeighborDownRight(s32, void *);
@@ -39,3 +39,4 @@ Node *getNeighborUpRight(s32, void *);
     }
     return count + 1;
 }
+

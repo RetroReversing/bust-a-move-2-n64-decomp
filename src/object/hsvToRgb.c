@@ -1,5 +1,5 @@
-#include "common_local_source_201863463917.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 r, g, b; } Rgb;
 /* Converts a hue (0..191, six 32-step sectors) with saturation and value into RGB channels written to rgb. */ void hsvToRgb(Rgb *rgb, s16 hue, s32 sat, s16 val) {
     s16 minChan;
@@ -40,3 +40,4 @@ typedef struct { s16 r, g, b; } Rgb;
         break;
     }
 }
+

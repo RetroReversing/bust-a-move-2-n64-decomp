@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to guOrthoF in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800494C0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guOrthoF in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_801CE750 in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005AC10 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800778B0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@
 /* Writes a command word to the RSP status register at 0xA4040010 (run, halt, or clear flags). */ void __osSpSetStatus(s32 status) {
     *(volatile s32 *)0xA4040010 = status;
 }
+

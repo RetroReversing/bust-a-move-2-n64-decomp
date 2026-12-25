@@ -1,5 +1,5 @@
-#include "common_local_source_201863463621.h"
-
+#include "decompdecomp_sync_1b6cbc942c3fac421e06.h"
+#line 1 "func.c"
 #define MOVE(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))
 void advanceSpriteAnim(Sprite *spr, s32 speed);
 void setSpriteAnimFrame(Sprite *spr, s32 index, void *loop);
@@ -33,3 +33,4 @@ void updatePanelSwipe(PanelSwipe *self, s32 animSpeed) {
     advanceSpriteAnim(left, animSpeed);
     advanceSpriteAnim(right, animSpeed);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463332.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -30,3 +30,4 @@ void createSizedSpriteObject(O *sprite, s16 arg1, s16 arg2, s16 arg3, s32 arg4, 
     rect->w = 0x20; rect->h = 0x30; rect->cx = rect->w >> 1; rect->cy = rect->h >> 1;
     rect->x = D_8007DF90[index].x; rect->y = D_8007DF90[index].y;
 }
+

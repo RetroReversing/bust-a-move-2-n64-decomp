@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __lookupSoundQuick in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800319F4 in PENNY RACERS (matched), with its names changed by decompdecomp */
 extern char D_80003550[];

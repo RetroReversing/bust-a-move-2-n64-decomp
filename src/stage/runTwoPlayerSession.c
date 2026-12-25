@@ -1,5 +1,5 @@
-#include "common_local_source_201863462965.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VT { u8 p0[4]; void (*f4)(); void (*f8)(); void (*fC)(); u8 p10[4]; void (*f14)(); u8 p18[8]; void (*f20)(); void (*f24)(); } VT;
 typedef struct { VT *vt; } Any;
 typedef struct Node { struct Node *next; Any *obj; } Node;
@@ -282,3 +282,4 @@ void drawLinkedObjects(Any *, O *);
     destroyObjectWithParts(sel);
     return o->x28->x26;
 }
+

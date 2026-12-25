@@ -1,5 +1,5 @@
-#include "common_local_source_201863464228.h"
-
+#include "decompdecomp_sync_e64fc2f1e192dd1499eb.h"
+#line 1 "func.c"
 s32 cdStreamTick(CdStream *stream, void *req);
 s16 passThroughStreamId(u8 *arg0, s32 arg1);
 s16 keepStreamIdStub(u8 *arg0, s16 arg1);

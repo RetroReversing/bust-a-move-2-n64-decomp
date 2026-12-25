@@ -1,5 +1,5 @@
-#include "common_local_source_201863464572.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern void loadActorStreamedAlt(s32 *arg0, s32 arg1, s32 arg2);
 extern s32 allocGameMemory(s32);
 
@@ -11,3 +11,4 @@ s32 createActorStreamedAlt(s32 typeIndex, s32 keepSpriteFlags) {
     loadActorStreamedAlt(actor, typeIndex, keepSpriteFlags);
     return actor;
 }
+

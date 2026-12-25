@@ -1,5 +1,5 @@
-#include "common_local_source_201863462919.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 /* Selects frame frameIndex of the sprite's animation table, storing the frame and its animData (when given) in the sprite. */ void setSpriteAnimFrame(void *sprite, s32 frameIndex, void *animData) {
     if (F(void *, sprite, 0x1C) != NULL) {
@@ -14,3 +14,4 @@
         }
     }
 }
+

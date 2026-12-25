@@ -1,5 +1,5 @@
-#include "common_local_source_201863463475.h"
-
+#include "decompdecomp_sync_ff2268313a2e275381d3.h"
+#line 1 "func.c"
 typedef struct {
     s32 score[2];
     s16 lv[2];
@@ -75,3 +75,4 @@ s32 insertHighScores(HighScoreScreen *screen) {
     stopAudioPlayer(screen->table->audioPlayer);
     return 0;
 }
+

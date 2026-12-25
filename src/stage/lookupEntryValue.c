@@ -1,5 +1,5 @@
-#include "common_local_source_201863463304.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; s32 unk8[1]; } Bank;
 typedef struct { char pad0[4]; Bank *unk4; char pad8[4]; s16 unkC; } Obj;
 /* Looks up the value paired with id (stored as id + 1) in the object's current table entry; returns 0 when there is no match. */ s32 lookupEntryValue(Obj *obj, s16 id) {
@@ -22,3 +22,4 @@ typedef struct { char pad0[4]; Bank *unk4; char pad8[4]; s16 unkC; } Obj;
     }
     return 0;
 }
+

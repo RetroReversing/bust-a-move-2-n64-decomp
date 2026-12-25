@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alMainBusNew in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusNew in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ extern s32 alFxAddParam;
     M2C_FIELD(bus, s32 *, 0x18) = busId;
     M2C_FIELD(bus, s32 *, 0x1C) = busParams;
 }
+

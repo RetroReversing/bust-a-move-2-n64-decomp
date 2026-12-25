@@ -1,5 +1,5 @@
-#include "common_local_source_201863463367.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x50]; s16 used; s16 q; } R;
 extern R *ballPool; extern s32 ballPoolCount;
 void startBallFlight(R *, s32, void *, s16);
@@ -9,3 +9,4 @@ void startBallFlight(R *, s32, void *, s16);
     if (i < ballPoolCount) { startBallFlight(ball, animSet, origin, targetIndex); return ball; }
     return 0;
 }
+

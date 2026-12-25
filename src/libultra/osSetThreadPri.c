@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to osSetThreadPri in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetThreadPri in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetThreadPri in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ static inline s32 *inline_fn(int arg0)
   }
   __osRestoreInt(savedInt);
 }
+

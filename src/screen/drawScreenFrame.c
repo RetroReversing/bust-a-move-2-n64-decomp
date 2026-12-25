@@ -1,5 +1,5 @@
-#include "common_local_source_201863463862.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -37,3 +37,4 @@ M2C_UNK wrapAnimCounters(s32, s32, s32);               /* extern */
     }
     M2C_FIELD(M2C_FIELD(screen, M2C_UNK **, 0x40), s32 *, 4) = 0x70000000;
 }
+

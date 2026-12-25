@@ -1,5 +1,5 @@
-#include "common_local_source_201863463027.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Shot16 Shot16;
 typedef struct {
     u8 pad[8];
@@ -144,3 +144,4 @@ void updatePlayerAim(Pl16 *player, u32 buttons) {
     }
     player->x8C = buttons;
 }
+

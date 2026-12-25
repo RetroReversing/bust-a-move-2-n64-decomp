@@ -1,5 +1,5 @@
-#include "common_local_source_201863462946.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } Ctx;
 typedef struct VT { u8 p0[0x1C]; void (*f1C)(); } VT;
 typedef struct { u8 p0[0xA]; s16 xA; u8 pC[0x1C]; s16 x28; u8 p2A[2]; s32 x2C; } Spr;
@@ -187,3 +187,4 @@ void drawGameHud(O *game, Ctx *c) {
     drawPackedText(game->x74, GFX(c));
     drawSignedNumber(game->x78, GFX(c));
 }
+

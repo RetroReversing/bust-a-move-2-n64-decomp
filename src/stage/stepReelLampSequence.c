@@ -1,5 +1,5 @@
-#include "common_local_source_201863462982.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x88]; s16 x88; } G;
 typedef struct { u8 p0[0x28]; s16 x28; } Sub;
 typedef struct { u8 p0[0x18]; G *x18; u8 p1C[0xC]; Sub *x28; u8 p2C[0x80]; s16 xAC, xAE, xB0, xB2, xB4, xB6; u8 pB8[0x1C]; s16 xD4, xD6; } Obj;
@@ -37,3 +37,4 @@ void layoutWheelItemsAlt(Obj *);
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Reads a MIDI variable-length quantity from the sequence cursor (7 bits per byte, high bit = more bytes follow). */
 int readVarLen(void *cursor) {
     u8 *bytePtr;

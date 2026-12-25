@@ -1,5 +1,5 @@
-#include "common_local_source_201863463131.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 a, b; } GridCell;
 typedef struct { s16 x, y; } GridPos;
 typedef struct {
@@ -20,3 +20,4 @@ s32 getNeighborUpLeft(Grid *grid, GridPos *pos) {
     if (x < 0 || y < 0) return 0;
     return (grid->cells + x)[y * grid->width].a;
 }
+

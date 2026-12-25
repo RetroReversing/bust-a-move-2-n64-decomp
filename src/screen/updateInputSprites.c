@@ -1,5 +1,5 @@
-#include "common_local_source_201863463873.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x34]; s16 x34; } Act;
 typedef struct { u8 p0[0x1AE]; s16 x1AE; } B;
 typedef struct { u8 p0[0x54]; s16 x54; } D;
@@ -48,3 +48,4 @@ extern s32 nameBackMasks;
         }
     }
 }
+

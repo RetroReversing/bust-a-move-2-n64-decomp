@@ -1,5 +1,5 @@
-#include "common_local_source_201863464119.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u32 type;
     u32 flags;
@@ -39,3 +39,4 @@ void setupSpTask(void) {
     task->output_buff_size = (u64 *)(gOutputBuf + 0xFC0);
     task->data_ptr = (u64 *)gDispListBuf;
 }
+

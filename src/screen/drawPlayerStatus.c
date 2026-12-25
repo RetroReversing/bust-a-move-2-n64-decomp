@@ -1,5 +1,5 @@
-#include "common_local_source_201863463501.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void drawSpriteRecords(void *, void *); void drawSignedNumber(void *, s32, s32); void drawPackedText(void *, s32, s32);
 extern u16 connectedPadCount; extern void *noControllerText;
 typedef struct { u8 p[0x1C]; s32 ctx[4]; s32 idx; } C;

@@ -1,5 +1,5 @@
-#include "common_local_source_201863464099.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern s16 sStickScaledValues[];
 
 /* Returns a stick's scaled axis value. If the stick is idle (0x7FFF), returns -1 for the
@@ -15,3 +15,4 @@ s32 getStickAxis(s32 stick, s32 buttons) {
     }
     return v;
 }
+

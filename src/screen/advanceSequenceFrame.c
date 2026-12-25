@@ -1,5 +1,5 @@
-#include "common_local_source_201863463843.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Advances a sequence's frame count. Every sixth frame bumps the counter in the linked object; state 2 resets to 0 after frame 90. */
 void advanceSequenceFrame(u8 *seq) {
     u32 frames;

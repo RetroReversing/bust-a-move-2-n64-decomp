@@ -1,5 +1,5 @@
-#include "common_local_source_201863463520.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 x0, x4, x8; } S;
 typedef struct { void *vt; u8 p4[0x24]; s16 x28; S *x2C, *x30[3][4]; s32 x60, x64, x68; S *x6C; s32 x70, x74; } Obj;
 void initSelfLinkedObject(Obj *, s32);

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463864.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -185,3 +185,4 @@ void initBattleScreen(Obj53 *screen, Gm53 *g, s16 row, s16 col) {
     emptyClearStep(&title, 0, 0x1EE);
     enableSpriteDraw();
 }
+

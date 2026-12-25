@@ -1,5 +1,5 @@
-#include "common_local_source_201863464145.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct SfxVoiceParams { u8 pad[0xE]; u16 mode; } SfxVoiceParams;
 typedef struct SfxRequest { u8 pad[0xC]; SfxVoiceParams *params; } SfxRequest;
 extern u8 sfxVoiceBusy[];
@@ -14,3 +14,4 @@ void resetSfxVoices(SfxRequest *req) {
         sfxVoiceBusy[i] = 0;
     }
 }
+

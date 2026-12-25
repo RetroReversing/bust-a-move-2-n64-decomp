@@ -1,5 +1,5 @@
-#include "common_local_source_201863463186.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball23 Ball23;
 typedef struct {
     u8 pad[0x24];
@@ -105,3 +105,4 @@ void layoutBallGrid(Obj23 *obj) {
         }
     }
 }
+

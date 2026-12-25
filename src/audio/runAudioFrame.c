@@ -1,5 +1,5 @@
-#include "common_local_source_201863464148.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef u64 Acmd;
 typedef void *OSMesg;
 typedef struct { u8 data[0x18]; } OSMesgQueue;
@@ -116,3 +116,4 @@ void alLink(ALLink *ln, ALLink *to);
     D_800B01B0 ^= 1;
     D_800B01BC++;
 }
+

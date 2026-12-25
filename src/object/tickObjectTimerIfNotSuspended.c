@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern s16 ballUpdatesPaused;
 
 /* Advances the frame counter at obj+4 by one, unless ball updates are suspended. */

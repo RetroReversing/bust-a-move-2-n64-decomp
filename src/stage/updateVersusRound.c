@@ -1,5 +1,5 @@
-#include "common_local_source_201863462957.h"
-
+#include "decompdecomp_sync_7234ace047733d9ee381.h"
+#line 1 "func.c"
 void animateReelLamps(VersusGame *);
 void spinReels(VersusGame *);
 void positionReelSprites(VersusGame *);
@@ -46,3 +46,4 @@ s32 updateVersusRound(VersusGame *game) {
     }
     return 0;
 }
+

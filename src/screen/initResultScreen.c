@@ -1,5 +1,5 @@
-#include "common_local_source_201863463807.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x28]; s16 x28; } Sub;
 typedef struct { u8 p0[0x18]; Sub *x18; u8 p1C[0xC]; s16 x28, x2A; } Spr;
 typedef struct {
@@ -89,3 +89,4 @@ void clearSfxMuteRequest(void);
     screen->xCC = createNumberObj(0x88, -0x60, 0, 0, 0);
     clearSfxMuteRequest();
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863464131.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 void formatBlocks(s32, s32 *);
 void drawText(s32 *, s32, s32, s32);
 extern s32 fbDrawPtr;
@@ -23,3 +23,4 @@ extern s32 fbDrawPtr;
     } while (row < 0x10);
     drawText(&glyphs, 3, 0xFFFF, 1);
 }
+

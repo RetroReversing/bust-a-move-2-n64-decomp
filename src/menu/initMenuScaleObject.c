@@ -1,5 +1,5 @@
-#include "common_local_source_201863464226.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 scaleX; s16 scaleY; } MenuScale;
 extern MenuScale menuScaleTable[];
 extern s32 D_800B0360[];

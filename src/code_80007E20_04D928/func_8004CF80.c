@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to allocDriftingSprite (matched), with its names changed by decompdecomp */
 s32 allocGameMemory(s32);
 void initDriftingSprite(s32, s32);
@@ -11,3 +11,4 @@ void initDriftingSprite(s32, s32);
     initDriftingSprite(sprite, spriteSet);
     return sprite;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463233.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Ball29 Ball29;
 typedef struct {
     u8 pad[0x10];
@@ -166,3 +166,4 @@ void drawLargeTextString(void *, s32, s32);
         drawNumber(field->x1B8, ctx->x1C[ctx->x2C], ctx->x2C);
     }
 }
+

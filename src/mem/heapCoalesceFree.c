@@ -1,5 +1,5 @@
-#include "common_local_source_201863463956.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern const s32 heapSize;
 extern char *heapBase;
 extern s32 heapFreeBytes;

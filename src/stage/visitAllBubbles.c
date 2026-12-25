@@ -1,5 +1,5 @@
-#include "common_local_source_201863463190.h"
-
+#include "decompdecomp_sync_428c6f99c5f44e37d9e9.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -31,3 +31,4 @@ void visitAllBubbles(BubbleBoard *board) {
         } while (i < board->width);
     }
 }
+

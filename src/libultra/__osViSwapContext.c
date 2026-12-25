@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __osViSwapContext in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80082140 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osViSwapContext in Forsaken (local match library) (matched), with its names changed by decompdecomp */
@@ -607,3 +607,4 @@ extern OSDevMgr D_80079990;
     viMgrPtr = ctx;
     *__osViCurr = *viMgrPtr;
 }
+

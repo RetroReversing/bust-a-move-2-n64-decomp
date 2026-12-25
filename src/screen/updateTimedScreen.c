@@ -1,5 +1,5 @@
-#include "common_local_source_201863463546.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x14]; s16 x14; s16 x16; } Spr;
 typedef struct { char pad0[0x2C]; s32 x2C; } Disp;
 typedef struct { char pad0[0x28]; s16 x28; s16 x2A; char pad2C[0x1C]; s32 x48; s32 x4C; s16 x50; s16 x52; s16 x54; } Grp;
@@ -54,3 +54,4 @@ void updateSelectMenu(Obj *, s32);
         break;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463254.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad[8]; s16 x; s16 y; u8 padC[0x1C]; s16 x28; } Spr2D;
 typedef struct { u8 pad[0xA8]; u16 xA8[0x3C9]; s16 x83A; } Ctx2D;
 typedef struct { u8 pad[0x48]; s32 x48; s32 x4C; } Cam2D;
@@ -107,3 +107,4 @@ void initPlayfield(Obj2D *o) {
     refreshColorSetForPlayfield(o);
     o->x2C = o->x1DA + rowAdvanceDelayTable[o->ctx->x83A];
 }
+

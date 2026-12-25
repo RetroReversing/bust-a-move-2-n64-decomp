@@ -1,5 +1,5 @@
-#include "common_local_source_201863462989.h"
-
+#include "decompdecomp_sync_9e39880b007527430cb5.h"
+#line 1 "func.c"
 extern s16 stickScaleEnableMask;
 extern void *D_800B1670, *D_800B1674;
 void freeGameBlock(void *);

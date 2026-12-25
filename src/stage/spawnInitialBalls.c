@@ -1,5 +1,5 @@
-#include "common_local_source_201863463264.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x28];
     s16 x28;
@@ -79,3 +79,4 @@ void spawnInitialBalls(Playfield *pf) {
         }
     }
 }
+

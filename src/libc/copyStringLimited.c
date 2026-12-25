@@ -1,5 +1,5 @@
-#include "common_local_source_201863463959.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 /* Copies at most maxLen bytes of the zero-terminated string src to dst, then writes a terminator. */ void copyStringLimited(u8 *dst, u8 *src, s32 maxLen) {
     s32 remaining;
@@ -26,3 +26,4 @@ loop_1:
     }
     *out = 0;
 }
+

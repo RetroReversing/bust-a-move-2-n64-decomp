@@ -1,5 +1,5 @@
-#include "common_local_source_201863463342.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x2A]; s16 unk2A; } Text;
 typedef struct { void *vt; u8 pad4[0x40]; Text *unk44; s16 unk48; s16 unk4A; s16 unk4C; s16 unk4E; } Obj;
 void fillMemory(u8 *, s32, s32);

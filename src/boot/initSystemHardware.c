@@ -1,5 +1,5 @@
-#include "common_local_source_201863464124.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u32 a, b; } Hp;
 extern s32 osTvType; extern u8 D_800B00A0[], D_800B07B0[], D_800B1070[], retraceMsgQueue[], contMsgQueue[], sStreamDmaQueue[], retraceMsgBuf[], streamDmaMsgBuf[]; extern void *gSpTask; extern s32 sStreamDmaMsg; extern Hp frameBuffers;
 void fillWords(void *, s32, s32, void *); void initDisplayBounds(void); void startAudioThread(void); void func_80003920(void); void initControllers(void); void initDisplayMatrices(void); void initAudioSystem(void);
@@ -22,3 +22,4 @@ void func_8006391C(void *, void *); void osCreateMesgQueue(void *, void *, s32);
     initDisplayBounds();
     func_80003920();
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463916.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s16 timer;        /* frames until the next target is picked */
     s16 period;       /* frames to reach the current target */
@@ -47,3 +47,4 @@ void updateWobble(WobbleState *w) {
     w->offsetX += w->posX;
     w->offsetY += w->posY;
 }
+

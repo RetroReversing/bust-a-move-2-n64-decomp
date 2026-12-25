@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to stepModulator in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to stepModulator in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800482EC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ extern f64 D_80003848;
   phase = ((f64) triangle) - D_80003848;
   return (*((f32 *) (((char *) mod) + 0x1C))) * ((f32) phase);
 }
+

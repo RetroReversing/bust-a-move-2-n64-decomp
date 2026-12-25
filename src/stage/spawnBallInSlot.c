@@ -1,5 +1,5 @@
-#include "common_local_source_201863463206.h"
-
+#include "decompdecomp_sync_d9960d7826839cb23149.h"
+#line 1 "func.c"
 s32 nextRandom(void);
 extern BallSpawner ballSpawners[];
 
@@ -20,3 +20,4 @@ void spawnBallInSlot(BallField *field, Sprite *parent, s16 slot) {
     field->ballSlots[slot].ball->x = x - field->columnOffset / 17 * 72;
     field->ballSlots[slot].ball->y = (field->ballSlots[slot].phase >> 13) * 14 - 0x58;
 }
+

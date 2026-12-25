@@ -1,5 +1,5 @@
-#include "common_local_source_201863463236.h"
-
+#include "decompdecomp_sync_e36a7b853543af35952d.h"
+#line 1 "func.c"
 void applySpriteAnimFrame(DangerSub *);
 /* Shows the danger indicator when balls reach the bottom or ceiling row, and clears it otherwise. */
 void updateDangerIndicator(DangerBoard *board) {

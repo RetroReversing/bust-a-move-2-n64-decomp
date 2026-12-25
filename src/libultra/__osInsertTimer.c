@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __osInsertTimer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B65A0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osInsertTimer in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -40,3 +40,4 @@ extern void __osRestoreInt(u32);
     __osRestoreInt(savedMask);
     return delay;
 }
+

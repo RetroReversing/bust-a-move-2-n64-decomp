@@ -1,5 +1,5 @@
-#include "common_local_source_201863462979.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct VObjA VObjA;
 typedef struct {
     u8 pad[8];
@@ -226,3 +226,4 @@ void func_80065B80(void *);
         }
     }
 }
+

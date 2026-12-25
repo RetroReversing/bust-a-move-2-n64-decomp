@@ -1,5 +1,5 @@
-#include "common_local_source_201863463134.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } P;
 typedef struct Ball { u8 p0[0x60]; s16 x60; u8 p62[2]; P pos; } Ball;
 typedef struct { Ball *a; s32 b; } C;
@@ -160,3 +160,4 @@ s32 traceShotPath(G *board_in, Ball *ball, s16 dir) {
     } while (!reachedWall);
     return -1;
 }
+

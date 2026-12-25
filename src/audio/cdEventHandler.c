@@ -1,5 +1,5 @@
-#include "common_local_source_201863464248.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     u8 cmd;
     u8 pad1;
@@ -104,3 +104,4 @@ void emptyCdHandlerStep(void *callback);
         D_800EE1B8 = BCD(rtcBcd[7]);
     }
 }
+

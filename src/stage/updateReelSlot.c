@@ -1,5 +1,5 @@
-#include "common_local_source_201863463284.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #define REEL_STAGE_DONE 5
 typedef struct { char pad0[8]; s16 x; s16 y; } SlotPos;
 typedef struct {

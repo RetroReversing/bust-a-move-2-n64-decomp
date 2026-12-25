@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 inline static s16 inline_fn(int arg0)
 {
   return (s16) arg0;
@@ -21,3 +21,4 @@ s16 read16(void *stream)
   }
   while (0);
 }
+

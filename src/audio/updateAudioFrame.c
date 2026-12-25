@@ -1,5 +1,5 @@
-#include "common_local_source_201863464147.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef u64 Acmd;
 
 extern u8 sfxMuteRequest;
@@ -67,3 +67,4 @@ void clearSoundBuffers(void);
         D_800B01CA--;
     }
 }
+

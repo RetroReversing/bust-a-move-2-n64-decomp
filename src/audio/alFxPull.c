@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alFxPull in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alFxPull in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct { u32 w0, w1; } Acmd;
@@ -128,3 +128,4 @@ Acmd *writeFilterBufferCmds(void *lp, s32 buff, s32 count, Acmd *p);
     aDMEMMove(ptr++, output, 0x6C0, outCount << 1);
     return ptr;
 }
+

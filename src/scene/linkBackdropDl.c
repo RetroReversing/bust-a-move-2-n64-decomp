@@ -1,5 +1,5 @@
-#include "common_local_source_201863464080.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 extern Gfx *backdropDlCursor;
 extern Gfx *gfxCursor;
@@ -10,3 +10,4 @@ extern u8 backdropDlBuf[];
     gSPEnd(backdropDlCursor++);
     gSPDL(gfxCursor++, backdropDlBuf);
 }
+

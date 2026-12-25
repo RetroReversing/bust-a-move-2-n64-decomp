@@ -1,5 +1,5 @@
-#include "common_local_source_201863463013.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct ActorOwner ActorOwner;
 struct OwnerVT { void *unk0, *unk4; void (*attachSprite)(ActorOwner *, void *); };
 struct ActorOwner { struct OwnerVT *vt; u8 pad04[0x14]; void *data; };
@@ -29,3 +29,4 @@ void initActor(Actor *actor, ActorOwner *owner, s32 kind, s32 side, s32 arg4) {
     if (actor->state->hideSprite) actor->sprite->visible = 0; else actor->sprite->visible = 1;
     actor->unk7A = 0; actor->unk8C = 0;
 }
+

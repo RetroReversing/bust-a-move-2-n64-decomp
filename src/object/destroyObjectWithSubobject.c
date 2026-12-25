@@ -1,5 +1,5 @@
-#include "common_local_source_201863463903.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef void (*DestroyFn)(void **);
 void destroyLinkedChildren(void *);
 
@@ -11,3 +11,4 @@ void destroyObjectWithSubobject(void *obj) {
     ((DestroyFn *)*sub)[1](sub);
     destroyLinkedChildren(obj);
 }
+

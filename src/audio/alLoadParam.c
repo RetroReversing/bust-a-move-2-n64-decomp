@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alLoadParam in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadParam in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800462B0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -8000,3 +8000,4 @@ alLoadParam(void *filter, s32 paramID, void *param)
             break;
     }
 }
+

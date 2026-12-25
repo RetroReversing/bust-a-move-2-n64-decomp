@@ -1,5 +1,5 @@
-#include "common_local_source_201863463295.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern s32 D_8007DE50[];
 
 typedef struct ReelPos { u8 pad0[8]; s16 offsetX; s16 offsetY; } ReelPos;

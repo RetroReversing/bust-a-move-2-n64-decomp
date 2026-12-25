@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_80006A80 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000ADC0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077E80 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ typedef s32 M2C_UNK32;
     wordAddr = address & ~3;
     *(s32 *)wordAddr = (s32) ((*(s32 *)wordAddr & ~(0xFF << shift)) | ((value & 0xFF) << shift));
 }
+

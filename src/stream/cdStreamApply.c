@@ -1,5 +1,5 @@
-#include "common_local_source_201863464180.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 count; s32 offsets[1]; } StreamChunkList;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; } TileCopyJob;
 typedef struct { s16 x, y, w, h; } TileRect;

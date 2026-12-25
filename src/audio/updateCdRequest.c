@@ -1,5 +1,5 @@
-#include "common_local_source_201863464243.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 cdControl(s32, void *, void *); void emptyCdHandlerStep(void *); void cdEventHandler(void);
 typedef struct { u8 pad0[0xC]; void *buf; s32 unk10; s16 state; u16 pos; s16 unk18; } CdRequest;
 

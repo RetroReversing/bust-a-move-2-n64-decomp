@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Layouts used by alSynStartVoice (audio synth, libaudio). */
 #define AL_EVT_START_VOICE 0xE
 #define AL_EVT_TYPE_ADD    3

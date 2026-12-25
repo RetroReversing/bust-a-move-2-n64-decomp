@@ -1,5 +1,5 @@
-#include "common_local_source_201863463120.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x18]; s32 x18; u8 p1C[0x20]; s32 x3C[20]; s32 x8C; s32 x90; s32 x94; } Obj;
 void clearObjectLinks(Obj *);
 s32 allocSpriteStreamObject(u8 *);
@@ -24,3 +24,4 @@ extern s32 D_800EF348;
     obj->x94 = 999;
     initBoardDefaults(obj);
 }
+

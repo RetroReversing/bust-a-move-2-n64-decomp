@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alSaveNew in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveNew in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -35,3 +35,4 @@ void alSaveNew(AlSave *save) {
     save->unk14 = 0;
     save->unk18 = 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463253.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Spr { u16 x, y, w, h; s16 a; u8 u, v; s16 c, d, e, f, g; } Spr;
 typedef struct Names { u8 *n[13]; } Names;
 typedef struct Sp { s32 x0; s32 x4; } Sp;
@@ -502,3 +502,4 @@ Sp *createSpriteFromDesc(Spr *);
     o->x1BC = 0;
     o->x240 = 0;
 }
+

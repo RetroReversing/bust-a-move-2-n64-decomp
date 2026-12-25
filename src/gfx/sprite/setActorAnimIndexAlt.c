@@ -1,5 +1,5 @@
-#include "common_local_source_201863463461.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 setSpriteAnimFrame();
 extern s32 D_8007EF80[];
 extern s16 D_8007EFC4[];
@@ -15,3 +15,4 @@ extern s32 *D_8007EFA8[];
         setSpriteAnimFrame(actor, frameIndex, D_8007EFA8[frameIndex]);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863464024.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[8]; s32 idx; u32 pos; u32 end; } Stream;
 extern Stream *lzhufSourcePtr;
 extern u8 *sStreamBufs[];
@@ -155,3 +155,4 @@ static inline s16 DecodePosition(void) {
     }
     return c;
 }
+

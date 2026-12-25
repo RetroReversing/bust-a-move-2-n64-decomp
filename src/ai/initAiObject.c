@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,3 +30,4 @@ extern M2C_UNK D_80080170;
     M2C_FIELD(obj, u16 *, 0x2C) = (u16) M2C_FIELD(spawnPos, u16 *, 4);
     aiResetAim(obj);
 }
+

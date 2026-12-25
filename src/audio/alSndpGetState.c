@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,3 +17,4 @@ typedef s32 M2C_UNK32;
 /* Returns the state field (+0x28) of the entry picked by the index at +0x3C, from the table at +0x40. */ s32 alSndpGetState(void *sndp) {
     return M2C_FIELD(((M2C_FIELD(sndp, s32 *, 0x3C) * 0x30) + M2C_FIELD(sndp, s32 *, 0x40)), s32 *, 0x28);
 }
+

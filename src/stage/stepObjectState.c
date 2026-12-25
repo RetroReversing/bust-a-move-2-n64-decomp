@@ -1,5 +1,5 @@
-#include "common_local_source_201863463291.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct StateObj {
     s32 pad0;
     s32 ticks;

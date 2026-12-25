@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 pad[8]; u8 *p; } PR_Cursor;
 
 /* Reads a big-endian 32-bit word from the cursor and advances the cursor by four bytes. */

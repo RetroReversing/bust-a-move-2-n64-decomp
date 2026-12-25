@@ -1,5 +1,5 @@
-#include "common_local_source_201863463517.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,3 +27,4 @@ void updateBackdropFrame(void *bg, void *scroll) {
     frameAfter = M2C_FIELD(scroll, s32 *, 0x2C);
     wrapAnimCounters(M2C_FIELD(bg, s32 *, 0x2C), M2C_FIELD(((frameAfter * 4) + scroll), s32 *, 0x1C), frameAfter);
 }
+

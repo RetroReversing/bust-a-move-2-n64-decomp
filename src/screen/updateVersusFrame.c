@@ -1,5 +1,5 @@
-#include "common_local_source_201863463866.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 unk0, unk4; } Info;
 typedef struct { char pad0[0x18]; Info *unk18; char pad1C[0xC]; s16 x, y; char pad2C[8]; s16 unk34; } Spr;
 typedef struct { char pad0[0x36]; s16 unk36, unk38; char pad3A[0x21A]; s16 unk254; } P;
@@ -67,3 +67,4 @@ void setSpriteAnimFrame(Spr *, s32, s32);
         match->unk30->unk254--;
     }
 }
+

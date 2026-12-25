@@ -1,5 +1,5 @@
-#include "common_local_source_201863463579.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[4]; s32 x4; u16 x8, xA; u8 pC[0xC]; u8 r, g, b; } Spr;
 typedef struct { u8 p0[0x18]; Spr *x18; } Sub;
 typedef struct { u8 p0[0x52]; s16 x52; } Ply;
@@ -167,3 +167,4 @@ void updateNameEntryInput(Ply *, s32);
     screen->xE8 = pad;
     D_800B170C = pad;
 }
+

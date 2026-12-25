@@ -1,5 +1,5 @@
-#include "common_local_source_201863463636.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char p[0x1C]; s32 gfx[4]; s32 layer; } DrawCtx;
 typedef struct { char p[0x28]; s16 mode; s32 unk2C; s32 topObj; s32 extraObj; s32 spriteA; s32 spriteB; s32 unk40; s32 effectObj; } Panel;
 void drawSpriteRecords();
@@ -23,3 +23,4 @@ void drawScreenPanels(Panel *panel, DrawCtx *ctx) {
     drawSpriteObject(panel->spriteB, v, n);
     wrapAnimCounters(panel->effectObj, v, n);
 }
+

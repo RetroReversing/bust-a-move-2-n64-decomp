@@ -1,5 +1,5 @@
-#include "common_local_source_201863463241.h"
-
+#include "decompdecomp_sync_55bac1570350998a7d9a.h"
+#line 1 "func.c"
 /* Clears the unk62 state of every ball on the board. */
 void clearBoardBallStates(BubbleBoard *board) {
     BubbleBall *ball;
@@ -15,3 +15,4 @@ void clearBoardBallStates(BubbleBoard *board) {
         }
     }
 }
+

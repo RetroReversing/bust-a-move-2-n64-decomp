@@ -1,5 +1,5 @@
-#include "common_local_source_201863463905.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 w[10];
 } Blk28;
@@ -50,3 +50,4 @@ void initItemPoolObj(Obj *obj) {
     obj->x94 = 0;
     obj->cur = obj->items;
 }
+

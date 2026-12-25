@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern u32 cartBaseAddr;
 extern char D_800038D0[];
 extern char D_800038D4[];

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463381.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { void *vtable; u8 pad4[0x14]; s32 sprite; s32 dataHandle; } Obj;
 extern u8 defaultActorVtable[];
 extern u8 defaultSpriteDesc[];

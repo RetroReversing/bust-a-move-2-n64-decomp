@@ -1,5 +1,5 @@
-#include "common_local_source_201863463126.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct {
     s8 x;
     s8 y;
@@ -86,3 +86,4 @@ void aiGetColumnCandidates(Obj *obj, s32 column, Rec **outRecs, s32 **outScores)
     *outScores = score;
     *outRecs = cand;
 }
+

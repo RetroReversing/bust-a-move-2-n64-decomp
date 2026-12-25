@@ -1,5 +1,5 @@
-#include "common_local_source_201863464140.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 data[0x40]; } ALSndPlayer;
 
 extern ALSndPlayer sfxPlayer;
@@ -34,3 +34,4 @@ void alSndpStop(ALSndPlayer *sndp);
     sfxMuteRequest = 0;
     sfxStopRequest = 0;
 }
+

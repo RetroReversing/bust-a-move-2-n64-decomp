@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to osViSetSpecialFeatures in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetSpecialFeatures in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetSpecialFeatures in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -100,3 +100,4 @@ void __osRestoreInt(u32);
 
     __osRestoreInt(prevIntState);
 }
+

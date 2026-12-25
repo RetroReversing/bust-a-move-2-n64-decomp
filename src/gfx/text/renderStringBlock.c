@@ -1,5 +1,5 @@
-#include "common_local_source_201863463833.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, w, h; } R;
 typedef struct { u8 p0[8]; s16 x8, xA, xC, xE; } Spr;
 typedef struct { s32 x0; Spr *x4; } T;
@@ -65,3 +65,4 @@ void renderStringBlock(T *textObj, u8 **lines, s16 lineCount) {
     textObj->x4->x8 = -(width >> 1);
     textObj->x4->xA = -(lineCount << 3);
 }
+

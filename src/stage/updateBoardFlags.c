@@ -1,5 +1,5 @@
-#include "common_local_source_201863463193.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Stores new flags on the board; when a 0x1000 (ball drop) flag arrives in state 8 the board moves to state 2 and the task's counter is decremented. */ void updateBoardFlags(u8 *board, s32 flags) {
     u8 *task;
     task = *(u8 **)(board + 0x18);

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463257.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x1C]; s32 gfxSlot[4]; s32 gfxIndex; } DrawCtx;
 typedef struct VObj VObj;
 typedef struct { char pad0[0x1C]; void (*draw)(VObj *, DrawCtx *); } VTbl;

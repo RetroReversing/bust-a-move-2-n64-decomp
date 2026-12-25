@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 __osDisableInt(s32 a0);
 void __osRestoreInt(s32 a0);
 extern u16 *__osViCurr;

@@ -1,5 +1,5 @@
-#include "common_local_source_201863462983.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[8]; s16 x; s16 y; } LampPos;
 typedef struct { char pad0[0x7C]; LampPos *lamps[12]; s16 angle; char padAE[0x42]; s16 phase; } Wheel;
 s32 lookupCosTable();

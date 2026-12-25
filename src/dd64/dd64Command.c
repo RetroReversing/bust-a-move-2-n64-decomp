@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1() __asm__ volatile("break 1" : : : "memory")
-#endif
-#include "common.h"
-
+#include "decompdecomp_sync_a6fd4b79d091f9ad2e30.h"
+#line 1 "func.c"
 /* identical to func_80002858 in EXCITEBIKE64 (matched), with its names changed by decompdecomp */
 /* identical to func_80075B78 in Extreme G 2 (matched), with its names changed by decompdecomp */
 /* identical to func_80075CDC in extremeg (matched), with its names changed by decompdecomp */

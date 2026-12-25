@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 extern s32 initStreamedActor(s32, s32, s32);
 extern s32 allocGameMemory(s32);
 
@@ -10,3 +10,4 @@ extern s32 allocGameMemory(s32);
     initStreamedActor(actor, animIndex, resetFlags);
     return actor;
 }
+

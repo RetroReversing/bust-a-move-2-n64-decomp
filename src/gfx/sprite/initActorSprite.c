@@ -1,5 +1,5 @@
-#include "common_local_source_201863463053.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,3 +29,4 @@ extern char D_8007CE60[];
     M2C_FIELD(actor, s32 *, 0x74) = allocSprite();
     setSpriteAnimFromTable(actor, 0xA);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463321.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u16 x, y; } Pos;
 typedef struct { u8 unk0[4]; u16 x, y; u8 unk8[6]; u8 u, v; } Sprite;
 typedef struct { u8 unk0[4]; Sprite sprite; u8 pad[0x28 - 0x14]; u16 originX, texIndex; s32 value; } Counter;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* Advances the sequence frame count; every sixth frame bumps the counter in the linked object, and state 2 resets to 0 after frame 91. */ void updateSequenceTimer(u8 *seq) {
     u32 frames;
     u8 *counterObj;
@@ -16,3 +16,4 @@
         *(s16 *)(seq + 0x28) = 0;
     }
 }
+

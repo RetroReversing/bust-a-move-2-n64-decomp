@@ -1,5 +1,5 @@
-#include "common_local_source_201863464212.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ M2C_UNK noopRowFill(void *, s32 *, s32);                 /* extern */
 /* Passes the object's row value at 0x1C, shifted by the level index, to the row-fill hook for the sub-block at +4. */ void fillObjRow(void *obj, s32 *pLevel) {
     noopRowFill(obj + 4, pLevel, ((s16) M2C_FIELD(obj, s16 *, 0x1C) >> (0xE - *pLevel)) & 0xFFFF);
 }
+

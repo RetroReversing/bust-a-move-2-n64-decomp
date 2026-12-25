@@ -1,5 +1,5 @@
-#include "common_local_source_201863463297.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p[8]; s16 x,y; } Sprite;
 typedef struct { u8 p0[0x44]; Sprite*sprites[5]; u8 p1[0x18]; s32 velocity[5]; u8 p2[0x14]; s16 state,x9A,x9C,x9E; s32 prevButtons,xA4,xA8,xAC; } Player;
 void requestSfxMute(s32); void updateBubbleGridRows(s32); void updateBubbleGrid(s32); extern s32 fireButtonMasks[];

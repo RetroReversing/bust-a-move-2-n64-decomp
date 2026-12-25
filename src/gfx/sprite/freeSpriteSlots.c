@@ -1,5 +1,5 @@
-#include "common_local_source_201863463048.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Obj { struct VT *vt; } Obj;
 typedef struct VT { void *unk0; void (*destroy)(Obj *); void *unk8; } VT;
 typedef struct Slot { char pad0[0x18]; Obj *object; char pad1[0x94-0x1C]; } Slot;
@@ -18,3 +18,4 @@ void freeSpriteSlots(void) {
     }
     freeGameMemory(spriteSlotPool);
 }
+

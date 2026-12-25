@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to __handleMetaMsg in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800433F0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __handleMetaMsg in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -15,3 +15,4 @@ void __handleMetaMsg(void *seqp, u8 *msg)
         __setUsptFromTempo(seqp, (f32) ((msg[0xB] << 16) | (msg[0xC] << 8) | msg[0xD]));
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463879.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef union { s32 w; struct { s16 hi; u16 lo; } h; } Fx;
 typedef struct { u8 p0[8]; s16 x8, xA; } Spr;
 typedef struct { u8 p0[4]; s32 x4; } Anim;
@@ -57,3 +57,4 @@ void advanceSpriteAnim(Act *, s32);
         }
     }
 }
+

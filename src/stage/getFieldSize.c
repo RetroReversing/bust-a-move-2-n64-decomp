@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -23,3 +23,4 @@ void getFieldSize(void *layout, void *out) {
     M2C_FIELD(out, u8 *, 0) = (u8) M2C_FIELD(entry, u8 *, 4);
     M2C_FIELD(out, u8 *, 1) = (u8) M2C_FIELD(entry, u8 *, 5);
 }
+

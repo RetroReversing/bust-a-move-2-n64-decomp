@@ -1,5 +1,5 @@
-#include "common_local_source_201863463811.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { u8 p0[0x1C]; s32 x1C[4]; s32 x2C; } R;
 typedef struct {
     u8 p0[0xA];
@@ -205,3 +205,4 @@ void wrapAnimCounters(Spr *, s32, s32);
     drawSpriteRecords(o->x38, r);
     wrapAnimCounters(o->x2C, gfx, cur);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463207.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct Obj {
     struct Vt { u8 pad0[8]; void (*f8)(struct Obj *, s32); void (*fC)(struct Obj *, struct Obj *); u8 pad10[0x14]; void (*f24)(struct Obj *, s32); } *vt;
     s32 unk4; u8 pad8[0x10]; struct Obj *unk18; u8 pad1C[0xC]; s16 x; s16 y; u8 pad2C[0x34]; s16 unk60; s16 unk62; s16 unk64; s16 unk66;
@@ -40,3 +40,4 @@ s32 updateFallingBallsAlt(Board *board, Obj *ballList) {
     }
     return 1 - moving;
 }
+

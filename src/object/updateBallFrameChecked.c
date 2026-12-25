@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to updateBallFrame (matched), with its names changed by decompdecomp */
 extern void updateBallFrame(void *, s32);
 extern s16 ballUpdatesPaused;
@@ -12,3 +12,4 @@ extern s16 ballUpdatesPaused;
         updateBallFrame(ball, param);
     }
 }
+

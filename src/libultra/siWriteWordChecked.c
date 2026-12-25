@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to func_800A2B30 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B710 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -21,3 +21,4 @@ s32 siWriteWordChecked(s32 devAddr, s32 data) {
     *(vs32 *)(devAddr | 0xA0000000) = data;
     return 0;
 }
+

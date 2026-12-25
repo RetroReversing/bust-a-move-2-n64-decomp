@@ -1,5 +1,5 @@
-#include "common_local_source_201863463822.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s32 a,b,x8,xC; } S;
 typedef struct { s32 v,t; u8 p[0x10]; S*x18; u8 q[0xC]; s16 x28,x2A; s32 x2C,x30,x34,x38; s16 x3C,x3E,x40,x42; } P;
 s32 stepScreen(P*); void renderStringBlock(s32,s32,s32); void linkObjects(s32,P*); void unlinkObjects(s32,P*); extern s32 stringBlockOffsets[]; extern s16 stringBlockSizes[];

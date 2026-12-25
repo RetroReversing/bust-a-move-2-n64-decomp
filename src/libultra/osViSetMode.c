@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 s32 __osDisableInt();
 s32 __osRestoreInt();
 extern void *__osViCurr;
@@ -22,3 +22,4 @@ void osViSetMode(void *mode)
     *((s32 *) (ctx + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));
     __osRestoreInt(savedInt, modePtr);
 }
+

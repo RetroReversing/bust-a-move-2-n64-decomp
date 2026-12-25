@@ -1,5 +1,5 @@
-#include "common_local_source_201863463327.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Vec2;
 
 typedef struct {
@@ -71,3 +71,4 @@ void drawElapsedTime(TimerObj *obj, s32 sheet) {
     field = frames * 100 / 60;
     drawTwoDigits(obj, sheet, field, p);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463665.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char unk0[0x18]; } Rec;
 typedef struct { char unk0[0x16]; } Rec2;
 typedef struct { s32 unk0, unk4; } Spr;
@@ -47,3 +47,4 @@ extern Rec2 D_800800B8[];
     effect->unkBC = createSpriteFromDesc(&D_800800B8[1]);
     effect->unkBC->unk4 = 0x1000000;
 }
+

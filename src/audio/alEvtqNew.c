@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 /* identical to alEvtqNew in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80040BA0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEvtqNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -40,3 +40,4 @@ char __repair_stack_padding[8];
         } while (i < eventCount);
     }
 }
+

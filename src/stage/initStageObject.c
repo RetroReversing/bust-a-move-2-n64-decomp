@@ -1,5 +1,5 @@
-#include "common_local_source_201863463438.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct { char unk0[0x18]; } Rec;
 typedef struct Spr { void *unk0; char pad4[0x14]; struct { s32 unk0, unk4; } *unk18; s32 unk1C; char pad20[0x20]; void *unk40; struct Spr *unk44, *unk48, *unk4C, *unk50, *unk54[4]; s16 unk64; } Obj;
 void initSpriteObject(Obj *, s16, s16, s32, void *);
@@ -47,3 +47,4 @@ extern s32 D_800F2C30[];
     cdStreamApply(stream);
     freeGameBlockWithPayload(stream);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863462976.h"
-
+#include "decompdecomp_sync_2a49258a489d7ec127f8.h"
+#line 1 "func.c"
 typedef struct V { struct VT *vt; } V; struct VT { void *a; void (*f4)(void *); };
 typedef union { void *f[90]; struct { void *p[0x1F]; void *a7C[4], *a8C[4], *f9C, *fA0, *aA4[2]; } s; } O;
 void freeGameBlock(void *);
@@ -62,3 +62,4 @@ extern s16 stickScaleEnableMask; extern void *D_800B1664, *D_800B1668;
     freeObjectBlock(p->f[16]);
     destroyObjectLinks(p);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_201863463129.h"
-
+#include "decompdecomp_sync_428c6f99c5f44e37d9e9.h"
+#line 1 "func.c"
 /* Returns the ball in the down-left neighbour cell of a grid position, or 0 if that cell is off the board. */
 s32 getNeighborDownLeft(BubbleBoard *board, GridPos *pos) {
     s32 rowOffset = (board->flags & 1) + 1;
@@ -11,3 +11,4 @@ s32 getNeighborDownLeft(BubbleBoard *board, GridPos *pos) {
     }
     return (board->grid + x)[y * board->width].ball;
 }
+
