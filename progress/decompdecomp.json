@@ -15105,6 +15105,19 @@
     "-O2"
    ],
    "timeout": 20
+  },
+  "414384:2147894960": {
+   "vram": 2147894960,
+   "function": "func_800646B0",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -16168,7 +16181,8 @@
   "local_source_201863464617": "common_local_source_201863464617.h",
   "code_80007E20_01A4E0": "common_code_80007E20_01A4E0.h",
   "local_source_201863464132": "common_local_source_201863464132.h",
-  "local_source_201863463502": "common_local_source_201863463502.h"
+  "local_source_201863463502": "common_local_source_201863463502.h",
+  "local_source_201863464584": "common_local_source_201863464584.h"
  },
  "functions": {
   "initSpriteObject": {
@@ -22974,8 +22988,8 @@
   },
   "func_800646B0": {
    "vram": 2147894960,
-   "best_score": 7230,
-   "best_by": "autopilot"
+   "matched_by": "manual-b5add13f6ef24ac6",
+   "readable": false
   },
   "amDmaNew": {
    "vram": 2147895336,

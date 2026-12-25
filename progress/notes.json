@@ -8149,15 +8149,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:0ad092a5b016d39fa6f6afd37a2e3d11dc6802decf97d9772f1f69e1e9ec70f1"
  },
  {
-  "function": "func_800646B0",
-  "text": "Profile probe: this saved C scores 4225 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (11 of its 12 nearest matched neighbours were built with it), 7230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798013296.931505,
-  "score_before": 7230,
-  "score_after": 4225,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b4dcec514e0fee518185b1ef35f9267db93a18ddcc73dbd438b624488c0e5341"
- },
- {
   "function": "initBonusResultScreen",
   "text": "Profile probe: this saved C scores 290 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (9 of its 12 nearest matched neighbours were built with it), 21934 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8266,15 +8257,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a6fabe48317bf1942642468925bcd62c5d014ed060db059a16b328c3cbd05417"
  },
  {
-  "function": "func_800646B0",
-  "text": "Profile probe: the attempt kept under another profile scores 4225 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 7230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798131476.660661,
-  "score_before": 7230,
-  "score_after": 4225,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b4dcec514e0fee518185b1ef35f9267db93a18ddcc73dbd438b624488c0e5341"
- },
- {
   "function": "func_80040C70",
   "text": "Profile probe: the attempt kept under another profile scores 1110 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 8895 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8361,5 +8343,23 @@
   "score_before": 10395,
   "score_after": 5,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:8f1f249036660c9212c2163cf490827430fca2b4eda138e7b3fb6de2b27e4e45"
+ },
+ {
+  "function": "func_800646B0",
+  "text": "Profile probe: this saved C scores 4225 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (11 of its 12 nearest matched neighbours were built with it), 7230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013296.931505,
+  "score_before": 7230,
+  "score_after": 4225,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b4dcec514e0fee518185b1ef35f9267db93a18ddcc73dbd438b624488c0e5341"
+ },
+ {
+  "function": "func_800646B0",
+  "text": "Profile probe: the attempt kept under another profile scores 4225 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 7230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798131476.660661,
+  "score_before": 7230,
+  "score_after": 4225,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b4dcec514e0fee518185b1ef35f9267db93a18ddcc73dbd438b624488c0e5341"
  }
 ]
