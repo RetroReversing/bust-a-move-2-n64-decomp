@@ -144,7 +144,7 @@ s32 func_8003C834(O *o) {
                 busy[j] = 0;
             }
             do {
-                do { if (busy[j] != 0) {
+                if (busy[j] != 0) {
                     if ((busy[j] = cdStreamTick(h[j], D_8007F258[o->x54][i][j])) == 0) {
                         if (++j < 3 && D_8007F258[o->x54][i][j] != 0) {
                             h[j] = cdStreamOpen(D_8007F258[o->x54][i][j]);
@@ -153,7 +153,7 @@ s32 func_8003C834(O *o) {
                             j--;
                         }
                     }
-                } } while (0);
+                }
                 if (done == 0) {
                     done = m->vt->f24(m, o);
                 }
@@ -188,7 +188,6 @@ s32 func_8003C834(O *o) {
         m = createTitleMenuScreen(o->x18);
         linkObjects(m, o);
         while (runModalScreen(m, o) == 2) {
-            n = 0;
             p = allocResultScreen(o->x18);
             linkObjects(p, o);
             runOptionsScreen(p);
@@ -196,8 +195,8 @@ s32 func_8003C834(O *o) {
             freeObjectSprites(p);
             saveWriteDone = 0;
             do {
-                k = n;
-                do {
+                n = 0;
+                for (k = 0; k < 2; k++) {
                     if (pakRepairStatus == 1) {
                         runStringScreen(D_800EE134, 0x12, -1);
                     }
@@ -229,12 +228,8 @@ s32 func_8003C834(O *o) {
                     } else {
                         n++;
                     }
-                } while (++k < 2);
-                if (n != 2 || pakReady == 0 || runStringScreen(D_800EE134, 0x11, -1) != 0) {
-                    break;
                 }
-                n = 0;
-            } while (1);
+            } while (n == 2 && pakReady != 0 && runStringScreen(D_800EE134, 0x11, -1) == 0);
             if (saveWriteDone != 0 && pakFormatPending != 0 && pakReady != 0) {
                 runStringScreen(D_800EE134, 0x10, -1);
             }
