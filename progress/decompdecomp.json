@@ -14652,7 +14652,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "224240:2147704816": {
    "function": "func_80035FF0",
@@ -16138,7 +16139,8 @@
   "local_source_201863464580": "common_local_source_201863464580.h",
   "local_source_201863464582": "common_local_source_201863464582.h",
   "local_source_201863464600": "common_local_source_201863464600.h",
-  "local_source_201863464617": "common_local_source_201863464617.h"
+  "local_source_201863464617": "common_local_source_201863464617.h",
+  "code_80007E20_01A4E0": "common_code_80007E20_01A4E0.h"
  },
  "functions": {
   "initSpriteObject": {
