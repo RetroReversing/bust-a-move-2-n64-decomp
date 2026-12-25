@@ -107510,6 +107510,99 @@
    "vram": 2147904496,
    "unit": "code_80007E20_0677E4_0677F0",
    "mode": "rom"
+  },
+  "func_8006391C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
+   },
+   "symbols_sha256": "bf4cd3cf3c09fdddb33ca2ca5d487395cc282c3c5929187dc9555d034dbf571a",
+   "recorded_at": 1798241931.265207,
+   "attempt_id": 201863471929,
+   "source_sha256": "6afecbc10c64751386ca3eb68055fec8187a54bd8d81c9ef04cc3af6cb4f2284",
+   "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
+   "context_version": 1105,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "1d937eca551f17aecfacafaae3fce262fe18dd0cb2b860efa0383d79181d13c5",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b",
+     "game_code": "NBUE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "local_source_201863464132",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
+   },
+   "target_sha256": "2989c1c1ff307070f86a61cc342fb51ae52c12e842e71b9c29140fbc4ebc34db",
+   "relocations_sha256": "b22427942a1f72b9fdae4b183f3f2cf345f476c03aa4b6420cafaf48c20a5882",
+   "vram": 2147891484,
+   "unit": "local_source_201863464132",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -109050,7 +109143,8 @@
   "c127263cee924b85db329dc264071a583c9ed01d7e8edca526527d36d18cb49e": "/* identical to spawnBouncingSprite (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initLaunchedActorAlt(s32, s32);                    /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x44-byte sprite object and initializes it as a bouncing sprite for the given data handle. */ s32 func_8004C6B0(s32 dataHandle) {\n    s32 temp_v0;\n\n    temp_v0 = allocGameMemory(0x44);\n    initLaunchedActorAlt(temp_v0, dataHandle);\n    return temp_v0;\n}\n",
   "61ceac93c54716ddaaac399dc8385cd8fd9a32ad500d1c358444e7b713f1b0e8": "/* identical to spawnBouncingSprite (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initBouncingSpriteAlt(s32, s32);                    /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x44-byte sprite object and initializes it as a bouncing sprite for the given data handle. */ s32 func_8004CA40(s32 dataHandle) {\n    s32 temp_v0;\n\n    temp_v0 = allocGameMemory(0x44);\n    initBouncingSpriteAlt(temp_v0, dataHandle);\n    return temp_v0;\n}\n",
   "42a6782bb340976a2b1a040d7d051bcd3ffcf2ce93c41b258f4db1d48ae392c3": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nvoid * allocGameMemory(s32); /* matched callee */\nvoid initBattleScreen(void *, void *, s16, s16); /* matched callee */\nvoid *func_800537F0(void *arg0, s16 arg1, s16 arg2) {\n    void *temp_v0;\n\n    temp_v0 = allocGameMemory(0x64);\n    initBattleScreen(temp_v0, arg0, arg1, arg2);\n    return temp_v0;\n}\n",
-  "8d01def1a5bc31e73a35e4f85e88e30d2aa56c38440a56d9f68f30242f2bd2b1": "/* adapted from similar verified C in createLinkedObjectAlt (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_8008AC50 in ROCKETROBOTONWHEELS (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 allocGameMemory(M2C_UNK);                         /* extern */\nM2C_UNK initItemSlot(s32);                         /* extern */\n\n/* Allocates a 0x18-byte object, initialises it with the alternate linked-object vtable, and returns it. */ s32 func_80066BF0(void) {\n    s32 obj;\n\n    obj = allocGameMemory(0x20);\n    initItemSlot(obj);\n    return obj;\n}\n"
+  "8d01def1a5bc31e73a35e4f85e88e30d2aa56c38440a56d9f68f30242f2bd2b1": "/* adapted from similar verified C in createLinkedObjectAlt (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_8008AC50 in ROCKETROBOTONWHEELS (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 allocGameMemory(M2C_UNK);                         /* extern */\nM2C_UNK initItemSlot(s32);                         /* extern */\n\n/* Allocates a 0x18-byte object, initialises it with the alternate linked-object vtable, and returns it. */ s32 func_80066BF0(void) {\n    s32 obj;\n\n    obj = allocGameMemory(0x20);\n    initItemSlot(obj);\n    return obj;\n}\n",
+  "6afecbc10c64751386ca3eb68055fec8187a54bd8d81c9ef04cc3af6cb4f2284": "typedef void *OSMesg;\ntypedef struct { u8 data[0x18]; } OSMesgQueue;\ntypedef struct { u8 data[0x68]; } OSPfs;\n\ntypedef struct {\n    u16 button;\n    s8 stick_x;\n    s8 stick_y;\n    u8 errno;\n} OSContPad;\n\ntypedef struct {\n    u32 file_size;\n    u32 game_code;\n    u16 company_code;\n    char ext_name[4];\n    char game_name[16];\n} OSPfsState;\n\nextern u16 D_800AF1C0;\nextern u32 spriteSheetBase[];\nextern u32 spriteSheetBase[];\nextern s32 D_800B00F0;\nextern s32 slotStatus[16];\nextern OSPfsState memCardFiles[16];\nextern u16 *fbDrawPtr;\nextern u16 D_800B0110[];\nextern u8 D_80003054[];\nextern u8 D_8000306C[];\nextern u8 D_80003088[];\nextern u8 D_800030A0[];\nextern u8 D_800030B8[];\nextern u8 D_800030DC[];\nextern u8 D_800030F4[];\nextern u8 D_80003108[];\nextern u8 D_80003110[];\nextern u8 D_80003128[];\nextern u8 D_80003134[];\n\ns32 osContStartReadData(OSMesgQueue *mq);\nvoid osContGetReadData(OSContPad *data);\ns32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flag);\ns32 osPfsInitPak(OSMesgQueue *mq, OSPfs *pfs, s32 channel);\ns32 osPfsRepairId(OSPfs *pfs);\ns32 osPfsNumFiles(OSPfs *pfs, s32 *max_files, s32 *files_used);\ns32 osPfsFileState(OSPfs *pfs, s32 file_no, OSPfsState *state);\ns32 osPfsFreeBlocks(OSPfs *pfs, s32 *bytes_not_used);\ns32 osPfsDeleteFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name);\nvoid osWritebackDCacheAll(void);\nvoid osViSwapBuffer(void *frameBufPtr);\nvoid osViBlack(u8 active);\nvoid unpackFontGlyphs(void *dst);\nvoid drawText(u8 *str, s32 len, u16 fg, u16 bg);\nvoid drawGlyph(s32 c, u16 fg, u16 bg);\nvoid formatBlocks(u16 n, u8 *out);\nvoid drawMemCardRow(s32 kind, s32 idx, u16 fg, u16 fg2, u16 bg);\n\ns32 func_8006391C(OSMesgQueue *siMq, OSMesgQueue *viMq) {\n    OSContPad pads[4];\n    OSPfs pfs;\n    OSMesg msg;\n    s32 maxFiles;\n    s32 filesUsed;\n    s32 freeBytes;\n    s32 ok;\n    s32 ret;\n    s32 err;\n    s32 i;\n    u32 n;\n    u16 btn;\n    u16 last;\n    u16 rep;\n    u16 hold;\n    s32 sel;\n    s32 blink;\n    s32 prevSel;\n    s32 prevMode;\n    s32 c;\n    u16 v;\n    OSPfsState *st;\n\n    osContStartReadData(siMq);\n    osRecvMesg(siMq, &msg, 1);\n    osContGetReadData(pads);\n    if (!(D_800AF1C0 & 1)) {\n        return 0;\n    }\n    osContStartReadData(siMq);\n    osRecvMesg(siMq, &msg, 1);\n    osContGetReadData(pads);\n    D_800B00F0 = -1;\n    for (i = 0; i < 2; i++) {\n        if (pads[i].button & 0x1000) {\n            ret = osPfsInitPak(siMq, &pfs, i);\n            if (ret == 0 || ret == 10) {\n                D_800B00F0 = i;\n                break;\n            }\n        }\n    }\n    if (D_800B00F0 == -1) {\n        return 0;\n    }\n    last = pads[D_800B00F0].button;\n    unpackFontGlyphs((void *)0x80200000);\n    for (i = 0; i < 0x96000 / sizeof(u32); i++) {\n        ((u32 *)0x80300000)[i] = 0;\n    }\n    osViSwapBuffer((void *)0x80300000);\n    osViBlack(0);\n    if (ret == 10) {\n        fbDrawPtr = (u16 *)0x8032BD40;\n        drawText(D_80003054, 0x14, 0xF801, 0x52BF);\n        fbDrawPtr = (u16 *)0x80351500;\n        drawText(D_8000306C, 0x18, 0x52BF, 0x52BF);\n        fbDrawPtr = (u16 *)0x803578C0;\n        drawText(D_80003088, 0x16, 0x52BF, 0x52BF);\n        fbDrawPtr = (u16 *)0x8036A520;\n        drawText(D_800030A0, 0x16, 0x52BF, 0x52BF);\n        fbDrawPtr = (u16 *)0x80370870;\n        drawText(D_800030B8, 0x20, 0x52BF, 0x52BF);\n        fbDrawPtr = (u16 *)0x8035DC80;\n        drawText(D_800030DC, 0x15, 0x52BF, 0x52BF);\n        osWritebackDCacheAll();\n        osRecvMesg(viMq, &msg, 1);\n        do {\n            osContStartReadData(siMq);\n            osRecvMesg(siMq, &msg, 1);\n            osContGetReadData(pads);\n            if (pads[D_800B00F0].button == 0x30) {\n                osPfsRepairId(&pfs);\n            }\n            if (!(last & 0x1000) && (pads[D_800B00F0].button & 0x1000)) {\n                return 2;\n            }\n            err = osPfsInitPak(siMq, &pfs, D_800B00F0);\n            last = pads[D_800B00F0].button;\n        } while (err != 0);\n    }\n    if (osPfsNumFiles(&pfs, &maxFiles, &filesUsed) != 0) {\n        return 0;\n    }\n    for (i = 0; i < 16; i++) {\n        slotStatus[i] = osPfsFileState(&pfs, i, &memCardFiles[i]);\n    }\n    if (osPfsFreeBlocks(&pfs, &freeBytes) != 0) {\n        return 0;\n    }\n    {\n    u8 digits[8];\n\n    ok = 1;\n    freeBytes >>= 8;\nredraw:\n    for (i = 0; i < 0x96000 / sizeof(u32); i++) {\n        ((u32 *)0x80300000)[i] = 0;\n    }\n    if (ok != 0) {\n        if (ok == 1) {\n            fbDrawPtr = (u16 *)0x8030B4C0;\n            drawText(D_800030F4, 0x13, 0x52BF, 1);\n            fbDrawPtr = (u16 *)0x8030B790;\n            drawText(D_80003108, 4, 0x52BF, 1);\n            drawGlyph(0x12, 0x52BF, 1);\n            drawGlyph(0x3C, 0x52BF, 1);\n            drawGlyph(0x10, 0x52BF, 1);\n            fbDrawPtr = (u16 *)0x803140C0;\n            drawText(D_80003110, 0x17, 0xFFFF, 1);\n            fbDrawPtr = (u16 *)0x8037FA24;\n            drawText(D_80003128, 9, 0xFFFF, 1);\n            formatBlocks(freeBytes, digits);\n            fbDrawPtr = (u16 *)0x8037FB2C;\n            {\n                s32 y, x;\n\n                for (y = 0; y < 16; y++) {\n                    for (x = 0; x < 48; x++) {\n                        ((u16 *)0x8037FB2C)[y * 640 + x] = 0;\n                    }\n                }\n            }\n            drawText(digits, 3, 0xFFFF, 1);\n            for (i = 0; i < 17; i++) {\n                drawMemCardRow(0, i, 0xFFFF, 1, 1);\n            }\n        }\n    } else {\n        fbDrawPtr = (u16 *)0x8033E940;\n        drawText(D_80003134, 0x10, 0x52BF, 0x52BF);\n        filesUsed = 0;\n    }\n    hold = 0;\n    osWritebackDCacheAll();\n    osRecvMesg(viMq, &msg, 1);\n    rep = hold;\n    sel = 16;\n    btn = 0x400;\n    blink = 0;\n    ret = blink;\n    for (;;) {\n        prevSel = sel;\n        prevMode = ret;\n        switch (ret) {\n            case 0:\n                if (btn & 0x8000) {\n                    if (sel == 16) {\n                        if (ok == 0) {\n                            return 1;\n                        }\n                        return 3;\n                    }\n                    for (i = 0; i < 17; i++) {\n                        drawMemCardRow(0, i, 0x843, 1, 1);\n                    }\n                    ret = 2;\n                } else if ((btn | rep) & 0x800) {\n                    sel--;\n                    while (slotStatus[sel] != 0 && sel >= 0) {\n                        sel--;\n                    }\n                    if (sel == -1) {\n                        sel = 16;\n                    }\n                } else if ((btn | rep) & 0x400) {\n                next:\n                    if (sel == 16) {\n                        sel = -1;\n                    }\n                    sel++;\n                    while (slotStatus[sel] != 0 && sel < 16) {\n                        sel++;\n                    }\n                } else if (btn & 0x4000) {\n                    sel = 16;\n                }\n                break;\n            case 1:\n                if (btn & 0x400) {\n                    ret = 2;\n                }\n                if (btn & 0x4000) {\n                    ret = 0;\n                }\n                if (btn & 0x8000) {\n                    if (osPfsDeleteFile(&pfs, memCardFiles[sel].company_code, memCardFiles[sel].game_code,\n                                        (u8 *)memCardFiles[sel].game_name, (u8 *)memCardFiles[sel].ext_name) != 0) {\n                        ok = 0;\n                        goto redraw;\n                    }\n                    drawMemCardRow(1, sel, 1, 1, 1);\n                    drawMemCardRow(2, sel, 1, 1, 1);\n                    ret = 0;\n                    slotStatus[sel] = -1;\n                    freeBytes += (u8)((memCardFiles[sel].file_size + 0xFF) >> 8);\n                    formatBlocks(freeBytes, digits);\n                    fbDrawPtr = (u16 *)0x8037FB2C;\n                    {\n                        s32 y, x;\n\n                        for (y = 0; y < 16; y++) {\n                            for (x = 0; x < 48; x++) {\n                                ((u16 *)0x8037FB2C)[y * 640 + x] = 0;\n                            }\n                        }\n                    }\n                    drawText(digits, 3, 0xFFFF, 1);\n                    goto next;\n                }\n                break;\n            case 2:\n                if (btn & 0x800) {\n                    ret = 1;\n                }\n                if (btn & 0xC000) {\n                    ret = 0;\n                }\n                break;\n        }\n        if (filesUsed == 0) {\n            sel = 16;\n        }\n        if (ret != prevMode) {\n            c = 0xFFFF;\n            if (ret == 0) {\n                for (i = 0; i < 17; i++) {\n                    drawMemCardRow(0, i, 0xFFFF, 1, 1);\n                }\n                c = 1;\n            }\n            drawMemCardRow(1, prevSel, 0xFFFF, c, 1);\n            drawMemCardRow(2, prevSel, 0xFFFF, c, 1);\n            blink = 0;\n        } else if (sel != prevSel) {\n            drawMemCardRow(0, prevSel, 0xFFFF, 1, 1);\n            blink = 0;\n        }\n        v = D_800B0110[blink / 3];\n        drawMemCardRow(ret, sel, v, v, v);\n        blink++;\n        if (blink == 30) {\n            blink = 0;\n        }\n        osContStartReadData(siMq);\n        osWritebackDCacheAll();\n        osRecvMesg(viMq, &msg, 1);\n        osRecvMesg(siMq, &msg, 1);\n        btn = pads[D_800B00F0].button;\n        osContGetReadData(pads);\n        rep = pads[D_800B00F0].button & btn;\n        if (rep != 0) {\n            hold++;\n            if ((hold >> 5) == 0 || (hold & 7) != 0) {\n                rep = 0;\n            }\n        } else {\n            hold = 0;\n        }\n        btn = pads[D_800B00F0].button & (pads[D_800B00F0].button ^ btn);\n    }\n    }\n}\n"
  },
  "headers": {
   "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5": "/* context.h for Bust A Move 2: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

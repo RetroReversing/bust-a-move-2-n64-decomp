@@ -104,7 +104,7 @@ s32 func_8006391C(OSMesgQueue *siMq, OSMesgQueue *viMq) {
     last = pads[D_800B00F0].button;
     unpackFontGlyphs((void *)0x80200000);
     for (i = 0; i < 0x96000 / sizeof(u32); i++) {
-        spriteSheetBase[i] = 0;
+        ((u32 *)0x80300000)[i] = 0;
     }
     osViSwapBuffer((void *)0x80300000);
     osViBlack(0);
@@ -153,7 +153,7 @@ s32 func_8006391C(OSMesgQueue *siMq, OSMesgQueue *viMq) {
     freeBytes >>= 8;
 redraw:
     for (i = 0; i < 0x96000 / sizeof(u32); i++) {
-        spriteSheetBase[i] = 0;
+        ((u32 *)0x80300000)[i] = 0;
     }
     if (ok != 0) {
         if (ok == 1) {

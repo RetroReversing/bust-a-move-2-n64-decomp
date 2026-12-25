@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798131565.122607,
- "revision": 2221,
+ "saved_at": 1798242898.307965,
+ "revision": 2232,
  "title": "Bust A Move 2",
  "platform": "n64",
  "game": {
@@ -15079,6 +15079,19 @@
     "-mfp32",
     "-O2"
    ]
+  },
+  "410908:2147891484": {
+   "vram": 2147891484,
+   "function": "func_8006391C",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -16140,7 +16153,8 @@
   "local_source_201863464582": "common_local_source_201863464582.h",
   "local_source_201863464600": "common_local_source_201863464600.h",
   "local_source_201863464617": "common_local_source_201863464617.h",
-  "code_80007E20_01A4E0": "common_code_80007E20_01A4E0.h"
+  "code_80007E20_01A4E0": "common_code_80007E20_01A4E0.h",
+  "local_source_201863464132": "common_local_source_201863464132.h"
  },
  "functions": {
   "initSpriteObject": {
@@ -22912,8 +22926,8 @@
   },
   "func_8006391C": {
    "vram": 2147891484,
-   "best_score": 25223,
-   "best_by": "manual-36c2dacddf974f1d"
+   "matched_by": "manual-75f873261567471b",
+   "readable": false
   },
   "unpackFontGlyphs": {
    "vram": 2147894096,
@@ -47485,7 +47499,7 @@
   {
    "name": "slotStatus",
    "address": 2148471984,
-   "size": 0,
+   "size": 64,
    "kind": "data"
   },
   {
