@@ -1,0 +1,35 @@
+#include "common.h"
+
+typedef struct { u16 x, y; } Pos;
+typedef struct { char pad0[0xA]; u16 y; char padC[0x1C]; u16 x; } Ball;
+typedef struct { s16 x, y; } Vel;
+typedef struct {
+    char pad0[0xEC]; s16 unkEC; s16 unkEE; char padF0[8]; Ball *balls[13]; Vel vel[13]; s16 timer[13]; Vel accel[13];
+} Board;
+
+/* Same per-ball gravity update as updateDroppingBalls: a second copy used by another caller. */
+void updateDroppingBallsSecond(Board *board) {
+    s32 i;
+
+    for (i = 0; i < 13; i++) {
+        if (board->timer[i] == 0) {
+            Pos pos;
+            pos.x = board->balls[i]->x;
+            pos.y = board->balls[i]->y;
+            if ((s16) pos.y >= 0x19) {
+                board->vel[i].x += board->accel[i].x;
+                board->vel[i].y -= board->accel[i].y;
+                board->balls[i]->x += board->vel[i].x >> 12;
+                board->balls[i]->y += board->vel[i].y >> 12;
+                board->vel[i].x &= 0xFFF;
+                board->vel[i].y &= 0xFFF;
+                board->accel[i].y += 0x264;
+            } else if (i == 12) {
+                board->unkEC = 0;
+                board->unkEE = 5;
+            }
+        } else {
+            board->timer[i]--;
+        }
+    }
+}

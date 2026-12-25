@@ -21,3 +21,14 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct BubbleBall { u8 pad0[0x62]; s16 unk62; } BubbleBall;
+
+typedef struct BubbleCell { BubbleBall *ball; s16 unk4; s16 unk6; } BubbleCell;
+
+typedef struct BubbleBoard {
+    u8 pad0[0xC0];
+    BubbleCell *grid; /* width * 13 cells, row-major */
+    u8 pad1[0x30];
+    u8 width;
+} BubbleBoard;

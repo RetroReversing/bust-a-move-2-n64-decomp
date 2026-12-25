@@ -21,3 +21,9 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct CdStream {
+    void *methods;  /* +0x00: method table, set by initCdStreamHandle */
+    s32 buffer;     /* +0x04: buffer from allocGameMemory, freed before the next read */
+    s16 busy;       /* +0x08: nonzero while a read is in progress */
+} CdStream;
