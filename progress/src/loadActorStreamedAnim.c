@@ -4,9 +4,9 @@ typedef struct {
     s32 unk40; s16 unk44; s16 unk46;
 } Actor;
 s32 initSpriteObject();
-s32 func_80038BCC();
-s32 func_80052CE4();
-s32 func_80065E00();
+s32 setActorAnimIndexAlt();
+s32 releaseHandleStub();
+s32 freeGameBlockWithPayload();
 s32 cdStreamTick();
 s32 cdStreamOpen();
 s32 cdStreamApply();
@@ -28,16 +28,16 @@ extern u8 D_800F3620[];
     }
     actor->unk28 = D_8007EF70[typeIndex];
     actor->unk2A = -15;
-    func_80038BCC(actor, 1);
+    setActorAnimIndexAlt(actor, 1);
     actor->unk40 = allocMenuScaleObject(D_800F3620 + 0x210, D_800F3620 + 0x240);
     while (cdStreamUpdate(actor->unk40, D_800F3620 + 0x210, D_800F3620 + 0x240) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     actor->unk44 = typeIndex;
     streamHandle = cdStreamOpen(D_800F3620 - 0x9A8);
     while (cdStreamTick(streamHandle, D_800F2C78) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(streamHandle);
-    func_80065E00(streamHandle);
+    freeGameBlockWithPayload(streamHandle);
 }

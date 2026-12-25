@@ -54,33 +54,33 @@ extern Mode *(*D_8007F228[])(Ctx *, s32, s32);
 extern s16 D_800EE248[];
 extern u8 *D_8007F258[][12][3];
 extern s32 D_800EE134;
-extern s16 D_800AF1C6;
+extern s16 pakRepairStatus;
 extern s16 saveWriteDone;
 extern s16 pakFormatPending;
 extern s16 pakReady;
 extern s16 D_8007BA98;
 s32 cdStreamOpen(u8 *);
 s32 cdStreamTick(s32, u8 *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 void cdStreamApply(s32);
-void func_80065E00(s32);
+void freeGameBlockWithPayload(s32);
 void setSpriteAnimFrame(Spr *, s32, u8 *);
 void linkObjects(void *, void *);
 void unlinkObjects(void *, void *);
-void func_8005ACF8(void);
-Mode *func_8003F530(Ctx *);
+void emptySceneStep2(void);
+Mode *createTitleMenuScreen(Ctx *);
 s32 runModalScreen(Mode *, O *);
-void *func_8004F0F0(Ctx *);
+void *allocResultScreen(Ctx *);
 void runOptionsScreen(void *);
 void freeObjectSprites(void *);
 s32 writeSaveSlot(Ctx *, s32);
 s32 runStringScreen(s32, s16, s32);
 s32 allocGameMemory(s32);
 void copyTileRect(s16 *, s32);
-void func_8005CDC4(s32);
+void emptyResetStep(s32);
 void copyTileRectData(s16 *, s32);
 void freeGameMemory(s32);
-void func_80062CF4(void);
+void clearPakFormatPending(void);
 void destroyMultiPartObject(Mode *);
 
 #define LAYOUT(o)                \
@@ -109,10 +109,10 @@ s32 func_8003C834(O *o) {
 
     h[0] = cdStreamOpen(D_800F1A60);
     while (cdStreamTick(h[0], D_800F1A60) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(h[0]);
-    func_80065E00(h[0]);
+    freeGameBlockWithPayload(h[0]);
     o->x40 = o->x44 = 0xFFFF;
     o->x50 = o->x52 = 0;
     o->x4C = o->x18->x838;
@@ -158,13 +158,13 @@ s32 func_8003C834(O *o) {
                     done = m->vt->f24(m, o);
                 }
             } while ((done == 0 || busy[j] != 0) && o->x48 != 3);
-            func_8005ACF8();
+            emptySceneStep2();
             for (c = 0; c < 3; c++) {
                 if (h[c] != 0) {
                     if (o->x48 != 3) {
                         cdStreamApply(h[c]);
                     }
-                    func_80065E00(h[c]);
+                    freeGameBlockWithPayload(h[c]);
                 }
             }
             unlinkObjects(o->x18->xC, o);
@@ -181,15 +181,15 @@ s32 func_8003C834(O *o) {
         linkObjects(o->x18->xC, o);
         h[0] = cdStreamOpen(D_800F1A60);
         while (cdStreamTick(h[0], D_800F1A60) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
         cdStreamApply(h[0]);
-        func_80065E00(h[0]);
-        m = func_8003F530(o->x18);
+        freeGameBlockWithPayload(h[0]);
+        m = createTitleMenuScreen(o->x18);
         linkObjects(m, o);
         while (runModalScreen(m, o) == 2) {
             n = 0;
-            p = func_8004F0F0(o->x18);
+            p = allocResultScreen(o->x18);
             linkObjects(p, o);
             runOptionsScreen(p);
             unlinkObjects(p, o);
@@ -198,10 +198,10 @@ s32 func_8003C834(O *o) {
             do {
                 k = n;
                 do {
-                    if (D_800AF1C6 == 1) {
+                    if (pakRepairStatus == 1) {
                         runStringScreen(D_800EE134, 0x12, -1);
                     }
-                    if (D_800AF1C6 == -1) {
+                    if (pakRepairStatus == -1) {
                         runStringScreen(D_800EE134, 0x13, -1);
                     }
                     r = writeSaveSlot(o->x18, k);
@@ -215,10 +215,10 @@ s32 func_8003C834(O *o) {
                             rect[2] = 0x100;
                             rect[3] = 0x100;
                             copyTileRect(rect, s);
-                            func_8005CDC4(0);
+                            emptyResetStep(0);
                             r = runStringScreen(D_800EE134, -r, -1);
                             copyTileRectData(rect, s);
-                            func_8005CDC4(0);
+                            emptyResetStep(0);
                             freeGameMemory(s);
                             if (r != 0) {
                                 k = -1;
@@ -238,7 +238,7 @@ s32 func_8003C834(O *o) {
             if (saveWriteDone != 0 && pakFormatPending != 0 && pakReady != 0) {
                 runStringScreen(D_800EE134, 0x10, -1);
             }
-            func_80062CF4();
+            clearPakFormatPending();
         }
         r = m->x5E;
         if (r >= 0) {

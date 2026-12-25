@@ -326,7 +326,7 @@ typedef struct {
     s32                 loopCount;       
 } ALSeqPlayer;
 extern void __assert(const char *, const char *, int);
-void            __unmapVoice(ALSeqPlayer *seqp, ALVoice *voice);
+void            unmapVoice(ALSeqPlayer *seqp, ALVoice *voice);
 char		__voiceNeedsNoteKill(ALSeqPlayer *seqp, ALVoice *voice, ALMicroTime killTime);
 s16             computeVoiceVolume(ALVoiceState *voice, ALSeqPlayer *seqp);
 ALMicroTime     __vsDelta(ALVoiceState *voice, ALMicroTime t);
@@ -348,7 +348,7 @@ void __handleMIDIMsg(ALSeqPlayer *seqp, ALEvent *event)
 ;
 void __handleMetaMsg(ALSeqPlayer *seqp, ALEvent *event)
 ;
-void __unmapVoice(ALSeqPlayer *seqp, ALVoice *voice) 
+void unmapVoice(ALSeqPlayer *seqp, ALVoice *voice) 
 ;
 s16 computeVoiceVolume(ALVoiceState *vs, ALSeqPlayer *seqp) 
 ;

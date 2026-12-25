@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 freeGameMemory();
-s32 func_80065E00();
-s32 func_8006772C();
+s32 freeGameBlockWithPayload();
+s32 destroyChildObject();
 
 /* Frees each child in the list (count read from the header at +4), then the child array at +0xC, then the list block itself. */ void freeObjectChildList(void *list) {
     char *entry;
@@ -32,9 +32,9 @@ s32 func_8006772C();
             child = *(s32 *)entry;
             count -= 1;
             entry += 4;
-            func_8006772C(child);
+            destroyChildObject(child);
         } while (count > 0);
     }
     freeGameMemory(M2C_FIELD(list, s32 **, 0xC));
-    func_80065E00(list);
+    freeGameBlockWithPayload(list);
 }

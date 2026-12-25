@@ -14,10 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK cdStreamTick();                            /* extern */
 
-void resetCdStreamObject(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0;
-    if (arg1 != 0) {
+/* Clears the stream's buffer pointer and busy flag. If advance is set, also runs one cdStreamTick step. */
+void resetCdStreamObject(CdStream *stream, s32 advance) {
+    stream->buffer = 0;
+    stream->busy = 0;
+    if (advance != 0) {
         cdStreamTick();
     }
 }

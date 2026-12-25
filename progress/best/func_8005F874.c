@@ -23,8 +23,8 @@ extern Gfx *gfxCursor;
 extern s16 D_800F14F4;
 extern s16 frameBufferIndex[];
 extern Vtx spriteVtxBuf[];
-extern s16 D_800F6AE4[];
-extern s16 D_800F6AE8[];
+extern s16 viewOffsetX[];
+extern s16 viewOffsetY[];
 s32 lookupSinTable(s32);
 s32 lookupCosTable(s32);
 
@@ -41,8 +41,8 @@ static inline void setSpriteVertex(s32 arg0, s32 arg1, s32 arg2, Spr *arg3, s32 
     arg0 += D_800F14F4 + frameBufferIndex[0] * 16;
     base = spriteVtxBuf;
     v = &base[arg0];
-    v->x = D_800F6AE4[1] + (arg3->x4 + arg1);
-    v->y = 0xEF - (D_800F6AE8[1] + (arg3->x6 + arg2));
+    v->x = viewOffsetX[1] + (arg3->x4 + arg1);
+    v->y = 0xEF - (viewOffsetY[1] + (arg3->x6 + arg2));
     v->z = -5;
     v->s = (arg3->xE + arg4) << 7;
     v->t = (arg3->xF + arg5) << 7;

@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 void setSpriteAnimFrame(void *, s16, s32);
 extern s16 D_8007D310[];
 
-void setSpriteAnimFromSixthTable(void *arg0, s32 arg1) {
-    setSpriteAnimFrame(arg0, D_8007D310[arg1], 0);
+/* Sets the sprite's animation frame to the entry at tableIndex in D_8007D310, with no animData. */ void setSpriteAnimFromSixthTable(void *sprite, s32 tableIndex) {
+    setSpriteAnimFrame(sprite, D_8007D310[tableIndex], 0);
 }

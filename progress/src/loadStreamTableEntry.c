@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK setCdStreamTable(s32, void *);                 /* extern */
 M2C_UNK parseCdStreamTable(M2C_UNK *);                   /* extern */
 M2C_UNK copyTileRectData(s32, s32);                    /* extern */
-M2C_UNK func_8005CDC4(M2C_UNK);                     /* extern */
+M2C_UNK emptyResetStep(M2C_UNK);                     /* extern */
 
 /* Points the CD stream at one table entry, then copies that entry's buffers and resets the stream. */ void loadStreamTableEntry(void *loader, s32 entryIndex) {
     M2C_UNK cursors[5];
@@ -36,5 +36,5 @@ M2C_UNK func_8005CDC4(M2C_UNK);                     /* extern */
     if (cursors[4] != 0) {
         copyTileRectData(cursors[3], cursors[4]);
     }
-    func_8005CDC4(0);
+    emptyResetStep(0);
 }

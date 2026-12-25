@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 M2C_UNK initMenuScaleObject(s32, s32, M2C_UNK);           /* extern */
 
-s32 allocMenuScaleObject(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a 0x1C-byte menu scale object and initializes it. */ s32 allocMenuScaleObject(s32 pumpStream, M2C_UNK unused) {
+    s32 obj;
 
-    temp_v0 = allocGameMemory(0x1C);
-    initMenuScaleObject(temp_v0, arg0, arg1);
-    return temp_v0;
+    obj = allocGameMemory(0x1C);
+    initMenuScaleObject(obj, pumpStream, unused);
+    return obj;
 }

@@ -1,7 +1,7 @@
 typedef struct { s32 *vt; u8 pad4[0x3C]; s16 active; u8 pad42[2]; } Sprite;
 extern Sprite *spriteArray;
 extern s32 spriteArrayCount;
-void func_80031FE0(Sprite *);
+void initSpriteHeader(Sprite *);
 
 /* Finds the first inactive sprite in the array, initialises it and returns it, or NULL if every slot is in use. */
 Sprite *allocSprite(void) {
@@ -15,7 +15,7 @@ Sprite *allocSprite(void) {
         }
     }
     if (i < spriteArrayCount) {
-        func_80031FE0(sprite);
+        initSpriteHeader(sprite);
         return sprite;
     }
     return NULL;

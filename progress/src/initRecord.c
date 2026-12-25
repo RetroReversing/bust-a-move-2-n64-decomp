@@ -20,8 +20,8 @@ s32 fillOffsetTable(s32 *); /* matched callee */
 void resetCdStreamObject(void *, s32); /* matched callee */
 u8 * memcpy(u8 *, u8 *, s32); /* matched callee */
 s32 *allocGameMemory(s32);
-M2C_UNK func_8005AD60(M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK func_80065A34(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK emptyRecordStep(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK setMusicVolume(M2C_UNK, M2C_UNK, M2C_UNK);
 extern void *D_800B03A0;
 extern M2C_UNK D_800B03A4;
 
@@ -44,8 +44,8 @@ void initRecord(Record *rec, s32 tableSize) {
 
     resetCdStreamObject(rec, 0);
     rec->base = &D_800B03A4;
-    func_8005AD60(0, 0, 1);
-    func_80065A34(0, 0x7F, 0x7F);
+    emptyRecordStep(0, 0, 1);
+    setMusicVolume(0, 0x7F, 0x7F);
     if (tableSize < 0) {
         scratch = allocGameMemory(0x190);
         count = fillOffsetTable(scratch);

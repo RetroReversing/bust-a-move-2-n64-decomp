@@ -1,6 +1,6 @@
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 
-extern s16 ballUpdateSuspended;
+extern s16 ballUpdatesPaused;
 extern u8 actorSideX[];
 extern u8 D_8007CB28[];
 extern u8 D_8007E118[];
@@ -18,7 +18,7 @@ void func_800162D8(void *arg0, void **arg1) {
     void *o;
     void *tmp;
 
-    if (ballUpdateSuspended != 0) {
+    if (ballUpdatesPaused != 0) {
         return;
     }
     s1 = 0;

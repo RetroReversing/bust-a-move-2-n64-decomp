@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK drawSpriteString(s32, s32, s32);               /* extern */
 M2C_UNK drawSpriteObject(s32, s32, s32);               /* extern */
 
-void drawIndexedSpriteRow(void *arg0, void *arg1) {
-    s32 temp_s0;
-    s32 temp_s1;
+/* Draws the object and label of an entry, using the row's current index into its table. */ void drawIndexedSpriteRow(void *entry, void *row) {
+    s32 index;
+    s32 indexedValue;
 
-    temp_s0 = M2C_FIELD(arg1, s32 *, 0x2C);
-    temp_s1 = M2C_FIELD(((temp_s0 * 4) + arg1), s32 *, 0x1C);
-    drawSpriteObject(M2C_FIELD(arg0, s32 *, 0x2C), temp_s1, temp_s0);
-    drawSpriteString(M2C_FIELD(arg0, s32 *, 0x30), temp_s1, temp_s0);
+    index = M2C_FIELD(row, s32 *, 0x2C);
+    indexedValue = M2C_FIELD(((index * 4) + row), s32 *, 0x1C);
+    drawSpriteObject(M2C_FIELD(entry, s32 *, 0x2C), indexedValue, index);
+    drawSpriteString(M2C_FIELD(entry, s32 *, 0x30), indexedValue, index);
 }

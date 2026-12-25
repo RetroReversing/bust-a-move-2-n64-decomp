@@ -1,3 +1,3 @@
 extern s16 D_8007D490[]; extern s32 D_8007D4B8[]; void setSpriteAnimFrame(s32,s32,s32);
 
-void setAnimFrameByIndex(s32 a,s32 b){ if (b!=5) setSpriteAnimFrame(a,D_8007D490[b],D_8007D4B8[b]); }
+/* Sets the sprite's animation frame from the animIndex lookup tables; index 5 is skipped. */ void setAnimFrameByIndex(s32 sprite,s32 animIndex){ if (animIndex!=5) setSpriteAnimFrame(sprite,D_8007D490[animIndex],D_8007D4B8[animIndex]); }

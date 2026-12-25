@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 ballUpdateSuspended;
+extern s16 ballUpdatesPaused;
 
 /* Sends the next queued event (code 0x12) to its owner when the queue is non-empty and the cooldown has expired, then counts the cooldown down. */ void pumpEventQueue(void *queue, void *owner) {
     s16 cooldown;
     void **target;
 
-    if (ballUpdateSuspended == 0) {
+    if (ballUpdatesPaused == 0) {
         if (M2C_FIELD(queue, s32 *, 0x70) != M2C_FIELD(queue, s32 *, 0x74)) {
             if (M2C_FIELD(queue, s16 *, 0x7C) == 0) {
                 target = M2C_FIELD(owner, void ***, 0x18);

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void freeSpriteObject(void *); /* matched callee */
 void releaseObject(void *); /* matched callee */
-void func_800414A4(void *); /* matched callee */
+void destroyObjectNoChildrenDup2(void *); /* matched callee */
 void freeGameBlock(s32); /* matched callee */
 void freeObjectChildList(void *); /* matched callee */
 void clearBallLinksAndFree(s32); /* matched callee */
@@ -30,7 +30,7 @@ extern void *noControllerText;
     freeSpriteObject(noControllerText);
     releaseObject(M2C_FIELD(screen, M2C_UNK **, 0x34));
     releaseObject(M2C_FIELD(screen, M2C_UNK **, 0x2C));
-    func_800414A4(M2C_FIELD(screen, M2C_UNK **, 0x28));
+    destroyObjectNoChildrenDup2(M2C_FIELD(screen, M2C_UNK **, 0x28));
     freeObjectChildList(M2C_FIELD(screen, M2C_UNK **, 0x30));
     clearBallLinksAndFree((s32) screen);
 }

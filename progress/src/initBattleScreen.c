@@ -90,29 +90,29 @@ extern s32 D_800EF348;
 extern s16 D_800ADFF8[][3];
 extern u8 D_800ADFF0[];
 
-void func_8003CF50(Obj53 *, Gm53 *);
-s32 func_80031B40(void *);
+void initSelfLinkedObject(Obj53 *, Gm53 *);
+s32 allocCdStreamObject(void *);
 s32 cdStreamTick(s32, void *);
-void func_80052CE4(s32);
-Bd53 *func_80020050(Gm53 *, s32);
-Bd53 *func_800246D0(Gm53 *, s32);
+void releaseHandleStub(s32);
+Bd53 *createBonusScreen(Gm53 *, s32);
+Bd53 *createRoundBonusObject(Gm53 *, s32);
 Pl53 *createActor(Obj53 *, s32, s32, Bd53 *);
 Pl53 *createMenuIcon(Obj53 *, s32, s32, Bd53 *);
 void resetBoardState(Bd53 *);
 void setupBoard(Bd53 *);
 void func_80015ED0(Pl53 *, Obj53 *);
 void func_80016BBC(Pl53 *, Obj53 *);
-void *func_800484A0(Sub53 *, void *);
+void *createAiObject(Sub53 *, void *);
 void linkObjects(void *, Pl53 *);
 Win53 *createTileMap(void *, s32, s32, s32);
 s32 updateSpriteStreamLoad(Win53 *, void *);
 Spr53 *createTextObj(s32, s32, s32, void *, s32);
-s32 func_80067490(void *);
+s32 allocSpriteStreamObject(void *);
 s32 resolveStreamTable(s32, void *);
 s32 createSpriteObjectRow(s32, Gm53 *, s32);
 Spr53 *createSpriteChild(s32);
 void setSpriteAnimFrame(Spr53 *, s32, s32);
-void func_8005AF48(Rect16 *, s32, s32);
+void emptyClearStep(Rect16 *, s32, s32);
 void enableSpriteDraw(void);
 
 /* Sets up a battle screen: two boards with their players, the demo title, the
@@ -121,17 +121,17 @@ void initBattleScreen(Obj53 *screen, Gm53 *g, s16 row, s16 col) {
     Rect16 title = demoTitleRect;
     s32 i;
 
-    func_8003CF50(screen, g);
+    initSelfLinkedObject(screen, g);
     screen->vt = D_800AE010;
     g->x14 = g->x98;
     g->x9C = 1;
-    screen->x34 = func_80031B40((D_800F2FA8 + 0xB88));
+    screen->x34 = allocCdStreamObject((D_800F2FA8 + 0xB88));
     while (cdStreamTick(screen->x34, (D_800F2FA8 + 0xB88)) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
-    screen->x2C = func_80020050(g, 1);
+    screen->x2C = createBonusScreen(g, 1);
     screen->x2C->xF0 = screen->x34;
-    screen->x30 = func_800246D0(g, 2);
+    screen->x30 = createRoundBonusObject(g, 2);
     screen->x30->xF0 = screen->x34;
     screen->x38 = createActor(screen, 0, 1, screen->x2C);
     screen->x38->x4C = screen->x34;
@@ -153,24 +153,24 @@ void initBattleScreen(Obj53 *screen, Gm53 *g, s16 row, s16 col) {
     screen->x3C->x40 = 0;
     screen->x38->x48 = 0;
     screen->x3C->x48 = 0;
-    linkObjects(screen->x40 = func_800484A0(screen->x38->x74, D_800ADFF0), screen->x38);
-    linkObjects(screen->x44 = func_800484A0(screen->x3C->x74, D_800ADFF0), screen->x3C);
+    linkObjects(screen->x40 = createAiObject(screen->x38->x74, D_800ADFF0), screen->x38);
+    linkObjects(screen->x44 = createAiObject(screen->x3C->x74, D_800ADFF0), screen->x3C);
     screen->x48 = createTileMap(D_800F2FA8, 0, 0, 6);
     while (updateSpriteStreamLoad(screen->x48, D_800F2FA8) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     screen->x48->x14 = 0;
     screen->x48->x16 = 10;
     screen->x4C = createTextObj(-0x34, 0, 0, D_80002CF8, 0);
     screen->x4C->x4 = 0x70000000;
-    screen->x50 = func_80067490((D_800F2FA8 + 0x4C8));
+    screen->x50 = allocSpriteStreamObject((D_800F2FA8 + 0x4C8));
     while (resolveStreamTable(screen->x50, (D_800F2FA8 + 0x4C8)) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     screen->x54 = createSpriteObjectRow(screen->x50, g, 1);
-    screen->x58 = func_80067490(D_800F2FA8 + 0x300);
+    screen->x58 = allocSpriteStreamObject(D_800F2FA8 + 0x300);
     while (resolveStreamTable(screen->x58, D_800F32A8) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     for (i = 0; i < 2; i++) {
         screen->x5C[i] = createSpriteChild(screen->x58);
@@ -180,6 +180,6 @@ void initBattleScreen(Obj53 *screen, Gm53 *g, s16 row, s16 col) {
         screen->x5C[i]->x18->x28 = 5;
     }
     screen->x28 = 1;
-    func_8005AF48(&title, 0, 0x1EE);
+    emptyClearStep(&title, 0, 0x1EE);
     enableSpriteDraw();
 }

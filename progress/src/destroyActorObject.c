@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseObject(s32);                         /* extern */
 M2C_UNK destroyLinkedObject(void *);                      /* extern */
-M2C_UNK func_800514CC(s32);                         /* extern */
+M2C_UNK destroyStageObject(s32);                         /* extern */
 M2C_UNK freeGameBlock(s32);                         /* extern */
 M2C_UNK freeObjectChildList(s32);                         /* extern */
 
@@ -29,7 +29,7 @@ M2C_UNK freeObjectChildList(s32);                         /* extern */
     releaseObject(M2C_FIELD(actor, s32 *, 0x4C));
     __repair_rows: {
         row += 1;
-        func_800514CC(M2C_FIELD(part, s32 *, 0x40));
+        destroyStageObject(M2C_FIELD(part, s32 *, 0x40));
         freeGameBlock(M2C_FIELD(part, s32 *, 0x34));
         block = M2C_FIELD(part, s32 *, 0x2C);
         part += 4;

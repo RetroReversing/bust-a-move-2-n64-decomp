@@ -17,12 +17,12 @@ M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK retraceMsgQueue;
 extern M2C_UNK sStreamDmaQueue;
 extern M2C_UNK retraceMsgBuf;
-extern s32 D_800EF364;
+extern s32 sStreamDmaMsg;
 extern M2C_UNK streamDmaMsgBuf;
 
 /* Creates the stream DMA and retrace message queues, then routes the VI retrace event to the retrace queue. */
 void initRetraceAndDmaQueues(void) {
     osCreateMesgQueue(&sStreamDmaQueue, &streamDmaMsgBuf, 1);
     osCreateMesgQueue(&retraceMsgQueue, &retraceMsgBuf, 1);
-    osViSetEvent(&retraceMsgQueue, D_800EF364, 1);
+    osViSetEvent(&retraceMsgQueue, sStreamDmaMsg, 1);
 }

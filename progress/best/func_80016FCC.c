@@ -1,6 +1,6 @@
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 
-extern s16 ballUpdateSuspended;
+extern s16 ballUpdatesPaused;
 extern u8 D_8007CC20[];
 extern u8 D_8007CC28[];
 extern u8 D_8007CC30[];
@@ -19,7 +19,7 @@ void func_80016FCC(void *arg0, void **arg1) {
     void *o;
     void *tmp;
 
-    if (ballUpdateSuspended != 0) {
+    if (ballUpdatesPaused != 0) {
         return;
     }
     s1 = 0;

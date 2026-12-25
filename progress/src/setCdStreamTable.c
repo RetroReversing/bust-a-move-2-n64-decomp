@@ -2,9 +2,9 @@
 extern s8 cdStreamDisabled;
 extern s32 cdStreamTable;
 
-s32 setCdStreamTable(s32 arg0) {
-    cdStreamTable = arg0;
-    if (arg0 & 3) {
+/* Stores the CD stream table and disables CD streaming when the table address is not 4-byte aligned. */ s32 setCdStreamTable(s32 table) {
+    cdStreamTable = table;
+    if (table & 3) {
         cdStreamDisabled = 1;
     } else {
         cdStreamDisabled = 0;

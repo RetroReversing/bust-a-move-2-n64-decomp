@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK stepScreen(void *);                      /* extern */
-M2C_UNK func_80065AF0();                            /* extern */
+M2C_UNK clearSfxMuteRequest();                            /* extern */
 extern s16 transitionDone;
 extern s16 D_8007F498;
 
@@ -33,7 +33,7 @@ typedef struct {
     s32 isFinished;
 
     isFinished = 0;
-    func_80065AF0();
+    clearSfxMuteRequest();
     if ((((Rec_func_8003D800_arg0 *) screen)->m28) == 1) {
         (((Rec_func_8003D800_arg0 *) screen)->m4) = 0;
         if (D_8007F498 == 0) {

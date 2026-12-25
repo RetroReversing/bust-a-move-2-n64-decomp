@@ -45,7 +45,7 @@ extern Spawn15 D_8007CB28[2][14];
 extern u16 actorSideX[];
 extern Pair15 D_8007E118[];
 
-void func_80015C98(Pl15 *);
+void resetPooledObjectState(Pl15 *);
 void clearPanelState(void *);
 s32 lookupEntryValue(s32, s16);
 void seedRandom(s32);
@@ -56,7 +56,7 @@ void func_80015ED0(Pl15 *o, VObj15 *list) {
     s16 c;
     s16 i;
 
-    func_80015C98(o);
+    resetPooledObjectState(o);
     clearPanelState(o->x80);
     k = 0;
     o->x90->vt->f20(o->x90);

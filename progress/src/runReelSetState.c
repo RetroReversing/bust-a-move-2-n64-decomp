@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateReelSet(void *);                      /* extern */
 M2C_UNK runObjectStartupAlt(void *);                      /* extern */
-extern s16 ballUpdateSuspended;
+extern s16 ballUpdatesPaused;
 
-/* Runs one frame of a reel set: when ballUpdateSuspended is clear, dispatches on the set's state (0 updates the reels, 1 runs startup, 3 resets to startup), then advances the frame counter. */ void runReelSetState(void *reelSet) {
+/* Runs one frame of a reel set: when ballUpdatesPaused is clear, dispatches on the set's state (0 updates the reels, 1 runs startup, 3 resets to startup), then advances the frame counter. */ void runReelSetState(void *reelSet) {
     s16 state;
 
-    if (ballUpdateSuspended == 0) {
+    if (ballUpdatesPaused == 0) {
         state = M2C_FIELD(reelSet, s16 *, 0x98);
         switch (state) {                          /* irregular */
         case 3:

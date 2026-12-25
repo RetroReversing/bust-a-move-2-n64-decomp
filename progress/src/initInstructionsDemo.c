@@ -34,37 +34,37 @@ extern u8 D_800F3B30[];
 extern u8 D_800F32C0[];
 extern u8 D_800F2FA8[];
 extern u8 D_8007FF40[];
-void func_8003CF50(O *, Arg *);
-s32 func_80031B40(u8 *);
+void initSelfLinkedObject(O *, Arg *);
+s32 allocCdStreamObject(u8 *);
 s32 cdStreamTick(s32, u8 *);
-void func_80052CE4(s32);
-Brd *func_80028C00(Arg *, s32);
+void releaseHandleStub(s32);
+Brd *createResultScreen(Arg *, s32);
 Ctl *createActor(O *, s32, s32, Brd *);
 void initGameState(Brd *);
 void func_80015ED0(Ctl *, O *);
-s32 func_80067490(u8 *);
+s32 allocSpriteStreamObject(u8 *);
 s32 resolveStreamTable(s32, u8 *);
 Item *createSpriteChild(s32);
 Box *createTileMap(u8 *, s32, s32, s32);
 s32 updateSpriteStreamLoad(Box *, u8 *);
 Tex *createSpriteFromDesc(u8 *);
 s32 createTextObj(s32, s32, s32, u8 *, s32);
-void func_8005AF48(Name *, s32, s32);
+void emptyClearStep(Name *, s32, s32);
 
 /* Sets up the instructions demo screen: loads its CD data, starts a demo game on level 0x53, lays out the eight side items, the two sprites and the caption text from instructionText. */
 void initInstructionsDemo(O *screen, Arg *args) {
     Name name = D_80002EC0;
     s32 slot;
 
-    func_8003CF50(screen, args);
+    initSelfLinkedObject(screen, args);
     screen->vt = D_800AE194;
     args->x14 = args->x94;
     args->x9C = 0;
-    screen->x30 = func_80031B40(D_800F3B30);
+    screen->x30 = allocCdStreamObject(D_800F3B30);
     while (cdStreamTick(screen->x30, D_800F3B30) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
-    screen->x2C = func_80028C00(args, 1);
+    screen->x2C = createResultScreen(args, 1);
     screen->x2C->xF0 = screen->x30;
     screen->x34 = createActor(screen, 0, 1, screen->x2C);
     screen->x34->x4C = screen->x30;
@@ -75,9 +75,9 @@ void initInstructionsDemo(O *screen, Arg *args) {
     initGameState(screen->x2C);
     func_80015ED0(screen->x34, screen);
     screen->x34->x48 = 0;
-    screen->x38 = func_80067490(D_800F3B30 - 0x870);
+    screen->x38 = allocSpriteStreamObject(D_800F3B30 - 0x870);
     while (resolveStreamTable(screen->x38, D_800F32C0) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     for (slot = 0; slot < 8; slot++) {
         screen->x3C[slot] = createSpriteChild(screen->x38);
@@ -87,7 +87,7 @@ void initInstructionsDemo(O *screen, Arg *args) {
     }
     screen->x5C = createTileMap(D_800F2FA8, 0, 0, 6);
     while (updateSpriteStreamLoad(screen->x5C, D_800F2FA8) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     screen->x5C->x14 = 0;
     screen->x5C->x16 = 10;
@@ -101,5 +101,5 @@ void initInstructionsDemo(O *screen, Arg *args) {
     screen->x28 = 1;
     sLauncherSoundIds.x4 = nameConfirmMasks;
     sLauncherSoundIds.x8 = nameBackMasks;
-    func_8005AF48(&name, 0, 0x1EE);
+    emptyClearStep(&name, 0, 0x1EE);
 }

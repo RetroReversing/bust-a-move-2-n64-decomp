@@ -18,8 +18,8 @@ typedef struct {
 } OSPfsState;
 
 extern u16 D_800AF1C0;
-extern u32 D_80300000[];
-extern u32 D_80300000[];
+extern u32 spriteSheetBase[];
+extern u32 spriteSheetBase[];
 extern s32 D_800B00F0;
 extern s32 slotStatus[16];
 extern OSPfsState memCardFiles[16];
@@ -104,7 +104,7 @@ s32 func_8006391C(OSMesgQueue *siMq, OSMesgQueue *viMq) {
     last = pads[D_800B00F0].button;
     unpackFontGlyphs((void *)0x80200000);
     for (i = 0; i < 0x96000 / sizeof(u32); i++) {
-        D_80300000[i] = 0;
+        spriteSheetBase[i] = 0;
     }
     osViSwapBuffer((void *)0x80300000);
     osViBlack(0);
@@ -153,7 +153,7 @@ s32 func_8006391C(OSMesgQueue *siMq, OSMesgQueue *viMq) {
     freeBytes >>= 8;
 redraw:
     for (i = 0; i < 0x96000 / sizeof(u32); i++) {
-        D_80300000[i] = 0;
+        spriteSheetBase[i] = 0;
     }
     if (ok != 0) {
         if (ok == 1) {

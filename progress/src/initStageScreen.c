@@ -79,27 +79,27 @@ extern Desc45 D_8007FB9C[];
 extern u8 D_800F3260[];
 extern u8 D_800F1AA8[];
 
-void func_8003CF50(Obj45 *, s32);
+void initSelfLinkedObject(Obj45 *, s32);
 void *createSpriteObjectWithData(void *, s32, s32, s32);
 s32 updateSpriteStreamLoad(void *, void *);
-void func_80052CE4(s32);
-s32 func_8005ACE8(void);
+void releaseHandleStub(s32);
+s32 noopReturnStub(void);
 Spr45 *createSpriteFromDesc(Desc45 *);
-Spr45 *allocSpriteFromDesc(Desc45 *);
-Spr45 *func_80055450(void);
+Spr45 *createDescSprite(Desc45 *);
+Spr45 *createSpriteObjectWithVtable(void);
 void linkObjects(Obj45 *, Spr45 *);
-s32 func_80067490(void *);
+s32 allocSpriteStreamObject(void *);
 s32 resolveStreamTable(s32, void *);
-Spr45 *func_800513D0(s32);
+Spr45 *createSpriteGroupWithChildren(s32);
 Spr45 *createSpriteChild(s32);
 void setSpriteAnimFrame(Spr45 *, s32, s32);
 s32 cdStreamOpen(void *);
 s32 cdStreamTick(s32, void *);
 void cdStreamApply(s32);
-void func_80065E00(s32);
+void freeGameBlockWithPayload(s32);
 void copyTileRect(Rect16 *, u16 *);
 
-#define SEL(a, b) ((func_8005ACE8() == 1 || func_8005ACE8() == 2) ? (a) : (b))
+#define SEL(a, b) ((noopReturnStub() == 1 || noopReturnStub() == 2) ? (a) : (b))
 
 /* Builds a stage screen object: loads its background and sprite banks, lays out the
  * 2x3 tile grid, the stage label and the sprite slots, then clears the link table. */
@@ -110,15 +110,15 @@ void initStageScreen(Obj45 *screen, s32 stage) {
     s32 j;
     s32 handle;
 
-    func_8003CF50(screen, stage);
+    initSelfLinkedObject(screen, stage);
     screen->vt = D_8007FBD8;
     screen->x2C = createSpriteObjectWithData(D_800F2FC0, 0, -0x78, 3);
     while (updateSpriteStreamLoad(screen->x2C, D_800F2FC0) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     screen->x30 = createSpriteObjectWithData(D_800F2FC0 + 0x18, 0, -0x88, 1);
     while (updateSpriteStreamLoad(screen->x30, D_800F2FD8) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     desc.x6 = 0x100;
     desc.x4 = 0x100;
@@ -139,7 +139,7 @@ void initStageScreen(Obj45 *screen, s32 stage) {
         }
     }
     for (i = 0; i < 2; i++) {
-        screen->x4C[i] = allocSpriteFromDesc(&D_8007FB58[i]);
+        screen->x4C[i] = createDescSprite(&D_8007FB58[i]);
     }
     screen->x54 = createSpriteFromDesc(D_8007FB84);
     screen->x54->x4 = 0;
@@ -149,14 +149,14 @@ void initStageScreen(Obj45 *screen, s32 stage) {
     screen->x58->x4 = 0;
     screen->x5C = createSpriteFromDesc(&D_8007FB9C[0]);
     screen->x60 = createSpriteFromDesc(&D_8007FB9C[1]);
-    screen->x64 = func_80055450();
+    screen->x64 = createSpriteObjectWithVtable();
     screen->x64->x18->x28 = 1;
     linkObjects(screen, screen->x64);
-    screen->x68 = func_80067490(D_800F3260);
+    screen->x68 = allocSpriteStreamObject(D_800F3260);
     while (resolveStreamTable(screen->x68, D_800F3260) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
-    screen->x6C = func_800513D0(screen->x68);
+    screen->x6C = createSpriteGroupWithChildren(screen->x68);
     screen->x6C->x28 = -0x10;
     screen->x6C->x2A = -0x14;
     screen->x6C->x40->x28 = -0x10;
@@ -180,10 +180,10 @@ void initStageScreen(Obj45 *screen, s32 stage) {
     }
     handle = cdStreamOpen(D_800F1AA8);
     while (cdStreamTick(handle, D_800F1AA8) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(handle);
-    func_80065E00(handle);
+    freeGameBlockWithPayload(handle);
     copyTileRect(&label, screen->xEC);
     screen->xE8 = -1;
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80066C4C(s32, s32, s32);               /* extern */
+M2C_UNK fillObjRow(s32, s32, s32);               /* extern */
 
 /* Fills the 64 rows of 0x20 bytes at obj+0xB8, each from the layer's row table entry picked by its index at 0x2C. */
 void fillObjRows(void *obj, void *layer) {
@@ -27,7 +27,7 @@ void fillObjRows(void *obj, void *layer) {
         rowPtr = (s32)rowDst;
         rowDst = (s32 *)((s8 *)rowDst + 0x20);
         idx = M2C_FIELD(layer, s32 *, 0x2C);
-        func_80066C4C(rowPtr, M2C_FIELD(((idx * 4) + layer), s32 *, 0x1C), idx);
+        fillObjRow(rowPtr, M2C_FIELD(((idx * 4) + layer), s32 *, 0x1C), idx);
         count -= 1;
     } while (count > 0);
 }

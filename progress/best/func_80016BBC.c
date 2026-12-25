@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80015C98(void *); /* matched callee */
+void resetPooledObjectState(void *); /* matched callee */
 void clearPanelState(void *); /* matched callee */
 s32 nextRandom(void); /* matched callee */
 s16 lookupEntryValue(s32, s16);                        /* extern */
@@ -44,7 +44,7 @@ void func_80016BBC(void *arg0, void **arg1) {
     void *temp_a0_2;
     void *temp_a0_3;
 
-    func_80015C98(arg0);
+    resetPooledObjectState(arg0);
     var_s1 = 0;
     clearPanelState(M2C_FIELD(arg0, M2C_UNK **, 0x80));
     temp_a0 = M2C_FIELD(arg0, void ***, 0x90);

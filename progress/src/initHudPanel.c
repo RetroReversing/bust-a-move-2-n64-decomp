@@ -13,9 +13,9 @@ typedef struct {
     s32 x44, x48, x4C;
     s16 x50, x52, x54, x56, x58, x5A, x5C, x5E, x60;
 } Obj;
-void func_80005DB8(Obj *);
-void func_80052CE4(s32);
-s32 func_8005ACE8(void);
+void initObjectState(Obj *);
+void releaseHandleStub(s32);
+s32 noopReturnStub(void);
 s32 createSpriteFromDesc(SprDef *);
 s32 updateSpriteStreamLoad(u8 *, u8 *);
 u8 *createTileMap(u8 *, s32, s32, s32);
@@ -27,11 +27,11 @@ extern u8 D_800F2F90[];
 void initHudPanel(Obj *obj, s32 unusedParam) {
     SprDef desc;
 
-    func_80005DB8(obj);
+    initObjectState(obj);
     obj->vt = D_8007CAF0;
     obj->x40 = createTileMap(D_800F2F90, 0, 0, 5);
     while (updateSpriteStreamLoad(obj->x40, D_800F2F90) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     *(s16 *)(obj->x40 + 0x14) = 0;
     *(s16 *)(obj->x40 + 0x16) = 0;
@@ -39,8 +39,8 @@ void initHudPanel(Obj *obj, s32 unusedParam) {
     desc.y = 0xFFDA;
     desc.w = 0x100;
     desc.h = 0x38;
-    if (func_8005ACE8() != 1) {
-        func_8005ACE8();
+    if (noopReturnStub() != 1) {
+        noopReturnStub();
     }
     desc.n = 7;
     desc.a = 0;
@@ -55,8 +55,8 @@ void initHudPanel(Obj *obj, s32 unusedParam) {
     desc.y = 0xFF78;
     desc.w = 0x10;
     desc.h = 0x10;
-    if (func_8005ACE8() != 1) {
-        func_8005ACE8();
+    if (noopReturnStub() != 1) {
+        noopReturnStub();
     }
     desc.n = 5;
     desc.a = 0xC0;
@@ -71,8 +71,8 @@ void initHudPanel(Obj *obj, s32 unusedParam) {
     desc.y = 0xFF78;
     desc.w = 0x10;
     desc.h = 0x10;
-    if (func_8005ACE8() != 1) {
-        func_8005ACE8();
+    if (noopReturnStub() != 1) {
+        noopReturnStub();
     }
     desc.n = 5;
     desc.a = 0xC0;

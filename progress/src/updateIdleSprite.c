@@ -5,7 +5,7 @@ typedef struct {
     s16 x46;
 } AnimSprite;
 
-extern s16 ballUpdateSuspended;
+extern s16 ballUpdatesPaused;
 
 s32 nextRandom(void);
 void advanceSpriteAnim(void *sprite);
@@ -15,7 +15,7 @@ void setSpriteAnimFrame(void *sprite, s32 frame, s32 arg2);
 void updateIdleSprite(AnimSprite *sprite) {
     s32 frame;
 
-    if (ballUpdateSuspended == 0) {
+    if (ballUpdatesPaused == 0) {
         advanceSpriteAnim(sprite);
         if (sprite->x34 == 0 && sprite->x46 == 1) {
             frame = nextRandom();

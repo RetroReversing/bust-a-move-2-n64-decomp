@@ -5,7 +5,7 @@ typedef struct { s16 x, y, w, h; } TileRect;
 s32 setCdStreamTable(void *);
 s32 parseCdStreamTable(s32 *);
 void copyTileRectData(TileRect *, u8 *);
-s32 func_8005CDC4(s32);
+s32 emptyResetStep(s32);
 
 /* Applies every streamed chunk in the list: each chunk's tile rectangles are copied into the tile buffer, then the stream is closed. */
 void cdStreamApply(void *stream) {
@@ -24,5 +24,5 @@ void cdStreamApply(void *stream) {
             copyTileRectData((TileRect *) job[3], (u8 *) job[4]);
         }
     }
-    func_8005CDC4(0);
+    emptyResetStep(0);
 }

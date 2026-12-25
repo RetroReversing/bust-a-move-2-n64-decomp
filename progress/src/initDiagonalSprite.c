@@ -1,6 +1,6 @@
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
 void initSpriteObject(void *, s32, s32, u8 *, s32);
-s32 allocSpriteFromDesc(u8 *);
+s32 createDescSprite(u8 *);
 extern u8 defaultSpriteDesc[];
 extern u8 D_8007E100[];
 extern u8 D_8007E16C[];

@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK initChildSprite(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-s32 createChildObject(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Allocates a 0x5C-byte child object and initializes it with the given kind and position. */ s32 createChildObject(s32 kind, M2C_UNK pos) {
+    s32 child;
 
-    temp_v0 = allocGameMemory(0x5C);
-    initChildSprite(temp_v0, arg0, arg1);
-    return temp_v0;
+    child = allocGameMemory(0x5C);
+    initChildSprite(child, kind, pos);
+    return child;
 }

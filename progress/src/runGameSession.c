@@ -48,15 +48,15 @@ extern s16 stickScaleEnableMask;
 extern s16 D_800EE24A[];
 s32 cdStreamOpen(u8 *);
 s32 cdStreamTick(s32, u8 *);
-void func_80052CE4(s32);
+void releaseHandleStub(s32);
 void cdStreamApply(s32);
-void func_80065E00(s32);
+void freeGameBlockWithPayload(s32);
 void loadStreamTableEntry(s32, s32);
-void func_8005AF48(Name *, s32, s32);
-void func_8005CDC4(s32);
-s32 func_80031B40(u8 *);
+void emptyClearStep(Name *, s32, s32);
+void emptyResetStep(s32);
+s32 allocCdStreamObject(u8 *);
 Brd *createActor(O *, s32, s32, Game *);
-s32 func_80052180(Ctx *, s32);
+s32 createGameOverScreen(Ctx *, s32);
 void runSceneTransition(s32, s32);
 void destroySceneResources(s32);
 s32 allocGameOverScreen(Ctx *, s32, Game *);
@@ -82,10 +82,10 @@ void destroyObjectTree(Brd *);
 
     handle = cdStreamOpen(D_800F1A30);
     while (cdStreamTick(handle, D_800F1A30) != 0) {
-        func_80052CE4(D_800EF348);
+        releaseHandleStub(D_800EF348);
     }
     cdStreamApply(handle);
-    func_80065E00(handle);
+    freeGameBlockWithPayload(handle);
     stickScaleEnableMask = o->x18->x82;
     if (o->x18->x82 == 1) {
         o->x28->x20 = o->x30 = createActor(o, 0, 1, o->x28);
@@ -96,23 +96,23 @@ void destroyObjectTree(Brd *);
     while (!(FLAGS(o->x28) & 0x4001) && !(o->x28->x2A & 0x8000)) {
         handle = cdStreamOpen(D_8007C968);
         while (cdStreamTick(handle, D_8007C968) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
         cdStreamApply(handle);
         while (cdStreamTick(handle, D_8007C998) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
         loadStreamTableEntry(handle, 1);
-        func_8005AF48(&sessionName, 0, 0x1EE);
-        func_80065E00(handle);
-        func_8005CDC4(0);
-        o->x68 = func_80031B40(D_800F3B30);
+        emptyClearStep(&sessionName, 0, 0x1EE);
+        freeGameBlockWithPayload(handle);
+        emptyResetStep(0);
+        o->x68 = allocCdStreamObject(D_800F3B30);
         while (cdStreamTick(o->x68, D_800F3B30) != 0) {
-            func_80052CE4(D_800EF348);
+            releaseHandleStub(D_800EF348);
         }
         o->x28->xF0 = o->x68;
         if (didInit == 0) {
-            do { s = func_80052180(o->x18, o->x40);
+            do { s = createGameOverScreen(o->x18, o->x40);
             target = (o->x18->x82 == 1) ? o->x18->x8 : o->x18->xC;
             target->vt->f8(target, s);
             runSceneTransition(s, 1);
@@ -170,7 +170,7 @@ void destroyObjectTree(Brd *);
         }
         o->vt->fC(o, o->x38);
         o->vt->fC(o, o);
-        func_80065E00(o->x68);
+        freeGameBlockWithPayload(o->x68);
     }
     destroyObjectTree(o->x30);
     D_800EE24A[0] = 0x78;

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 initObjectBase();
-s32 func_80019420();
+s32 setSpriteAnimByIndex();
 s32 allocSprite();
 s32 allocSpriteObject();
 extern char D_8007CDE8[];
@@ -25,5 +25,5 @@ extern char D_8007CE00[];
     M2C_FIELD(obj, s16 *, 0x60) = 1;
     M2C_FIELD(obj, s32 *, 0x78) = allocSpriteObject(1, drawParam);
     M2C_FIELD(obj, s32 *, 0x74) = allocSprite();
-    func_80019420(obj, 0xA);
+    setSpriteAnimByIndex(obj, 0xA);
 }
