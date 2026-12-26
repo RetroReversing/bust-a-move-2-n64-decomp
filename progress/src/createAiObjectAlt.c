@@ -1,4 +1,4 @@
-/* identical to createFixedSpriteObject (matched), with its names changed by decompdecomp */
+/* identical to createAiObject (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK initStreamedSpriteActor(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK initObjectFromRecord(s32, s32, M2C_UNK);           /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
-/* Allocates a fixed sprite object and initializes it with the given resource and value. */ s32 func_80036790(s32 resource, M2C_UNK value) {
+/* Allocates a 0x30-byte AI object and initializes it for the given owner and spawn position. */ /* Allocates a 0x30-byte AI object and initializes it for the given owner and spawn position. */ s32 createAiObjectAlt(s32 ownerId, M2C_UNK spawnPos) {
     s32 obj;
 
-    obj = allocGameMemory(0x4C);
-    initStreamedSpriteActor(obj, resource, value);
+    obj = allocGameMemory(0x30);
+    initObjectFromRecord(obj, ownerId, spawnPos);
     return obj;
 }

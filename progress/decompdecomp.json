@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798245736.589569,
- "revision": 2252,
+ "saved_at": 1798246393.188812,
+ "revision": 2266,
  "title": "Bust A Move 2",
  "platform": "n64",
  "game": {
@@ -14822,7 +14822,7 @@
    ]
   },
   "224896:2147705472": {
-   "function": "func_80036280",
+   "function": "createStreamedActorAlt",
    "vram": 2147705472,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14835,7 +14835,7 @@
    ]
   },
   "117488:2147598064": {
-   "function": "func_8001BEF0",
+   "function": "createIndexedSpriteObject",
    "vram": 2147598064,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14848,7 +14848,7 @@
    ]
   },
   "226192:2147706768": {
-   "function": "func_80036790",
+   "function": "createStreamedSpriteActor",
    "vram": 2147706768,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14861,7 +14861,7 @@
    ]
   },
   "234128:2147714704": {
-   "function": "func_80038690",
+   "function": "createStreamedActorWithStream",
    "vram": 2147714704,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14874,7 +14874,7 @@
    ]
   },
   "229712:2147710288": {
-   "function": "func_80037550",
+   "function": "createStreamedFixedActor",
    "vram": 2147710288,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14887,7 +14887,7 @@
    ]
   },
   "282144:2147762720": {
-   "function": "func_80044220",
+   "function": "createFixedBankObject",
    "vram": 2147762720,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14913,7 +14913,7 @@
    ]
   },
   "300272:2147780848": {
-   "function": "func_800488F0",
+   "function": "createAiObjectAlt",
    "vram": 2147780848,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14978,7 +14978,7 @@
    ]
   },
   "227184:2147707760": {
-   "function": "func_80036B70",
+   "function": "createStreamedActorKind",
    "vram": 2147707760,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -15057,7 +15057,7 @@
   },
   "345072:2147825648": {
    "vram": 2147825648,
-   "function": "func_800537F0",
+   "function": "createBattleScreen",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15141,7 +15141,7 @@
   },
   "227004:2147707580": {
    "vram": 2147707580,
-   "function": "func_80036ABC",
+   "function": "applySpriteStateAnim",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15201,7 +15201,7 @@
   },
   "226708:2147707284": {
    "vram": 2147707284,
-   "function": "func_80036994",
+   "function": "updateSpriteAnimPair",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15225,7 +15225,7 @@
   },
   "292728:2147773304": {
    "vram": 2147773304,
-   "function": "func_80046B78",
+   "function": "drawObjectSpriteSet",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15318,6 +15318,30 @@
     "-mfp32",
     "-O2"
    ]
+  },
+  "394356:2147874932": {
+   "vram": 2147874932,
+   "function": "func_8005F874",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  "21484:2147502060": {
+   "vram": 2147502060,
+   "function": "runResultsAndSaveLoop",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
   }
  },
  "instructions": "",
@@ -15338,6 +15362,7 @@
   "local_source_201863462919": "common_local_source_201863462919.h",
   "local_source_201863462921": "common_local_source_201863462921.h",
   "local_source_201863462922": "common_local_source_201863462922.h",
+  "local_source_201863462923": "common_local_source_201863462923.h",
   "local_source_201863462924": "common_local_source_201863462924.h",
   "local_source_201863462925": "common_local_source_201863462925.h",
   "local_source_201863462926": "common_local_source_201863462926.h",
@@ -16217,6 +16242,7 @@
   "local_source_201863464051": "common_local_source_201863464051.h",
   "local_source_201863464052": "common_local_source_201863464052.h",
   "local_source_201863464054": "common_local_source_201863464054.h",
+  "local_source_201863464055": "common_local_source_201863464055.h",
   "local_source_201863464057": "common_local_source_201863464057.h",
   "local_source_201863464058": "common_local_source_201863464058.h",
   "local_source_201863464059": "common_local_source_201863464059.h",
@@ -16448,10 +16474,10 @@
    "readable": true,
    "build": "src/game/freeGameState.c"
   },
-  "func_800047EC": {
+  "runResultsAndSaveLoop": {
    "vram": 2147502060,
-   "best_score": 6733,
-   "best_by": "autopilot"
+   "matched_by": "manual-89b8b9a1a62a4800",
+   "readable": true
   },
   "setMenuElementFrame": {
    "vram": 2147502796,
@@ -17829,11 +17855,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteAnimFrameWrapped.c"
   },
-  "func_8001BEF0": {
+  "createIndexedSpriteObject": {
    "vram": 2147598064,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_01CAE4_01CAF0/func_8001BEF0.c"
+   "readable": true
   },
   "initIndexedSpriteObject": {
    "vram": 2147598152,
@@ -19429,11 +19454,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteAnimByTypeAlt.c"
   },
-  "func_80036280": {
+  "createStreamedActorAlt": {
    "vram": 2147705472,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_036E7C_036E80/func_80036280.c"
+   "readable": true
   },
   "loadActorStreamedAlt3": {
    "vram": 2147705560,
@@ -19506,10 +19530,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteAnimFrameByIndex.c"
   },
-  "func_80036790": {
+  "createStreamedSpriteActor": {
    "vram": 2147706768,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initStreamedSpriteActor": {
    "vram": 2147706856,
@@ -19522,10 +19546,10 @@
    "readable": false,
    "build": "src/code_80007E20_037384_037550/func_80036950.c"
   },
-  "func_80036994": {
+  "updateSpriteAnimPair": {
    "vram": 2147707284,
    "matched_by": "manual-b5add13f6ef24ac6",
-   "readable": false
+   "readable": true
   },
   "func_80036A40": {
    "vram": 2147707456,
@@ -19539,16 +19563,15 @@
    "readable": false,
    "build": "src/code_80007E20_037384_037694/func_80036A94.c"
   },
-  "func_80036ABC": {
+  "applySpriteStateAnim": {
    "vram": 2147707580,
    "matched_by": "manual-b5add13f6ef24ac6",
-   "readable": false
+   "readable": true
   },
-  "func_80036B70": {
+  "createStreamedActorKind": {
    "vram": 2147707760,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_037384_037770/func_80036B70.c"
+   "readable": true
   },
   "loadActorStreamedAndStart": {
    "vram": 2147707848,
@@ -19621,11 +19644,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteStateAnim.c"
   },
-  "func_80037550": {
+  "createStreamedFixedActor": {
    "vram": 2147710288,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_038148_038150/func_80037550.c"
+   "readable": true
   },
   "loadActorStreamed": {
    "vram": 2147710376,
@@ -19740,11 +19762,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteAnimForState.c"
   },
-  "func_80038690": {
+  "createStreamedActorWithStream": {
    "vram": 2147714704,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_039288_039290/func_80038690.c"
+   "readable": true
   },
   "loadActorWithStreamAlt": {
    "vram": 2147714792,
@@ -20665,11 +20686,10 @@
    "readable": true,
    "build": "src/gfx/sprite/updateSpriteEvents.c"
   },
-  "func_80044220": {
+  "createFixedBankObject": {
    "vram": 2147762720,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_044B80_044E20/func_80044220.c"
+   "readable": true
   },
   "initStreamedObjectFromBank": {
    "vram": 2147762808,
@@ -20999,10 +21019,10 @@
    "readable": true,
    "build": "src/screen/updateIntroAnim.c"
   },
-  "func_80046B78": {
+  "drawObjectSpriteSet": {
    "vram": 2147773304,
    "matched_by": "manual-b5add13f6ef24ac6",
-   "readable": false
+   "readable": true
   },
   "runSideMessageScreen": {
    "vram": 2147773516,
@@ -21152,11 +21172,10 @@
    "readable": true,
    "build": "src/ai/aiResetAim.c"
   },
-  "func_800488F0": {
+  "createAiObjectAlt": {
    "vram": 2147780848,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_0494C4_0494F0/func_800488F0.c"
+   "readable": true
   },
   "initObjectFromRecord": {
    "vram": 2147780936,
@@ -22269,11 +22288,10 @@
    "readable": true,
    "build": "src/screen/stepInfoScreen.c"
   },
-  "func_800537F0": {
+  "createBattleScreen": {
    "vram": 2147825648,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_054144_0543F0/func_800537F0.c"
+   "readable": true
   },
   "initBattleScreen": {
    "vram": 2147825760,
@@ -23363,8 +23381,8 @@
   },
   "func_8005F874": {
    "vram": 2147874932,
-   "best_score": 44300,
-   "best_by": "manual-a343f48b875746c3"
+   "matched_by": "manual-fdcedd34686243c5",
+   "readable": false
   },
   "noopRowFill": {
    "vram": 2147876852,
@@ -25466,8 +25484,7 @@
   "aiFifoFull": {
    "vram": 2147958496,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/audio/aiFifoFull.c"
+   "readable": true
   },
   "osSpTaskLoad": {
    "vram": 2147958528,
@@ -25960,6 +25977,7 @@
   "setSpriteAnimFrame": "local_source_201863462919",
   "initHighScores": "local_source_201863462921",
   "freeGameState": "local_source_201863462922",
+  "runResultsAndSaveLoop": "local_source_201863462923",
   "setMenuElementFrame": "local_source_201863462924",
   "loadSaveSlot": "local_source_201863462925",
   "writeSaveSlot": "local_source_201863462926",
@@ -26373,9 +26391,9 @@
   "sfxQueueAddIfSmallC": "local_source_201863463417",
   "setSpriteAnimFrameByIndex": "local_source_201863463418",
   "initStreamedSpriteActor": "local_source_201863464597",
-  "func_80036994": "local_source_201863464599",
+  "updateSpriteAnimPair": "local_source_201863464599",
   "func_80036A40": "local_source_201863464600",
-  "func_80036ABC": "local_source_201863464602",
+  "applySpriteStateAnim": "local_source_201863464602",
   "loadActorStreamedAndStart": "local_source_201863463419",
   "setSpriteFacing": "local_source_201863463420",
   "destroyLinkedStreamObject": "local_source_201863463421",
@@ -26599,7 +26617,7 @@
   "initSpriteGroupObject": "local_source_201863463654",
   "freeObjectSlotsAlt": "local_source_201863463655",
   "updateIntroAnim": "local_source_201863463656",
-  "func_80046B78": "local_source_201863463657",
+  "drawObjectSpriteSet": "local_source_201863463657",
   "runSideMessageScreen": "local_source_201863463658",
   "initObjectChildren": "local_source_201863463659",
   "destroyRowObjects": "local_source_201863463660",
@@ -26780,7 +26798,7 @@
   "updateAiPlayer": "local_source_201863463861",
   "drawScreenFrame": "local_source_201863463862",
   "stepInfoScreen": "local_source_201863463863",
-  "func_800537F0": "local_source_201863464617",
+  "createBattleScreen": "local_source_201863464617",
   "initBattleScreen": "local_source_201863463864",
   "freeObjectResources": "local_source_201863463865",
   "updateVersusFrame": "local_source_201863463866",
@@ -26872,6 +26890,7 @@
   "drawFramedPanel": "local_source_201863464051",
   "drawImageRectStrips": "local_source_201863464052",
   "setSpriteVertex": "local_source_201863464054",
+  "func_8005F874": "local_source_201863464055",
   "queueSpriteDrawNode": "local_source_201863464057",
   "addSpriteDrawNodeAt": "local_source_201863464058",
   "queueAnimDrawNode": "local_source_201863464059",
@@ -27079,7 +27098,7 @@
    "status": "open"
   },
   {
-   "name": "func_800047EC",
+   "name": "runResultsAndSaveLoop",
    "vram": 2147502060,
    "size": 736,
    "status": "open"
@@ -28538,7 +28557,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001BEF0",
+   "name": "createIndexedSpriteObject",
    "vram": 2147598064,
    "size": 88,
    "status": "open"
@@ -30167,7 +30186,7 @@
    "status": "open"
   },
   {
-   "name": "func_80036280",
+   "name": "createStreamedActorAlt",
    "vram": 2147705472,
    "size": 88,
    "status": "open"
@@ -30246,7 +30265,7 @@
    "status": "open"
   },
   {
-   "name": "func_80036790",
+   "name": "createStreamedSpriteActor",
    "vram": 2147706768,
    "size": 88,
    "status": "open"
@@ -30264,7 +30283,7 @@
    "status": "open"
   },
   {
-   "name": "func_80036994",
+   "name": "updateSpriteAnimPair",
    "vram": 2147707284,
    "size": 172,
    "status": "open"
@@ -30282,13 +30301,13 @@
    "status": "open"
   },
   {
-   "name": "func_80036ABC",
+   "name": "applySpriteStateAnim",
    "vram": 2147707580,
    "size": 168,
    "status": "open"
   },
   {
-   "name": "func_80036B70",
+   "name": "createStreamedActorKind",
    "vram": 2147707760,
    "size": 88,
    "status": "open"
@@ -30372,7 +30391,7 @@
    "status": "open"
   },
   {
-   "name": "func_80037550",
+   "name": "createStreamedFixedActor",
    "vram": 2147710288,
    "size": 88,
    "status": "open"
@@ -30499,7 +30518,7 @@
    "status": "open"
   },
   {
-   "name": "func_80038690",
+   "name": "createStreamedActorWithStream",
    "vram": 2147714704,
    "size": 88,
    "status": "open"
@@ -31442,7 +31461,7 @@
    "status": "open"
   },
   {
-   "name": "func_80044220",
+   "name": "createFixedBankObject",
    "vram": 2147762720,
    "size": 88,
    "status": "open"
@@ -31793,7 +31812,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046B78",
+   "name": "drawObjectSpriteSet",
    "vram": 2147773304,
    "size": 212,
    "status": "open"
@@ -31949,7 +31968,7 @@
    "status": "open"
   },
   {
-   "name": "func_800488F0",
+   "name": "createAiObjectAlt",
    "vram": 2147780848,
    "size": 88,
    "status": "open"
@@ -33133,7 +33152,7 @@
    "status": "open"
   },
   {
-   "name": "func_800537F0",
+   "name": "createBattleScreen",
    "vram": 2147825648,
    "size": 112,
    "status": "open"
@@ -37625,6 +37644,12 @@
    "kind": "func"
   },
   {
+   "name": "runResultsAndSaveLoop",
+   "address": 2147502060,
+   "size": 736,
+   "kind": "func"
+  },
+  {
    "name": "setMenuElementFrame",
    "address": 2147502796,
    "size": 156,
@@ -38918,6 +38943,12 @@
    "name": "setSpriteAnimFrameWrapped",
    "address": 2147597988,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "createIndexedSpriteObject",
+   "address": 2147598064,
+   "size": 88,
    "kind": "func"
   },
   {
@@ -40511,6 +40542,12 @@
    "kind": "func"
   },
   {
+   "name": "createStreamedActorAlt",
+   "address": 2147705472,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "loadActorStreamedAlt3",
    "address": 2147705560,
    "size": 328,
@@ -40577,9 +40614,33 @@
    "kind": "func"
   },
   {
+   "name": "createStreamedSpriteActor",
+   "address": 2147706768,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "initStreamedSpriteActor",
    "address": 2147706856,
    "size": 360,
+   "kind": "func"
+  },
+  {
+   "name": "updateSpriteAnimPair",
+   "address": 2147707284,
+   "size": 172,
+   "kind": "func"
+  },
+  {
+   "name": "applySpriteStateAnim",
+   "address": 2147707580,
+   "size": 168,
+   "kind": "func"
+  },
+  {
+   "name": "createStreamedActorKind",
+   "address": 2147707760,
+   "size": 88,
    "kind": "func"
   },
   {
@@ -40652,6 +40713,12 @@
    "name": "setSpriteStateAnim",
    "address": 2147710152,
    "size": 128,
+   "kind": "func"
+  },
+  {
+   "name": "createStreamedFixedActor",
+   "address": 2147710288,
+   "size": 88,
    "kind": "func"
   },
   {
@@ -40760,6 +40827,12 @@
    "name": "setSpriteAnimForState",
    "address": 2147714568,
    "size": 128,
+   "kind": "func"
+  },
+  {
+   "name": "createStreamedActorWithStream",
+   "address": 2147714704,
+   "size": 88,
    "kind": "func"
   },
   {
@@ -41651,6 +41724,12 @@
    "kind": "func"
   },
   {
+   "name": "createFixedBankObject",
+   "address": 2147762720,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "initStreamedObjectFromBank",
    "address": 2147762808,
    "size": 80,
@@ -41969,6 +42048,12 @@
    "kind": "func"
   },
   {
+   "name": "drawObjectSpriteSet",
+   "address": 2147773304,
+   "size": 212,
+   "kind": "func"
+  },
+  {
    "name": "runSideMessageScreen",
    "address": 2147773516,
    "size": 508,
@@ -42110,6 +42195,12 @@
    "name": "aiResetAim",
    "address": 2147780804,
    "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "createAiObjectAlt",
+   "address": 2147780848,
+   "size": 88,
    "kind": "func"
   },
   {
@@ -43178,6 +43269,12 @@
    "name": "stepInfoScreen",
    "address": 2147825444,
    "size": 196,
+   "kind": "func"
+  },
+  {
+   "name": "createBattleScreen",
+   "address": 2147825648,
+   "size": 112,
    "kind": "func"
   },
   {
@@ -50869,7 +50966,7 @@
   },
   {
    "address": 2148458944,
-   "type": "Blk70",
+   "type": "HPair[]",
    "source": "match"
   },
   {
@@ -50884,7 +50981,7 @@
   },
   {
    "address": 2148459092,
-   "type": "s32",
+   "type": "Gfx *",
    "source": "match"
   },
   {
@@ -53762,21 +53859,21 @@
    "sha256": "6d487e7350316e9b983dc8bc0c413996a9b169637324405c3bf295a20f3132a0"
   },
   {
-   "name": "func_8001BEF0",
+   "name": "createIndexedSpriteObject",
    "rom_offset": 117488,
    "vram": 2147598064,
    "size": 88,
    "sha256": "783035a2e07debd26ed1b3b95c590509a78022e5d85eb88f1763781d2348bc6e"
   },
   {
-   "name": "func_80036280",
+   "name": "createStreamedActorAlt",
    "rom_offset": 224896,
    "vram": 2147705472,
    "size": 88,
    "sha256": "98d1f4bf55e75ea28cceba4cddb0c8b6b5e80bbc9bcfafd88be13b82209c952f"
   },
   {
-   "name": "func_80036790",
+   "name": "createStreamedSpriteActor",
    "rom_offset": 226192,
    "vram": 2147706768,
    "size": 88,
@@ -53797,7 +53894,7 @@
    "sha256": "e751eacd30f308b371823805f8bf191285d391dc4682e0bccaf2616acfdd1620"
   },
   {
-   "name": "func_80036994",
+   "name": "updateSpriteAnimPair",
    "rom_offset": 226708,
    "vram": 2147707284,
    "size": 172,
@@ -53818,28 +53915,28 @@
    "sha256": "fdc969d141f9c9ca66f8b885d3d387ef58f765cb9e6b55605948b741f3e94125"
   },
   {
-   "name": "func_80036ABC",
+   "name": "applySpriteStateAnim",
    "rom_offset": 227004,
    "vram": 2147707580,
    "size": 168,
    "sha256": "02aa64fffbdfce91e7040acc74380982ce5ea602f59d6cecc7f8fefc400fdc15"
   },
   {
-   "name": "func_80036B70",
+   "name": "createStreamedActorKind",
    "rom_offset": 227184,
    "vram": 2147707760,
    "size": 88,
    "sha256": "0a32996d80e13a938572336da2c2da7595c674ea8aebb0103a847f4d53621f43"
   },
   {
-   "name": "func_80037550",
+   "name": "createStreamedFixedActor",
    "rom_offset": 229712,
    "vram": 2147710288,
    "size": 88,
    "sha256": "4dc3348a75411eb3bf370f0c6671e92fe0988fdd7ff41e45766116b2b492ca8a"
   },
   {
-   "name": "func_80038690",
+   "name": "createStreamedActorWithStream",
    "rom_offset": 234128,
    "vram": 2147714704,
    "size": 88,
@@ -53867,7 +53964,7 @@
    "sha256": "7183906589f608dace82e1c7872ed0eb01188b98d89a8a02362a8e0fbb1a606b"
   },
   {
-   "name": "func_80044220",
+   "name": "createFixedBankObject",
    "rom_offset": 282144,
    "vram": 2147762720,
    "size": 88,
@@ -53881,7 +53978,7 @@
    "sha256": "ba9ebb07110743be327cc2ba51a7ac5315be757774a121299b301d4f3117625d"
   },
   {
-   "name": "func_800488F0",
+   "name": "createAiObjectAlt",
    "rom_offset": 300272,
    "vram": 2147780848,
    "size": 88,
@@ -53923,7 +54020,7 @@
    "sha256": "4a3256a4ec08c6abdb814d74aa67944ffe599839082df0ba65a14be237dc9b07"
   },
   {
-   "name": "func_800537F0",
+   "name": "createBattleScreen",
    "rom_offset": 345072,
    "vram": 2147825648,
    "size": 112,

@@ -624,6 +624,74 @@
    "unit": "local_source_201863462922",
    "mode": "rom"
   },
+  "runResultsAndSaveLoop": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
+   },
+   "symbols_sha256": "35d802d9ad208242537eeecd67aefc570b399aedb865b94d99265a42bc360798",
+   "recorded_at": 1798246388.93729,
+   "attempt_id": 201863471996,
+   "source_sha256": "316a4d81e83c8a44960889b2d4798d072073d88ec8c2ee9b2e97bab549f43d28",
+   "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
+   "context_version": 1126,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "1d937eca551f17aecfacafaae3fce262fe18dd0cb2b860efa0383d79181d13c5",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b",
+     "game_code": "NBUE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_201863462923",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
+   },
+   "target_sha256": "043589ae4cdbfa183ccaf9f27428c50c9b7439a24d3ae54cf2e3d85a03897da0",
+   "relocations_sha256": "8007a17da4e7dd76186dddd700c8f422059471715180a3d5b890c812720b06d7",
+   "vram": 2147502060,
+   "unit": "local_source_201863462923",
+   "mode": "rom"
+  },
   "setMenuElementFrame": {
    "format": 1,
    "verdict": "exact",
@@ -49382,7 +49450,7 @@
    "unit": "local_source_201863463656",
    "mode": "rom"
   },
-  "func_80046B78": {
+  "drawObjectSpriteSet": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -49392,10 +49460,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "212508b65459f5bf2e36e27e36f56c7d82c309d8f8b94a3128b0b74facad86fc",
-   "recorded_at": 1798242749.4422882,
-   "attempt_id": 201863471949,
-   "source_sha256": "538170c865c4984eebb9031c434922151a26cbf3a94b1498dc2c4d6782c24daf",
+   "symbols_sha256": "050b3fc0cbfaa04b738e8ded990b1495ac68806900e5dfb774c03bef3a859a9a",
+   "recorded_at": 1798245975.0034308,
+   "attempt_id": 201863471982,
+   "source_sha256": "efe0a081cf0b3c6e8988fa73328114580df04bac066c307b923cc21ef611f281",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1117,
    "compiler": {
@@ -49431,7 +49499,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -49440,31 +49508,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863463657",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -75525,6 +75568,99 @@
    "relocations_sha256": "961a4bc613cf16d16fd87cb88c2f5c6a20708568aac9ae2dcc7049f9e91df709",
    "vram": 2147874760,
    "unit": "local_source_201863464054",
+   "mode": "rom"
+  },
+  "func_8005F874": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
+   },
+   "symbols_sha256": "050b3fc0cbfaa04b738e8ded990b1495ac68806900e5dfb774c03bef3a859a9a",
+   "recorded_at": 1798245976.554304,
+   "attempt_id": 201863471983,
+   "source_sha256": "c8c6d9b943d1baf5acf0febf4a3958004894c1fc4559c250578cddd29e509ef8",
+   "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
+   "context_version": 1125,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "1d937eca551f17aecfacafaae3fce262fe18dd0cb2b860efa0383d79181d13c5",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b",
+     "game_code": "NBUE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "local_source_201863464055",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
+   },
+   "target_sha256": "fd07d5d96a089ca3db16002d4e580a3bcc0052c0ee6ea858fa968c87b3a25cd0",
+   "relocations_sha256": "55da296711f1f786ac68cec99dabf51a6b4d8120a0bf6d195a1e954e1bd1af74",
+   "vram": 2147874932,
+   "unit": "local_source_201863464055",
    "mode": "rom"
   },
   "noopRowFill": {
@@ -106841,7 +106977,7 @@
    "unit": "code_80007E20_01B458_01B460",
    "mode": "rom"
   },
-  "func_8001BEF0": {
+  "createIndexedSpriteObject": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -106851,10 +106987,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "bf4cd3cf3c09fdddb33ca2ca5d487395cc282c3c5929187dc9555d034dbf571a",
-   "recorded_at": 1798131235.1690838,
-   "attempt_id": 201863471887,
-   "source_sha256": "fd7f870b45b9430290d020f0ace2a0e28c095303203bf2d0f3e8ad6727389c70",
+   "symbols_sha256": "eeef647cd4a410a27f37b4806f3e053dc0d5a23cd4f681c749cab149bff39e9f",
+   "recorded_at": 1798246020.51313,
+   "attempt_id": 201863471988,
+   "source_sha256": "ce173e95d02b280d5b6e8327f287e8ebbd2999655a711570508b8f5263325243",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1,
    "compiler": {
@@ -106871,7 +107007,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -106894,7 +107030,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -106903,22 +107039,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -106929,7 +107049,7 @@
    "unit": "code_80007E20_01CAE4_01CAF0",
    "mode": "rom"
   },
-  "func_80036280": {
+  "createStreamedActorAlt": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -106939,10 +107059,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "bf4cd3cf3c09fdddb33ca2ca5d487395cc282c3c5929187dc9555d034dbf571a",
-   "recorded_at": 1798131235.105047,
-   "attempt_id": 201863471886,
-   "source_sha256": "bacd278c2683ca31539cb77539a7e970c0bb1bae2b7f2318496102b7d32779ec",
+   "symbols_sha256": "54fe555e77f945e2d8261a4abde5af82518288935c2a22082021cf30183a527c",
+   "recorded_at": 1798246012.6652758,
+   "attempt_id": 201863471987,
+   "source_sha256": "3c51b4d5544188052e2eb466c972b187e8bf516faf7fc90a54e1b574d562b47f",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1,
    "compiler": {
@@ -106959,7 +107079,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -106982,7 +107102,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -106991,22 +107111,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -107017,7 +107121,7 @@
    "unit": "code_80007E20_036E7C_036E80",
    "mode": "rom"
   },
-  "func_80036790": {
+  "createStreamedSpriteActor": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -107027,10 +107131,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "bf4cd3cf3c09fdddb33ca2ca5d487395cc282c3c5929187dc9555d034dbf571a",
-   "recorded_at": 1798131235.452109,
-   "attempt_id": 201863471891,
-   "source_sha256": "35f9b1d9b231f6a8f361559cd09714311c37f184aed048bdafd2c8e7924361b4",
+   "symbols_sha256": "16c426a1186d9f90c7419ddd60d5e5c1bd3d7ed84c432eb9eed8e3082722e56e",
+   "recorded_at": 1798246028.797887,
+   "attempt_id": 201863471989,
+   "source_sha256": "4a0bc030934d03422007b33d9149433e7f391fb828d3121a9028ece3071a8b82",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1,
    "compiler": {
@@ -107047,7 +107151,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -107070,7 +107174,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -107079,22 +107183,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -107261,7 +107349,7 @@
    "unit": "code_80007E20_037384_037550",
    "mode": "rom"
   },
-  "func_80036994": {
+  "updateSpriteAnimPair": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -107271,10 +107359,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "212508b65459f5bf2e36e27e36f56c7d82c309d8f8b94a3128b0b74facad86fc",
-   "recorded_at": 1798242522.0859962,
-   "attempt_id": 201863471946,
-   "source_sha256": "8c181668fb09c8dbaf3eb9c5c35cfb86f40ca01257d97417ba727298beab0b6d",
+   "symbols_sha256": "7592dcba0d13d50d13e167979b12db08534cac8a871a003d29849b8ac973cb9e",
+   "recorded_at": 1798245986.434722,
+   "attempt_id": 201863471984,
+   "source_sha256": "ae667778b80ae299b2cd7b3abff1b587f1d3c30624850e1962fe5be88c6ad3a1",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1115,
    "compiler": {
@@ -107310,7 +107398,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -107319,31 +107407,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863464599",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -107535,7 +107598,7 @@
    "unit": "code_80007E20_037384_037694",
    "mode": "rom"
   },
-  "func_80036ABC": {
+  "applySpriteStateAnim": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -107545,10 +107608,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "212508b65459f5bf2e36e27e36f56c7d82c309d8f8b94a3128b0b74facad86fc",
-   "recorded_at": 1798242291.87518,
-   "attempt_id": 201863471939,
-   "source_sha256": "828fe499c28d80adb102bd08db2ac694e5bf063bbb7ca4a858f66df43909a482",
+   "symbols_sha256": "c81930715fd81a1c4e1596a9fbb5fdb8eff33aefb77d88b993eb283b670fb27c",
+   "recorded_at": 1798245996.8225439,
+   "attempt_id": 201863471985,
+   "source_sha256": "9f5c5e2f199a99d7a802717ba77e39977f471530643c696e6488f8e70fd7a7c2",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1110,
    "compiler": {
@@ -107584,7 +107647,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -107593,31 +107656,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863464602",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -107628,7 +107666,7 @@
    "unit": "local_source_201863464602",
    "mode": "rom"
   },
-  "func_80036B70": {
+  "createStreamedActorKind": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -107638,10 +107676,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "bf4cd3cf3c09fdddb33ca2ca5d487395cc282c3c5929187dc9555d034dbf571a",
-   "recorded_at": 1798131326.140476,
-   "attempt_id": 201863471909,
-   "source_sha256": "dcffaa5ab0b3999971970ed3930dc1c4ea371747360ce00747fb22b99bec8c0e",
+   "symbols_sha256": "2f08313190a5ef97e8221116d6825cc2a6b5cda01dd19a3b3db78b796815b25c",
+   "recorded_at": 1798246369.676682,
+   "attempt_id": 201863471994,
+   "source_sha256": "52cabbc2b63cd975272999ff3e3d28428b6b8480502d30c24915400a104f5f5d",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1,
    "compiler": {
@@ -107658,7 +107696,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -107681,7 +107719,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -107690,22 +107728,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -107716,7 +107738,7 @@
    "unit": "code_80007E20_037384_037770",
    "mode": "rom"
   },
-  "func_80037550": {
+  "createStreamedFixedActor": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -107726,10 +107748,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "bf4cd3cf3c09fdddb33ca2ca5d487395cc282c3c5929187dc9555d034dbf571a",
-   "recorded_at": 1798131235.670511,
-   "attempt_id": 201863471894,
-   "source_sha256": "9f68dd760abf8a7eb0958ae116cb36688ff6881729b257f12f08714045082cdd",
+   "symbols_sha256": "7361dca6c4ee0dcad7432cf89dd3d8868fb988241b08c745635cc0b1a8fc6871",
+   "recorded_at": 1798246212.6188748,
+   "attempt_id": 201863471991,
+   "source_sha256": "12578424496e7b1e3c541a031f59f245598ca19d7f856505946de1fdef5cd47a",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1,
    "compiler": {
@@ -107746,7 +107768,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -107769,7 +107791,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -107778,22 +107800,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -107804,7 +107810,7 @@
    "unit": "code_80007E20_038148_038150",
    "mode": "rom"
   },
-  "func_80038690": {
+  "createStreamedActorWithStream": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -107814,10 +107820,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "bf4cd3cf3c09fdddb33ca2ca5d487395cc282c3c5929187dc9555d034dbf571a",
-   "recorded_at": 1798131235.593215,
-   "attempt_id": 201863471892,
-   "source_sha256": "f565be56e83e998d88efd7a99f20a88d86ee303ac72d8c1cfa50670a39f9db7a",
+   "symbols_sha256": "ab62207da1eed994e2bc77faa355f2278a5f5332758bb96f7743ff1198793ece",
+   "recorded_at": 1798246042.145621,
+   "attempt_id": 201863471990,
+   "source_sha256": "ced90317da0e663214f671ced6f1c12eb8748a92e7733ae6fdc37f3f1d2f949a",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1,
    "compiler": {
@@ -107834,7 +107840,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -107857,7 +107863,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -107866,22 +107872,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -108161,7 +108151,7 @@
    "unit": "code_80007E20_044B80_044C50",
    "mode": "rom"
   },
-  "func_80044220": {
+  "createFixedBankObject": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -108171,10 +108161,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "bf4cd3cf3c09fdddb33ca2ca5d487395cc282c3c5929187dc9555d034dbf571a",
-   "recorded_at": 1798131235.8557692,
-   "attempt_id": 201863471896,
-   "source_sha256": "1f795e0c10174e3246606127c30f8f1d01d430528e868e113b36c3c4e7e5ca23",
+   "symbols_sha256": "ca69341153fcf47bbcb1bdc192be217d31ebd463923b3bffe5c99417c0513386",
+   "recorded_at": 1798246222.776563,
+   "attempt_id": 201863471992,
+   "source_sha256": "73f32c805916e07813253bd3340a1f5c63afd4fc05b22ce20336da587103acd1",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1,
    "compiler": {
@@ -108191,7 +108181,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -108214,7 +108204,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -108223,22 +108213,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -108337,7 +108311,7 @@
    "unit": "code_80007E20_0472D8_047A50",
    "mode": "rom"
   },
-  "func_800488F0": {
+  "createAiObjectAlt": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -108347,10 +108321,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "bf4cd3cf3c09fdddb33ca2ca5d487395cc282c3c5929187dc9555d034dbf571a",
-   "recorded_at": 1798131236.1496162,
-   "attempt_id": 201863471901,
-   "source_sha256": "a4e163a81706d3caeae124938364c9d319b28c6b21c7f889f2dd6acf88a53264",
+   "symbols_sha256": "3ca3e590bccf4470f971ed71f903d687114cf903067b4173a2eedcefdd736437",
+   "recorded_at": 1798246250.165004,
+   "attempt_id": 201863471993,
+   "source_sha256": "ac18d87871444ce7237dc13ff7692a4d00bd43effabb1afbd997e421c147ddad",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1,
    "compiler": {
@@ -108367,7 +108341,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -108390,7 +108364,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -108399,22 +108373,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -108865,7 +108823,7 @@
    "unit": "code_80007E20_04D5D8_04D640",
    "mode": "rom"
   },
-  "func_800537F0": {
+  "createBattleScreen": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -108875,10 +108833,10 @@
     "platform": "n64",
     "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
    },
-   "symbols_sha256": "bf4cd3cf3c09fdddb33ca2ca5d487395cc282c3c5929187dc9555d034dbf571a",
-   "recorded_at": 1798131472.083458,
-   "attempt_id": 201863471927,
-   "source_sha256": "42a6782bb340976a2b1a040d7d051bcd3ffcf2ce93c41b258f4db1d48ae392c3",
+   "symbols_sha256": "efc3d557b7ed715669793c704c7020dd3c8b59024f56de36f595cebda1b33bb2",
+   "recorded_at": 1798246003.9411771,
+   "attempt_id": 201863471986,
+   "source_sha256": "74628999478f0d1df4fbb1ec2d2ed310cd1cd215e3843ba4e39d408a87f7cb23",
    "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
    "context_version": 1103,
    "compiler": {
@@ -108894,7 +108852,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-272-0006",
-    "registry_sha256": "512c2c5d983b75afa69fa0a535bf279b937474828af0baa3c97aab695eeb0539",
+    "registry_sha256": "1d937eca551f17aecfacafaae3fce262fe18dd0cb2b860efa0383d79181d13c5",
     "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
     "executables": {
      "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
@@ -108914,7 +108872,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -108923,31 +108881,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "local_source_201863464617",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
@@ -109057,6 +108990,7 @@
   "eaa2f300c4afa1ea2257a657766778c54cdfd65ee048c6f2c6a62645e7fb18a5": "/* adapted from similar verified C in func_8008AC50 in ROCKETROBOTONWHEELS (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 allocGameMemory(M2C_UNK);                         /* extern */\nM2C_UNK initHighScores(s32);                         /* extern */\n\n/* Allocates the 0x85C-byte high score table, initializes it, and returns it. */ s32 allocHighScores(void) {\n    s32 table;\n\n    table = allocGameMemory(0x85C);\n    initHighScores(table);\n    return table;\n}\n",
   "2bad6075174f58354f7d6a2039df22d20a2ff638057cff17c5fd7816b8924fb6": "typedef struct {\n    char s[4];\n} Name;\ntypedef struct Spr43 {\n    u8 p0[0x18];\n    struct Spr43 *x18;\n    u8 p1C[0xC];\n    s16 x28;\n    s16 x2A;\n} Spr43;\ntypedef struct {\n    void *vt;\n    s32 x4;\n    s32 x8;\n    s32 xC;\n    u8 p10[8];\n    s32 x18;\n    s32 x1C[5];\n    s32 x30[5];\n    s16 x44[5];\n    s16 x4E[5];\n    s16 x58;\n    Name x5A[5];\n    Name x6E[5];\n    u8 p82[6];\n    s16 x88;\n    s16 x8A[5];\n    u8 p94[0xA];\n    s16 x9E;\n    s32 xA0;\n    s32 xA4;\n    s16 xA8;\n    s16 xAA;\n    s32 xAC;\n    char xB0[80][3][4];\n    s32 x470[80][3];\n    u8 p830[8];\n    s16 x838;\n    s16 x83A, x83C, x83E, x840, x842, x844, x846;\n    s32 x848;\n    Spr43 *x84C;\n    Spr43 *x850;\n    s16 x854;\n    s16 x856;\n    s16 x858;\n    s16 x85A;\n} O;\ntypedef struct {\n    char *s[3];\n} Names;\n\nextern Names D_80000524;\nextern Name D_80000530, D_80000534, D_80000538, D_8000053C, D_80000540;\nextern u8 D_8007C140[];\nextern s32 D_800EE280[];\nextern u8 D_800F1A30[];\nvoid func_8005AAAC(char *, char *);\ns32 func_80067B90(s32);\ns32 func_800051E0(void);\ns32 func_800669F0(void);\ns32 func_80066AF0(void);\ns32 func_80067490(void *);\ns32 func_80067580(s32, void *);\nSpr43 *func_800356C0(s32);\nvoid setSpriteAnimFrame(Spr43 *, s32, void *);\n\n/* Resets the save data to defaults: the five high-score entries, the 80 timed records, and the two sprite slots used by the high-score screen. */ void initHighScores(O *saveData) {\n    Names defaultNames;\n    s32 i;\n    s32 j;\n\n    defaultNames = D_80000524;\n    saveData->vt = D_8007C140;\n    saveData->x58 = 0;\n    saveData->x18 = 0;\n    saveData->x1C[0] = 10000;\n    saveData->x1C[1] = 5000;\n    saveData->x1C[2] = 1000;\n    saveData->x1C[3] = 500;\n    saveData->x1C[4] = 100;\n    saveData->x30[0] = 10000;\n    saveData->x30[1] = 5000;\n    saveData->x30[2] = 1000;\n    saveData->x30[3] = 500;\n    saveData->x30[4] = 100;\n    saveData->x5A[0] = D_80000530;\n    saveData->x5A[1] = D_80000534;\n    saveData->x5A[2] = D_80000538;\n    saveData->x5A[3] = D_8000053C;\n    saveData->x5A[4] = D_80000540;\n    saveData->x6E[0] = D_80000530;\n    saveData->x6E[1] = D_80000534;\n    saveData->x6E[2] = D_80000538;\n    saveData->x6E[3] = D_8000053C;\n    saveData->x6E[4] = D_80000540;\n    saveData->x44[0] = 5;\n    saveData->x44[1] = 4;\n    saveData->x44[2] = 3;\n    saveData->x44[3] = 2;\n    saveData->x44[4] = 1;\n    saveData->x4E[0] = 5;\n    saveData->x4E[1] = 4;\n    saveData->x4E[2] = 3;\n    saveData->x4E[3] = 2;\n    saveData->x4E[4] = 1;\n    saveData->x88 = 2;\n    saveData->x8A[4] = 1;\n    saveData->x8A[3] = 1;\n    saveData->x8A[2] = 1;\n    saveData->x8A[1] = 1;\n    saveData->x8A[0] = 1;\n    saveData->xA4 = 0;\n    saveData->xA0 = 0;\n    saveData->xAA = 1;\n    saveData->xA8 = 1;\n    for (i = 0; i < 80; i++) {\n        for (j = 0; j < 3; j++) {\n            saveData->x470[i][j] = j * 1800 + 7200;\n            func_8005AAAC(saveData->xB0[i][j], defaultNames.s[j]);\n        }\n    }\n    saveData->xAC = 3600;\n    saveData->x83A = 1;\n    saveData->x83C = 6;\n    saveData->x840 = 6;\n    saveData->x83E = 6;\n    saveData->x854 = 10;\n    saveData->x856 = 2;\n    saveData->x838 = 0;\n    saveData->x9E = 0;\n    saveData->x846 = 0;\n    saveData->x844 = 0;\n    saveData->x842 = 0;\n    saveData->x858 = 5;\n    saveData->x85A = 5;\n    D_800EE280[0] = func_80067B90(0);\n    D_800EE280[1] = func_80067B90(1);\n    saveData->x4 = func_800051E0();\n    saveData->x8 = func_800669F0();\n    saveData->xC = func_80066AF0();\n    saveData->x848 = func_80067490(D_800F1A30);\n    while (func_80067580(saveData->x848, D_800F1A30) != 0) {\n    }\n    saveData->x84C = func_800356C0(saveData->x848);\n    setSpriteAnimFrame(saveData->x84C, 0, NULL);\n    saveData->x84C->x28 = -0x28;\n    saveData->x84C->x2A = -8;\n    saveData->x84C->x18->x28 = 0;\n    saveData->x850 = func_800356C0(saveData->x848);\n    setSpriteAnimFrame(saveData->x850, 1, NULL);\n    saveData->x850->x28 = -0x64;\n    saveData->x850->x2A = 0x14;\n    saveData->x850->x18->x28 = 0;\n}\n",
   "6df55afc438fee5c38aaa6ab9ae32c5622fc5f6d098933e8d55f9b7c6abde084": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK releaseObject(s32);                         /* extern */\nM2C_UNK freeGameBlock(void *);                      /* extern */\nM2C_UNK func_8006750C(s32);                         /* extern */\nM2C_UNK func_80067834(s32);                         /* extern */\nM2C_UNK func_800681E0(s32);                         /* extern */\n\n/* Frees everything the game state owns: its child objects and memory blocks, then the state block itself. */ void freeGameState(void *state) {\n    func_800681E0(M2C_FIELD(state, s32 *, 0x84));\n    releaseObject(M2C_FIELD(state, s32 *, 0x84C));\n    releaseObject(M2C_FIELD(state, s32 *, 0x850));\n    func_8006750C(M2C_FIELD(state, s32 *, 0x848));\n    func_8006750C(M2C_FIELD(state, s32 *, 0x94));\n    func_8006750C(M2C_FIELD(state, s32 *, 0x98));\n    func_80067834(M2C_FIELD(state, s32 *, 0x10));\n    freeGameBlock(state);\n}\n",
+  "316a4d81e83c8a44960889b2d4798d072073d88ec8c2ee9b2e97bab549f43d28": "typedef struct { s32 a, b; } Pair;\ntypedef struct { s16 a, b; } HPair;\ntypedef struct { u8 p0[0x4A]; u16 x4A, x4C, x4E; } Ent;\ntypedef struct {\n    u8 p0[0x10];\n    s32 x10;\n    s32 x14;\n    u8 p18[0x6A];\n    u16 x82;\n    s32 x84;\n    u8 p88[0xC];\n    s32 x94;\n    s32 x98;\n    u8 p9C[0x79C];\n    u16 x838;\n} Game;\n\nextern s16 frameTimerPaused;\nextern s16 pakRepairStatus;\nextern s16 saveWriteDone;\nextern s16 pakFormatPending;\nextern s16 pakReady;\nextern s32 D_800EE134;\nextern s16 D_800EE1C2[];\ntypedef struct { HPair m[28]; } Blk;\nextern HPair savedStageBlock[];\nextern s16 D_800EE2C0;\nextern s32 D_800EF348;\nextern s16 D_800F14AC;\nextern u8 D_800F32F0[];\nextern u8 D_800F3788[];\nextern Pair D_800F61A0;\nextern s16 D_800F6F7C;\nextern s16 D_800F6F8A;\n\ns32 allocMenuScaleObject(u8 *, u8 *);\nvoid cdStreamUpdate(s32, u8 *, u8 *);\ns32 allocSpriteStreamObject(u8 *);\ns32 resolveStreamTable(s32, u8 *);\nvoid releaseHandleStub(s32);\ns32 createRecord(s32);\ns32 allocLabelObject(Game *);\nEnt *createCreditScreen(Game *);\ns32 func_8003C834(Ent *);\nvoid freeCreditScreen(Ent *, u16);\ns32 allocObjectVtable(Game *);\nvoid runGameFlow(s32, s16);\nvoid freeBallLinks(s32);\ns32 runStringScreen(s32, s16, s32);\ns32 writeSaveSlot(Game *, s32);\nvoid clearPakFormatPending(void);\n\n/* Loops forever: shows the results screen, runs the next game flow, then writes the save slots and reports status. */ void runResultsAndSaveLoop(Game *g) {\n    u8 *streamBase;\n    u8 *streamTable;\n    s32 result;\n    Ent *results;\n    s32 bonus;\n    s32 score;\n    s32 slot;\n    s32 flowObj;\n    s32 failCount;\n    s32 total;\n\n    streamBase = D_800F3788;\n    result = allocMenuScaleObject(streamBase, streamBase + 0x48);\n    g->x10 = result;\n    cdStreamUpdate(result, streamBase, streamBase + 0x48);\n    streamTable = streamBase - 0x618;\n    result = allocSpriteStreamObject(streamTable);\n    g->x94 = result;\n    g->x14 = result;\n    resolveStreamTable(result, streamTable);\n    g->x98 = allocSpriteStreamObject(streamBase - 0x498);\n    while (resolveStreamTable(g->x98, D_800F32F0) != 0) {\n        releaseHandleStub(D_800EF348);\n    }\n    g->x84 = createRecord(0x17);\n    D_800EE134 = allocLabelObject(g);\n    for (;;) {\n        frameTimerPaused = 1;\n        results = createCreditScreen(g);\n        bonus = func_8003C834(results) + 2;\n        score = results->x4E;\n        g->x838 = results->x4C;\n        g->x82 = results->x4A;\n        total = score + bonus;\n        freeCreditScreen(results, score);\n        frameTimerPaused = D_800F6F7C = D_800F61A0.a = D_800F61A0.b = D_800F14AC = D_800EE2C0 = D_800F6F8A = 0;\n        slot = 0;\n        do { (*(Blk *)savedStageBlock).m[slot].b = 0; (*(Blk *)savedStageBlock).m[slot].a = 0; slot++; } while (slot < 28);\n        flowObj = allocObjectVtable(g);\n        runGameFlow(flowObj, total);\n        freeBallLinks(flowObj);\n        saveWriteDone = 0;\n        do {\n            failCount = 0;\n            for (slot = failCount; slot < 2; slot++) {\n                if (pakRepairStatus == 1) {\n                    runStringScreen(D_800EE134, 0x12, -1);\n                }\n                if (pakRepairStatus == -1) {\n                    runStringScreen(D_800EE134, 0x13, -1);\n                }\n                result = writeSaveSlot(g, slot);\n                if (result != -2) {\n                    if (result > -1) {\n                        slot = 2;\n                    } else if (runStringScreen(D_800EE134, -result, -1) > 0) {\n                        slot = -1;\n                    } else {\n                        slot = 2;\n                    }\n                } else {\n                    failCount++;\n                }\n            }\n        } while (failCount == 2 && pakReady != 0 && runStringScreen(D_800EE134, 0x11, -1) == 0);\n        if (saveWriteDone != 0 && pakFormatPending != 0 && pakReady != 0) {\n            runStringScreen(D_800EE134, 0x10, -1);\n        }\n        clearPakFormatPending();\n    }\n}\n",
   "b22bffc4c9108e51be817fb731764bd32cc29284f6197b719d13eb30a447efed": "#define F(T, p, o) (*(T *)((u8 *)(p) + (o)))\ntypedef struct { s8 pad; s8 b[6]; s8 last; } Rec;\nvoid drawMenuElementFrame(s32, s16 *, s32);\nextern Rec menuFrameTable[];\n/* Draws a menu element using the 1-based frame frameNum from menuFrameTable: copies its six parameter bytes and last byte, and passes the element's field at +0x10 as the first argument. */ void setMenuElementFrame(void *element, s32 frameNum) {\n    s16 params[6];\n    frameNum--;\n    params[0] = menuFrameTable[frameNum].b[0];\n    params[1] = menuFrameTable[frameNum].b[1];\n    params[2] = menuFrameTable[frameNum].b[2];\n    params[3] = menuFrameTable[frameNum].b[3];\n    params[4] = menuFrameTable[frameNum].b[4];\n    params[5] = menuFrameTable[frameNum].b[5];\n    drawMenuElementFrame(F(s32, element, 0x10), params, menuFrameTable[frameNum].last);\n}\n",
   "5780d3a46a22aa61b7830cffaf7162e5f3542e51ba752e090362c9744204be63": "typedef struct {\n    u8 p0[0x100];\n    s32 sum;\n    s16 x104, x106, x108, x10A, x10C, x10E;\n    s32 x110;\n    s16 x114, x116;\n    s32 x118[5];\n    s16 x12C[5];\n    char x136[5][4];\n    s32 x14C[5];\n    s16 x160[5];\n    char x16A[5][4];\n    s16 x17E[5];\n    s32 x188[80][3];\n    char x548[80][3][4];\n    s16 x908, x90A, x90C, x90E, x910;\n} SaveBlock;\ntypedef struct { s32 x0; SaveBlock *x4; } SaveSlot;\ntypedef struct {\n    u8 p0[0x1C];\n    s32 x1C[5];\n    s32 x30[5];\n    s16 x44[5];\n    s16 x4E[5];\n    char x58[2];\n    char x5A[5][4];\n    char x6E[5][4];\n    u8 p82[6];\n    s16 x88;\n    s16 x8A[5];\n    u8 p94[0x18];\n    s32 xAC;\n    char xB0[80][3][4];\n    s32 x470[80][3];\n    u8 p830[0xA];\n    s16 x83A, x83C, x83E, x840, x842, x844, x846;\n    u8 p848[0xC];\n    s16 x854;\n    u8 p856[4];\n    s16 x85A;\n} GameState;\nextern SaveSlot *saveSlots[];\nextern s32 D_8007C138[];\nextern s16 D_8007BA9E, D_8007BAA0, D_8007BAA2;\ns32 func_80067E90(SaveSlot *, s32, s32);\nvoid func_8005AAAC(char *, char *);\nvoid func_8005A9DC(SaveBlock *);\n\n/* Loads save slot into game state. Reads the slot, checks the XOR checksum over the save block\n   (returns -12 if it is bad), copies the saved settings and records into state, and frees the buffer. */\ns32 loadSaveSlot(GameState *state, s16 slot) {\n    s32 result;\n    SaveBlock *save;\n    s32 checksum;\n    u32 k;\n    s32 i;\n    s32 j;\n    s16 *word;\n    s32 level;\n    s32 setting;\n\n    checksum = 0;\n    result = func_80067E90(saveSlots[slot], D_8007C138[slot], 0x980);\n    if (result < 0) {\n        return result;\n    }\n    save = saveSlots[slot]->x4;\n    saveSlots[slot]->x4 = 0;\n    word = &save->x104;\n    for (i = 0; i < 0x3BEU; i++) {\n        checksum ^= *word++;\n    }\n    if (checksum != save->sum) {\n        return -12;\n    }\n    state->x83A = save->x104;\n    setting = save->x106;\n    level = setting >= 10 ? 9 : (setting < 3 ? 3 : (setting >= 10 ? 9 : setting / 3 * 3));\n    state->x83C = level;\n    state->x88 = save->x108;\n    state->x83E = save->x10A;\n    state->x840 = save->x10C;\n    state->x842 = save->x10E;\n    state->xAC = save->x110;\n    state->x844 = save->x114;\n    state->x846 = save->x116;\n    for (i = 0; i < 5; i++) {\n        state->x1C[i] = save->x118[i];\n        state->x44[i] = save->x12C[i];\n        func_8005AAAC(state->x5A[i], save->x136[i]);\n        state->x30[i] = save->x14C[i];\n        state->x4E[i] = save->x160[i];\n        func_8005AAAC(state->x6E[i], save->x16A[i]);\n        state->x8A[i] = save->x17E[i];\n    }\n    for (i = 0; i < 80; i++) {\n        for (j = 0; j < 3; j++) {\n            state->x470[i][j] = save->x188[i][j];\n            func_8005AAAC(state->xB0[i][j], save->x548[i][j]);\n        }\n    }\n    state->x854 = save->x908;\n    state->x85A = save->x90A;\n    D_8007BA9E = save->x90C;\n    D_8007BAA0 = save->x90E;\n    D_8007BAA2 = save->x910;\n    func_8005A9DC(save);\n    return result;\n}\n",
   "7c7fc487000dfb370660a3175f482ee243a0fdb641f45e9374b01b5acabef706": "typedef struct { s16 x, y, w, h; } Rect;\ntypedef struct {\n    u8 x0, x1, x2, x3;\n    char x4[0x1B];\n    u8 p1F[0x41];\n    u8 x60[0x20];\n    u8 x80[0x80];\n    s32 sum;\n    s16 x104, x106, x108, x10A, x10C, x10E;\n    s32 x110;\n    s16 x114, x116;\n    s32 x118[5];\n    s16 x12C[5];\n    char x136[5][4];\n    s32 x14C[5];\n    s16 x160[5];\n    char x16A[5][4];\n    s16 x17E[5];\n    s32 x188[80][3];\n    char x548[80][3][4];\n    s16 x908, x90A, x90C, x90E, x910;\n} Save;\ntypedef struct { s32 x0; Save *x4; } Slot;\ntypedef struct {\n    u8 p0[0x1C];\n    s32 x1C[5];\n    s32 x30[5];\n    s16 x44[5];\n    s16 x4E[5];\n    char x58[2];\n    char x5A[5][4];\n    char x6E[5][4];\n    u8 p82[6];\n    s16 x88;\n    s16 x8A[5];\n    u8 p94[0x18];\n    s32 xAC;\n    char xB0[80][3][4];\n    s32 x470[80][3];\n    u8 p830[0xA];\n    s16 x83A, x83C, x83E, x840, x842, x844, x846;\n    u8 p848[0xC];\n    s16 x854;\n    u8 p856[4];\n    s16 x85A;\n} O;\nextern Slot *D_800EE280[];\nextern s32 D_8007C138[];\nextern s16 D_8007BA9E, D_8007BAA0, D_8007BAA2;\nchar *strcpy(char *, const char *);\nvoid *func_8005A734(s32);\nvoid copyTileRect(Rect *, void *);\nvoid func_8005CDC4(s32);\ns32 func_80067F44(Slot *, s32, Save *, s32);\nvoid func_8005A9DC(Save *);\n\n/* Packs the current game state into a save buffer with the \"SC\" header, checksums it and writes it to the given slot. */ s32 writeSaveSlot(O *state, s16 slot) {\n    Save *save;\n    s32 result;\n    s32 i;\n    s32 j;\n    s16 *p;\n    Rect tileRect;\n\n    save = func_8005A734(0x980);\n    for (i = 0; i < 0x4C0U; i++) {\n        ((s16 *)save)[i] = 0;\n    }\n    tileRect.x = 0xB0;\n    tileRect.y = 0x1EE;\n    tileRect.w = 0x10;\n    tileRect.h = 1;\n    copyTileRect(&tileRect, save->x60);\n    tileRect.x = 0x22C;\n    tileRect.y = 0x40;\n    tileRect.w = 4;\n    tileRect.h = 0x10;\n    copyTileRect(&tileRect, save->x80);\n    func_8005CDC4(0);\n    save->x0 = 'S';\n    save->x1 = 'C';\n    save->x2 = 0x11;\n    save->x3 = 1;\n    strcpy(save->x4, \"\\x82\\x61\\x82\\x95\\x82\\x93\\x82\\x94\\x81\\x7c\\x82\\x60\\x81\\x7c\\x82\\x6c\\x82\\x8f\\x82\\x96\\x82\\x85\\x81\\x40\\x82\\x51\");\n    save->x104 = state->x83A;\n    save->x106 = state->x83C;\n    save->x108 = state->x88;\n    save->x10A = state->x83E;\n    save->x10C = state->x840;\n    save->x10E = state->x842;\n    save->x110 = state->xAC;\n    save->x114 = state->x844;\n    save->x116 = state->x846;\n    for (i = 0; i < 5; i++) {\n        save->x118[i] = state->x1C[i];\n        save->x12C[i] = state->x44[i];\n        strcpy(save->x136[i], state->x5A[i]);\n        save->x14C[i] = state->x30[i];\n        save->x160[i] = state->x4E[i];\n        strcpy(save->x16A[i], state->x6E[i]);\n        save->x17E[i] = state->x8A[i];\n    }\n    for (i = 0; i < 80; i++) {\n        for (j = 0; j < 3; j++) {\n            save->x188[i][j] = state->x470[i][j];\n            strcpy(save->x548[i][j], state->xB0[i][j]);\n        }\n    }\n    save->x908 = state->x854;\n    save->x90A = state->x85A;\n    save->x90C = D_8007BA9E;\n    save->x90E = D_8007BAA0;\n    save->x910 = D_8007BAA2;\n    p = &save->x104;\n    for (i = 0; i < 0x3BEU; i++) {\n        save->sum ^= *p++;\n    }\n    result = func_80067F44(D_800EE280[slot], D_8007C138[slot], save, 0x980);\n    if (D_800EE280[slot]->x4 != 0) {\n        func_8005A9DC(D_800EE280[slot]->x4);\n    }\n    D_800EE280[slot]->x4 = 0;\n    func_8005A9DC(save);\n    return result;\n}\n",
@@ -109760,7 +109694,7 @@
   "b073fb85f0292085c68ca9415d03700da50c4d878f4d14eb3b1fecac5c99cb01": "typedef struct { char *vtable; char p[0x28]; s32 x2C; char q[0x14]; s32 mainSprite; s32 childSprites[16]; s32 x88; } SpriteGroup;\ns32 createSpriteChild(s32);\nvoid initStreamedObject(SpriteGroup *, s32, char *, char *);\nextern char spriteGroupVtable[];\nextern char D_800F33B0[];\n\n/* Initializes a streamed sprite group: installs its vtable, creates the main child and the sixteen child sprites, and stores arg2. */\nvoid initSpriteGroupObject(SpriteGroup *group, s32 arg1, s32 arg2) {\n    s32 i;\n\n    initStreamedObject(group, arg1, D_800F33B0, D_800F33B0 - 0x918);\n    group->vtable = spriteGroupVtable;\n    group->mainSprite = createSpriteChild(group->x2C);\n    for (i = 0; i < 16; i++) {\n        group->childSprites[i] = createSpriteChild(group->x2C);\n    }\n    group->x88 = arg2;\n}",
   "f5858dd8db888e4c5678c446ec63ca509a63a3362816741c77ef88637459d67f": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK releaseObject(s32);                         /* extern */\nM2C_UNK freeGameObjectBuffers(void *);                      /* extern */\n\n/* Releases the 16 slot objects and the child object, then frees the object's buffers. */ void freeObjectSlotsAlt(void *obj) {\n    s32 slot;\n    s32 i;\n    void *slotPtr;\n\n    i = 0;\n    slotPtr = obj;\n    do {\n        slot = M2C_FIELD(slotPtr, s32 *, 0x48);\n        slotPtr += 4;\n        i += 1;\n        releaseObject(slot);\n    } while (i < 0x10);\n    releaseObject(M2C_FIELD(obj, s32 *, 0x44));\n    freeGameObjectBuffers(obj);\n}\n",
   "3aaee629171199bb67bf474b2959ae98e2128fa12ad35c9f84cfea0286288da8": "typedef struct {\n    s16 x;\n    s16 y;\n} Pt46;\ntypedef struct {\n    u8 pad[0x20];\n    s16 x20;\n    s16 x22;\n} Img46;\ntypedef struct {\n    u8 pad[0x18];\n    Img46 *x18;\n    u8 pad1C[0xC];\n    Pt46 pos;\n    s16 x2C;\n    s16 x2E;\n    u8 pad30[4];\n    s16 x34;\n} Spr46;\ntypedef struct {\n    u8 pad[0x14];\n    s16 x14;\n    s16 x16;\n} Cnt46;\ntypedef struct {\n    s32 x;\n    s32 y;\n} V46;\ntypedef struct {\n    u8 pad[4];\n    s32 x4;\n    u8 pad8[0x20];\n    s16 x28;\n    u8 pad2A[6];\n    Spr46 *x30;\n    Spr46 *x34;\n    u8 pad38[0xC];\n    Spr46 *x44;\n    Spr46 *x48[16];\n    Cnt46 *x88;\n    s32 x8C;\n    s32 x90;\n    s32 x94;\n    s32 x98;\n    V46 x9C[16];\n    V46 x11C[16];\n    s16 x19C;\n} Obj46;\n\nvoid setSpriteAnimFrame(Spr46 *, s32, s32);\ns32 func_8005CACC(void);\nvoid func_80003C84(Spr46 *, s32);\ns32 func_8005C9D0(s32);\n\n/* Runs one frame of the intro animation state machine: slides the two sprites in, then bursts the particles and updates the bounce. */ void updateIntroAnim(Obj46 *o, s32 arg1) {\n    Spr46 *a;\n    Spr46 *b;\n    s32 frame;\n    s32 k;\n    s16 scale;\n    Pt46 p;\n\n    a = o->x30;\n    b = o->x34;\n    frame = ++o->x4;\n    switch (o->x28) {\n    case 1:\n        if (frame < 0x3D) {\n            a->pos.x += o->x19C * 3;\n            a->pos.y += 0;\n        }\n        if (frame >= 0x38) {\n            setSpriteAnimFrame(b, 1, 0);\n            setSpriteAnimFrame(o->x44, 2, 0);\n            o->x28 = 2;\n        }\n        break;\n    case 2:\n        if (frame < 0x3D) {\n            a->pos.x += o->x19C * 3;\n            a->pos.y += 0;\n        }\n        if (frame < 0x72) {\n            b->pos.x -= o->x19C * 3;\n            b->pos.y -= 0;\n            o->x8C -= (o->x19C * 3) << 16;\n            o->x44->pos.x -= o->x19C * 3;\n            o->x44->pos.y -= 0;\n        } else {\n            o->x28 = 3;\n        }\n        break;\n    case 3:\n        o->x8C += o->x94;\n        o->x90 += o->x98;\n        o->x98 += 0x1C00;\n        if (o->x98 > 0x3FFFF) {\n            if (o->x94 * o->x19C < 0) {\n                o->x94 = -o->x94;\n                o->x98 = -0x3A800;\n            } else {\n                o->x98 = 0;\n                o->x94 = 0;\n            }\n        }\n        b->pos.x = o->x8C >> 16;\n        b->pos.y = o->x90 >> 16;\n        o->x44->pos.x = o->x8C >> 16;\n        o->x44->pos.y = -0x2C;\n        scale = 0x1000 - (-0x48 - (o->x90 >> 16)) * 32;\n        o->x44->x2C = scale;\n        o->x44->x2E = 0x1000;\n        o->x44->x18->x20 = scale;\n        o->x44->x18->x22 = 0x1000;\n        if (frame >= 0x105) {\n            for (k = 0; k < 16; k++) {\n                setSpriteAnimFrame(o->x48[k], func_8005CACC() % 3 + 3, 0);\n                o->x11C[k].x = ((func_8005CACC() & 0xFF) - 0x80) << 9;\n                o->x11C[k].y = -((func_8005CACC() & 0xFF) << 11);\n            }\n            o->x28 = 4;\n        }\n        break;\n    case 4:\n        for (k = 0; k < 16; k++) {\n            o->x9C[k].x += o->x11C[k].x;\n            o->x9C[k].y += o->x11C[k].y;\n            o->x11C[k].y += 0x4000;\n            o->x48[k]->pos.x = o->x9C[k].x >> 16;\n            o->x48[k]->pos.y = o->x9C[k].y >> 16;\n        }\n        if (a->x34 == 0) {\n            o->x28 = 0;\n        }\n        break;\n    }\n    func_80003C84(a, arg1);\n    func_80003C84(b, arg1);\n    if (o->x28 != 3) {\n        s16 px = b->pos.x;\n        s16 py = b->pos.y;\n\n        p.x = px;\n        p.y = py;\n        b->pos.x = p.x;\n        b->pos.y = (func_8005C9D0(frame << 6) >> 11) - 0x48;\n    }\n    if (frame % 6 == 0) {\n        o->x88->x14++;\n        o->x88->x16 += 0;\n    }\n}\n",
-  "538170c865c4984eebb9031c434922151a26cbf3a94b1498dc2c4d6782c24daf": "typedef struct { char pad0[0x1C]; s32 unk1C[4]; s32 unk2C; } Ctx;\ntypedef struct { s16 x, y; } Pos;\ntypedef struct { char pad0[0x28]; Pos pos; } Spr;\ntypedef struct { char pad0[0x28]; s16 unk28; char pad2A[0x1A]; Spr *unk44; Spr *unk48[16]; void *unk88; } Obj;\nvoid drawSpriteRecords(Spr *, Ctx *);\nvoid drawSpritePair(Obj *, Ctx *);\nvoid wrapAnimCounters(void *, s32, s32);\nstatic inline void gp(Obj*o,s32 i,s16*x,s16*y){*x=o->unk48[i]->pos.x;*y=o->unk48[i]->pos.y;}\nvoid func_80046B78(Obj *arg0, Ctx *arg1) {\n    s32 i;\n    Spr *o;\n    s32 val;\n    s32 idx;\n\n    if (arg0->unk28 == 4) {\n        for (i = 0; i < 16; i++) {\nPos p; gp(arg0,i,&p.x,&p.y);\n            if (p.y < -0x1C) {\n                drawSpriteRecords(arg0->unk48[i], arg1);\n            }\n        }\n    }\n    drawSpritePair(arg0, arg1);\n    idx = arg1->unk2C;\n    val = arg1->unk1C[idx];\n    drawSpriteRecords(arg0->unk44, arg1);\n    wrapAnimCounters(arg0->unk88, val, idx);\n}\n\n",
+  "efe0a081cf0b3c6e8988fa73328114580df04bac066c307b923cc21ef611f281": "typedef struct { char pad0[0x1C]; s32 unk1C[4]; s32 unk2C; } Ctx;\ntypedef struct { s16 x, y; } Pos;\ntypedef struct { char pad0[0x28]; Pos pos; } Spr;\ntypedef struct { char pad0[0x28]; s16 unk28; char pad2A[0x1A]; Spr *unk44; Spr *unk48[16]; void *unk88; } Obj;\nvoid drawSpriteRecords(Spr *, Ctx *);\nvoid drawSpritePair(Obj *, Ctx *);\nvoid wrapAnimCounters(void *, s32, s32);\nstatic inline void gp(Obj*o,s32 i,s16*x,s16*y){*x=o->unk48[i]->pos.x;*y=o->unk48[i]->pos.y;}\n/* Draws an object's sprite set: child sprites above the screen edge when the object is in state 4, then the paired sprites and main sprite, and advances the animation counters. */ void drawObjectSpriteSet(Obj *obj, Ctx *ctx) {\n    s32 i;\n    Spr *o;\n    s32 frameGfx;\n    s32 frameIdx;\n\n    if (obj->unk28 == 4) {\n        for (i = 0; i < 16; i++) {\nPos childPos; gp(obj,i,&childPos.x,&childPos.y);\n            if (childPos.y < -0x1C) {\n                drawSpriteRecords(obj->unk48[i], ctx);\n            }\n        }\n    }\n    drawSpritePair(obj, ctx);\n    frameIdx = ctx->unk2C;\n    frameGfx = ctx->unk1C[frameIdx];\n    drawSpriteRecords(obj->unk44, ctx);\n    wrapAnimCounters(obj->unk88, frameGfx, frameIdx);\n}\n\n",
   "96af1fc083eed3ae57d915ef6d130148dd326cf9795ff07cd0df9bb994b96d67": "typedef struct {\n    u8 pad0[0x4];\n    s32 u4;\n} Spr46C4C;\n\ntypedef struct {\n    u8 pad0[0x18];\n    Spr46C4C *spr;\n    u8 pad1C[0xC];\n    s16 u28;\n    s16 u2A;\n} Actor46C4C;\n\ntypedef struct {\n    s32 a;\n    s32 b;\n} Pair46C4C;\n\ntypedef struct {\n    u8 pad0[0x84];\n    void *u84;\n} Res46C4C;\n\ntypedef struct {\n    u8 pad0[0x4];\n    s32 u4;\n    u8 pad8[0x10];\n    Res46C4C *u18;\n    u8 pad1C[0xC];\n    s16 u28;\n    u8 pad2A[0x6];\n    Actor46C4C *u30;\n    Actor46C4C *u34;\n    u8 pad38[0xC];\n    Actor46C4C *u44;\n    u8 pad48[0x44];\n    s32 u8C;\n    s32 u90;\n    s32 u94;\n    s32 u98;\n    Pair46C4C u9C[16];\n    u8 pad11C[0x80];\n    s16 u19C;\n} Obj46C4C;\n\nvoid func_800619E4(void);\nvoid setSpriteAnimFrame(Actor46C4C *arg0, s32 arg1, s32 arg2);\nvoid playAudioCue(void *arg0, s32 arg1, s32 arg2);\nvoid cdControl(s32 arg0, s32 arg1, u8 *arg2);\nvoid stepScreen(Obj46C4C *arg0);\n\n/* Sets up the message screen for one of two side layouts, waits for the CD and plays the cue, then runs the screen until its state clears. */ s32 runSideMessageScreen(Obj46C4C *obj, s32 side) {\n    Actor46C4C *a;\n    Actor46C4C *b;\n    s32 i;\n    u8 pad[8];\n\n    func_800619E4();\n    a = obj->u30;\n    b = obj->u34;\n    obj->u28 = 1;\n    obj->u4 = 0;\n    if (side == 1) {\n        a->u28 = -0x152;\n        a->u2A = -0x28;\n        a->spr->u4 = 0x40;\n        b->u28 = 0x80;\n        b->u2A = -0x48;\n        b->spr->u4 = 0x40;\n        obj->u8C = 0x800000;\n        obj->u90 = 0xFFB80000;\n        obj->u94 = 0xFFFE6000;\n        obj->u98 = 0xFFFC0000;\n        obj->u44->u28 = 0x80;\n        obj->u44->u2A = -0x2C;\n        for (i = 0; i < 16; i++) {\n            obj->u9C[i].a = 0xFFD00000;\n            obj->u9C[i].b = 0xFFE00000;\n        }\n        obj->u19C = 1;\n        setSpriteAnimFrame(a, 0, 0);\n    } else {\n        a->u28 = 0x52;\n        a->u2A = -0x28;\n        a->spr->u4 = 0x800040;\n        b->u28 = -0x180;\n        b->u2A = -0x48;\n        b->spr->u4 = 0x800040;\n        obj->u8C = 0xFE800000;\n        obj->u90 = 0xFFB80000;\n        obj->u94 = 0x1A000;\n        obj->u98 = 0xFFFC0000;\n        obj->u44->u28 = -0x180;\n        obj->u44->u2A = -0x2C;\n        for (i = 0; i < 16; i++) {\n            obj->u9C[i].a = 0xFF300000;\n            obj->u9C[i].b = 0xFFE00000;\n        }\n        obj->u19C = -1;\n        setSpriteAnimFrame(a, 6, 0);\n    }\n    playAudioCue(obj->u18->u84, 4, 1);\n    do {\n        cdControl(1, 0, pad);\n    } while (!(pad[0] & 0x80));\n    while (obj->u28 != 0) {\n        stepScreen(obj);\n    }\n    return 0;\n}\n",
   "13f07374b3b8ed64f0fb210b76619b5a4590d0eee144bc7401ae06ffc2a7aefe": "typedef struct {\n    void *vt;\n    u8 pad4[0x28];\n    s32 parent;\n    u8 pad30[0x14];\n    void *children[16];\n} ChildOwner;\n\nextern u8 D_8007FFD0[];\nextern u8 D_80080030[];\nextern u8 D_800F33E0[];\n\ns32 initStreamedObject(void *obj, s32 arg1, u8 *animData, u8 *texData);\nvoid *createChildObject(s32 parent, s32 *desc);\n\n/* Sets up a stream-loaded object, then fills its 16 child slots from the descriptor table. */\nvoid initObjectChildren(ChildOwner *obj, s32 arg1) {\n    s32 *desc;\n    s32 parent;\n    s32 i;\n\n    initStreamedObject(obj, arg1, D_800F33E0, D_800F33E0 - 0x918);\n    i = 0;\n    desc = (s32 *)D_8007FFD0;\n    parent = obj->parent;\n    obj->vt = D_80080030;\n    do {\n        obj->children[i] = createChildObject(parent, desc);\n        i += 1;\n        desc += 1;\n    } while (i < 16);\n}",
   "7537e9bbbf0d9e5725191e2150f9b808e38737d40684e43a5f93413d5bb2adec": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK destroyObject(void *);                      /* extern */\nM2C_UNK freeGameObjectBuffers(void *);                      /* extern */\n\n/* Destroys the 16 row objects held at obj+0x44 (clearing each row's 0x1C field first), then frees the object's buffers. */\nvoid destroyRowObjects(void *obj) {\n    s32 rowIdx;\n    void *rowObj;\n    void *slot;\n\n    rowIdx = 0;\n    slot = obj;\n    __repair_rows: {\n        rowIdx += 1;\n        M2C_FIELD(M2C_FIELD(slot, void **, 0x44), s32 *, 0x1C) = 0;\n        rowObj = M2C_FIELD(slot, void **, 0x44);\n        slot += 4;\n        destroyObject(rowObj);\n    }\nif (rowIdx < 0x10) goto __repair_rows;\n    freeGameObjectBuffers(obj);\n}\n",
@@ -110136,6 +110070,7 @@
   "8c704341e2a6133b8223b08ca3597cd6884ed6ccbf087f1b9b3655603df82ec4": "typedef struct {\n    u32 w0;\n    u32 w1;\n} Gfx;\n\nextern Gfx *D_800EE254;\n\n#define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\n#define WORDS(pkt, a, b)            \\\n    {                               \\\n        Gfx *_g = (Gfx *)(pkt);     \\\n        _g->w0 = (a);               \\\n        _g->w1 = (b);               \\\n    }\n#define TEXRECT(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy)                                          \\\n    {                                                                                                 \\\n        Gfx *_g = (Gfx *)(pkt);                                                                       \\\n        _g->w0 = (SHIFTL(0xE4, 24, 8) | SHIFTL(MAX((s16)(xh), 0), 12, 12) |                           \\\n                  SHIFTL(MAX((s16)(yh), 0), 0, 12));                                                  \\\n        _g->w1 = (SHIFTL((tile), 24, 3) | SHIFTL(MAX((s16)(xl), 0), 12, 12) |                         \\\n                  SHIFTL(MAX((s16)(yl), 0), 0, 12));                                                  \\\n    }                                                                                                 \\\n    WORDS(pkt, 0xB4000000,                                                                            \\\n          (SHIFTL(((s) - (((s16)(xl) < 0)                                                             \\\n                              ? (((s16)(dsdx) < 0) ? (MAX((((s16)(xl) * (s16)(dsdx)) >> 7), 0))       \\\n                                                   : (MIN((((s16)(xl) * (s16)(dsdx)) >> 7), 0)))      \\\n                              : 0)),                                                                  \\\n                  16, 16) |                                                                           \\\n           SHIFTL(((t) - (((yl) < 0) ? (((s16)(dtdy) < 0) ? (MAX((((s16)(yl) * (s16)(dtdy)) >> 7), 0)) \\\n                                                          : (MIN((((s16)(yl) * (s16)(dtdy)) >> 7), 0))) \\\n                                     : 0)),                                                           \\\n                  0, 16)));                                                                           \\\n    WORDS(pkt, 0xB3000000, (SHIFTL((dsdx), 16, 16) | SHIFTL((dtdy), 0, 16)))\n\ntypedef struct {\n    u8 pad[4];\n    s16 x;\n    s16 y;\n    u16 w;\n    u16 h;\n    u8 padC[2];\n    u8 s;\n    u8 t;\n} Img5F;\n\nextern s32 D_800F6AE4;\nextern s32 D_800F6AE8;\nextern s16 D_800F3B80;\nextern u8 D_800AF1AB;\n\n/* Emits display-list commands that draw a sprite as texture-rect strips, each strip no taller than the TMEM budget allows. */ void drawImageRectStrips(Img5F *img, s32 tex) {\n    s32 done;\n    s32 stripRows;\n    s32 stripH;\n    s32 yOffset;\n    s32 remRows;\n    s32 x;\n    s32 y;\n    s32 unused[2];\n\n    done = 0;\n    WORDS(D_800EE254++, 0xBA000E02, 0);\n    yOffset = 0;\n    remRows = img->h;\n    x = img->x + D_800F6AE4;\n    y = img->y + D_800F6AE8;\n    stripRows = 0xF00 / ((img->w * 2 + 16) & ~15);\n    do {\n        if (stripRows < remRows) {\n            stripH = stripRows;\n        } else {\n            stripH = remRows;\n            done = 1;\n        }\n        WORDS(D_800EE254++, 0xFD1001FF, tex);\n        WORDS(D_800EE254++, 0xF5100000 | SHIFTL((((img->w * 2) + 7) >> 3), 9, 9), 0x07000000);\n        WORDS(D_800EE254++, 0xE6000000, 0);\n        WORDS(D_800EE254++, 0xF4000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + yOffset) << 2, 0, 12),\n              0x07000000 | SHIFTL((img->s + img->w - 1) << 2, 12, 12) | SHIFTL((img->t + stripH + yOffset - 1) << 2, 0, 12));\n        WORDS(D_800EE254++, 0xE7000000, 0);\n        WORDS(D_800EE254++, 0xF5100000 | SHIFTL((((img->w * 2) + 7) >> 3), 9, 9), 0);\n        WORDS(D_800EE254++, 0xF2000000 | SHIFTL(img->s << 2, 12, 12) | SHIFTL((img->t + yOffset) << 2, 0, 12),\n              SHIFTL((img->s + img->w - 1) << 2, 12, 12) | SHIFTL((img->t + stripH + yOffset - 1) << 2, 0, 12));\n        TEXRECT(D_800EE254++, x << 2, (y + yOffset) << 2, (x + img->w) << 2, (y + stripH + yOffset) << 2, 0, img->s << 5,\n                (img->t + yOffset) << 5, 1 << 10, 1 << 10);\n        yOffset += stripRows;\n        remRows -= stripH;\n    } while (!done);\n    WORDS(D_800EE254++, 0xBA000E02, 0x8000);\n    if (D_800F3B80 != 0) {\n        WORDS(D_800EE254++, 0xFCFFFFFF, 0xFFFCF279);\n        WORDS(D_800EE254++, 0xB900031D, 0x0F0A4000);\n        WORDS(D_800EE254++, 0xE7000000, 0);\n        D_800AF1AB = 0;\n    }\n}\n",
   "aef353a2cc4403603d75283cc0c01375d7e2cc9ef2b5f9c4dc6ff754805fc422": "/* identical to func_8008F900 in Bust A Move '99 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n/* Rotates the 2D point (*xPtr, *yPtr) by an angle given as 4.12 fixed-point sine and cosine. */ void rotatePoint2D(s32 *xPtr, s32 *yPtr, s32 sin, s32 cos) {\n    s32 y;\n    s32 x;\n\n    x = *xPtr;\n    y = *yPtr;\n    *xPtr = (s32) ((x * cos) - (y * sin)) >> 0xC;\n    *yPtr = (s32) ((x * sin) + (y * cos)) >> 0xC;\n}\n",
   "942745fa5d2271b4ffdb7cb0ddc15ee4fe98c2e19b116fe19b6fefa456b9434c": "typedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vtx;\ntypedef struct { s32 unk0; u16 posX; u16 posY; char pad8[6]; u8 texS; u8 texT; } SpriteSrc;\nextern s16 D_800F14F4;\nextern s16 frameBufferIndex;\nextern Vtx spriteVtxBuf[];\nextern s16 spriteOffsetX;\nextern s16 D_800F6AEA;\n/* Writes one white, unlit vertex of a sprite quad into spriteVtxBuf: screen position from src plus dx/dy, texture coords from src plus texX/texY in 1/32 texel units. */\nvoid setSpriteVertex(s32 vtxIndex, s32 dx, s32 dy, SpriteSrc *src, s32 texX, s32 texY) {\n    Vtx *v;\n    Vtx *base;\n    vtxIndex += D_800F14F4 + frameBufferIndex * 16;\n    base = spriteVtxBuf;\n    v = &base[vtxIndex];\n    v->x = spriteOffsetX + (src->posX + dx);\n    v->y = 0xEF - (D_800F6AEA + (src->posY + dy));\n    v->z = -5;\n    v->s = (src->texS + texX) << 7;\n    v->t = (src->texT + texY) << 7;\n    v->r = 0xFF;\n    v->g = 0xFF;\n    v->b = 0xFF;\n    v->a = 0xFF;\n}",
+  "c8c6d9b943d1baf5acf0febf4a3958004894c1fc4559c250578cddd29e509ef8": "typedef struct {\n    u32 w0;\n    u32 w1;\n} Gfx;\ntypedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vtx;\ntypedef struct {\n    u32 flags;\n    s16 x;\n    s16 y;\n    u16 w;\n    u16 h;\n    u16 pal;\n    u8 s;\n    u8 t;\n    s16 x10;\n    s16 x12;\n    u8 r;\n    u8 g;\n    u8 b;\n    u8 pad17;\n    s16 x18;\n    s16 x1A;\n    u8 pad1C[4];\n    s32 x20;\n} Img5D;\ntypedef struct { s32 x, y; } Pt;\nextern Gfx *gfxCursor;\nextern s16 D_800F14F4;\nextern s16 frameBufferIndex;\nextern Vtx spriteVtxBuf[];\nextern s32 viewOffsetX;\nextern s32 viewOffsetY;\ns32 lookupSinTable(u32);\ns32 lookupCosTable(s32);\n\n#define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))\n#define WORDS(pkt, a, b)            \\\n    {                               \\\n        Gfx *_g = (Gfx *)(pkt);     \\\n        _g->w0 = (a);               \\\n        _g->w1 = (b);               \\\n    }\nstatic inline void rotatePoint2D(s32 *xPtr, s32 *yPtr, s32 sin, s32 cos) {\n    s32 y;\n    s32 x;\n\n    x = *xPtr;\n    y = *yPtr;\n    *xPtr = ((x * cos) - (y * sin)) >> 12;\n    *yPtr = ((x * sin) + (y * cos)) >> 12;\n}\n#define ROT(i) rotatePoint2D(&x##i, &y##i, sn, cs);\nstatic inline void VTX(s32 n, s32 dx, s32 dy, Img5D *o, s32 tx, s32 ty) {\n    Vtx *v;\n    Vtx *base;\n    n += D_800F14F4 + frameBufferIndex * 16;\n    base = spriteVtxBuf;\n    v = &base[n];\n    v->x = o->x + dx + viewOffsetX;\n    v->y = 0xEF - (viewOffsetY + (o->y + dy));\n    v->z = -5;\n    v->s = (o->s + tx) << 7;\n    v->t = (o->t + ty) << 7;\n    v->r = 0xFF;\n    v->g = 0xFF;\n    v->b = 0xFF;\n    v->a = 0xFF;\n}\n\nvoid func_8005F874(Img5D *o, s32 tex, s32 tlut) {\n    s32 x0, y0, x1, y1, x2, y2, x3, y3;\n    s32 a;\n    s32 sn;\n    s32 cs;\n\n    x3 = x0 = -o->x18;\n    y1 = y0 = -o->x1A;\n    x1 = x2 = x0 + o->w;\n    y2 = y3 = y0 + o->h;\n    tex += o->t << 10;\n    o->t = 0;\n    a = o->x20 / 360;\n    sn = lookupSinTable(a);\n    cs = lookupCosTable(a);\n    ROT(0)\n    ROT(1)\n    ROT(2)\n    ROT(3)\n    VTX(0, x0, y0, o, o->w, 0);\n    VTX(1, x3, y3, o, o->w, o->h);\n    VTX(2, x2, y2, o, 0, o->h);\n    VTX(3, x1, y1, o, 0, 0);\n    WORDS(gfxCursor++, 0xB900031D, 0x5041C8);\n    WORDS(gfxCursor++, 0xBA000C02, 0x2000);\n    WORDS(gfxCursor++, 0xE7000000, 0);\n    WORDS(gfxCursor++, 0xBB000001, 0x80008000);\n    WORDS(gfxCursor++, 0xFD100000, tlut);\n    WORDS(gfxCursor++, 0xE8000000, 0);\n    WORDS(gfxCursor++, 0xF5000100, 0x07000000);\n    WORDS(gfxCursor++, 0xE6000000, 0);\n    WORDS(gfxCursor++, 0xF0000000, 0x0703C000);\n    WORDS(gfxCursor++, 0xE7000000, 0);\n    WORDS(gfxCursor++, 0xFD4803FF, tex);\n    WORDS(gfxCursor++, 0xF5480000 | SHIFTL((((((o->s + o->w - 1) - o->s + 1) >> 1) + 7) >> 3), 9, 9), 0x07000000);\n    WORDS(gfxCursor++, 0xE6000000, 0);\n    WORDS(gfxCursor++, 0xF4000000 | SHIFTL(o->s << 1, 12, 12) | SHIFTL(o->t << 2, 0, 12),\n          0x07000000 | SHIFTL((o->s + o->w - 1) << 1, 12, 12) | SHIFTL((o->t + o->h - 1) << 2, 0, 12));\n    WORDS(gfxCursor++, 0xE7000000, 0);\n    WORDS(gfxCursor++, 0xF5400000 | SHIFTL((((((o->s + o->w - 1) - o->s + 1) >> 1) + 7) >> 3), 9, 9), 0);\n    WORDS(gfxCursor++, 0xF2000000 | SHIFTL(o->s << 2, 12, 12) | SHIFTL(o->t << 2, 0, 12),\n          SHIFTL((o->s + o->w - 1) << 2, 12, 12) | SHIFTL((o->t + o->h - 1) << 2, 0, 12));\n    WORDS(gfxCursor++, 0x0400103F, (u32)(&spriteVtxBuf[D_800F14F4] + frameBufferIndex * 16));\n    WORDS(gfxCursor++, 0xBF000000, 0x204);\n    WORDS(gfxCursor++, 0xBF000000, 0x406);\n    WORDS(gfxCursor++, 0xBA000C02, 0);\n    WORDS(gfxCursor++, 0xE7000000, 0);\n    WORDS(gfxCursor++, 0xBB000000, 0);\n    WORDS(gfxCursor++, 0xB900031D, 0x504240);\n    D_800F14F4 += 4;\n}\n",
   "c0c771f8939cbc795f2400bcd7b62205f9e93324b1630e81aeda6073f1ee0ef6": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n/* Empty stub for the row fill step in the menu, panel and scene draw code; this build does nothing with its arguments. */ void noopRowFill(void) {\n\n}\n",
   "470f8e3e0902ed4b073d3157b73ca8b6e3e137658a791081edbd53955d988a09": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 addDrawNode();\n\n/* Queues a kind-3 draw node for a sprite's position, prioritised by its low 16 draw flags. */ void queueSpriteDrawNode(s32 spritePos, s32 unusedArg, s32 drawFlags) {\n    addDrawNode(3, drawFlags & 0xFFFF, spritePos);\n}\n",
   "c8ac0bef11c62b6de3fcc55725ca415bfe1621c8543e1d396fc152c60c5de7f7": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 addDrawNode();\n\n/* Queues a kind-4 draw node for a sprite's position, prioritised by its low 16 draw flags. */ void addSpriteDrawNodeAt(s32 spritePos, s32 unusedArg, s32 drawFlags) {\n    addDrawNode(4, drawFlags & 0xFFFF, spritePos);\n}\n",
@@ -110581,30 +110516,30 @@
   "ae8f78f35d4f4efce14232922cc96e0925cc53ce4db5741ac684e4253f4e8715": "/* identical to createBallObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 allocSpriteSlot();                                /* extern */\nM2C_UNK initSpriteObjectAndSpriteKind7(s32, s32, M2C_UNK);           /* extern */\n\n/* Allocates a sprite slot for a ball and initializes the ball at the given position. */ s32 func_8001A3D0(s32 x, M2C_UNK y) {\n    s32 ball;\n\n    ball = allocSpriteSlot();\n    initSpriteObjectAndSpriteKind7(ball, x, y);\n    return ball;\n}\n",
   "0118b3bad41751f6ad4d573b572fe778ddef29ec368ff0430dba512048f6db11": "/* identical to createBallObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 allocSpriteSlot();                                /* extern */\nM2C_UNK initAnimObject(s32, s32, M2C_UNK);           /* extern */\n\n/* Allocates a sprite slot for a ball and initializes the ball at the given position. */ s32 func_8001A630(s32 x, M2C_UNK y) {\n    s32 ball;\n\n    ball = allocSpriteSlot();\n    initAnimObject(ball, x, y);\n    return ball;\n}\n",
   "4d240d8a4b6dc480b1e0ef2c312f51509c7bf3099a1133935a7390304b48b59e": "/* identical to createBallObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 allocSpriteSlot();                                /* extern */\nM2C_UNK initAnimatedObject(s32, s32, M2C_UNK);           /* extern */\n\n/* Allocates a sprite slot for a ball and initializes the ball at the given position. */ s32 func_8001A860(s32 x, M2C_UNK y) {\n    s32 ball;\n\n    ball = allocSpriteSlot();\n    initAnimatedObject(ball, x, y);\n    return ball;\n}\n",
-  "fd7f870b45b9430290d020f0ace2a0e28c095303203bf2d0f3e8ad6727389c70": "/* identical to createStreamedActor (matched), with its names changed by decompdecomp */\nextern s32 initIndexedSpriteObject(s32, s32, s32);\nextern s32 allocGameMemory(s32);\n\n/* Allocates a 0x48-byte streamed actor and initializes it with the given animation index and reset flag. */ s32 func_8001BEF0(s32 animIndex, s32 resetFlags) {\n    s32 actor;\n\n    actor = allocGameMemory(0x48);\n    initIndexedSpriteObject(actor, animIndex, resetFlags);\n    return actor;\n}\n",
-  "bacd278c2683ca31539cb77539a7e970c0bb1bae2b7f2318496102b7d32779ec": "/* identical to createStreamedActor (matched), with its names changed by decompdecomp */\nextern s32 loadActorStreamedAlt3(s32, s32, s32);\nextern s32 allocGameMemory(s32);\n\n/* Allocates a 0x48-byte streamed actor and initializes it with the given animation index and reset flag. */ s32 func_80036280(s32 animIndex, s32 resetFlags) {\n    s32 actor;\n\n    actor = allocGameMemory(0x48);\n    loadActorStreamedAlt3(actor, animIndex, resetFlags);\n    return actor;\n}\n",
-  "35f9b1d9b231f6a8f361559cd09714311c37f184aed048bdafd2c8e7924361b4": "/* identical to createFixedSpriteObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_800367E8(s32, s32, M2C_UNK);           /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a fixed sprite object and initializes it with the given resource and value. */ s32 func_80036790(s32 resource, M2C_UNK value) {\n    s32 obj;\n\n    obj = allocGameMemory(0x4C);\n    func_800367E8(obj, resource, value);\n    return obj;\n}\n",
+  "ce173e95d02b280d5b6e8327f287e8ebbd2999655a711570508b8f5263325243": "/* identical to createStreamedActor (matched), with its names changed by decompdecomp */\nextern s32 initIndexedSpriteObject(s32, s32, s32);\nextern s32 allocGameMemory(s32);\n\n/* Allocates a 0x48-byte sprite object and initializes it from the given animation index and reset flags. */ /* Allocates a 0x48-byte streamed actor and initializes it with the given animation index and reset flag. */ s32 createIndexedSpriteObject(s32 animIndex, s32 resetFlags) {\n    s32 obj;\n\n    obj = allocGameMemory(0x48);\n    initIndexedSpriteObject(obj, animIndex, resetFlags);\n    return obj;\n}\n",
+  "3c51b4d5544188052e2eb466c972b187e8bf516faf7fc90a54e1b574d562b47f": "/* identical to createStreamedActor (matched), with its names changed by decompdecomp */\nextern s32 loadActorStreamedAlt3(s32, s32, s32);\nextern s32 allocGameMemory(s32);\n\n/* Allocates a 0x48-byte streamed actor and loads it with the given animation index and reset flags; same as createStreamedActor but using loadActorStreamedAlt3. */ /* Allocates a 0x48-byte streamed actor and initializes it with the given animation index and reset flag. */ s32 createStreamedActorAlt(s32 animIndex, s32 resetFlags) {\n    s32 actor;\n\n    actor = allocGameMemory(0x48);\n    loadActorStreamedAlt3(actor, animIndex, resetFlags);\n    return actor;\n}\n",
+  "4a0bc030934d03422007b33d9149433e7f391fb828d3121a9028ece3071a8b82": "/* identical to createFixedSpriteObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initStreamedSpriteActor(s32, s32, M2C_UNK);           /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x4C-byte sprite actor and initializes it from the given resource index and value via initStreamedSpriteActor. */ /* Allocates a fixed sprite object and initializes it with the given resource and value. */ s32 createStreamedSpriteActor(s32 animIndex, M2C_UNK resetFlags) {\n    s32 actor;\n\n    actor = allocGameMemory(0x4C);\n    initStreamedSpriteActor(actor, animIndex, resetFlags);\n    return actor;\n}\n",
   "31026000c1b9a8154b380dd9217e6c44b79dd818905bdf626674a2d2201a9665": "typedef struct { s32 unk0; s32 unk4; } SpriteInfo;\ntypedef struct Actor {\n    s32 *unk0; char pad4[0x14]; SpriteInfo *unk18; s32 unk1C; char pad20[8]; s16 unk28; s16 unk2A; char pad2C[0x14];\n    s32 unk40; struct Actor *unk44; s16 unk48; s16 unk4A;\n} Actor;\ns32 initSpriteObject();\ns32 releaseHandleStub();\ns32 freeGameBlockWithPayload();\ns32 cdStreamTick();\ns32 cdStreamOpen();\ns32 cdStreamApply();\ns32 allocMenuScaleObject();\ns32 cdStreamUpdate();\nActor *createSpriteChild();\nextern s16 D_8007EA00[];\nextern s32 D_8007EA80[];\nextern s32 D_800EF348;\nextern u8 D_800F2BD0[];\nextern u8 D_800F3578[];\n\n/* Sets up a sprite actor of the given type: initialises the sprite, allocates its scale object and child sprite, then waits for its stream data to load and applies it. */ void initStreamedSpriteActor(Actor *actor, s32 typeIndex, s32 keepSpriteFlags) {\n    s32 streamHandle;\n\n    initSpriteObject(actor, 0, 0, 0, D_800F3578);\n    actor->unk0 = D_8007EA80;\n    if (keepSpriteFlags == 0) {\n        actor->unk18->unk4 = 0x800040;\n    }\n    actor->unk28 = D_8007EA00[typeIndex];\n    actor->unk2A = -55;\n    actor->unk40 = allocMenuScaleObject(D_800F3578 + 0x438, D_800F3578 + 0x4B0);\n    while (cdStreamUpdate(actor->unk40, D_800F3578 + 0x438, D_800F3578 + 0x4B0) != 0) {\n        releaseHandleStub(D_800EF348);\n    }\n    actor->unk44 = createSpriteChild(actor->unk1C);\n    actor->unk44->unk28 = D_8007EA00[typeIndex];\n    actor->unk44->unk2A = -56;\n    actor->unk48 = typeIndex;\n    streamHandle = cdStreamOpen(D_800F3578 - 0x9A8);\n    while (cdStreamTick(streamHandle, D_800F2BD0) != 0) {\n        releaseHandleStub(D_800EF348);\n    }\n    cdStreamApply(streamHandle);\n    freeGameBlockWithPayload(streamHandle);\n}\n",
   "d67efabc73d73d433e3ce9e96693c38dc05693a29f07891326068dc73c0ece3e": "/* identical to destroyLinkedStreamObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK destroyObject(void *);\nM2C_UNK releaseObject(s32);\nM2C_UNK freeStreamObject(s32);\n\n/* Frees the two objects linked to this one (the stream object and the released object), then destroys this object. */\nvoid func_80036950(void *obj) {\n    releaseObject(M2C_FIELD(obj, s32 *, 0x44));\n    freeStreamObject(M2C_FIELD(obj, s32 *, 0x40));\n    destroyObject(obj);\n}\n",
-  "8c181668fb09c8dbaf3eb9c5c35cfb86f40ca01257d97417ba727298beab0b6d": "typedef struct Sprite {\n    u8 pad0[0x1C];\n    s16 unk1C;\n    u8 pad1E[0x16];\n    s16 unk34;\n    u8 pad36[0xE];\n    struct Sprite *unk44;\n    s16 unk48;\n    s16 unk4A;\n} Sprite;\ns32 nextRandom(void);\nvoid advanceSpriteAnim(Sprite *, Sprite *);\nvoid setSpriteAnimFrame(Sprite *, s16, s32);\n\nvoid func_80036994(Sprite *sprite, Sprite *game) {\n    if (game->unk1C == 0) {\n        advanceSpriteAnim(sprite, game);\n        if (sprite->unk34 == 0 && sprite->unk4A == 1) {\n            setSpriteAnimFrame(sprite, nextRandom() % 6 + 7, 0);\n        }\n        advanceSpriteAnim(sprite->unk44, game);\n    }\n}\n",
+  "ae667778b80ae299b2cd7b3abff1b587f1d3c30624850e1962fe5be88c6ad3a1": "typedef struct Sprite {\n    u8 pad0[0x1C];\n    s16 unk1C;\n    u8 pad1E[0x16];\n    s16 unk34;\n    u8 pad36[0xE];\n    struct Sprite *unk44;\n    s16 unk48;\n    s16 unk4A;\n} Sprite;\ns32 nextRandom(void);\nvoid advanceSpriteAnim(Sprite *, Sprite *);\nvoid setSpriteAnimFrame(Sprite *, s16, s32);\n\n/* Advances a sprite and its child animation while the game state is idle; a parent sprite at rest with flag 1 starts a random idle animation (frames 7-12). */ void updateSpriteAnimPair(Sprite *parent, Sprite *gameState) {\n    if (gameState->unk1C == 0) {\n        advanceSpriteAnim(parent, gameState);\n        if (parent->unk34 == 0 && parent->unk4A == 1) {\n            setSpriteAnimFrame(parent, nextRandom() % 6 + 7, 0);\n        }\n        advanceSpriteAnim(parent->unk44, gameState);\n    }\n}\n",
   "8b0c9d1d1a7cb1b63c281fcbfbc6c092b2102c2f3ea62a8cb4c9facd17b3952b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK drawSpriteRecords();         /* extern */\n\nvoid func_80036A40(void *arg0, M2C_UNK arg1) {\n    if (M2C_FIELD(arg0, s16 *, 0x4A) != 9) {\n        drawSpriteRecords(M2C_FIELD(arg0, M2C_UNK **, 0x44));\n    }\n    drawSpriteRecords(arg0, arg1);\n}\n",
   "51871ddaf0128e247d74d6b3e3b383830f83ce74aae48f76dd0273523998e3de": "/* adapted from similar verified C in sfxQueueAddIfSmallH (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 sfxQueueAdd();\n\n/* Queues sound 0x45 + soundIndex when soundIndex is 0 or 1; other values are ignored. */ void func_80036A94(s32 unused, s32 soundIndex) {\n    if (soundIndex < 2) {\n        sfxQueueAdd(soundIndex + 0x30);\n    }\n}\n",
-  "828fe499c28d80adb102bd08db2ac694e5bf063bbb7ca4a858f66df43909a482": "typedef struct Sprite {\n    u8 pad0[0x1C];\n    s32 unk1C;\n    u8 pad20[0x14];\n    s16 unk34;\n    u8 pad36[0xE];\n    struct Sprite *unk44;\n    s16 unk48;\n    s16 unk4A;\n} Sprite;\ns32 setSpriteAnimFrame();\nextern s32 D_8007EA08[];\nextern s16 D_8007EA54[];\nextern s32 *D_8007EA38[];\nextern s32 D_8007EA30[];\n\nvoid func_80036ABC(Sprite *sprite, s32 state) {\n    s32 index;\n\n    if (state == 10) {\n        setSpriteAnimFrame(sprite, 0, D_8007EA08);\n    } else {\n        index = D_8007EA54[state];\n        setSpriteAnimFrame(sprite, index, D_8007EA38[index]);\n    }\n    sprite->unk4A = state;\n    if (sprite->unk44->unk34 == 0) {\n        sprite->unk44->unk1C = sprite->unk1C;\n        setSpriteAnimFrame(sprite->unk44, 13, D_8007EA30);\n    }\n}\n",
-  "dcffaa5ab0b3999971970ed3930dc1c4ea371747360ce00747fb22b99bec8c0e": "/* adapted from similar verified C in func_800488F0 (matched), with its names changed by decompdecomp */\n/* identical to createAiObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK loadActorStreamedAndStart(s32, s32, M2C_UNK);           /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x30-byte AI object and initializes it for the given owner and spawn position. */ s32 func_80036B70(s32 ownerId, M2C_UNK spawnPos) {\n    s32 obj;\n\n    obj = allocGameMemory(0x54);\n    loadActorStreamedAndStart(obj, ownerId, spawnPos);\n    return obj;\n}\n",
-  "9f68dd760abf8a7eb0958ae116cb36688ff6881729b257f12f08714045082cdd": "/* identical to createFixedSpriteObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK loadActorStreamed(s32, s32, M2C_UNK);           /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a fixed sprite object and initializes it with the given resource and value. */ s32 func_80037550(s32 resource, M2C_UNK value) {\n    s32 obj;\n\n    obj = allocGameMemory(0x4C);\n    loadActorStreamed(obj, resource, value);\n    return obj;\n}\n",
-  "f565be56e83e998d88efd7a99f20a88d86ee303ac72d8c1cfa50670a39f9db7a": "/* identical to createStreamedActor (matched), with its names changed by decompdecomp */\nextern s32 loadActorWithStreamAlt(s32, s32, s32);\nextern s32 allocGameMemory(s32);\n\n/* Allocates a 0x48-byte streamed actor and initializes it with the given animation index and reset flag. */ s32 func_80038690(s32 animIndex, s32 resetFlags) {\n    s32 actor;\n\n    actor = allocGameMemory(0x48);\n    loadActorWithStreamAlt(actor, animIndex, resetFlags);\n    return actor;\n}\n",
+  "9f5c5e2f199a99d7a802717ba77e39977f471530643c696e6488f8e70fd7a7c2": "typedef struct Sprite {\n    u8 pad0[0x1C];\n    s32 unk1C;\n    u8 pad20[0x14];\n    s16 unk34;\n    u8 pad36[0xE];\n    struct Sprite *unk44;\n    s16 unk48;\n    s16 unk4A;\n} Sprite;\ns32 setSpriteAnimFrame();\nextern s32 D_8007EA08[];\nextern s16 D_8007EA54[];\nextern s32 *D_8007EA38[];\nextern s32 D_8007EA30[];\n\n/* Sets a sprite's animation for its state (state 10 uses the base table), records the state, and when the child sprite is idle, gives it animation frame 13. */ void applySpriteStateAnim(Sprite *parent, s32 animState) {\n    s32 frameIdx;\n\n    if (animState == 10) {\n        setSpriteAnimFrame(parent, 0, D_8007EA08);\n    } else {\n        frameIdx = D_8007EA54[animState];\n        setSpriteAnimFrame(parent, frameIdx, D_8007EA38[frameIdx]);\n    }\n    parent->unk4A = animState;\n    if (parent->unk44->unk34 == 0) {\n        parent->unk44->unk1C = parent->unk1C;\n        setSpriteAnimFrame(parent->unk44, 13, D_8007EA30);\n    }\n}\n",
+  "52cabbc2b63cd975272999ff3e3d28428b6b8480502d30c24915400a104f5f5d": "/* adapted from similar verified C in createAiObjectAlt (matched), with its names changed by decompdecomp */\n/* identical to createAiObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK loadActorStreamedAndStart(s32, s32, M2C_UNK);           /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x54-byte actor, streams its resource in, and stores its kind and variant. */ /* Allocates a 0x30-byte AI object and initializes it for the given owner and spawn position. */ s32 createStreamedActorKind(s32 kind, M2C_UNK variant) {\n    s32 actor;\n\n    actor = allocGameMemory(0x54);\n    loadActorStreamedAndStart(actor, kind, variant);\n    return actor;\n}\n",
+  "12578424496e7b1e3c541a031f59f245598ca19d7f856505946de1fdef5cd47a": "/* identical to createFixedSpriteObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK loadActorStreamed(s32, s32, M2C_UNK);           /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x4C-byte sprite object and loads it from the given resource index and value via loadActorStreamed. */ /* Allocates a fixed sprite object and initializes it with the given resource and value. */ s32 createStreamedFixedActor(s32 animIndex, M2C_UNK resetFlags) {\n    s32 actor;\n\n    actor = allocGameMemory(0x4C);\n    loadActorStreamed(actor, animIndex, resetFlags);\n    return actor;\n}\n",
+  "ced90317da0e663214f671ced6f1c12eb8748a92e7733ae6fdc37f3f1d2f949a": "/* identical to createStreamedActor (matched), with its names changed by decompdecomp */\nextern s32 loadActorWithStreamAlt(s32, s32, s32);\nextern s32 allocGameMemory(s32);\n\n/* Allocates a 0x48-byte streamed actor and loads it with the given animation index and reset flags via loadActorWithStreamAlt. */ /* Allocates a 0x48-byte streamed actor and initializes it with the given animation index and reset flag. */ s32 createStreamedActorWithStream(s32 animIndex, s32 resetFlags) {\n    s32 actor;\n\n    actor = allocGameMemory(0x48);\n    loadActorWithStreamAlt(actor, animIndex, resetFlags);\n    return actor;\n}\n",
   "221d17d24c3edd7b7789da5c282fa8bb77da50bdf9e041fef706ad125223801e": "extern s32 transitionGame;\ns32 allocGameMemory(s32);\nvoid initTextLines(s32, s32);\n\ns32 func_8003D0A0(s32 game) {\n    s32 lines;\n\n    transitionGame = game;\n    lines = allocGameMemory(0x70);\n    initTextLines(lines, game);\n    return lines;\n}\n",
   "39dcbc292737cded9cd25df7da2e26076016c4cacd0a3095f1a80836c6024640": "/* adapted from similar verified C in func_8004CA40 (matched), with its names changed by decompdecomp */\n/* identical to spawnBouncingSprite (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initObjectFromCdStream(s32, s32);                    /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x44-byte sprite object and initializes it as a bouncing sprite for the given data handle. */ s32 func_8003E760(s32 dataHandle) {\n    s32 temp_v0;\n\n    temp_v0 = allocGameMemory(0x3C);\n    initObjectFromCdStream(temp_v0, dataHandle);\n    return temp_v0;\n}\n",
   "7fe07eaa345789537b33a885cbce1a570d8786d92f67285bb2e3dc81a0d94aff": "/* identical to createBallObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 allocSpriteSlot();                                /* extern */\nM2C_UNK initBallPiece(s32, s32, M2C_UNK);           /* extern */\n\n/* Allocates a sprite slot for a ball and initializes the ball at the given position. */ s32 func_80044050(s32 x, M2C_UNK y) {\n    s32 ball;\n\n    ball = allocSpriteSlot();\n    initBallPiece(ball, x, y);\n    return ball;\n}\n",
-  "1f795e0c10174e3246606127c30f8f1d01d430528e868e113b36c3c4e7e5ca23": "/* identical to createFixedSpriteObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initStreamedObjectFromBank(s32, s32, M2C_UNK);           /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a fixed sprite object and initializes it with the given resource and value. */ s32 func_80044220(s32 resource, M2C_UNK value) {\n    s32 obj;\n\n    obj = allocGameMemory(0x4C);\n    initStreamedObjectFromBank(obj, resource, value);\n    return obj;\n}\n",
+  "73f32c805916e07813253bd3340a1f5c63afd4fc05b22ce20336da587103acd1": "/* identical to createFixedSpriteObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initStreamedObjectFromBank(s32, s32, M2C_UNK);           /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x4C-byte sprite object and initializes it from the given bank index and flags via initStreamedObjectFromBank. */ /* Allocates a fixed sprite object and initializes it with the given resource and value. */ s32 createFixedBankObject(s32 bankIndex, M2C_UNK resetFlags) {\n    s32 actor;\n\n    actor = allocGameMemory(0x4C);\n    initStreamedObjectFromBank(actor, bankIndex, resetFlags);\n    return actor;\n}\n",
   "29f750c5e13bcf6e7836966dbc966ec7cf528c2e88d8c8e5440683660ce8f817": "/* adapted from similar verified C in func_8004CA40 (matched), with its names changed by decompdecomp */\n/* identical to spawnBouncingSprite (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initObjectChildren(s32, s32);                    /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x44-byte sprite object and initializes it as a bouncing sprite for the given data handle. */ s32 func_80046E50(s32 dataHandle) {\n    s32 temp_v0;\n\n    temp_v0 = allocGameMemory(0x88);\n    initObjectChildren(temp_v0, dataHandle);\n    return temp_v0;\n}\n",
-  "a4e163a81706d3caeae124938364c9d319b28c6b21c7f889f2dd6acf88a53264": "/* identical to createAiObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initObjectFromRecord(s32, s32, M2C_UNK);           /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x30-byte AI object and initializes it for the given owner and spawn position. */ s32 func_800488F0(s32 ownerId, M2C_UNK spawnPos) {\n    s32 obj;\n\n    obj = allocGameMemory(0x30);\n    initObjectFromRecord(obj, ownerId, spawnPos);\n    return obj;\n}\n",
+  "ac18d87871444ce7237dc13ff7692a4d00bd43effabb1afbd997e421c147ddad": "/* identical to createAiObject (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initObjectFromRecord(s32, s32, M2C_UNK);           /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x30-byte AI object and initializes it for the given owner and spawn position. */ /* Allocates a 0x30-byte AI object and initializes it for the given owner and spawn position. */ s32 createAiObjectAlt(s32 ownerId, M2C_UNK spawnPos) {\n    s32 obj;\n\n    obj = allocGameMemory(0x30);\n    initObjectFromRecord(obj, ownerId, spawnPos);\n    return obj;\n}\n",
   "ba0200122dc44e6a4905230f384ce0d6c8a072c8396ac8e7604b55bb4d4faf2c": "/* adapted from similar verified C in func_8004CA40 (matched), with its names changed by decompdecomp */\n/* identical to spawnBouncingSprite (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initRelaxScreen(s32, s32);                    /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x44-byte sprite object and initializes it as a bouncing sprite for the given data handle. */ s32 func_80049C90(s32 dataHandle) {\n    s32 temp_v0;\n\n    temp_v0 = allocGameMemory(0x38);\n    initRelaxScreen(temp_v0, dataHandle);\n    return temp_v0;\n}\n",
   "d345c571186ac8780ae02549808a24ef1cc60b1d7ede9d5b2b73b664b08ed81f": "/* adapted from similar verified C in func_8004CA40 (matched), with its names changed by decompdecomp */\n/* identical to spawnBouncingSprite (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initMedalScreen(s32, s32);                    /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x44-byte sprite object and initializes it as a bouncing sprite for the given data handle. */ s32 func_8004AAF0(s32 dataHandle) {\n    s32 temp_v0;\n\n    temp_v0 = allocGameMemory(0x38);\n    initMedalScreen(temp_v0, dataHandle);\n    return temp_v0;\n}\n",
   "42fe95e42b4a89338031c76d45f80cdc2784946a875506a1b00cc813a045b21a": "/* identical to spawnBouncingSprite (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initLaunchedActor(s32, s32);                    /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x44-byte sprite object and initializes it as a bouncing sprite for the given data handle. */ s32 func_8004BFA0(s32 dataHandle) {\n    s32 temp_v0;\n\n    temp_v0 = allocGameMemory(0x44);\n    initLaunchedActor(temp_v0, dataHandle);\n    return temp_v0;\n}\n",
   "c127263cee924b85db329dc264071a583c9ed01d7e8edca526527d36d18cb49e": "/* identical to spawnBouncingSprite (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initLaunchedActorAlt(s32, s32);                    /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x44-byte sprite object and initializes it as a bouncing sprite for the given data handle. */ s32 func_8004C6B0(s32 dataHandle) {\n    s32 temp_v0;\n\n    temp_v0 = allocGameMemory(0x44);\n    initLaunchedActorAlt(temp_v0, dataHandle);\n    return temp_v0;\n}\n",
   "61ceac93c54716ddaaac399dc8385cd8fd9a32ad500d1c358444e7b713f1b0e8": "/* identical to spawnBouncingSprite (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initBouncingSpriteAlt(s32, s32);                    /* extern */\ns32 allocGameMemory(M2C_UNK);                         /* extern */\n\n/* Allocates a 0x44-byte sprite object and initializes it as a bouncing sprite for the given data handle. */ s32 func_8004CA40(s32 dataHandle) {\n    s32 temp_v0;\n\n    temp_v0 = allocGameMemory(0x44);\n    initBouncingSpriteAlt(temp_v0, dataHandle);\n    return temp_v0;\n}\n",
-  "42a6782bb340976a2b1a040d7d051bcd3ffcf2ce93c41b258f4db1d48ae392c3": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nvoid * allocGameMemory(s32); /* matched callee */\nvoid initBattleScreen(void *, void *, s16, s16); /* matched callee */\nvoid *func_800537F0(void *arg0, s16 arg1, s16 arg2) {\n    void *temp_v0;\n\n    temp_v0 = allocGameMemory(0x64);\n    initBattleScreen(temp_v0, arg0, arg1, arg2);\n    return temp_v0;\n}\n",
+  "74628999478f0d1df4fbb1ec2d2ed310cd1cd215e3843ba4e39d408a87f7cb23": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nvoid * allocGameMemory(s32); /* matched callee */\nvoid initBattleScreen(void *, void *, s16, s16); /* matched callee */\n/* Allocates a 0x64-byte battle screen object at (x, y) under the given parent and returns it. */ void *createBattleScreen(void *parent, s16 x, s16 y) {\n    void *screen;\n\n    screen = allocGameMemory(0x64);\n    initBattleScreen(screen, parent, x, y);\n    return screen;\n}\n",
   "8d01def1a5bc31e73a35e4f85e88e30d2aa56c38440a56d9f68f30242f2bd2b1": "/* adapted from similar verified C in createLinkedObjectAlt (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_8008AC50 in ROCKETROBOTONWHEELS (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 allocGameMemory(M2C_UNK);                         /* extern */\nM2C_UNK initItemSlot(s32);                         /* extern */\n\n/* Allocates a 0x18-byte object, initialises it with the alternate linked-object vtable, and returns it. */ s32 func_80066BF0(void) {\n    s32 obj;\n\n    obj = allocGameMemory(0x20);\n    initItemSlot(obj);\n    return obj;\n}\n"
  },
  "headers": {
