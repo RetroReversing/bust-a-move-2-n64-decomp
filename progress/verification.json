@@ -108440,6 +108440,99 @@
    "vram": 2147573456,
    "unit": "local_source_201863463014",
    "mode": "rom"
+  },
+  "func_80036994": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
+   },
+   "symbols_sha256": "212508b65459f5bf2e36e27e36f56c7d82c309d8f8b94a3128b0b74facad86fc",
+   "recorded_at": 1798242522.0859962,
+   "attempt_id": 201863471946,
+   "source_sha256": "8c181668fb09c8dbaf3eb9c5c35cfb86f40ca01257d97417ba727298beab0b6d",
+   "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
+   "context_version": 1115,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "1d937eca551f17aecfacafaae3fce262fe18dd0cb2b860efa0383d79181d13c5",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b",
+     "game_code": "NBUE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "local_source_201863464599",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
+   },
+   "target_sha256": "bf18677737bf220dab8f3cda80e635f555967510bec2d352032c3d39cf5fe175",
+   "relocations_sha256": "69295a49a7387cb8926519691e482e099988d9c4e021e00af855383c402b56b4",
+   "vram": 2147707284,
+   "unit": "local_source_201863464599",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -109990,7 +110083,8 @@
   "b9dde314cc6c1f850e3a654d86e004ef9d2e53cdbcc5f506fa3409ce7d92ee4c": "typedef struct Item {\n    u8 pad0[0x28];\n    s16 x28;\n    s16 x2A;\n    u8 pad2C[0x18];\n    s16 x44;\n    s16 x46;\n    u8 pad48[0x18];\n    s16 x60;\n} Item;\n\ntypedef struct VObj VObj;\ntypedef struct {\n    u8 pad0[8];\n    void (*add)(VObj *, Item *);\n    u8 padC[8];\n    void (*update)(VObj *, VObj *);\n} VTbl;\nstruct VObj {\n    VTbl *vt;\n    u8 pad4[0x30];\n    s16 x34;\n};\n\ntypedef struct {\n    u8 pad0[0x14];\n    void *x14;\n    u8 pad18[0x84];\n    s16 x9C;\n} Sub;\n\ntypedef struct {\n    u8 pad0[0x14];\n    u16 x14;\n    u16 x16;\n} R;\n\ntypedef struct {\n    u8 pad0[0x18];\n    R *x18;\n    u8 pad1C[0x34];\n    u16 x50;\n} Q;\n\ntypedef struct {\n    u16 a;\n    u16 b;\n} UV;\n\ntypedef struct {\n    u8 pad0[4];\n    s32 x4;\n    u8 pad8[0x3C];\n    Sub *x44;\n    u16 x48;\n    s16 x4A;\n    void *x4C;\n    s16 x50;\n    u16 x52[8];\n    u8 pad62[6];\n    Item *x68;\n    u8 pad6C[2];\n    s16 x6E;\n    void *x70;\n    Q *x74;\n    s16 x78;\n    u8 pad7A[6];\n    VObj *x80;\n    Item *x84;\n    Item *x88;\n    u8 pad8C[4];\n    VObj *x90;\n} O;\n\ntypedef Item *(*MkFn)(void *, void *, s32);\n\nextern s16 ballUpdatesPaused;\nextern u16 D_8007CC20[];\nextern u16 D_8007CC28[];\ntypedef struct { MkFn fn; } Cell;\nextern Cell D_8007CC30[][14];\nextern UV D_8007E118[];\ns16 lookupEntryValue(void *, s16);\ns16 nextRandom(void);\nvoid seedRandom(s16);\n\n\nvoid func_80016FCC(O *o, VObj *arg1) {\n    s16 k;\n    s16 v;\n    s16 n;\n\n    if (ballUpdatesPaused != 0) {\n        return;\n    }\n    k = 0;\n    v = o->x44->x9C;\n    if (v != 0) {\n        k = v < 3;\n    }\n    o->x4++;\n    if (o->x90->x34 == 0) {\n        o->x48 &= 0x20;\n    }\n    o->x80->vt->update(o->x80, arg1);\n    o->x90->vt->update(o->x90, arg1);\n    if (o->x84->x46 == 0 && o->x84->x44 != 0) {\n        o->x84 = o->x88;\n        o->x74->x18->x14 = D_8007E118[o->x84->x60 - 1].a;\n        o->x74->x18->x16 = D_8007E118[o->x84->x60 - 1].b;\n        o->x74->x50 = o->x84->x60 - 1;\n        v = lookupEntryValue(o->x4C, o->x4A);\n        if (v == 0) {\n            seedRandom(o->x78);\n            o->x78 = nextRandom();\n            n = o->x52[o->x78 % 8] - 1;\n            if (n < 0) {\n                n = o->x84->x60 - 1;\n            }\n            o->x88 = D_8007CC30[k][n].fn(o->x44->x14, o->x70, k);\n        } else {\n            o->x88 = D_8007CC30[k][v - 1].fn(o->x44->x14, o->x70, k);\n        }\n        o->x4A++;\n        o->x84->x28 = D_8007CC20[o->x6E] - 8;\n        o->x84->x2A = 0x48;\n        o->x88->x28 = D_8007CC28[o->x6E] + 0x20;\n        o->x88->x2A = 0x58;\n        arg1->vt->add(arg1, o->x88);\n    }\n    if (o->x50 == 0x180 && !(o->x48 & 0x20)) {\n        o->x68->x46 = 1;\n        arg1->vt->add(arg1, o->x68);\n    }\n}\n\n",
   "a0b81a56652532f448692c1cad5f9d15f814e601247fc5a1edbde5e37bd5feca": "typedef struct VT { u8 p0[4]; void (*f4)(); void (*f8)(); void (*fC)(); } VT;\ntypedef struct { VT *vt; } Any;\ntypedef struct { u8 p0[0x28]; s16 x28; } Spr;\ntypedef struct { VT *vt; u8 p4[0x5C]; s16 x60; } Obj;\ntypedef struct { Obj *obj; s16 x4; s16 pad; } Cell;\ntypedef struct { s8 col, row; s16 t; } PathA;\ntypedef struct { u8 col, row; s8 dx, dy; } PathB;\ntypedef struct { s16 x0, x2, x4, x6; } Lim;\ntypedef struct { VT *vt; u8 p4[0x98]; s16 x9C; } Snd;\ntypedef struct B {\n    VT *vt;\n    s32 x4;\n    u8 p8[0x10];\n    Spr *x18;\n    u8 p1C[0xC];\n    s16 x28;\n    s16 x2A;\n    u8 p2C[0x14];\n    s16 x40;\n    u8 p42[4];\n    s16 x46;\n    s32 x48;\n    u8 p4C[0xC];\n    s16 x58;\n    s16 x5A;\n    u8 p5C[4];\n    s16 x60;\n    u8 p62[2];\n    s16 x64;\n    s16 x66;\n    u8 p68[0x18];\n    PathA *x80;\n    PathB *x84;\n    u8 p88[2];\n    s16 x8A;\n    s16 x8C;\n    s16 x8E;\n    s16 x90;\n} B;\ntypedef struct {\n    u8 p0[0x18];\n    Snd *x18;\n    s16 x1C;\n    u8 p1E[0x72];\n    s16 x90;\n    s16 x92;\n    u8 p94[0x2C];\n    Cell *xC0;\n    u8 pC4[0x30];\n    u8 xF4;\n    u8 pF5[0xE7];\n    s16 x1DC;\n} O;\nextern s16 D_8007D560[];\nextern Lim D_8007D530[][2];\nvoid findSnapTarget(O *, B *);\n\n#define POSX(D,o,c,r) { s16 _r; s16 x = (c) * 16; s16 *tbl = D_8007D560; s16 *base = &tbl[o->x1DC]; u32 k = (u8)(o->xF4 / 17) * 72; s32 v = *base; if (((o)->x1C ^ (r)) & 1) { _r = (v + 8) + x - (k + 0x40); } else _r = x + v - (k + 0x40); D = _r; }\n#define CELL(o, c, r) (&((o)->xC0 + (c))[(r) * (o)->xF4])\n\nvoid func_8001ABEC(O *o, B *b, Any *arg2) {\n    PathA *p;\n    PathB *q;\n    s32 t;\n    Cell *cell;\n    Lim *e;\n    s16 lim;\n\n    p = b->x80;\n    t = b->x4;\n    q = b->x84;\n    while (t >= p->t) {\n        if (p->col < 0) {\n            break;\n        }\n        cell = CELL(o, p->col, p->row);\n        if (cell->obj != 0) {\n            if (b->x60 == 14) {\n                cell->obj->vt->f4(cell->obj);\n                cell->obj = 0;\n            } else {\n                cell = CELL(o, q->col, q->row);\n                cell->obj = (Obj *)b;\n                cell->x4 = b->x60;\n                b->x64 = q->col;\n                b->x66 = q->row;\n                b->x18->x28 = 4;\n                arg2->vt->fC(arg2, b);\n                b->x46 = 3;\n                POSX(b->x58, o, q->col, q->row);\n                b->x5A = q->row * 14 - 0x58;\n                b->x8A = q->dx;\n                b->x8C = q->dy;\n                POSX(b->x8E, o, p->col, p->row);\n                b->x90 = p->row * 14 - 0x58;\n                if (CELL(o, p->col, p->row)->obj->x60 == 10 || CELL(o, p->col, p->row)->obj->x60 == 12) {\n                    findSnapTarget(o, b);\n                    return;\n                }\n                o->x90 = p->col;\n                o->x92 = p->row;\n                return;\n            }\n        }\n        p++;\n        q++;\n    }\n    b->x80 = p;\n    b->x84 = q;\n    if (o->x18->x9C == 0 || o->x18->x9C >= 3) {\n        lim = o->x1C * 14 + D_8007D530[o->x1DC][(u8)(o->xF4 / 17)].x4;\n    } else {\n        lim = D_8007D530[o->x1DC][(u8)(o->xF4 / 17)].x4;\n    }\n    if (b->x28 <= D_8007D530[o->x1DC][(u8)(o->xF4 / 17)].x0) {\n        if (b->x40 < 0) {\n            o->x18->vt->f8(o->x18, 3);\n            b->x28 = (u16)D_8007D530[o->x1DC][(u8)(o->xF4 / 17)].x0 * 2 - b->x28;\n            b->x40 *= -1;\n            b->x48 = -b->x48 + 1;\n        }\n    } else if (b->x28 >= D_8007D530[o->x1DC][(u8)(o->xF4 / 17)].x2) {\n        o->x18->vt->f8(o->x18, 3);\n        b->x28 = (u16)D_8007D530[o->x1DC][(u8)(o->xF4 / 17)].x2 * 2 - b->x28;\n        b->x40 *= -1;\n        b->x48 = -b->x48;\n    }\n    if (b->x2A <= lim) {\n        o->x18->vt->f8(o->x18, 3);\n        b->x2A = lim;\n        b->x46 = 2;\n        POSX(b->x58, o, q->col, q->row);\n        b->x5A = b->x2A;\n        arg2->vt->fC(arg2, b);\n        cell = CELL(o, q->col, q->row);\n        cell->obj = (Obj *)b;\n        cell->x4 = b->x60;\n        b->x64 = q->col;\n        b->x66 = q->row;\n        b->x18->x28 = 4;\n        o->x90 = -1;\n        o->x92 = -1;\n    }\n}\n",
   "f23ecc0629c0c1264519cae3aef7d56a2ff280303aee0f54317935a652f2f4c2": "typedef struct { s32 unk0; s32 unk4; } SpriteInfo;\ntypedef struct Actor {\n    s32 *unk0; char pad4[0x14]; SpriteInfo *unk18; s32 unk1C; char pad20[8]; s16 unk28; s16 unk2A; char pad2C[0x14];\n    s32 unk40; struct Actor *unk44; s16 unk48; s16 unk4A;\n} Actor;\ns32 initSpriteObject();\ns32 releaseHandleStub();\ns32 freeGameBlockWithPayload();\ns32 cdStreamTick();\ns32 cdStreamOpen();\ns32 cdStreamApply();\ns32 allocMenuScaleObject();\ns32 cdStreamUpdate();\nActor *createSpriteChild();\nextern s16 D_8007EA00[];\nextern s32 D_8007EA80[];\nextern s32 D_800EF348;\nextern u8 D_800F2BD0[];\nextern u8 D_800F3578[];\n\nvoid func_800367E8(Actor *actor, s32 typeIndex, s32 keepSpriteFlags) {\n    s32 streamHandle;\n\n    initSpriteObject(actor, 0, 0, 0, D_800F3578);\n    actor->unk0 = D_8007EA80;\n    if (keepSpriteFlags == 0) {\n        actor->unk18->unk4 = 0x800040;\n    }\n    actor->unk28 = D_8007EA00[typeIndex];\n    actor->unk2A = -55;\n    actor->unk40 = allocMenuScaleObject(D_800F3578 + 0x438, D_800F3578 + 0x4B0);\n    while (cdStreamUpdate(actor->unk40, D_800F3578 + 0x438, D_800F3578 + 0x4B0) != 0) {\n        releaseHandleStub(D_800EF348);\n    }\n    actor->unk44 = createSpriteChild(actor->unk1C);\n    actor->unk44->unk28 = D_8007EA00[typeIndex];\n    actor->unk44->unk2A = -56;\n    actor->unk48 = typeIndex;\n    streamHandle = cdStreamOpen(D_800F3578 - 0x9A8);\n    while (cdStreamTick(streamHandle, D_800F2BD0) != 0) {\n        releaseHandleStub(D_800EF348);\n    }\n    cdStreamApply(streamHandle);\n    freeGameBlockWithPayload(streamHandle);\n}\n",
-  "b9681553f479d723c9d7023af3e268d8b2d996767bcf1935392c92169fcd001d": "typedef struct { u16 x, y; } Pair15;\ntypedef struct VObj15 VObj15;\ntypedef struct {\n    u8 pad[4];\n    void (*f4)(VObj15 *);\n    void (*f8)(VObj15 *, void *);\n    u8 padC[0x14];\n    void (*f20)(VObj15 *);\n} VT15;\nstruct VObj15 { VT15 *vt; };\ntypedef struct {\n    VT15 *vt;\n    u8 pad4[0x24];\n    s16 x28;\n    s16 x2A;\n    u8 pad2C[0x34];\n    s16 x60;\n} Ball15;\ntypedef struct { u8 pad[0x14]; s32 x14; u8 pad18[0x84]; s16 x9C; } Gm15;\ntypedef struct { u8 pad[0x14]; s16 x14; s16 x16; } Spr15;\ntypedef struct { u8 pad[0x18]; Spr15 *x18; u8 pad1C[0x34]; s16 x50; } Nx15;\ntypedef struct {\n    u8 pad0[0x44];\n    Gm15 *x44;\n    u8 pad48[2];\n    s16 x4A;\n    s32 x4C;\n    u8 pad50[2];\n    u16 x52[8];\n    u8 pad62[0xC];\n    s16 x6E;\n    s32 x70;\n    Nx15 *x74;\n    s16 x78;\n    u8 pad7A[6];\n    void *x80;\n    Ball15 *x84;\n    Ball15 *x88;\n    s32 x8C;\n    VObj15 *x90;\n} Pl15;\n\ntypedef struct { Ball15 *(*fn)(s32, s32, s32); } Spawn15;\nextern Spawn15 D_8007CB28[2][14];\nextern u16 actorSideX[];\nextern Pair15 D_8007E118[];\n\nvoid resetPooledObjectState(Pl15 *);\nvoid clearPanelState(void *);\ns32 lookupEntryValue(s32, s16);\nvoid seedRandom(s32);\ns32 nextRandom(void);\n\nvoid func_80015ED0(Pl15 *o, VObj15 *list) {\n    s16 k;\n    s16 c;\n    s16 i;\n    s16 n;\n\n    resetPooledObjectState(o);\n    clearPanelState(o->x80);\n    k = 0;\n    o->x90->vt->f20(o->x90);\n    if (o->x44->x9C != 0) {\n        k = o->x44->x9C < 3;\n    }\n    if (o->x84 != NULL) {\n        o->x84->vt->f4((VObj15 *)o->x84);\n    }\n    if (o->x88 != NULL) {\n        o->x88->vt->f4((VObj15 *)o->x88);\n    }\n    n = (s16)lookupEntryValue(o->x4C, o->x4A);\n    if (n == 0) {\n        seedRandom(o->x78);\n        o->x78 = nextRandom();\n        i = o->x78 % 8;\n        c = o->x52[i] - 1;\n        o->x84 = D_8007CB28[k][c].fn(o->x44->x14, o->x70, k);\n    } else {\n        o->x84 = D_8007CB28[k][n - 1].fn(o->x44->x14, o->x70, k);\n    }\n    n = (s16)lookupEntryValue(o->x4C, ++o->x4A);\n    if (n == 0) {\n        seedRandom(o->x78);\n        o->x78 = nextRandom();\n        i = o->x78 % 8;\n        c = o->x52[i] - 1;\n        o->x88 = D_8007CB28[k][c].fn(o->x44->x14, o->x70, k);\n    } else {\n        o->x88 = D_8007CB28[k][n - 1].fn(o->x44->x14, o->x70, k);\n    }\n    o->x4A++;\n    o->x84->x28 = actorSideX[o->x6E] - 8;\n    o->x84->x2A = 0x48;\n    o->x88->x28 = actorSideX[o->x6E] + 0x20;\n    o->x88->x2A = 0x58;\n    o->x74->x18->x14 = D_8007E118[o->x84->x60 - 1].x;\n    o->x74->x18->x16 = D_8007E118[o->x84->x60 - 1].y;\n    o->x74->x50 = o->x84->x60 - 1;\n    list->vt->f8(list, o->x84);\n    list->vt->f8(list, o->x88);\n    o->x8C = 0;\n}\n\n\n"
+  "b9681553f479d723c9d7023af3e268d8b2d996767bcf1935392c92169fcd001d": "typedef struct { u16 x, y; } Pair15;\ntypedef struct VObj15 VObj15;\ntypedef struct {\n    u8 pad[4];\n    void (*f4)(VObj15 *);\n    void (*f8)(VObj15 *, void *);\n    u8 padC[0x14];\n    void (*f20)(VObj15 *);\n} VT15;\nstruct VObj15 { VT15 *vt; };\ntypedef struct {\n    VT15 *vt;\n    u8 pad4[0x24];\n    s16 x28;\n    s16 x2A;\n    u8 pad2C[0x34];\n    s16 x60;\n} Ball15;\ntypedef struct { u8 pad[0x14]; s32 x14; u8 pad18[0x84]; s16 x9C; } Gm15;\ntypedef struct { u8 pad[0x14]; s16 x14; s16 x16; } Spr15;\ntypedef struct { u8 pad[0x18]; Spr15 *x18; u8 pad1C[0x34]; s16 x50; } Nx15;\ntypedef struct {\n    u8 pad0[0x44];\n    Gm15 *x44;\n    u8 pad48[2];\n    s16 x4A;\n    s32 x4C;\n    u8 pad50[2];\n    u16 x52[8];\n    u8 pad62[0xC];\n    s16 x6E;\n    s32 x70;\n    Nx15 *x74;\n    s16 x78;\n    u8 pad7A[6];\n    void *x80;\n    Ball15 *x84;\n    Ball15 *x88;\n    s32 x8C;\n    VObj15 *x90;\n} Pl15;\n\ntypedef struct { Ball15 *(*fn)(s32, s32, s32); } Spawn15;\nextern Spawn15 D_8007CB28[2][14];\nextern u16 actorSideX[];\nextern Pair15 D_8007E118[];\n\nvoid resetPooledObjectState(Pl15 *);\nvoid clearPanelState(void *);\ns32 lookupEntryValue(s32, s16);\nvoid seedRandom(s32);\ns32 nextRandom(void);\n\nvoid func_80015ED0(Pl15 *o, VObj15 *list) {\n    s16 k;\n    s16 c;\n    s16 i;\n    s16 n;\n\n    resetPooledObjectState(o);\n    clearPanelState(o->x80);\n    k = 0;\n    o->x90->vt->f20(o->x90);\n    if (o->x44->x9C != 0) {\n        k = o->x44->x9C < 3;\n    }\n    if (o->x84 != NULL) {\n        o->x84->vt->f4((VObj15 *)o->x84);\n    }\n    if (o->x88 != NULL) {\n        o->x88->vt->f4((VObj15 *)o->x88);\n    }\n    n = (s16)lookupEntryValue(o->x4C, o->x4A);\n    if (n == 0) {\n        seedRandom(o->x78);\n        o->x78 = nextRandom();\n        i = o->x78 % 8;\n        c = o->x52[i] - 1;\n        o->x84 = D_8007CB28[k][c].fn(o->x44->x14, o->x70, k);\n    } else {\n        o->x84 = D_8007CB28[k][n - 1].fn(o->x44->x14, o->x70, k);\n    }\n    n = (s16)lookupEntryValue(o->x4C, ++o->x4A);\n    if (n == 0) {\n        seedRandom(o->x78);\n        o->x78 = nextRandom();\n        i = o->x78 % 8;\n        c = o->x52[i] - 1;\n        o->x88 = D_8007CB28[k][c].fn(o->x44->x14, o->x70, k);\n    } else {\n        o->x88 = D_8007CB28[k][n - 1].fn(o->x44->x14, o->x70, k);\n    }\n    o->x4A++;\n    o->x84->x28 = actorSideX[o->x6E] - 8;\n    o->x84->x2A = 0x48;\n    o->x88->x28 = actorSideX[o->x6E] + 0x20;\n    o->x88->x2A = 0x58;\n    o->x74->x18->x14 = D_8007E118[o->x84->x60 - 1].x;\n    o->x74->x18->x16 = D_8007E118[o->x84->x60 - 1].y;\n    o->x74->x50 = o->x84->x60 - 1;\n    list->vt->f8(list, o->x84);\n    list->vt->f8(list, o->x88);\n    o->x8C = 0;\n}\n\n\n",
+  "8c181668fb09c8dbaf3eb9c5c35cfb86f40ca01257d97417ba727298beab0b6d": "typedef struct Sprite {\n    u8 pad0[0x1C];\n    s16 unk1C;\n    u8 pad1E[0x16];\n    s16 unk34;\n    u8 pad36[0xE];\n    struct Sprite *unk44;\n    s16 unk48;\n    s16 unk4A;\n} Sprite;\ns32 nextRandom(void);\nvoid advanceSpriteAnim(Sprite *, Sprite *);\nvoid setSpriteAnimFrame(Sprite *, s16, s32);\n\nvoid func_80036994(Sprite *sprite, Sprite *game) {\n    if (game->unk1C == 0) {\n        advanceSpriteAnim(sprite, game);\n        if (sprite->unk34 == 0 && sprite->unk4A == 1) {\n            setSpriteAnimFrame(sprite, nextRandom() % 6 + 7, 0);\n        }\n        advanceSpriteAnim(sprite->unk44, game);\n    }\n}\n"
  },
  "headers": {
   "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5": "/* context.h for Bust A Move 2: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
