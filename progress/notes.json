@@ -8071,15 +8071,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c8f7eab9267e8d5e774c52abea08735a1f50364a85f9b85a89be05cd9e9b6618"
  },
  {
-  "function": "func_800367E8",
-  "text": "Profile probe: this saved C scores 5130 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 5810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798131474.99281,
-  "score_before": 5810,
-  "score_after": 5130,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:bda84164a105ca3cc51fa83d161c1852ad5e650e4b74e1832e8c24e44c13d9b8"
- },
- {
   "function": "func_80048080",
   "text": "Profile probe: the attempt kept under another profile scores 5266 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 10470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8361,5 +8352,14 @@
   "score_before": 13415,
   "score_after": 880,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:5be3d8e3c56714d48f74e7fd1af96c4a1168558a50f3fc2021a776cb5b38efab"
+ },
+ {
+  "function": "func_800367E8",
+  "text": "Profile probe: this saved C scores 5130 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 5810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798131474.99281,
+  "score_before": 5810,
+  "score_after": 5130,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:bda84164a105ca3cc51fa83d161c1852ad5e650e4b74e1832e8c24e44c13d9b8"
  }
 ]
