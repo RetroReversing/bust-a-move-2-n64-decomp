@@ -7271,14 +7271,6 @@
   "score_after": 12395
  },
  {
-  "function": "func_80016BBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (try_compiler, not recorded as an attempt): score 8338 (62.4%) using the candidate C with M2C_UNK casts for the function-pointer fields. Remaining diff: (1) target keeps arg1 in $s2 and the first branch is beqz on the 0x9C value into $s1 (slti written to $s1 directly), ours uses bnel and a different slot; (2) the index math for the 0x78 timer: target does sra $v0,$a0,3 then sll 3 and subu from v1, ours shifts with sll 16/sra 0x13 and so emits extra ops. Write the timer computation as ((t + 7 if t<0) >> 3) * 8 with int arithmetic (no u16 widening) and let the compiler pick the shifts. Next step (untested): rewrite the rem computation (t - ((a >> 3) * 8)) as a separate s32 local and compile.",
-  "by": "claude-haiku-128",
-  "created_at": 1797897363.870823,
-  "score_before": 10265,
-  "score_after": 10265
- },
- {
   "function": "initGameSelectMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (try_compiler, not recorded as an attempt): score 5765 (74.1%) from the candidate C with the row loop as a do-while. Remaining diff: register allocation for D_800F2ED0 (target uses s0 = &D_800F2ED0 + 0x18 as a loop base and passes it through a0 and a1), the hi part of D_800EF348 is hoisted into s1 once in the target but reloaded per call in ours, and the three addiu-by-0x10/0x60 pointer steps in ours are 0x18 in the target. Next step (untested): hoist `s32 *ef348 = &D_800EF348` style: store the lui result in a local before the wait loops and advance the base pointer by 0x18 per row.",
   "by": "claude-haiku-128",
@@ -7966,15 +7958,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:5372edbcd25666f5f5dba486e5c39f21a92e1fde5b96d460cf558113ae629c92"
  },
  {
-  "function": "func_80016BBC",
-  "text": "Profile probe: this saved C scores 7553 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 10265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798013296.6533482,
-  "score_before": 10265,
-  "score_after": 7553,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:1df6f57df20da012b68135584c0e6ccae4dcbed9ba27d4a41a3bf19a4c4e2c81"
- },
- {
   "function": "drawSpriteRecords",
   "text": "Profile probe: this saved C scores 1040 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (8 of its 12 nearest matched neighbours were built with it), 4711 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8036,15 +8019,6 @@
   "score_before": 1950,
   "score_after": 122,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b9f316ee901b963052158cbc7fc773deec00eeedc6c458c6349ce49f4db5b8c3"
- },
- {
-  "function": "func_80016BBC",
-  "text": "Profile probe: the attempt kept under another profile scores 7553 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 10265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798131476.3663921,
-  "score_before": 10265,
-  "score_after": 7553,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:1df6f57df20da012b68135584c0e6ccae4dcbed9ba27d4a41a3bf19a4c4e2c81"
  },
  {
   "function": "func_80040C70",
@@ -8361,5 +8335,31 @@
   "score_before": 5355,
   "score_after": 780,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a6fabe48317bf1942642468925bcd62c5d014ed060db059a16b328c3cbd05417"
+ },
+ {
+  "function": "func_80016BBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (try_compiler, not recorded as an attempt): score 8338 (62.4%) using the candidate C with M2C_UNK casts for the function-pointer fields. Remaining diff: (1) target keeps arg1 in $s2 and the first branch is beqz on the 0x9C value into $s1 (slti written to $s1 directly), ours uses bnel and a different slot; (2) the index math for the 0x78 timer: target does sra $v0,$a0,3 then sll 3 and subu from v1, ours shifts with sll 16/sra 0x13 and so emits extra ops. Write the timer computation as ((t + 7 if t<0) >> 3) * 8 with int arithmetic (no u16 widening) and let the compiler pick the shifts. Next step (untested): rewrite the rem computation (t - ((a >> 3) * 8)) as a separate s32 local and compile.",
+  "by": "claude-haiku-128",
+  "created_at": 1797897363.870823,
+  "score_before": 10265,
+  "score_after": 10265
+ },
+ {
+  "function": "func_80016BBC",
+  "text": "Profile probe: this saved C scores 7553 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 10265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013296.6533482,
+  "score_before": 10265,
+  "score_after": 7553,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:1df6f57df20da012b68135584c0e6ccae4dcbed9ba27d4a41a3bf19a4c4e2c81"
+ },
+ {
+  "function": "func_80016BBC",
+  "text": "Profile probe: the attempt kept under another profile scores 7553 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 10265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798131476.3663921,
+  "score_before": 10265,
+  "score_after": 7553,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:1df6f57df20da012b68135584c0e6ccae4dcbed9ba27d4a41a3bf19a4c4e2c81"
  }
 ]
