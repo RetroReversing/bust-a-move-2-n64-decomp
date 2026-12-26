@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798246969.876052,
- "revision": 2282,
+ "saved_at": 1798247283.807971,
+ "revision": 2290,
  "title": "Bust A Move 2",
  "platform": "n64",
  "game": {
@@ -14668,7 +14668,7 @@
    ]
   },
   "318336:2147798912": {
-   "function": "func_8004CF80",
+   "function": "allocDriftingSpriteAlt",
    "vram": 2147798912,
    "toolchain": "sn-n64-272-0006",
    "flags": [
@@ -14680,7 +14680,7 @@
    ]
   },
   "347552:2147828128": {
-   "function": "func_800541A0",
+   "function": "allocDemoScreenAlt",
    "vram": 2147828128,
    "toolchain": "sn-n64-272-0006",
    "flags": [
@@ -14900,7 +14900,7 @@
    ]
   },
   "226640:2147707216": {
-   "function": "func_80036950",
+   "function": "destroyLinkedStreamObjectAlt",
    "vram": 2147707216,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14952,7 +14952,7 @@
    ]
   },
   "316992:2147797568": {
-   "function": "func_8004CA40",
+   "function": "allocBouncingSpriteAlt2",
    "vram": 2147797568,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14991,7 +14991,7 @@
    ]
   },
   "258912:2147739488": {
-   "function": "func_8003E760",
+   "function": "allocStreamedSpriteObject",
    "vram": 2147739488,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -15004,7 +15004,7 @@
    ]
   },
   "293456:2147774032": {
-   "function": "func_80046E50",
+   "function": "allocStreamedObjectWithChildren",
    "vram": 2147774032,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -15017,7 +15017,7 @@
    ]
   },
   "305296:2147785872": {
-   "function": "func_80049C90",
+   "function": "allocRelaxScreenObject",
    "vram": 2147785872,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -15030,7 +15030,7 @@
    ]
   },
   "308976:2147789552": {
-   "function": "func_8004AAF0",
+   "function": "allocMedalScreenObject",
    "vram": 2147789552,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -19542,11 +19542,10 @@
    "matched_by": "manual-b5add13f6ef24ac6",
    "readable": true
   },
-  "func_80036950": {
+  "destroyLinkedStreamObjectAlt": {
    "vram": 2147707216,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_037384_037550/func_80036950.c"
+   "readable": true
   },
   "updateSpriteAnimPair": {
    "vram": 2147707284,
@@ -20215,11 +20214,10 @@
    "readable": true,
    "build": "src/screen/updateCdLoadScreen.c"
   },
-  "func_8003E760": {
+  "allocStreamedSpriteObject": {
    "vram": 2147739488,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_03EDA0_03F360/func_8003E760.c"
+   "readable": true
   },
   "initObjectFromCdStream": {
    "vram": 2147739560,
@@ -21030,11 +21028,10 @@
    "readable": true,
    "build": "src/screen/runSideMessageScreen.c"
   },
-  "func_80046E50": {
+  "allocStreamedObjectWithChildren": {
    "vram": 2147774032,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_0472D8_047A50/func_80046E50.c"
+   "readable": true
   },
   "initObjectChildren": {
    "vram": 2147774104,
@@ -21321,11 +21318,10 @@
    "readable": true,
    "build": "src/screen/stepScreenState.c"
   },
-  "func_80049C90": {
+  "allocRelaxScreenObject": {
    "vram": 2147785872,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_04A650_04A890/func_80049C90.c"
+   "readable": true
   },
   "initRelaxScreen": {
    "vram": 2147785944,
@@ -21469,11 +21465,10 @@
    "readable": true,
    "build": "src/screen/advanceScreenPhase.c"
   },
-  "func_8004AAF0": {
+  "allocMedalScreenObject": {
    "vram": 2147789552,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_04B4B0_04B6F0/func_8004AAF0.c"
+   "readable": true
   },
   "initMedalScreen": {
    "vram": 2147789624,
@@ -21671,11 +21666,10 @@
    "readable": true,
    "build": "src/gfx/sprite/updateScrollingSprite.c"
   },
-  "func_8004CA40": {
+  "allocBouncingSpriteAlt2": {
    "vram": 2147797568,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_04D5D8_04D640/func_8004CA40.c"
+   "readable": true
   },
   "initBouncingSpriteAlt": {
    "vram": 2147797640,
@@ -21707,11 +21701,10 @@
    "readable": true,
    "build": "src/gfx/sprite/updatePatrolSprite.c"
   },
-  "func_8004CF80": {
+  "allocDriftingSpriteAlt": {
    "vram": 2147798912,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_04D928/func_8004CF80.c"
+   "readable": true
   },
   "initDriftingSprite": {
    "vram": 2147798984,
@@ -22324,11 +22317,10 @@
    "best_score": 205,
    "best_by": "autopilot"
   },
-  "func_800541A0": {
+  "allocDemoScreenAlt": {
    "vram": 2147828128,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_054460/func_800541A0.c"
+   "readable": true
   },
   "initInstructionsDemo": {
    "vram": 2147828200,
@@ -30276,7 +30268,7 @@
    "status": "open"
   },
   {
-   "name": "func_80036950",
+   "name": "destroyLinkedStreamObjectAlt",
    "vram": 2147707216,
    "size": 68,
    "status": "open"
@@ -30980,7 +30972,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003E760",
+   "name": "allocStreamedSpriteObject",
    "vram": 2147739488,
    "size": 72,
    "status": "open"
@@ -31823,7 +31815,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046E50",
+   "name": "allocStreamedObjectWithChildren",
    "vram": 2147774032,
    "size": 72,
    "status": "open"
@@ -32123,7 +32115,7 @@
    "status": "open"
   },
   {
-   "name": "func_80049C90",
+   "name": "allocRelaxScreenObject",
    "vram": 2147785872,
    "size": 72,
    "status": "open"
@@ -32281,7 +32273,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004AAF0",
+   "name": "allocMedalScreenObject",
    "vram": 2147789552,
    "size": 72,
    "status": "open"
@@ -32499,7 +32491,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004CA40",
+   "name": "allocBouncingSpriteAlt2",
    "vram": 2147797568,
    "size": 72,
    "status": "open"
@@ -32549,7 +32541,7 @@
    "gone": true
   },
   {
-   "name": "func_8004CF80",
+   "name": "allocDriftingSpriteAlt",
    "vram": 2147798912,
    "size": 72,
    "status": "open"
@@ -33194,7 +33186,7 @@
    "gone": true
   },
   {
-   "name": "func_800541A0",
+   "name": "allocDemoScreenAlt",
    "vram": 2147828128,
    "size": 72,
    "status": "open"
@@ -40691,6 +40683,12 @@
    "kind": "func"
   },
   {
+   "name": "destroyLinkedStreamObjectAlt",
+   "address": 2147707216,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "updateSpriteAnimPair",
    "address": 2147707284,
    "size": 172,
@@ -41342,6 +41340,12 @@
    "name": "updateCdLoadScreen",
    "address": 2147738952,
    "size": 524,
+   "kind": "func"
+  },
+  {
+   "name": "allocStreamedSpriteObject",
+   "address": 2147739488,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -42149,6 +42153,12 @@
    "kind": "func"
   },
   {
+   "name": "allocStreamedObjectWithChildren",
+   "address": 2147774032,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "initObjectChildren",
    "address": 2147774104,
    "size": 140,
@@ -42437,6 +42447,12 @@
    "kind": "func"
   },
   {
+   "name": "allocRelaxScreenObject",
+   "address": 2147785872,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "initRelaxScreen",
    "address": 2147785944,
    "size": 244,
@@ -42566,6 +42582,12 @@
    "name": "advanceScreenPhase",
    "address": 2147789400,
    "size": 144,
+   "kind": "func"
+  },
+  {
+   "name": "allocMedalScreenObject",
+   "address": 2147789552,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -42767,6 +42789,12 @@
    "kind": "func"
   },
   {
+   "name": "allocBouncingSpriteAlt2",
+   "address": 2147797568,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "initBouncingSpriteAlt",
    "address": 2147797640,
    "size": 144,
@@ -42794,6 +42822,12 @@
    "name": "updatePatrolSprite",
    "address": 2147798456,
    "size": 448,
+   "kind": "func"
+  },
+  {
+   "name": "allocDriftingSpriteAlt",
+   "address": 2147798912,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -43406,6 +43440,12 @@
    "name": "updateStageTitleCard",
    "address": 2147827860,
    "size": 260,
+   "kind": "func"
+  },
+  {
+   "name": "allocDemoScreenAlt",
+   "address": 2147828128,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -53988,7 +54028,7 @@
    "sha256": "da6d4b76a7464e65c472ee86d31297448db396cef5d4a51ce8b5de1a546f49a4"
   },
   {
-   "name": "func_80036950",
+   "name": "destroyLinkedStreamObjectAlt",
    "rom_offset": 226640,
    "vram": 2147707216,
    "size": 68,
@@ -54051,7 +54091,7 @@
    "sha256": "f357b389f7db68f595e37492066d6e79d271b2c70ba7c8a9cdb26d81aa465d28"
   },
   {
-   "name": "func_8003E760",
+   "name": "allocStreamedSpriteObject",
    "rom_offset": 258912,
    "vram": 2147739488,
    "size": 72,
@@ -54072,7 +54112,7 @@
    "sha256": "92d77a8a6815e24cb3a745a6a33197be8b811b7b90c97eb6a33968f805e48cd6"
   },
   {
-   "name": "func_80046E50",
+   "name": "allocStreamedObjectWithChildren",
    "rom_offset": 293456,
    "vram": 2147774032,
    "size": 72,
@@ -54086,14 +54126,14 @@
    "sha256": "075467e5545e81d9603323343d34c52fec4db351776f89cadd521fb9ba66f11e"
   },
   {
-   "name": "func_80049C90",
+   "name": "allocRelaxScreenObject",
    "rom_offset": 305296,
    "vram": 2147785872,
    "size": 72,
    "sha256": "96bec9271f61c69f2c45baa7d49a481f2a53d7c663a1b155f5ef8d3d89feca3a"
   },
   {
-   "name": "func_8004AAF0",
+   "name": "allocMedalScreenObject",
    "rom_offset": 308976,
    "vram": 2147789552,
    "size": 72,
@@ -54114,7 +54154,7 @@
    "sha256": "13ae1732df6ec4106c3f20e2e55548dd836327346d339540bc68b1d9ab33bb67"
   },
   {
-   "name": "func_8004CA40",
+   "name": "allocBouncingSpriteAlt2",
    "rom_offset": 316992,
    "vram": 2147797568,
    "size": 72,

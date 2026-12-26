@@ -1574,7 +1574,7 @@
 <g><title>initStreamedSpriteActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80036950: {&#x27;matched&#x27;: 1}</title>
+<g><title>destroyLinkedStreamObjectAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSpriteAnimPair: {&#x27;matched&#x27;: 1}</title>
@@ -1919,7 +1919,7 @@
 <g><title>updateCdLoadScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E760: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocStreamedSpriteObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initObjectFromCdStream: {&#x27;matched&#x27;: 1}</title>
@@ -2330,7 +2330,7 @@
 <g><title>runSideMessageScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046E50: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocStreamedObjectWithChildren: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initObjectChildren: {&#x27;matched&#x27;: 1}</title>
@@ -2480,7 +2480,7 @@
 <g><title>stepScreenState: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049C90: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocRelaxScreenObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initRelaxScreen: {&#x27;matched&#x27;: 1}</title>
@@ -2552,7 +2552,7 @@
 <g><title>advanceScreenPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004AAF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocMedalScreenObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initMedalScreen: {&#x27;matched&#x27;: 1}</title>
@@ -2654,7 +2654,7 @@
 <g><title>updateScrollingSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004CA40: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocBouncingSpriteAlt2: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initBouncingSpriteAlt: {&#x27;matched&#x27;: 1}</title>
@@ -2672,7 +2672,7 @@
 <g><title>updatePatrolSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004CF80: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocDriftingSpriteAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initDriftingSprite: {&#x27;matched&#x27;: 1}</title>
@@ -2984,7 +2984,7 @@
 <g><title>updateStageTitleCard: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800541A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocDemoScreenAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initInstructionsDemo: {&#x27;matched&#x27;: 1}</title>
