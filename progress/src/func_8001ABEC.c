@@ -55,17 +55,7 @@ extern s16 D_8007D560[];
 extern Lim D_8007D530[][2];
 void findSnapTarget(O *, B *);
 
-static inline s16 POSX(O *o, s32 c, s32 r) {
-    s16 x = c * 16;
-    s16 *tbl = D_8007D560;
-    s16 *base = &tbl[o->x1DC];
-    u16 k = (u8)(o->xF4 / 17) * 72;
-    s32 v = *base;
-    if ((o->x1C ^ r) & 1) {
-        return x + (s16)(v + 8) - (k + 0x40);
-    }
-    return x + v - (k + 0x40);
-}
+#define POSX(D,o,c,r) { s16 _r; s16 x = (c) * 16; s16 *tbl = D_8007D560; s16 *base = &tbl[o->x1DC]; u32 k = (u8)(o->xF4 / 17) * 72; s32 v = *base; if (((o)->x1C ^ (r)) & 1) { _r = (v + 8) + x - (k + 0x40); } else _r = x + v - (k + 0x40); D = _r; }
 #define CELL(o, c, r) (&((o)->xC0 + (c))[(r) * (o)->xF4])
 
 void func_8001ABEC(O *o, B *b, Any *arg2) {
@@ -97,11 +87,11 @@ void func_8001ABEC(O *o, B *b, Any *arg2) {
                 b->x18->x28 = 4;
                 arg2->vt->fC(arg2, b);
                 b->x46 = 3;
-                b->x58 = POSX(o, q->col, q->row);
+                POSX(b->x58, o, q->col, q->row);
                 b->x5A = q->row * 14 - 0x58;
                 b->x8A = q->dx;
                 b->x8C = q->dy;
-                b->x8E = POSX(o, p->col, p->row);
+                POSX(b->x8E, o, p->col, p->row);
                 b->x90 = p->row * 14 - 0x58;
                 if (CELL(o, p->col, p->row)->obj->x60 == 10 || CELL(o, p->col, p->row)->obj->x60 == 12) {
                     findSnapTarget(o, b);
@@ -139,7 +129,7 @@ void func_8001ABEC(O *o, B *b, Any *arg2) {
         o->x18->vt->f8(o->x18, 3);
         b->x2A = lim;
         b->x46 = 2;
-        b->x58 = POSX(o, q->col, q->row);
+        POSX(b->x58, o, q->col, q->row);
         b->x5A = b->x2A;
         arg2->vt->fC(arg2, b);
         cell = CELL(o, q->col, q->row);
