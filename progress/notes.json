@@ -7150,15 +7150,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:82e9f656b58b3d6f6ca5964048f30fbdc38b0ef10ec2762b84345dbb9130b906"
  },
  {
-  "function": "func_80016FCC",
-  "text": "Best = 4525 (74.4%, revision a0449dba392b59b0e8bd). Same shape as func_800162D8 (best 4395 there): plain C with F() field macro, vtable calls at 0x14 and *arg1 +8, modulo-8 index into u16 array at +0x52 then t*4 into D_8007E118, 4-arg call through table at D_8007CC30 + off + s1*56 with a3 = &D_8007CC30. Data symbols: D_8007CC20 (u16 table at 0x28 read), D_8007CC28 (0x28 +0x20 read), D_8007CC30 (call table). Remaining diffs: frame 0x30 vs target 0x20; D_8007E118 addressed per access (%lo($at)) where the target keeps one lui/addiu in $a0 across the block. try_local_repairs(spill_normalization, stack_padding) found no untried repairs on this revision. Next step: check whether the 0x10 extra frame comes from the 4-arg call's outgoing area or from the `o`/`tmp` locals by removing one at a time, then try getting the table address into one local before the block.",
-  "by": "claude-haiku-128",
-  "created_at": 1797895462.454817,
-  "score_before": 5735,
-  "score_after": 4525,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2a12e06782e7f8f17729e3ccb4a592ea67262f572c2db188fd7c4bbe170be12d"
- },
- {
   "function": "stepChoiceMenu",
   "text": "Best stays the m2c-derived 5582 (sn-n64-272-0006 profile gives 3705 per the brief). My plain-C rewrite scored 8037 (revision 962bbe9857a1e168d1c6), so it is worse. Assembly facts: idx = (arg1>>16)-1 lives in $s2, arg1 in $s3 (mine swapped them: idx in $s3, arg1 in $s2). State dispatch checks state==2 first, then <3 (state 1), then ==3. The D_8007BA88 table is indexed by idx*4 with |0x1000. The D_8007BA90 check runs only in state 3. Frame is 0x28 (saves s0-s4,ra) vs my 0x30, so there is extra stack padding from my temporaries (x/v/s4). Next step: start from the saved 5582 and try swapping the idx and arg1 register roles, or drop the u16 temp `x` to see whether the frame shrinks to 0x28.",
   "by": "claude-haiku-128",
@@ -8017,15 +8008,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:55748407196270ac4efd8c6536456607172f325fbd201674644c71825833f0d4"
  },
  {
-  "function": "func_80016FCC",
-  "text": "Profile probe: this saved C scores 2000 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798013296.4268532,
-  "score_before": 4525,
-  "score_after": 2000,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2a12e06782e7f8f17729e3ccb4a592ea67262f572c2db188fd7c4bbe170be12d"
- },
- {
   "function": "func_8001ABEC",
   "text": "Profile probe: this saved C scores 880 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 13415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8132,15 +8114,6 @@
   "score_before": 6733,
   "score_after": 30,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:88292da6415644b66c3ca2559eb0a35310aaddb1124fea0fb17d92fe1d24cb45"
- },
- {
-  "function": "func_80016FCC",
-  "text": "Profile probe: the attempt kept under another profile scores 2000 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798131475.570457,
-  "score_before": 4525,
-  "score_after": 2000,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2a12e06782e7f8f17729e3ccb4a592ea67262f572c2db188fd7c4bbe170be12d"
  },
  {
   "function": "func_80036DB4",
@@ -8361,5 +8334,32 @@
   "score_before": 2995,
   "score_after": 2380,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:9dbd3c6002e38878e3be865be59d9b736410ed53b5fee5d776d3dde09b89a3b7"
+ },
+ {
+  "function": "func_80016FCC",
+  "text": "Best = 4525 (74.4%, revision a0449dba392b59b0e8bd). Same shape as func_800162D8 (best 4395 there): plain C with F() field macro, vtable calls at 0x14 and *arg1 +8, modulo-8 index into u16 array at +0x52 then t*4 into D_8007E118, 4-arg call through table at D_8007CC30 + off + s1*56 with a3 = &D_8007CC30. Data symbols: D_8007CC20 (u16 table at 0x28 read), D_8007CC28 (0x28 +0x20 read), D_8007CC30 (call table). Remaining diffs: frame 0x30 vs target 0x20; D_8007E118 addressed per access (%lo($at)) where the target keeps one lui/addiu in $a0 across the block. try_local_repairs(spill_normalization, stack_padding) found no untried repairs on this revision. Next step: check whether the 0x10 extra frame comes from the 4-arg call's outgoing area or from the `o`/`tmp` locals by removing one at a time, then try getting the table address into one local before the block.",
+  "by": "claude-haiku-128",
+  "created_at": 1797895462.454817,
+  "score_before": 5735,
+  "score_after": 4525,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2a12e06782e7f8f17729e3ccb4a592ea67262f572c2db188fd7c4bbe170be12d"
+ },
+ {
+  "function": "func_80016FCC",
+  "text": "Profile probe: this saved C scores 2000 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013296.4268532,
+  "score_before": 4525,
+  "score_after": 2000,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2a12e06782e7f8f17729e3ccb4a592ea67262f572c2db188fd7c4bbe170be12d"
+ },
+ {
+  "function": "func_80016FCC",
+  "text": "Profile probe: the attempt kept under another profile scores 2000 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798131475.570457,
+  "score_before": 4525,
+  "score_after": 2000,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2a12e06782e7f8f17729e3ccb4a592ea67262f572c2db188fd7c4bbe170be12d"
  }
 ]

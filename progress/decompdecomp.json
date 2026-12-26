@@ -15157,6 +15157,19 @@
     "-O2"
    ],
    "timeout": 20
+  },
+  "97228:2147577804": {
+   "vram": 2147577804,
+   "function": "func_80016FCC",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -16224,7 +16237,8 @@
   "local_source_201863464584": "common_local_source_201863464584.h",
   "local_source_201863464606": "common_local_source_201863464606.h",
   "local_source_201863463017": "common_local_source_201863463017.h",
-  "local_source_201863464602": "common_local_source_201863464602.h"
+  "local_source_201863464602": "common_local_source_201863464602.h",
+  "local_source_201863463025": "common_local_source_201863463025.h"
  },
  "functions": {
   "initSpriteObject": {
@@ -16820,8 +16834,8 @@
   },
   "func_80016FCC": {
    "vram": 2147577804,
-   "best_score": 4525,
-   "best_by": "claude-haiku-128"
+   "matched_by": "manual-3adbc3b96e8d48a7",
+   "readable": false
   },
   "drawBoardLayers": {
    "vram": 2147578512,

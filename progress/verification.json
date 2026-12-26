@@ -108068,6 +108068,99 @@
    "vram": 2147707580,
    "unit": "local_source_201863464602",
    "mode": "rom"
+  },
+  "func_80016FCC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
+   },
+   "symbols_sha256": "212508b65459f5bf2e36e27e36f56c7d82c309d8f8b94a3128b0b74facad86fc",
+   "recorded_at": 1798242504.5852978,
+   "attempt_id": 201863471941,
+   "source_sha256": "b9dde314cc6c1f850e3a654d86e004ef9d2e53cdbcc5f506fa3409ce7d92ee4c",
+   "header_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5",
+   "context_version": 1111,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "1d937eca551f17aecfacafaae3fce262fe18dd0cb2b860efa0383d79181d13c5",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b",
+     "game_code": "NBUE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "local_source_201863463025",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5"
+   },
+   "target_sha256": "33735cbc16822a0d2528dce4c0a00e37f3f577ce8b523a0b2027bb9b80695935",
+   "relocations_sha256": "8b4ee0110b6899f1d2e703b499dfb260db2b555f7f62b38aa7d09b4c3fb01b2d",
+   "vram": 2147577804,
+   "unit": "local_source_201863463025",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -109614,7 +109707,8 @@
   "f43b0df96facf3e40f36d6d691c24c9a69810ab26b95eb80ff3d861410d7a9f1": "typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink;\ntypedef struct { ALLink node; s32 startAddr; u32 lastFrame; char *ptr; } AMDMABuffer;\ntypedef struct { u8 initialized; AMDMABuffer *firstUsed; AMDMABuffer *firstFree; } AMDMAState;\ntypedef struct { u8 pad[0x18]; } OSIoMesg;\nextern AMDMAState amDmaState;\nextern u32 amDmaFrameCount;\nextern u32 D_800B01AC;\nextern OSIoMesg D_800E8160[];\nextern u8 D_800B5F00[];\nvoid alLink(ALLink *, ALLink *);\nvoid alUnlink(ALLink *);\ns32 osPiStartDma(OSIoMesg *, s32, s32, u32, void *, u32, void *);\nu32 osVirtualToPhysical(void *);\n\n/* The synthesiser's DMA callback: returns the physical address of the sample bytes at sampleAddr. If no cached 1 KB buffer holds them, it claims a free buffer and starts reading them from ROM. */\ns32 func_800646B0(s32 sampleAddr, s32 sampleLen, void *state) {\n    void *bufData;\n    s32 misalign;\n    AMDMABuffer *buf;\n    AMDMABuffer *prevBuf;\n    s32 bufEnd;\n    s32 sampleEnd;\n\n    prevBuf = 0;\n    buf = amDmaState.firstUsed;\n    sampleEnd = sampleAddr + sampleLen;\n    while (buf) {\n        bufEnd = buf->startAddr + 0x400;\n        if (buf->startAddr > sampleAddr) {\n            break;\n        } else if (bufEnd >= sampleEnd) {\n            buf->lastFrame = amDmaFrameCount;\n            bufData = buf->ptr + sampleAddr - buf->startAddr;\n            return (s32)osVirtualToPhysical(bufData);\n        }\n        prevBuf = buf;\n        buf = (AMDMABuffer *)buf->node.next;\n    }\n    buf = amDmaState.firstFree;\n    amDmaState.firstFree = (AMDMABuffer *)buf->node.next;\n    alUnlink((ALLink *)buf);\n    if (prevBuf) {\n        alLink((ALLink *)buf, (ALLink *)prevBuf);\n    } else if (amDmaState.firstUsed) {\n        prevBuf = amDmaState.firstUsed;\n        amDmaState.firstUsed = buf;\n        buf->node.next = (ALLink *)prevBuf;\n        buf->node.prev = 0;\n        prevBuf->node.prev = (ALLink *)buf;\n    } else {\n        amDmaState.firstUsed = buf;\n        buf->node.next = 0;\n        buf->node.prev = 0;\n    }\n    bufData = buf->ptr;\n    misalign = sampleAddr & 1;\n    sampleAddr -= misalign;\n    buf->startAddr = sampleAddr;\n    buf->lastFrame = amDmaFrameCount;\n    osPiStartDma(&D_800E8160[D_800B01AC++], 0, 0, (u32)sampleAddr, bufData, 0x400, D_800B5F00);\n    return (s32)osVirtualToPhysical(bufData) + misalign;\n}\n",
   "221d17d24c3edd7b7789da5c282fa8bb77da50bdf9e041fef706ad125223801e": "extern s32 transitionGame;\ns32 allocGameMemory(s32);\nvoid initTextLines(s32, s32);\n\ns32 func_8003D0A0(s32 game) {\n    s32 lines;\n\n    transitionGame = game;\n    lines = allocGameMemory(0x70);\n    initTextLines(lines, game);\n    return lines;\n}\n",
   "1f863ec69a7ed1773afc7d3b851309dbc0ff2622d65ed4b86acb60ded5cc1eec": "typedef struct Item {\n    u8 pad0[0x28];\n    s16 x28;\n    s16 x2A;\n    u8 pad2C[0x18];\n    s16 x44;\n    s16 x46;\n    u8 pad48[0x18];\n    s16 x60;\n} Item;\n\ntypedef struct VObj VObj;\ntypedef struct {\n    u8 pad0[8];\n    void (*add)(VObj *, Item *);\n    u8 padC[8];\n    void (*update)(VObj *, VObj *);\n} VTbl;\nstruct VObj {\n    VTbl *vt;\n    u8 pad4[0x30];\n    s16 x34;\n};\n\ntypedef struct {\n    u8 pad0[0x14];\n    void *x14;\n    u8 pad18[0x84];\n    s16 x9C;\n} Sub;\n\ntypedef struct {\n    u8 pad0[0x14];\n    u16 x14;\n    u16 x16;\n} R;\n\ntypedef struct {\n    u8 pad0[0x18];\n    R *x18;\n    u8 pad1C[0x34];\n    u16 x50;\n} Q;\n\ntypedef struct {\n    u16 a;\n    u16 b;\n} UV;\n\ntypedef struct {\n    u8 pad0[4];\n    s32 x4;\n    u8 pad8[0x3C];\n    Sub *x44;\n    u16 x48;\n    s16 x4A;\n    void *x4C;\n    s16 x50;\n    u16 x52[8];\n    u8 pad62[6];\n    Item *x68;\n    u8 pad6C[2];\n    s16 x6E;\n    void *x70;\n    Q *x74;\n    s16 x78;\n    u8 pad7A[6];\n    VObj *x80;\n    Item *x84;\n    Item *x88;\n    u8 pad8C[4];\n    VObj *x90;\n} O;\n\ntypedef Item *(*MkFn)(void *, void *, s32);\n\nextern s16 ballUpdatesPaused;\nextern u16 actorSideX[];\ntypedef struct { MkFn fn; } Cell;\nextern Cell D_8007CB28[][14];\nextern UV D_8007E118[];\ns16 lookupEntryValue(void *, s16);\ns16 nextRandom(void);\nvoid seedRandom(s16);\n\n\nvoid func_800162D8(O *o, VObj *arg1) {\n    s16 k;\n    s16 v;\n    s16 n;\n\n    if (ballUpdatesPaused != 0) {\n        return;\n    }\n    k = 0;\n    v = o->x44->x9C;\n    if (v != 0) {\n        k = v < 3;\n    }\n    o->x4++;\n    if (o->x90->x34 == 0) {\n        o->x48 &= 0x20;\n    }\n    o->x80->vt->update(o->x80, arg1);\n    o->x90->vt->update(o->x90, arg1);\n    if (o->x84->x46 == 0 && o->x84->x44 != 0) {\n        o->x84 = o->x88;\n        o->x74->x18->x14 = D_8007E118[o->x84->x60 - 1].a;\n        o->x74->x18->x16 = D_8007E118[o->x84->x60 - 1].b;\n        o->x74->x50 = o->x84->x60 - 1;\n        v = lookupEntryValue(o->x4C, o->x4A);\n        if (v == 0) {\n            seedRandom(o->x78);\n            o->x78 = nextRandom();\n            n = o->x52[o->x78 % 8] - 1;\n            if (n < 0) {\n                n = o->x84->x60 - 1;\n            }\n            o->x88 = D_8007CB28[k][n].fn(o->x44->x14, o->x70, k);\n        } else {\n            o->x88 = D_8007CB28[k][v - 1].fn(o->x44->x14, o->x70, k);\n        }\n        o->x4A++;\n        o->x84->x28 = actorSideX[o->x6E] - 8;\n        o->x84->x2A = 0x48;\n        o->x88->x28 = actorSideX[o->x6E] + 0x20;\n        o->x88->x2A = 0x58;\n        arg1->vt->add(arg1, o->x88);\n    }\n    if (o->x50 == 0x180 && !(o->x48 & 0x20)) {\n        o->x68->x46 = 1;\n        arg1->vt->add(arg1, o->x68);\n    }\n}\n\n",
-  "828fe499c28d80adb102bd08db2ac694e5bf063bbb7ca4a858f66df43909a482": "typedef struct Sprite {\n    u8 pad0[0x1C];\n    s32 unk1C;\n    u8 pad20[0x14];\n    s16 unk34;\n    u8 pad36[0xE];\n    struct Sprite *unk44;\n    s16 unk48;\n    s16 unk4A;\n} Sprite;\ns32 setSpriteAnimFrame();\nextern s32 D_8007EA08[];\nextern s16 D_8007EA54[];\nextern s32 *D_8007EA38[];\nextern s32 D_8007EA30[];\n\nvoid func_80036ABC(Sprite *sprite, s32 state) {\n    s32 index;\n\n    if (state == 10) {\n        setSpriteAnimFrame(sprite, 0, D_8007EA08);\n    } else {\n        index = D_8007EA54[state];\n        setSpriteAnimFrame(sprite, index, D_8007EA38[index]);\n    }\n    sprite->unk4A = state;\n    if (sprite->unk44->unk34 == 0) {\n        sprite->unk44->unk1C = sprite->unk1C;\n        setSpriteAnimFrame(sprite->unk44, 13, D_8007EA30);\n    }\n}\n"
+  "828fe499c28d80adb102bd08db2ac694e5bf063bbb7ca4a858f66df43909a482": "typedef struct Sprite {\n    u8 pad0[0x1C];\n    s32 unk1C;\n    u8 pad20[0x14];\n    s16 unk34;\n    u8 pad36[0xE];\n    struct Sprite *unk44;\n    s16 unk48;\n    s16 unk4A;\n} Sprite;\ns32 setSpriteAnimFrame();\nextern s32 D_8007EA08[];\nextern s16 D_8007EA54[];\nextern s32 *D_8007EA38[];\nextern s32 D_8007EA30[];\n\nvoid func_80036ABC(Sprite *sprite, s32 state) {\n    s32 index;\n\n    if (state == 10) {\n        setSpriteAnimFrame(sprite, 0, D_8007EA08);\n    } else {\n        index = D_8007EA54[state];\n        setSpriteAnimFrame(sprite, index, D_8007EA38[index]);\n    }\n    sprite->unk4A = state;\n    if (sprite->unk44->unk34 == 0) {\n        sprite->unk44->unk1C = sprite->unk1C;\n        setSpriteAnimFrame(sprite->unk44, 13, D_8007EA30);\n    }\n}\n",
+  "b9dde314cc6c1f850e3a654d86e004ef9d2e53cdbcc5f506fa3409ce7d92ee4c": "typedef struct Item {\n    u8 pad0[0x28];\n    s16 x28;\n    s16 x2A;\n    u8 pad2C[0x18];\n    s16 x44;\n    s16 x46;\n    u8 pad48[0x18];\n    s16 x60;\n} Item;\n\ntypedef struct VObj VObj;\ntypedef struct {\n    u8 pad0[8];\n    void (*add)(VObj *, Item *);\n    u8 padC[8];\n    void (*update)(VObj *, VObj *);\n} VTbl;\nstruct VObj {\n    VTbl *vt;\n    u8 pad4[0x30];\n    s16 x34;\n};\n\ntypedef struct {\n    u8 pad0[0x14];\n    void *x14;\n    u8 pad18[0x84];\n    s16 x9C;\n} Sub;\n\ntypedef struct {\n    u8 pad0[0x14];\n    u16 x14;\n    u16 x16;\n} R;\n\ntypedef struct {\n    u8 pad0[0x18];\n    R *x18;\n    u8 pad1C[0x34];\n    u16 x50;\n} Q;\n\ntypedef struct {\n    u16 a;\n    u16 b;\n} UV;\n\ntypedef struct {\n    u8 pad0[4];\n    s32 x4;\n    u8 pad8[0x3C];\n    Sub *x44;\n    u16 x48;\n    s16 x4A;\n    void *x4C;\n    s16 x50;\n    u16 x52[8];\n    u8 pad62[6];\n    Item *x68;\n    u8 pad6C[2];\n    s16 x6E;\n    void *x70;\n    Q *x74;\n    s16 x78;\n    u8 pad7A[6];\n    VObj *x80;\n    Item *x84;\n    Item *x88;\n    u8 pad8C[4];\n    VObj *x90;\n} O;\n\ntypedef Item *(*MkFn)(void *, void *, s32);\n\nextern s16 ballUpdatesPaused;\nextern u16 D_8007CC20[];\nextern u16 D_8007CC28[];\ntypedef struct { MkFn fn; } Cell;\nextern Cell D_8007CC30[][14];\nextern UV D_8007E118[];\ns16 lookupEntryValue(void *, s16);\ns16 nextRandom(void);\nvoid seedRandom(s16);\n\n\nvoid func_80016FCC(O *o, VObj *arg1) {\n    s16 k;\n    s16 v;\n    s16 n;\n\n    if (ballUpdatesPaused != 0) {\n        return;\n    }\n    k = 0;\n    v = o->x44->x9C;\n    if (v != 0) {\n        k = v < 3;\n    }\n    o->x4++;\n    if (o->x90->x34 == 0) {\n        o->x48 &= 0x20;\n    }\n    o->x80->vt->update(o->x80, arg1);\n    o->x90->vt->update(o->x90, arg1);\n    if (o->x84->x46 == 0 && o->x84->x44 != 0) {\n        o->x84 = o->x88;\n        o->x74->x18->x14 = D_8007E118[o->x84->x60 - 1].a;\n        o->x74->x18->x16 = D_8007E118[o->x84->x60 - 1].b;\n        o->x74->x50 = o->x84->x60 - 1;\n        v = lookupEntryValue(o->x4C, o->x4A);\n        if (v == 0) {\n            seedRandom(o->x78);\n            o->x78 = nextRandom();\n            n = o->x52[o->x78 % 8] - 1;\n            if (n < 0) {\n                n = o->x84->x60 - 1;\n            }\n            o->x88 = D_8007CC30[k][n].fn(o->x44->x14, o->x70, k);\n        } else {\n            o->x88 = D_8007CC30[k][v - 1].fn(o->x44->x14, o->x70, k);\n        }\n        o->x4A++;\n        o->x84->x28 = D_8007CC20[o->x6E] - 8;\n        o->x84->x2A = 0x48;\n        o->x88->x28 = D_8007CC28[o->x6E] + 0x20;\n        o->x88->x2A = 0x58;\n        arg1->vt->add(arg1, o->x88);\n    }\n    if (o->x50 == 0x180 && !(o->x48 & 0x20)) {\n        o->x68->x46 = 1;\n        arg1->vt->add(arg1, o->x68);\n    }\n}\n\n"
  },
  "headers": {
   "2a49258a489d7ec127f8696f0df1beab57f2b45aa34c15062233bdba3737dfb5": "/* context.h for Bust A Move 2: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
