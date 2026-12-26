@@ -8098,15 +8098,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b8e81a788dc755573e56644c7febf6ce89d811b1d3d6778d90c892f8fb6bf07a"
  },
  {
-  "function": "func_80036ABC",
-  "text": "Profile probe: this saved C scores 2380 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 2995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798131474.449143,
-  "score_before": 2995,
-  "score_after": 2380,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:9dbd3c6002e38878e3be865be59d9b736410ed53b5fee5d776d3dde09b89a3b7"
- },
- {
   "function": "func_80046B78",
   "text": "Profile probe: this saved C scores 115 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (9 of its 12 nearest matched neighbours were built with it), 910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8361,5 +8352,14 @@
   "score_before": 4395,
   "score_after": 510,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:13acdc51467bc1dab1c8144dcb7a2cf08d053f4cfb6dfa14d00e226e08f07955"
+ },
+ {
+  "function": "func_80036ABC",
+  "text": "Profile probe: this saved C scores 2380 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 2995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798131474.449143,
+  "score_before": 2995,
+  "score_after": 2380,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:9dbd3c6002e38878e3be865be59d9b736410ed53b5fee5d776d3dde09b89a3b7"
  }
 ]
