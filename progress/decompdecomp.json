@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798247595.009284,
- "revision": 2295,
+ "saved_at": 1798247719.913624,
+ "revision": 2297,
  "title": "Bust A Move 2",
  "platform": "n64",
  "game": {
@@ -14975,8 +14975,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "227184:2147707760": {
    "function": "createStreamedActorKind",
@@ -15082,7 +15081,7 @@
   },
   "410908:2147891484": {
    "vram": 2147891484,
-   "function": "func_8006391C",
+   "function": "runMemCardManager",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15322,7 +15321,7 @@
   },
   "394356:2147874932": {
    "vram": 2147874932,
-   "function": "func_8005F874",
+   "function": "drawRotatedSprite",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -16438,8 +16437,7 @@
   "local_source_201863464600": "common_local_source_201863464600.h",
   "local_source_201863464602": "common_local_source_201863464602.h",
   "local_source_201863464606": "common_local_source_201863464606.h",
-  "local_source_201863464617": "common_local_source_201863464617.h",
-  "code_80007E20_0677E4_0677F0": "common_code_80007E20_0677E4_0677F0.h"
+  "local_source_201863464617": "common_local_source_201863464617.h"
  },
  "functions": {
   "initSpriteObject": {
@@ -16792,7 +16790,7 @@
   "initBonusResultScreen": {
    "vram": 2147544296,
    "matched_by": "manual-2672ee2ae40b429c",
-   "readable": false
+   "readable": true
   },
   "resetIconState": {
    "vram": 2147546776,
@@ -20071,7 +20069,7 @@
   "runResultsFlow": {
    "vram": 2147731508,
    "matched_by": "manual-b766303c1ad84a07",
-   "readable": false
+   "readable": true
   },
   "initSelfLinkedObject": {
    "vram": 2147733328,
@@ -23252,8 +23250,7 @@
   "beginFrame": {
    "vram": 2147863296,
    "matched_by": "manual-403194e459a04862",
-   "readable": true,
-   "build": "src/gfx/dl/beginFrame.c"
+   "readable": true
   },
   "runRenderFrame": {
    "vram": 2147863452,
@@ -23324,14 +23321,12 @@
   "drawImage": {
    "vram": 2147866216,
    "matched_by": "manual-a50d422c34c749c8",
-   "readable": true,
-   "build": "src/gfx/sprite/drawImage.c"
+   "readable": true
   },
   "drawSpriteImage": {
    "vram": 2147869036,
    "matched_by": "manual-a50d422c34c749c8",
-   "readable": true,
-   "build": "src/gfx/sprite/drawSpriteImage.c"
+   "readable": true
   },
   "drawIndexedSprite": {
    "vram": 2147872044,
@@ -23366,13 +23361,12 @@
   "setSpriteVertex": {
    "vram": 2147874760,
    "matched_by": "manual-32cac6848acd425d",
-   "readable": true,
-   "build": "src/gfx/sprite/setSpriteVertex.c"
+   "readable": true
   },
-  "func_8005F874": {
+  "drawRotatedSprite": {
    "vram": 2147874932,
    "matched_by": "manual-fdcedd34686243c5",
-   "readable": false
+   "readable": true
   },
   "noopRowFill": {
    "vram": 2147876852,
@@ -23785,8 +23779,7 @@
   "initSystemHardware": {
    "vram": 2147889824,
    "matched_by": "manual-11f6cb7be3ef4bf6",
-   "readable": true,
-   "build": "src/boot/initSystemHardware.c"
+   "readable": true
   },
   "resetDispListCursor": {
    "vram": 2147890116,
@@ -23830,10 +23823,10 @@
    "readable": true,
    "build": "src/save/drawBlockCount.c"
   },
-  "func_8006391C": {
+  "runMemCardManager": {
    "vram": 2147891484,
    "matched_by": "manual-75f873261567471b",
-   "readable": false
+   "readable": true
   },
   "unpackFontGlyphs": {
    "vram": 2147894096,
@@ -26880,7 +26873,7 @@
   "drawFramedPanel": "local_source_201863464051",
   "drawImageRectStrips": "local_source_201863464052",
   "setSpriteVertex": "local_source_201863464054",
-  "func_8005F874": "local_source_201863464055",
+  "drawRotatedSprite": "local_source_201863464055",
   "queueSpriteDrawNode": "local_source_201863464057",
   "addSpriteDrawNodeAt": "local_source_201863464058",
   "queueAnimDrawNode": "local_source_201863464059",
@@ -26932,7 +26925,7 @@
   "initDisplayMatrices": "local_source_201863464129",
   "drawMemCardRow": "local_source_201863464130",
   "drawBlockCount": "local_source_201863464131",
-  "func_8006391C": "local_source_201863464132",
+  "runMemCardManager": "local_source_201863464132",
   "unpackFontGlyphs": "local_source_201863464133",
   "formatBlocks": "local_source_201863464134",
   "drawGlyph": "local_source_201863464135",
@@ -34301,7 +34294,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F874",
+   "name": "drawRotatedSprite",
    "vram": 2147874932,
    "size": 1920,
    "status": "open"
@@ -34763,7 +34756,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006391C",
+   "name": "runMemCardManager",
    "vram": 2147891484,
    "size": 2604,
    "status": "open"
@@ -44534,6 +44527,12 @@
    "kind": "func"
   },
   {
+   "name": "drawRotatedSprite",
+   "address": 2147874932,
+   "size": 1920,
+   "kind": "func"
+  },
+  {
    "name": "noopRowFill",
    "address": 2147876852,
    "size": 8,
@@ -44987,6 +44986,12 @@
    "name": "drawBlockCount",
    "address": 2147891344,
    "size": 140,
+   "kind": "func"
+  },
+  {
+   "name": "runMemCardManager",
+   "address": 2147891484,
+   "size": 2604,
    "kind": "func"
   },
   {
@@ -48890,6 +48895,12 @@
    "kind": "data"
   },
   {
+   "name": "spriteVtxBase",
+   "address": 2148472052,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "amDmaBuffers",
    "address": 2148472088,
    "size": 0,
@@ -51235,6 +51246,11 @@
   {
    "address": 2148471984,
    "type": "s32[16]",
+   "source": "match"
+  },
+  {
+   "address": 2148472052,
+   "type": "s16",
    "source": "match"
   },
   {

@@ -92,18 +92,18 @@ void destroyMultiPartObject(Mode *);
     (o)->x34->x2A = 0x4C;        \
     D_800EE248[1] = 0x78;
 
-s32 runResultsFlow(O *o) {
+/* Runs the results and save flow: loads its stream data, runs each results screen in turn, then runs the save-slot prompts until the player leaves; returns the final result. */ s32 runResultsFlow(O *o) {
     s32 h[4];
     s16 rect[4];
     s32 busy[3];
     u32 i;
     s32 j;
     s32 done;
-    Mode *m;
-    void *p;
+    Mode *screen;
+    void *resultScreen;
     s32 n;
     s32 k;
-    s32 r;
+    s32 result;
     s32 s;
     s32 c;
 
@@ -130,8 +130,8 @@ s32 runResultsFlow(O *o) {
                 o->x48 = 1;
             }
             done = 0;
-            m = D_8007F228[i](o->x18, o->x54, o->x56);
-            m->vt->f8(m, o);
+            screen = D_8007F228[i](o->x18, o->x54, o->x56);
+            screen->vt->f8(screen, o);
             linkObjects(o->x18->x8, o);
             linkObjects(o->x18->xC, o);
             LAYOUT(o);
@@ -155,7 +155,7 @@ s32 runResultsFlow(O *o) {
                     }
                 }
                 if (done == 0) {
-                    done = m->vt->f24(m, o);
+                    done = screen->vt->f24(screen, o);
                 }
             } while ((done == 0 || busy[j] != 0) && o->x48 != 3);
             emptySceneStep2();
@@ -169,9 +169,9 @@ s32 runResultsFlow(O *o) {
             }
             unlinkObjects(o->x18->xC, o);
             unlinkObjects(o->x18->x8, o);
-            m->vt->fC(m, o);
+            screen->vt->fC(screen, o);
             i++;
-            m->vt->f4(m);
+            screen->vt->f4(screen);
             if (i >= 12) {
                 i = 0;
             }
@@ -185,14 +185,14 @@ s32 runResultsFlow(O *o) {
         }
         cdStreamApply(h[0]);
         freeGameBlockWithPayload(h[0]);
-        m = createTitleMenuScreen(o->x18);
-        linkObjects(m, o);
-        while (runModalScreen(m, o) == 2) {
-            p = allocResultScreen(o->x18);
-            linkObjects(p, o);
-            runOptionsScreen(p);
-            unlinkObjects(p, o);
-            freeObjectSprites(p);
+        screen = createTitleMenuScreen(o->x18);
+        linkObjects(screen, o);
+        while (runModalScreen(screen, o) == 2) {
+            resultScreen = allocResultScreen(o->x18);
+            linkObjects(resultScreen, o);
+            runOptionsScreen(resultScreen);
+            unlinkObjects(resultScreen, o);
+            freeObjectSprites(resultScreen);
             saveWriteDone = 0;
             do {
                 n = 0;
@@ -203,9 +203,9 @@ s32 runResultsFlow(O *o) {
                     if (pakRepairStatus == -1) {
                         runStringScreen(D_800EE134, 0x13, -1);
                     }
-                    r = writeSaveSlot(o->x18, k);
-                    if (r != -2) {
-                        if (r >= 0) {
+                    result = writeSaveSlot(o->x18, k);
+                    if (result != -2) {
+                        if (result >= 0) {
                             k = 2;
                         } else {
                             s = allocGameMemory(0x20000);
@@ -215,11 +215,11 @@ s32 runResultsFlow(O *o) {
                             rect[3] = 0x100;
                             copyTileRect(rect, s);
                             emptyResetStep(0);
-                            r = runStringScreen(D_800EE134, -r, -1);
+                            result = runStringScreen(D_800EE134, -result, -1);
                             copyTileRectData(rect, s);
                             emptyResetStep(0);
                             freeGameMemory(s);
-                            if (r != 0) {
+                            if (result != 0) {
                                 k = -1;
                             } else {
                                 k = 2;
@@ -235,17 +235,17 @@ s32 runResultsFlow(O *o) {
             }
             clearPakFormatPending();
         }
-        r = m->x5E;
-        if (r >= 0) {
-            o->x4A = m->x5C;
-            o->x4E = m->x60;
+        result = screen->x5E;
+        if (result >= 0) {
+            o->x4A = screen->x5C;
+            o->x4E = screen->x60;
             o->x48 = 0;
         }
         unlinkObjects(o->x18->xC, o);
         unlinkObjects(o->x18->x8, o);
-        unlinkObjects(m, o);
-        destroyMultiPartObject(m);
+        unlinkObjects(screen, o);
+        destroyMultiPartObject(screen);
     } while (o->x48 != 0);
     D_8007BA98 = 0;
-    return r;
+    return result;
 }

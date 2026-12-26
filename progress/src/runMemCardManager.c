@@ -55,7 +55,7 @@ void drawGlyph(s32 c, u16 fg, u16 bg);
 void formatBlocks(u16 n, u8 *out);
 void drawMemCardRow(s32 kind, s32 idx, u16 fg, u16 fg2, u16 bg);
 
-s32 func_8006391C(OSMesgQueue *siMq, OSMesgQueue *viMq) {
+/* Memory card manager screen: shows the card's free blocks and save files, lets the player delete files, and returns a result code for the caller. */ s32 runMemCardManager(OSMesgQueue *siMq, OSMesgQueue *viMq) {
     OSContPad pads[4];
     OSPfs pfs;
     OSMesg msg;

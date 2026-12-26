@@ -125,7 +125,7 @@ Pos2 *createTileMap(u8 *, s32, s32, s32);
 s32 allocSpriteStreamObject(u8 *);
 s32 resolveStreamTable(s32, u8 *);
 
-void initBonusResultScreen(Obj *o, Par *p) {
+/* Sets up the bonus-round result screen object: text labels, sprites, number displays and child sprite objects. */ void initBonusResultScreen(Obj *o, Par *p) {
     Spr spr;
     s32 i;
 

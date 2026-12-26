@@ -3542,7 +3542,7 @@
 <g><title>setSpriteVertex: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F874: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawRotatedSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>noopRowFill: {&#x27;matched&#x27;: 1}</title>
@@ -3773,7 +3773,7 @@
 <g><title>drawBlockCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006391C: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMemCardManager: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>unpackFontGlyphs: {&#x27;matched&#x27;: 1}</title>
