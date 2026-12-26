@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798247521.266328,
- "revision": 2294,
+ "saved_at": 1798247595.009284,
+ "revision": 2295,
  "title": "Bust A Move 2",
  "platform": "n64",
  "game": {
@@ -14975,7 +14975,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "227184:2147707760": {
    "function": "createStreamedActorKind",
@@ -16437,7 +16438,8 @@
   "local_source_201863464600": "common_local_source_201863464600.h",
   "local_source_201863464602": "common_local_source_201863464602.h",
   "local_source_201863464606": "common_local_source_201863464606.h",
-  "local_source_201863464617": "common_local_source_201863464617.h"
+  "local_source_201863464617": "common_local_source_201863464617.h",
+  "code_80007E20_0677E4_0677F0": "common_code_80007E20_0677E4_0677F0.h"
  },
  "functions": {
   "initSpriteObject": {
