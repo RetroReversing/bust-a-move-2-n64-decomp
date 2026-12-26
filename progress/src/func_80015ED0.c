@@ -40,7 +40,7 @@ typedef struct {
     VObj15 *x90;
 } Pl15;
 
-typedef Ball15 *(*Spawn15)(s32, s32, s32);
+typedef struct { Ball15 *(*fn)(s32, s32, s32); } Spawn15;
 extern Spawn15 D_8007CB28[2][14];
 extern u16 actorSideX[];
 extern Pair15 D_8007E118[];
@@ -55,6 +55,7 @@ void func_80015ED0(Pl15 *o, VObj15 *list) {
     s16 k;
     s16 c;
     s16 i;
+    s16 n;
 
     resetPooledObjectState(o);
     clearPanelState(o->x80);
@@ -69,25 +70,25 @@ void func_80015ED0(Pl15 *o, VObj15 *list) {
     if (o->x88 != NULL) {
         o->x88->vt->f4((VObj15 *)o->x88);
     }
-    c = lookupEntryValue(o->x4C, o->x4A);
-    if (c == 0) {
+    n = (s16)lookupEntryValue(o->x4C, o->x4A);
+    if (n == 0) {
         seedRandom(o->x78);
         o->x78 = nextRandom();
         i = o->x78 % 8;
         c = o->x52[i] - 1;
-        o->x84 = D_8007CB28[k][c](o->x44->x14, o->x70, k);
+        o->x84 = D_8007CB28[k][c].fn(o->x44->x14, o->x70, k);
     } else {
-        o->x84 = (*(D_8007CB28 + k))[c - 1](o->x44->x14, o->x70, k);
+        o->x84 = D_8007CB28[k][n - 1].fn(o->x44->x14, o->x70, k);
     }
-    c = lookupEntryValue(o->x4C, ++o->x4A);
-    if (c == 0) {
+    n = (s16)lookupEntryValue(o->x4C, ++o->x4A);
+    if (n == 0) {
         seedRandom(o->x78);
         o->x78 = nextRandom();
         i = o->x78 % 8;
         c = o->x52[i] - 1;
-        o->x88 = D_8007CB28[k][c](o->x44->x14, o->x70, k);
+        o->x88 = D_8007CB28[k][c].fn(o->x44->x14, o->x70, k);
     } else {
-        o->x88 = (*(D_8007CB28 + k))[c - 1](o->x44->x14, o->x70, k);
+        o->x88 = D_8007CB28[k][n - 1].fn(o->x44->x14, o->x70, k);
     }
     o->x4A++;
     o->x84->x28 = actorSideX[o->x6E] - 8;
@@ -101,3 +102,5 @@ void func_80015ED0(Pl15 *o, VObj15 *list) {
     list->vt->f8(list, o->x88);
     o->x8C = 0;
 }
+
+

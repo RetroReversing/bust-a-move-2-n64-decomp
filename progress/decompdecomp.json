@@ -15196,6 +15196,19 @@
     "-O2"
    ],
    "timeout": 20
+  },
+  "92880:2147573456": {
+   "vram": 2147573456,
+   "function": "func_80015ED0",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -16266,7 +16279,8 @@
   "local_source_201863464602": "common_local_source_201863464602.h",
   "local_source_201863463025": "common_local_source_201863463025.h",
   "local_source_201863463122": "common_local_source_201863463122.h",
-  "local_source_201863464597": "common_local_source_201863464597.h"
+  "local_source_201863464597": "common_local_source_201863464597.h",
+  "local_source_201863463014": "common_local_source_201863463014.h"
  },
  "functions": {
   "initSpriteObject": {
@@ -16805,8 +16819,8 @@
   },
   "func_80015ED0": {
    "vram": 2147573456,
-   "best_score": 5355,
-   "best_by": "manual-22e6e4dd3a1a4588"
+   "matched_by": "manual-3adbc3b96e8d48a7",
+   "readable": false
   },
   "destroyObjectTree": {
    "vram": 2147574336,
