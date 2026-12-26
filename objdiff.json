@@ -41,9 +41,10 @@
       "name": "main/drawSpriteRecords",
       "target_path": "build/asm/nonmatchings/main/drawSpriteRecords.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/sprite/drawSpriteRecords.c"
+      },
+      "base_path": "build/src/gfx/sprite/drawSpriteRecords.o"
     },
     {
       "name": "main/setSpriteAnimFrame",
@@ -93,9 +94,10 @@
       "name": "main/func_800047EC",
       "target_path": "build/asm/nonmatchings/main/func_800047EC.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/game/func_800047EC.c"
+      },
+      "base_path": "build/src/game/func_800047EC.o"
     },
     {
       "name": "main/setMenuElementFrame",
@@ -575,9 +577,10 @@
       "name": "code_80007E20_00F8E8/initBonusResultScreen",
       "target_path": "build/asm/nonmatchings/code_80007E20_00F8E8/initBonusResultScreen.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/screen/initBonusResultScreen.c"
+      },
+      "base_path": "build/src/screen/initBonusResultScreen.o"
     },
     {
       "name": "code_80007E20_010298/resetIconState",
@@ -942,9 +945,10 @@
       "name": "code_80007E20_016AD0/func_80015ED0",
       "target_path": "build/asm/nonmatchings/code_80007E20_016AD0/func_80015ED0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/object/func_80015ED0.c"
+      },
+      "base_path": "build/src/object/func_80015ED0.o"
     },
     {
       "name": "code_80007E20_016E40/destroyObjectTree",
@@ -968,9 +972,10 @@
       "name": "code_80007E20_016ED8/func_800162D8",
       "target_path": "build/asm/nonmatchings/code_80007E20_016ED8/func_800162D8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/object/func_800162D8.c"
+      },
+      "base_path": "build/src/object/func_800162D8.o"
     },
     {
       "name": "code_80007E20_017194/drawSceneLayers",
@@ -1020,9 +1025,10 @@
       "name": "code_80007E20_0177BC/func_80016BBC",
       "target_path": "build/asm/nonmatchings/code_80007E20_0177BC/func_80016BBC.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/object/func_80016BBC.c"
+      },
+      "base_path": "build/src/object/func_80016BBC.o"
     },
     {
       "name": "code_80007E20_017B34/destroySubObject",
@@ -1046,9 +1052,10 @@
       "name": "code_80007E20_017BCC/func_80016FCC",
       "target_path": "build/asm/nonmatchings/code_80007E20_017BCC/func_80016FCC.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/object/func_80016FCC.c"
+      },
+      "base_path": "build/src/object/func_80016FCC.o"
     },
     {
       "name": "code_80007E20_017E90/drawBoardLayers",
@@ -1109,9 +1116,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_01846C_0184F0/func_800178F0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_01846C_0184F0/func_800178F0.c"
+        "source_path": "src/menu/func_800178F0.c"
       },
-      "base_path": "build/src/code_80007E20_01846C_0184F0/func_800178F0.o"
+      "base_path": "build/src/menu/func_800178F0.o"
     },
     {
       "name": "code_80007E20_018538/buildMenuPanel",
@@ -1296,9 +1303,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_019EC4_019F30/func_80019330.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_019EC4_019F30/func_80019330.c"
+        "source_path": "src/gfx/sprite/func_80019330.c"
       },
-      "base_path": "build/src/code_80007E20_019EC4_019F30/func_80019330.o"
+      "base_path": "build/src/gfx/sprite/func_80019330.o"
     },
     {
       "name": "code_80007E20_019F84/initSpriteSlots",
@@ -1332,9 +1339,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_01A054_01A060/func_80019460.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_01A054_01A060/func_80019460.c"
+        "source_path": "src/gfx/sprite/func_80019460.c"
       },
-      "base_path": "build/src/code_80007E20_01A054_01A060/func_80019460.o"
+      "base_path": "build/src/gfx/sprite/func_80019460.o"
     },
     {
       "name": "code_80007E20_01A0B4/initActorSprite",
@@ -1368,9 +1375,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_01A184_01A190/func_80019590.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_01A184_01A190/func_80019590.c"
+        "source_path": "src/gfx/sprite/func_80019590.c"
       },
-      "base_path": "build/src/code_80007E20_01A184_01A190/func_80019590.o"
+      "base_path": "build/src/gfx/sprite/func_80019590.o"
     },
     {
       "name": "code_80007E20_01A1E4/initObjectWithSprites",
@@ -1404,9 +1411,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_01A2B4_01A2C0/func_800196C0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_01A2B4_01A2C0/func_800196C0.c"
+        "source_path": "src/gfx/sprite/func_800196C0.c"
       },
-      "base_path": "build/src/code_80007E20_01A2B4_01A2C0/func_800196C0.o"
+      "base_path": "build/src/gfx/sprite/func_800196C0.o"
     },
     {
       "name": "code_80007E20_01A314/initSpriteObjectAndSprite",
@@ -1492,9 +1499,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_01A4E0/func_80019920.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_01A4E0/func_80019920.c"
+        "source_path": "src/gfx/sprite/func_80019920.c"
       },
-      "base_path": "build/src/code_80007E20_01A4E0/func_80019920.o"
+      "base_path": "build/src/gfx/sprite/func_80019920.o"
     },
     {
       "name": "code_80007E20_01A574/initObjectWithSpritesAlt2",
@@ -1836,9 +1843,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_01AE94_01AEA0/func_8001A2A0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_01AE94_01AEA0/func_8001A2A0.c"
+        "source_path": "src/gfx/sprite/func_8001A2A0.c"
       },
-      "base_path": "build/src/code_80007E20_01AE94_01AEA0/func_8001A2A0.o"
+      "base_path": "build/src/gfx/sprite/func_8001A2A0.o"
     },
     {
       "name": "code_80007E20_01AEF4/initObjectWithSpritesAlt7",
@@ -1872,9 +1879,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_01AFC4_01AFD0/func_8001A3D0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_01AFC4_01AFD0/func_8001A3D0.c"
+        "source_path": "src/gfx/sprite/func_8001A3D0.c"
       },
-      "base_path": "build/src/code_80007E20_01AFC4_01AFD0/func_8001A3D0.o"
+      "base_path": "build/src/gfx/sprite/func_8001A3D0.o"
     },
     {
       "name": "code_80007E20_01B024/initSpriteObjectAndSpriteKind7",
@@ -1952,9 +1959,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_01B224_01B230/func_8001A630.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_01B224_01B230/func_8001A630.c"
+        "source_path": "src/gfx/sprite/func_8001A630.c"
       },
-      "base_path": "build/src/code_80007E20_01B224_01B230/func_8001A630.o"
+      "base_path": "build/src/gfx/sprite/func_8001A630.o"
     },
     {
       "name": "code_80007E20_01B284/initAnimObject",
@@ -1997,9 +2004,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_01B458_01B460/func_8001A860.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_01B458_01B460/func_8001A860.c"
+        "source_path": "src/gfx/sprite/func_8001A860.c"
       },
-      "base_path": "build/src/code_80007E20_01B458_01B460/func_8001A860.o"
+      "base_path": "build/src/gfx/sprite/func_8001A860.o"
     },
     {
       "name": "code_80007E20_01B4B4/initAnimatedObject",
@@ -2103,9 +2110,10 @@
       "name": "code_80007E20_01B7A8/func_8001ABEC",
       "target_path": "build/asm/nonmatchings/code_80007E20_01B7A8/func_8001ABEC.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/object/func_8001ABEC.c"
+      },
+      "base_path": "build/src/object/func_8001ABEC.o"
     },
     {
       "name": "code_80007E20_01BE08/freeObjectSlots",
@@ -2282,9 +2290,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_01CAE4_01CAF0/func_8001BEF0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_01CAE4_01CAF0/func_8001BEF0.c"
+        "source_path": "src/gfx/sprite/func_8001BEF0.c"
       },
-      "base_path": "build/src/code_80007E20_01CAE4_01CAF0/func_8001BEF0.o"
+      "base_path": "build/src/gfx/sprite/func_8001BEF0.o"
     },
     {
       "name": "code_80007E20_01CB48/initIndexedSpriteObject",
@@ -4129,9 +4137,10 @@
       "name": "code_80007E20_0343BC/func_800337BC",
       "target_path": "build/asm/nonmatchings/code_80007E20_0343BC/func_800337BC.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/text/func_800337BC.c"
+      },
+      "base_path": "build/src/gfx/text/func_800337BC.o"
     },
     {
       "name": "code_80007E20_0347D0/createCharLabelObject",
@@ -4758,9 +4767,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_036B8C/func_80035FF0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_036B8C/func_80035FF0.c"
+        "source_path": "src/gfx/sprite/func_80035FF0.c"
       },
-      "base_path": "build/src/code_80007E20_036B8C/func_80035FF0.o"
+      "base_path": "build/src/gfx/sprite/func_80035FF0.o"
     },
     {
       "name": "code_80007E20_036C48/loadActorStreamedAlt2",
@@ -4812,9 +4821,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_036E7C_036E80/func_80036280.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_036E7C_036E80/func_80036280.c"
+        "source_path": "src/gfx/sprite/func_80036280.c"
       },
-      "base_path": "build/src/code_80007E20_036E7C_036E80/func_80036280.o"
+      "base_path": "build/src/gfx/sprite/func_80036280.o"
     },
     {
       "name": "code_80007E20_036ED8/loadActorStreamedAlt3",
@@ -4928,69 +4937,72 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_037384_037390/func_80036790.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_037384_037390/func_80036790.c"
+        "source_path": "src/gfx/sprite/func_80036790.c"
       },
-      "base_path": "build/src/code_80007E20_037384_037390/func_80036790.o"
+      "base_path": "build/src/gfx/sprite/func_80036790.o"
     },
     {
       "name": "code_80007E20_037384_0373E8/func_800367E8",
       "target_path": "build/asm/nonmatchings/code_80007E20_037384_0373E8/func_800367E8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/sprite/func_800367E8.c"
+      },
+      "base_path": "build/src/gfx/sprite/func_800367E8.o"
     },
     {
       "name": "code_80007E20_037384_037550/func_80036950",
       "target_path": "build/asm/nonmatchings/code_80007E20_037384_037550/func_80036950.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_037384_037550/func_80036950.c"
+        "source_path": "src/gfx/sprite/func_80036950.c"
       },
-      "base_path": "build/src/code_80007E20_037384_037550/func_80036950.o"
+      "base_path": "build/src/gfx/sprite/func_80036950.o"
     },
     {
       "name": "code_80007E20_037384_037594/func_80036994",
       "target_path": "build/asm/nonmatchings/code_80007E20_037384_037594/func_80036994.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/sprite/func_80036994.c"
+      },
+      "base_path": "build/src/gfx/sprite/func_80036994.o"
     },
     {
       "name": "code_80007E20_037384_037640/func_80036A40",
       "target_path": "build/asm/nonmatchings/code_80007E20_037384_037640/func_80036A40.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_037384_037640/func_80036A40.c"
+        "source_path": "src/gfx/sprite/func_80036A40.c"
       },
-      "base_path": "build/src/code_80007E20_037384_037640/func_80036A40.o"
+      "base_path": "build/src/gfx/sprite/func_80036A40.o"
     },
     {
       "name": "code_80007E20_037384_037694/func_80036A94",
       "target_path": "build/asm/nonmatchings/code_80007E20_037384_037694/func_80036A94.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_037384_037694/func_80036A94.c"
+        "source_path": "src/audio/sfx/func_80036A94.c"
       },
-      "base_path": "build/src/code_80007E20_037384_037694/func_80036A94.o"
+      "base_path": "build/src/audio/sfx/func_80036A94.o"
     },
     {
       "name": "code_80007E20_037384_0376BC/func_80036ABC",
       "target_path": "build/asm/nonmatchings/code_80007E20_037384_0376BC/func_80036ABC.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/sprite/func_80036ABC.c"
+      },
+      "base_path": "build/src/gfx/sprite/func_80036ABC.o"
     },
     {
       "name": "code_80007E20_037384_037770/func_80036B70",
       "target_path": "build/asm/nonmatchings/code_80007E20_037384_037770/func_80036B70.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_037384_037770/func_80036B70.c"
+        "source_path": "src/gfx/sprite/func_80036B70.c"
       },
-      "base_path": "build/src/code_80007E20_037384_037770/func_80036B70.o"
+      "base_path": "build/src/gfx/sprite/func_80036B70.o"
     },
     {
       "name": "code_80007E20_0377C8/loadActorStreamedAndStart",
@@ -5023,9 +5035,10 @@
       "name": "code_80007E20_037900/func_80036DB4",
       "target_path": "build/asm/nonmatchings/code_80007E20_037900/func_80036DB4.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/object/func_80036DB4.c"
+      },
+      "base_path": "build/src/object/func_80036DB4.o"
     },
     {
       "name": "code_80007E20_037900/drawObjectSprites",
@@ -5112,9 +5125,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_038148_038150/func_80037550.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_038148_038150/func_80037550.c"
+        "source_path": "src/gfx/sprite/func_80037550.c"
       },
-      "base_path": "build/src/code_80007E20_038148_038150/func_80037550.o"
+      "base_path": "build/src/gfx/sprite/func_80037550.o"
     },
     {
       "name": "code_80007E20_0381A8/loadActorStreamed",
@@ -5299,9 +5312,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_039288_039290/func_80038690.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_039288_039290/func_80038690.c"
+        "source_path": "src/gfx/sprite/func_80038690.c"
       },
-      "base_path": "build/src/code_80007E20_039288_039290/func_80038690.o"
+      "base_path": "build/src/gfx/sprite/func_80038690.o"
     },
     {
       "name": "code_80007E20_0392E8/loadActorWithStreamAlt",
@@ -5781,9 +5794,10 @@
       "name": "code_80007E20_03D434/func_8003C834",
       "target_path": "build/asm/nonmatchings/code_80007E20_03D434/func_8003C834.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/screen/func_8003C834.c"
+      },
+      "base_path": "build/src/screen/func_8003C834.o"
     },
     {
       "name": "code_80007E20_03D434/func_8003CF4C",
@@ -5824,9 +5838,10 @@
       "name": "code_80007E20_03DC94_03DCA0/func_8003D0A0",
       "target_path": "build/asm/nonmatchings/code_80007E20_03DC94_03DCA0/func_8003D0A0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/menu/func_8003D0A0.c"
+      },
+      "base_path": "build/src/menu/func_8003D0A0.o"
     },
     {
       "name": "code_80007E20_03DCF0/initTextLines",
@@ -6012,9 +6027,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_03EDA0_03F360/func_8003E760.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_03EDA0_03F360/func_8003E760.c"
+        "source_path": "src/gfx/sprite/func_8003E760.c"
       },
-      "base_path": "build/src/code_80007E20_03EDA0_03F360/func_8003E760.o"
+      "base_path": "build/src/gfx/sprite/func_8003E760.o"
     },
     {
       "name": "code_80007E20_03F3A8/initObjectFromCdStream",
@@ -6235,9 +6250,10 @@
       "name": "code_80007E20_04123C/func_80040C70",
       "target_path": "build/asm/nonmatchings/code_80007E20_04123C/func_80040C70.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/menu/func_80040C70.c"
+      },
+      "base_path": "build/src/menu/func_80040C70.o"
     },
     {
       "name": "code_80007E20_041CC8/runSelectScreen",
@@ -6422,9 +6438,10 @@
       "name": "code_80007E20_042CE0/func_80042124",
       "target_path": "build/asm/nonmatchings/code_80007E20_042CE0/func_80042124.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/sprite/func_80042124.c"
+      },
+      "base_path": "build/src/gfx/sprite/func_80042124.o"
     },
     {
       "name": "code_80007E20_042CE0/queueObjectSprites",
@@ -6708,9 +6725,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_044B80_044C50/func_80044050.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_044B80_044C50/func_80044050.c"
+        "source_path": "src/gfx/sprite/func_80044050.c"
       },
-      "base_path": "build/src/code_80007E20_044B80_044C50/func_80044050.o"
+      "base_path": "build/src/gfx/sprite/func_80044050.o"
     },
     {
       "name": "code_80007E20_044B80_044CA4/initBallPiece",
@@ -6753,9 +6770,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_044B80_044E20/func_80044220.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_044B80_044E20/func_80044220.c"
+        "source_path": "src/gfx/sprite/func_80044220.c"
       },
-      "base_path": "build/src/code_80007E20_044B80_044E20/func_80044220.o"
+      "base_path": "build/src/gfx/sprite/func_80044220.o"
     },
     {
       "name": "code_80007E20_044E78/initStreamedObjectFromBank",
@@ -7270,9 +7287,10 @@
       "name": "code_80007E20_0472D8/func_80046B78",
       "target_path": "build/asm/nonmatchings/code_80007E20_0472D8/func_80046B78.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/sprite/func_80046B78.c"
+      },
+      "base_path": "build/src/gfx/sprite/func_80046B78.o"
     },
     {
       "name": "code_80007E20_0472D8/runSideMessageScreen",
@@ -7288,9 +7306,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_0472D8_047A50/func_80046E50.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_0472D8_047A50/func_80046E50.c"
+        "source_path": "src/object/func_80046E50.c"
       },
-      "base_path": "build/src/code_80007E20_0472D8_047A50/func_80046E50.o"
+      "base_path": "build/src/object/func_80046E50.o"
     },
     {
       "name": "code_80007E20_047A98/initObjectChildren",
@@ -7421,9 +7439,10 @@
       "name": "code_80007E20_048C80/func_80048080",
       "target_path": "build/asm/nonmatchings/code_80007E20_048C80/func_80048080.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/sprite/func_80048080.c"
+      },
+      "base_path": "build/src/gfx/sprite/func_80048080.o"
     },
     {
       "name": "code_80007E20_048F10/resetSpriteState",
@@ -7519,9 +7538,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_0494C4_0494F0/func_800488F0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_0494C4_0494F0/func_800488F0.c"
+        "source_path": "src/ai/func_800488F0.c"
       },
-      "base_path": "build/src/code_80007E20_0494C4_0494F0/func_800488F0.o"
+      "base_path": "build/src/ai/func_800488F0.o"
     },
     {
       "name": "code_80007E20_049548/initObjectFromRecord",
@@ -7768,9 +7787,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_04A650_04A890/func_80049C90.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_04A650_04A890/func_80049C90.c"
+        "source_path": "src/screen/func_80049C90.c"
       },
-      "base_path": "build/src/code_80007E20_04A650_04A890/func_80049C90.o"
+      "base_path": "build/src/screen/func_80049C90.o"
     },
     {
       "name": "code_80007E20_04A8D8/initRelaxScreen",
@@ -7999,9 +8018,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_04B4B0_04B6F0/func_8004AAF0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_04B4B0_04B6F0/func_8004AAF0.c"
+        "source_path": "src/screen/func_8004AAF0.c"
       },
-      "base_path": "build/src/code_80007E20_04B4B0_04B6F0/func_8004AAF0.o"
+      "base_path": "build/src/screen/func_8004AAF0.o"
     },
     {
       "name": "code_80007E20_04B738/initMedalScreen",
@@ -8151,9 +8170,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_04CAA8_04CBA0/func_8004BFA0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_04CAA8_04CBA0/func_8004BFA0.c"
+        "source_path": "src/gfx/sprite/func_8004BFA0.c"
       },
-      "base_path": "build/src/code_80007E20_04CAA8_04CBA0/func_8004BFA0.o"
+      "base_path": "build/src/gfx/sprite/func_8004BFA0.o"
     },
     {
       "name": "code_80007E20_04CBE8/initLaunchedActor",
@@ -8275,9 +8294,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_04D1E8_04D2B0/func_8004C6B0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_04D1E8_04D2B0/func_8004C6B0.c"
+        "source_path": "src/gfx/sprite/func_8004C6B0.c"
       },
-      "base_path": "build/src/code_80007E20_04D1E8_04D2B0/func_8004C6B0.o"
+      "base_path": "build/src/gfx/sprite/func_8004C6B0.o"
     },
     {
       "name": "code_80007E20_04D2F8/initLaunchedActorAlt",
@@ -8329,9 +8348,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_04D5D8_04D640/func_8004CA40.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_04D5D8_04D640/func_8004CA40.c"
+        "source_path": "src/gfx/sprite/func_8004CA40.c"
       },
-      "base_path": "build/src/code_80007E20_04D5D8_04D640/func_8004CA40.o"
+      "base_path": "build/src/gfx/sprite/func_8004CA40.o"
     },
     {
       "name": "code_80007E20_04D688/initBouncingSpriteAlt",
@@ -8399,9 +8418,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_04D928/func_8004CF80.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_04D928/func_8004CF80.c"
+        "source_path": "src/gfx/sprite/func_8004CF80.c"
       },
-      "base_path": "build/src/code_80007E20_04D928/func_8004CF80.o"
+      "base_path": "build/src/gfx/sprite/func_8004CF80.o"
     },
     {
       "name": "code_80007E20_04DBC8/initDriftingSprite",
@@ -8894,9 +8913,10 @@
       "name": "code_80007E20_0514A8/func_800508A8",
       "target_path": "build/asm/nonmatchings/code_80007E20_0514A8/func_800508A8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/sprite/func_800508A8.c"
+      },
+      "base_path": "build/src/gfx/sprite/func_800508A8.o"
     },
     {
       "name": "code_80007E20_051620/allocLabelObject",
@@ -9375,9 +9395,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_054144_0543F0/func_800537F0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_054144_0543F0/func_800537F0.c"
+        "source_path": "src/screen/func_800537F0.c"
       },
-      "base_path": "build/src/code_80007E20_054144_0543F0/func_800537F0.o"
+      "base_path": "build/src/screen/func_800537F0.o"
     },
     {
       "name": "code_80007E20_054460/initBattleScreen",
@@ -9437,9 +9457,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_054460/func_800541A0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_054460/func_800541A0.c"
+        "source_path": "src/screen/func_800541A0.c"
       },
-      "base_path": "build/src/code_80007E20_054460/func_800541A0.o"
+      "base_path": "build/src/screen/func_800541A0.o"
     },
     {
       "name": "code_80007E20_054DE8/initInstructionsDemo",
@@ -11164,9 +11184,10 @@
       "name": "code_80007E20_060474/func_8005F874",
       "target_path": "build/asm/nonmatchings/code_80007E20_060474/func_8005F874.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/sprite/func_8005F874.c"
+      },
+      "base_path": "build/src/gfx/sprite/func_8005F874.o"
     },
     {
       "name": "code_80007E20_060BF4/noopRowFill",
@@ -11856,9 +11877,10 @@
       "name": "code_80007E20_06451C/func_8006391C",
       "target_path": "build/asm/nonmatchings/code_80007E20_06451C/func_8006391C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/save/func_8006391C.c"
+      },
+      "base_path": "build/src/save/func_8006391C.o"
     },
     {
       "name": "code_80007E20_064F50/unpackFontGlyphs",
@@ -11908,9 +11930,10 @@
       "name": "code_80007E20_065198/func_800646B0",
       "target_path": "build/asm/nonmatchings/code_80007E20_065198/func_800646B0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/audio/func_800646B0.c"
+      },
+      "base_path": "build/src/audio/func_800646B0.o"
     },
     {
       "name": "code_80007E20_065198/amDmaNew",
@@ -12622,9 +12645,9 @@
       "target_path": "build/asm/nonmatchings/code_80007E20_0677E4_0677F0/func_80066BF0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80007E20_0677E4_0677F0/func_80066BF0.c"
+        "source_path": "src/object/func_80066BF0.c"
       },
-      "base_path": "build/src/code_80007E20_0677E4_0677F0/func_80066BF0.o"
+      "base_path": "build/src/object/func_80066BF0.o"
     },
     {
       "name": "code_80007E20_067828/initItemSlot",

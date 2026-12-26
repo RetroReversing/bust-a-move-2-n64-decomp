@@ -7,8 +7,8 @@ typedef struct { char pad0[0x14]; s16 x, y; } Scroll;
 typedef struct { s32 unk0; u32 unk4; char pad8[0x20]; s16 unk28; P *unk2C, *unk30; s32 unk34, unk38, unk3C, unk40, unk44; Scroll *unk48; char pad4C[8]; Spr *unk54; s32 unk58; Spr *unk5C, *unk60; } Obj;
 #define MOVE(p, dx, dy) ((p)->x += (dx), (p)->y += (dy))
 void aiUpdateAim(s32, s32);
-void func_800162D8(s32, s32);
-void func_80016FCC(s32, s32);
+void updateSoloShooterBallQueue(s32, s32);
+void updateShooterBallQueue(s32, s32);
 void updateVersusPlayerBoard(P *, s32);
 void updateVersusPlayfield(P *, s32);
 s32 nextRandom(void);
@@ -26,8 +26,8 @@ void setSpriteAnimFrame(Spr *, s32, s32);
     }
     aiUpdateAim(match->unk40, arg1);
     aiUpdateAim(match->unk44, arg1);
-    func_800162D8(match->unk38, arg1);
-    func_80016FCC(match->unk3C, arg1);
+    updateSoloShooterBallQueue(match->unk38, arg1);
+    updateShooterBallQueue(match->unk3C, arg1);
     updateVersusPlayerBoard(match->unk2C, arg1);
     updateVersusPlayfield(match->unk30, arg1);
     if (match->unk2C->unk36 != 0) {

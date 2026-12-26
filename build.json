@@ -20462,6 +20462,305 @@
    "timeout": 20,
    "vram": 2147988460,
    "function": "memcpy"
+  },
+  "18836:2147499412": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147499412,
+   "function": "drawSpriteRecords"
+  },
+  "21484:2147502060": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147502060,
+   "function": "func_800047EC"
+  },
+  "63720:2147544296": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147544296,
+   "function": "initBonusResultScreen"
+  },
+  "92880:2147573456": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147573456,
+   "function": "func_80015ED0"
+  },
+  "93912:2147574488": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147574488,
+   "function": "func_800162D8"
+  },
+  "96188:2147576764": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147576764,
+   "function": "func_80016BBC"
+  },
+  "97228:2147577804": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147577804,
+   "function": "func_80016FCC"
+  },
+  "112620:2147593196": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147593196,
+   "function": "func_8001ABEC"
+  },
+  "213948:2147694524": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147694524,
+   "function": "func_800337BC"
+  },
+  "226280:2147706856": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147706856,
+   "function": "func_800367E8"
+  },
+  "226708:2147707284": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147707284,
+   "function": "func_80036994"
+  },
+  "227004:2147707580": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147707580,
+   "function": "func_80036ABC"
+  },
+  "227764:2147708340": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147708340,
+   "function": "func_80036DB4"
+  },
+  "250932:2147731508": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147731508,
+   "function": "func_8003C834"
+  },
+  "253088:2147733664": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147733664,
+   "function": "func_8003D0A0"
+  },
+  "268400:2147748976": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147748976,
+   "function": "func_80040C70"
+  },
+  "273700:2147754276": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147754276,
+   "function": "func_80042124"
+  },
+  "292728:2147773304": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147773304,
+   "function": "func_80046B78"
+  },
+  "298112:2147778688": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147778688,
+   "function": "func_80048080"
+  },
+  "332968:2147813544": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147813544,
+   "function": "func_800508A8"
+  },
+  "394356:2147874932": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147874932,
+   "function": "func_8005F874"
+  },
+  "410908:2147891484": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147891484,
+   "function": "func_8006391C"
+  },
+  "414384:2147894960": {
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147894960,
+   "function": "func_800646B0"
   }
  },
  "gp": 0,
@@ -21368,7 +21667,9 @@
    "seg": "main",
    "vram": 2147499412,
    "rom": 18836,
-   "asm": "asm/nonmatchings/main/drawSpriteRecords.s"
+   "asm": "asm/nonmatchings/main/drawSpriteRecords.s",
+   "c": "src/gfx/sprite/drawSpriteRecords.c",
+   "own": {}
   },
   {
    "name": "setSpriteAnimFrame",
@@ -21418,7 +21719,9 @@
    "seg": "main",
    "vram": 2147502060,
    "rom": 21484,
-   "asm": "asm/nonmatchings/main/func_800047EC.s"
+   "asm": "asm/nonmatchings/main/func_800047EC.s",
+   "c": "src/game/func_800047EC.c",
+   "own": {}
   },
   {
    "name": "setMenuElementFrame",
@@ -21902,7 +22205,9 @@
    "seg": "code_80007E20_00F8E8",
    "vram": 2147544296,
    "rom": 63720,
-   "asm": "asm/nonmatchings/code_80007E20_00F8E8/initBonusResultScreen.s"
+   "asm": "asm/nonmatchings/code_80007E20_00F8E8/initBonusResultScreen.s",
+   "c": "src/screen/initBonusResultScreen.c",
+   "own": {}
   },
   {
    "name": "resetIconState",
@@ -22271,7 +22576,9 @@
    "seg": "code_80007E20_016AD0",
    "vram": 2147573456,
    "rom": 92880,
-   "asm": "asm/nonmatchings/code_80007E20_016AD0/func_80015ED0.s"
+   "asm": "asm/nonmatchings/code_80007E20_016AD0/func_80015ED0.s",
+   "c": "src/object/func_80015ED0.c",
+   "own": {}
   },
   {
    "name": "destroyObjectTree",
@@ -22296,7 +22603,9 @@
    "seg": "code_80007E20_016ED8",
    "vram": 2147574488,
    "rom": 93912,
-   "asm": "asm/nonmatchings/code_80007E20_016ED8/func_800162D8.s"
+   "asm": "asm/nonmatchings/code_80007E20_016ED8/func_800162D8.s",
+   "c": "src/object/func_800162D8.c",
+   "own": {}
   },
   {
    "name": "drawSceneLayers",
@@ -22346,7 +22655,9 @@
    "seg": "code_80007E20_0177BC",
    "vram": 2147576764,
    "rom": 96188,
-   "asm": "asm/nonmatchings/code_80007E20_0177BC/func_80016BBC.s"
+   "asm": "asm/nonmatchings/code_80007E20_0177BC/func_80016BBC.s",
+   "c": "src/object/func_80016BBC.c",
+   "own": {}
   },
   {
    "name": "destroySubObject",
@@ -22371,7 +22682,9 @@
    "seg": "code_80007E20_017BCC",
    "vram": 2147577804,
    "rom": 97228,
-   "asm": "asm/nonmatchings/code_80007E20_017BCC/func_80016FCC.s"
+   "asm": "asm/nonmatchings/code_80007E20_017BCC/func_80016FCC.s",
+   "c": "src/object/func_80016FCC.c",
+   "own": {}
   },
   {
    "name": "drawBoardLayers",
@@ -22433,7 +22746,7 @@
    "vram": 2147580144,
    "rom": 99568,
    "asm": "asm/nonmatchings/code_80007E20_01846C_0184F0/func_800178F0.s",
-   "c": "src/code_80007E20_01846C_0184F0/func_800178F0.c",
+   "c": "src/menu/func_800178F0.c",
    "own": {}
   },
   {
@@ -22620,7 +22933,7 @@
    "vram": 2147586864,
    "rom": 106288,
    "asm": "asm/nonmatchings/code_80007E20_019EC4_019F30/func_80019330.s",
-   "c": "src/code_80007E20_019EC4_019F30/func_80019330.c",
+   "c": "src/gfx/sprite/func_80019330.c",
    "own": {}
   },
   {
@@ -22656,7 +22969,7 @@
    "vram": 2147587168,
    "rom": 106592,
    "asm": "asm/nonmatchings/code_80007E20_01A054_01A060/func_80019460.s",
-   "c": "src/code_80007E20_01A054_01A060/func_80019460.c",
+   "c": "src/gfx/sprite/func_80019460.c",
    "own": {}
   },
   {
@@ -22692,7 +23005,7 @@
    "vram": 2147587472,
    "rom": 106896,
    "asm": "asm/nonmatchings/code_80007E20_01A184_01A190/func_80019590.s",
-   "c": "src/code_80007E20_01A184_01A190/func_80019590.c",
+   "c": "src/gfx/sprite/func_80019590.c",
    "own": {}
   },
   {
@@ -22728,7 +23041,7 @@
    "vram": 2147587776,
    "rom": 107200,
    "asm": "asm/nonmatchings/code_80007E20_01A2B4_01A2C0/func_800196C0.s",
-   "c": "src/code_80007E20_01A2B4_01A2C0/func_800196C0.c",
+   "c": "src/gfx/sprite/func_800196C0.c",
    "own": {}
   },
   {
@@ -22814,7 +23127,7 @@
    "vram": 2147588384,
    "rom": 107808,
    "asm": "asm/nonmatchings/code_80007E20_01A4E0/func_80019920.s",
-   "c": "src/code_80007E20_01A4E0/func_80019920.c",
+   "c": "src/gfx/sprite/func_80019920.c",
    "own": {}
   },
   {
@@ -23151,7 +23464,7 @@
    "vram": 2147590816,
    "rom": 110240,
    "asm": "asm/nonmatchings/code_80007E20_01AE94_01AEA0/func_8001A2A0.s",
-   "c": "src/code_80007E20_01AE94_01AEA0/func_8001A2A0.c",
+   "c": "src/gfx/sprite/func_8001A2A0.c",
    "own": {}
   },
   {
@@ -23187,7 +23500,7 @@
    "vram": 2147591120,
    "rom": 110544,
    "asm": "asm/nonmatchings/code_80007E20_01AFC4_01AFD0/func_8001A3D0.s",
-   "c": "src/code_80007E20_01AFC4_01AFD0/func_8001A3D0.c",
+   "c": "src/gfx/sprite/func_8001A3D0.c",
    "own": {}
   },
   {
@@ -23266,7 +23579,7 @@
    "vram": 2147591728,
    "rom": 111152,
    "asm": "asm/nonmatchings/code_80007E20_01B224_01B230/func_8001A630.s",
-   "c": "src/code_80007E20_01B224_01B230/func_8001A630.c",
+   "c": "src/gfx/sprite/func_8001A630.c",
    "own": {}
   },
   {
@@ -23311,7 +23624,7 @@
    "vram": 2147592288,
    "rom": 111712,
    "asm": "asm/nonmatchings/code_80007E20_01B458_01B460/func_8001A860.s",
-   "c": "src/code_80007E20_01B458_01B460/func_8001A860.c",
+   "c": "src/gfx/sprite/func_8001A860.c",
    "own": {}
   },
   {
@@ -23416,7 +23729,9 @@
    "seg": "code_80007E20_01B7A8",
    "vram": 2147593196,
    "rom": 112620,
-   "asm": "asm/nonmatchings/code_80007E20_01B7A8/func_8001ABEC.s"
+   "asm": "asm/nonmatchings/code_80007E20_01B7A8/func_8001ABEC.s",
+   "c": "src/object/func_8001ABEC.c",
+   "own": {}
   },
   {
    "name": "freeObjectSlots",
@@ -23595,7 +23910,7 @@
    "vram": 2147598064,
    "rom": 117488,
    "asm": "asm/nonmatchings/code_80007E20_01CAE4_01CAF0/func_8001BEF0.s",
-   "c": "src/code_80007E20_01CAE4_01CAF0/func_8001BEF0.c",
+   "c": "src/gfx/sprite/func_8001BEF0.c",
    "own": {}
   },
   {
@@ -25446,7 +25761,9 @@
    "seg": "code_80007E20_0343BC",
    "vram": 2147694524,
    "rom": 213948,
-   "asm": "asm/nonmatchings/code_80007E20_0343BC/func_800337BC.s"
+   "asm": "asm/nonmatchings/code_80007E20_0343BC/func_800337BC.s",
+   "c": "src/gfx/text/func_800337BC.c",
+   "own": {}
   },
   {
    "name": "createCharLabelObject",
@@ -26064,7 +26381,7 @@
    "vram": 2147704816,
    "rom": 224240,
    "asm": "asm/nonmatchings/code_80007E20_036B8C/func_80035FF0.s",
-   "c": "src/code_80007E20_036B8C/func_80035FF0.c",
+   "c": "src/gfx/sprite/func_80035FF0.c",
    "own": {}
   },
   {
@@ -26118,7 +26435,7 @@
    "vram": 2147705472,
    "rom": 224896,
    "asm": "asm/nonmatchings/code_80007E20_036E7C_036E80/func_80036280.s",
-   "c": "src/code_80007E20_036E7C_036E80/func_80036280.c",
+   "c": "src/gfx/sprite/func_80036280.c",
    "own": {}
   },
   {
@@ -26233,7 +26550,7 @@
    "vram": 2147706768,
    "rom": 226192,
    "asm": "asm/nonmatchings/code_80007E20_037384_037390/func_80036790.s",
-   "c": "src/code_80007E20_037384_037390/func_80036790.c",
+   "c": "src/gfx/sprite/func_80036790.c",
    "own": {}
   },
   {
@@ -26241,7 +26558,9 @@
    "seg": "code_80007E20_037384_0373E8",
    "vram": 2147706856,
    "rom": 226280,
-   "asm": "asm/nonmatchings/code_80007E20_037384_0373E8/func_800367E8.s"
+   "asm": "asm/nonmatchings/code_80007E20_037384_0373E8/func_800367E8.s",
+   "c": "src/gfx/sprite/func_800367E8.c",
+   "own": {}
   },
   {
    "name": "func_80036950",
@@ -26249,7 +26568,7 @@
    "vram": 2147707216,
    "rom": 226640,
    "asm": "asm/nonmatchings/code_80007E20_037384_037550/func_80036950.s",
-   "c": "src/code_80007E20_037384_037550/func_80036950.c",
+   "c": "src/gfx/sprite/func_80036950.c",
    "own": {}
   },
   {
@@ -26257,7 +26576,9 @@
    "seg": "code_80007E20_037384_037594",
    "vram": 2147707284,
    "rom": 226708,
-   "asm": "asm/nonmatchings/code_80007E20_037384_037594/func_80036994.s"
+   "asm": "asm/nonmatchings/code_80007E20_037384_037594/func_80036994.s",
+   "c": "src/gfx/sprite/func_80036994.c",
+   "own": {}
   },
   {
    "name": "func_80036A40",
@@ -26265,7 +26586,7 @@
    "vram": 2147707456,
    "rom": 226880,
    "asm": "asm/nonmatchings/code_80007E20_037384_037640/func_80036A40.s",
-   "c": "src/code_80007E20_037384_037640/func_80036A40.c",
+   "c": "src/gfx/sprite/func_80036A40.c",
    "own": {}
   },
   {
@@ -26274,7 +26595,7 @@
    "vram": 2147707540,
    "rom": 226964,
    "asm": "asm/nonmatchings/code_80007E20_037384_037694/func_80036A94.s",
-   "c": "src/code_80007E20_037384_037694/func_80036A94.c",
+   "c": "src/audio/sfx/func_80036A94.c",
    "own": {}
   },
   {
@@ -26282,7 +26603,9 @@
    "seg": "code_80007E20_037384_0376BC",
    "vram": 2147707580,
    "rom": 227004,
-   "asm": "asm/nonmatchings/code_80007E20_037384_0376BC/func_80036ABC.s"
+   "asm": "asm/nonmatchings/code_80007E20_037384_0376BC/func_80036ABC.s",
+   "c": "src/gfx/sprite/func_80036ABC.c",
+   "own": {}
   },
   {
    "name": "func_80036B70",
@@ -26290,7 +26613,7 @@
    "vram": 2147707760,
    "rom": 227184,
    "asm": "asm/nonmatchings/code_80007E20_037384_037770/func_80036B70.s",
-   "c": "src/code_80007E20_037384_037770/func_80036B70.c",
+   "c": "src/gfx/sprite/func_80036B70.c",
    "own": {}
   },
   {
@@ -26325,7 +26648,9 @@
    "seg": "code_80007E20_037900",
    "vram": 2147708340,
    "rom": 227764,
-   "asm": "asm/nonmatchings/code_80007E20_037900/func_80036DB4.s"
+   "asm": "asm/nonmatchings/code_80007E20_037900/func_80036DB4.s",
+   "c": "src/object/func_80036DB4.c",
+   "own": {}
   },
   {
    "name": "drawObjectSprites",
@@ -26412,7 +26737,7 @@
    "vram": 2147710288,
    "rom": 229712,
    "asm": "asm/nonmatchings/code_80007E20_038148_038150/func_80037550.s",
-   "c": "src/code_80007E20_038148_038150/func_80037550.c",
+   "c": "src/gfx/sprite/func_80037550.c",
    "own": {}
   },
   {
@@ -26601,7 +26926,7 @@
    "vram": 2147714704,
    "rom": 234128,
    "asm": "asm/nonmatchings/code_80007E20_039288_039290/func_80038690.s",
-   "c": "src/code_80007E20_039288_039290/func_80038690.c",
+   "c": "src/gfx/sprite/func_80038690.c",
    "own": {}
   },
   {
@@ -27082,7 +27407,9 @@
    "seg": "code_80007E20_03D434",
    "vram": 2147731508,
    "rom": 250932,
-   "asm": "asm/nonmatchings/code_80007E20_03D434/func_8003C834.s"
+   "asm": "asm/nonmatchings/code_80007E20_03D434/func_8003C834.s",
+   "c": "src/screen/func_8003C834.c",
+   "own": {}
   },
   {
    "name": "func_8003CF4C",
@@ -27123,7 +27450,9 @@
    "seg": "code_80007E20_03DC94_03DCA0",
    "vram": 2147733664,
    "rom": 253088,
-   "asm": "asm/nonmatchings/code_80007E20_03DC94_03DCA0/func_8003D0A0.s"
+   "asm": "asm/nonmatchings/code_80007E20_03DC94_03DCA0/func_8003D0A0.s",
+   "c": "src/menu/func_8003D0A0.c",
+   "own": {}
   },
   {
    "name": "initTextLines",
@@ -27311,7 +27640,7 @@
    "vram": 2147739488,
    "rom": 258912,
    "asm": "asm/nonmatchings/code_80007E20_03EDA0_03F360/func_8003E760.s",
-   "c": "src/code_80007E20_03EDA0_03F360/func_8003E760.c",
+   "c": "src/gfx/sprite/func_8003E760.c",
    "own": {}
   },
   {
@@ -27533,7 +27862,9 @@
    "seg": "code_80007E20_04123C",
    "vram": 2147748976,
    "rom": 268400,
-   "asm": "asm/nonmatchings/code_80007E20_04123C/func_80040C70.s"
+   "asm": "asm/nonmatchings/code_80007E20_04123C/func_80040C70.s",
+   "c": "src/menu/func_80040C70.c",
+   "own": {}
   },
   {
    "name": "runSelectScreen",
@@ -27720,7 +28051,9 @@
    "seg": "code_80007E20_042CE0",
    "vram": 2147754276,
    "rom": 273700,
-   "asm": "asm/nonmatchings/code_80007E20_042CE0/func_80042124.s"
+   "asm": "asm/nonmatchings/code_80007E20_042CE0/func_80042124.s",
+   "c": "src/gfx/sprite/func_80042124.c",
+   "own": {}
   },
   {
    "name": "queueObjectSprites",
@@ -28003,7 +28336,7 @@
    "vram": 2147762256,
    "rom": 281680,
    "asm": "asm/nonmatchings/code_80007E20_044B80_044C50/func_80044050.s",
-   "c": "src/code_80007E20_044B80_044C50/func_80044050.c",
+   "c": "src/gfx/sprite/func_80044050.c",
    "own": {}
   },
   {
@@ -28048,7 +28381,7 @@
    "vram": 2147762720,
    "rom": 282144,
    "asm": "asm/nonmatchings/code_80007E20_044B80_044E20/func_80044220.s",
-   "c": "src/code_80007E20_044B80_044E20/func_80044220.c",
+   "c": "src/gfx/sprite/func_80044220.c",
    "own": {}
   },
   {
@@ -28561,7 +28894,9 @@
    "seg": "code_80007E20_0472D8",
    "vram": 2147773304,
    "rom": 292728,
-   "asm": "asm/nonmatchings/code_80007E20_0472D8/func_80046B78.s"
+   "asm": "asm/nonmatchings/code_80007E20_0472D8/func_80046B78.s",
+   "c": "src/gfx/sprite/func_80046B78.c",
+   "own": {}
   },
   {
    "name": "runSideMessageScreen",
@@ -28578,7 +28913,7 @@
    "vram": 2147774032,
    "rom": 293456,
    "asm": "asm/nonmatchings/code_80007E20_0472D8_047A50/func_80046E50.s",
-   "c": "src/code_80007E20_0472D8_047A50/func_80046E50.c",
+   "c": "src/object/func_80046E50.c",
    "own": {}
   },
   {
@@ -28710,7 +29045,9 @@
    "seg": "code_80007E20_048C80",
    "vram": 2147778688,
    "rom": 298112,
-   "asm": "asm/nonmatchings/code_80007E20_048C80/func_80048080.s"
+   "asm": "asm/nonmatchings/code_80007E20_048C80/func_80048080.s",
+   "c": "src/gfx/sprite/func_80048080.c",
+   "own": {}
   },
   {
    "name": "resetSpriteState",
@@ -28806,7 +29143,7 @@
    "vram": 2147780848,
    "rom": 300272,
    "asm": "asm/nonmatchings/code_80007E20_0494C4_0494F0/func_800488F0.s",
-   "c": "src/code_80007E20_0494C4_0494F0/func_800488F0.c",
+   "c": "src/ai/func_800488F0.c",
    "own": {}
   },
   {
@@ -29052,7 +29389,7 @@
    "vram": 2147785872,
    "rom": 305296,
    "asm": "asm/nonmatchings/code_80007E20_04A650_04A890/func_80049C90.s",
-   "c": "src/code_80007E20_04A650_04A890/func_80049C90.c",
+   "c": "src/screen/func_80049C90.c",
    "own": {}
   },
   {
@@ -29280,7 +29617,7 @@
    "vram": 2147789552,
    "rom": 308976,
    "asm": "asm/nonmatchings/code_80007E20_04B4B0_04B6F0/func_8004AAF0.s",
-   "c": "src/code_80007E20_04B4B0_04B6F0/func_8004AAF0.c",
+   "c": "src/screen/func_8004AAF0.c",
    "own": {}
   },
   {
@@ -29435,7 +29772,7 @@
    "vram": 2147794848,
    "rom": 314272,
    "asm": "asm/nonmatchings/code_80007E20_04CAA8_04CBA0/func_8004BFA0.s",
-   "c": "src/code_80007E20_04CAA8_04CBA0/func_8004BFA0.c",
+   "c": "src/gfx/sprite/func_8004BFA0.c",
    "own": {}
   },
   {
@@ -29557,7 +29894,7 @@
    "vram": 2147796656,
    "rom": 316080,
    "asm": "asm/nonmatchings/code_80007E20_04D1E8_04D2B0/func_8004C6B0.s",
-   "c": "src/code_80007E20_04D1E8_04D2B0/func_8004C6B0.c",
+   "c": "src/gfx/sprite/func_8004C6B0.c",
    "own": {}
   },
   {
@@ -29611,7 +29948,7 @@
    "vram": 2147797568,
    "rom": 316992,
    "asm": "asm/nonmatchings/code_80007E20_04D5D8_04D640/func_8004CA40.s",
-   "c": "src/code_80007E20_04D5D8_04D640/func_8004CA40.c",
+   "c": "src/gfx/sprite/func_8004CA40.c",
    "own": {}
   },
   {
@@ -29679,7 +30016,7 @@
    "vram": 2147798912,
    "rom": 318336,
    "asm": "asm/nonmatchings/code_80007E20_04D928/func_8004CF80.s",
-   "c": "src/code_80007E20_04D928/func_8004CF80.c",
+   "c": "src/gfx/sprite/func_8004CF80.c",
    "own": {}
   },
   {
@@ -30172,7 +30509,9 @@
    "seg": "code_80007E20_0514A8",
    "vram": 2147813544,
    "rom": 332968,
-   "asm": "asm/nonmatchings/code_80007E20_0514A8/func_800508A8.s"
+   "asm": "asm/nonmatchings/code_80007E20_0514A8/func_800508A8.s",
+   "c": "src/gfx/sprite/func_800508A8.c",
+   "own": {}
   },
   {
    "name": "allocLabelObject",
@@ -30649,7 +30988,7 @@
    "vram": 2147825648,
    "rom": 345072,
    "asm": "asm/nonmatchings/code_80007E20_054144_0543F0/func_800537F0.s",
-   "c": "src/code_80007E20_054144_0543F0/func_800537F0.c",
+   "c": "src/screen/func_800537F0.c",
    "own": {}
   },
   {
@@ -30710,7 +31049,7 @@
    "vram": 2147828128,
    "rom": 347552,
    "asm": "asm/nonmatchings/code_80007E20_054460/func_800541A0.s",
-   "c": "src/code_80007E20_054460/func_800541A0.c",
+   "c": "src/screen/func_800541A0.c",
    "own": {}
   },
   {
@@ -32431,7 +32770,9 @@
    "seg": "code_80007E20_060474",
    "vram": 2147874932,
    "rom": 394356,
-   "asm": "asm/nonmatchings/code_80007E20_060474/func_8005F874.s"
+   "asm": "asm/nonmatchings/code_80007E20_060474/func_8005F874.s",
+   "c": "src/gfx/sprite/func_8005F874.c",
+   "own": {}
   },
   {
    "name": "noopRowFill",
@@ -33124,7 +33465,9 @@
    "seg": "code_80007E20_06451C",
    "vram": 2147891484,
    "rom": 410908,
-   "asm": "asm/nonmatchings/code_80007E20_06451C/func_8006391C.s"
+   "asm": "asm/nonmatchings/code_80007E20_06451C/func_8006391C.s",
+   "c": "src/save/func_8006391C.c",
+   "own": {}
   },
   {
    "name": "unpackFontGlyphs",
@@ -33174,7 +33517,9 @@
    "seg": "code_80007E20_065198",
    "vram": 2147894960,
    "rom": 414384,
-   "asm": "asm/nonmatchings/code_80007E20_065198/func_800646B0.s"
+   "asm": "asm/nonmatchings/code_80007E20_065198/func_800646B0.s",
+   "c": "src/audio/func_800646B0.c",
+   "own": {}
   },
   {
    "name": "amDmaNew",
@@ -33885,7 +34230,7 @@
    "vram": 2147904496,
    "rom": 423920,
    "asm": "asm/nonmatchings/code_80007E20_0677E4_0677F0/func_80066BF0.s",
-   "c": "src/code_80007E20_0677E4_0677F0/func_80066BF0.c",
+   "c": "src/object/func_80066BF0.c",
    "own": {}
   },
   {
@@ -41850,7 +42195,128 @@
   "strlen": 2147988424,
   "memcpy": 2147988460,
   "unsignedDiv64Quotient": 2147988512,
-  "func_8007B440": 2147988544
+  "func_8007B440": 2147988544,
+  "gDefaultHighScoreNames": 2147484964,
+  "sDefaultHiScoreName0": 2147484976,
+  "sDefaultHighScoreName2": 2147484980,
+  "gDefaultHighScoreName2": 2147484984,
+  "sDefaultHiScoreName3": 2147484988,
+  "sDefaultHighScoreName4": 2147484992,
+  "gSaveTitleText": 2147484996,
+  "gTextCredit": 2147485056,
+  "gTextNoController": 2147485064,
+  "sTextPressBForOptions": 2147485080,
+  "gPlayer1LabelText": 2147485108,
+  "sPlayer2Label": 2147485112,
+  "gTextGameOver": 2147485116,
+  "gTextInsertCoin": 2147485128,
+  "gTextPressStart": 2147485140,
+  "sTextWaitAMoment": 2147485152,
+  "sContinueLabelText": 2147485168,
+  "gTextCancel": 2147485180,
+  "gTextQuitGame": 2147485188,
+  "gTextNoControllerResult": 2147485200,
+  "gTextPressBForOptions": 2147485216,
+  "gTextFreePlay": 2147485244,
+  "gPlayer1OverlayLabelText": 2147485256,
+  "sPlayer2LabelAlt": 2147485260,
+  "gTextInsertCoinResult": 2147485264,
+  "gTextPushStart": 2147485276,
+  "gTextContinue": 2147485288,
+  "gTextCancelResult": 2147485300,
+  "gTextQuitGameResult": 2147485308,
+  "sNoControllerText": 2147485360,
+  "gTextPressBButtonForOptions": 2147485376,
+  "gTextCreditLabel": 2147485404,
+  "sPlayer1Label": 2147485412,
+  "sGameOverText": 2147485416,
+  "gPlayer2LabelText": 2147485428,
+  "gTextWaitAMoment": 2147485432,
+  "gTextPressStartStatus": 2147485448,
+  "sMatchContinueLabel": 2147485460,
+  "gTextCongratulations": 2147485472,
+  "gTextCancelStatus": 2147485488,
+  "sQuitGameText": 2147485496,
+  "gTextNoControllerBonus": 2147485520,
+  "gTextPressBButtonHelpBonus": 2147485536,
+  "gTextBonusMiracleRounds": 2147485564,
+  "gTextGoodLuck": 2147485596,
+  "gTextAllRoundsCleared": 2147485608,
+  "sBonusGreatestPuzzleBobblerText": 2147485628,
+  "gTextRank1st": 2147485668,
+  "gTextRank2nd": 2147485672,
+  "sResultLabel": 2147485680,
+  "gTextTime": 2147485688,
+  "gTextGameOverBonus": 2147485716,
+  "gTextCancelBonus": 2147485728,
+  "sBonusQuitGameText": 2147485736,
+  "sTrigNaNResult": 2147496688,
+  "gBitSpreadTable": 2147496880,
+  "gCspDebugTag": 2147497104,
+  "sCSPlayerSourceFile": 2147497108,
+  "sSeqAssertTag": 2147497296,
+  "gSeqPlayerSourceFile": 2147497300,
+  "sAudioAssertTag": 2147497664,
+  "sEnvmixerFileName": 2147497668,
+  "runResultsAndSaveLoop": 2147502060,
+  "loadSoloShooterBalls": 2147573456,
+  "updateSoloShooterBallQueue": 2147574488,
+  "loadShooterBalls": 2147576764,
+  "updateShooterBallQueue": 2147577804,
+  "allocMenuPanelScreen": 2147580144,
+  "createBallObjectAlt2": 2147586864,
+  "createBallObjectAlt3": 2147587168,
+  "createBallObjectAlt4": 2147587472,
+  "createBallObjectAlt6": 2147587776,
+  "createBallObjectAlt": 2147588384,
+  "createBallObjectAlt5": 2147590816,
+  "createBallObjectAlt7": 2147591120,
+  "createBallObjectAlt8": 2147591728,
+  "createBallObjectAlt9": 2147592288,
+  "advanceBallFlight": 2147593196,
+  "createIndexedSpriteObject": 2147598064,
+  "spawnNumberLabels": 2147694524,
+  "createStreamedAnimActor": 2147704816,
+  "createStreamedActorAlt": 2147705472,
+  "createStreamedSpriteActor": 2147706768,
+  "initStreamedSpriteActor": 2147706856,
+  "destroyLinkedStreamObjectAlt": 2147707216,
+  "updateSpriteAnimPair": 2147707284,
+  "drawSpriteObjectWithChild": 2147707456,
+  "sfxQueueAddIfSmallAlt": 2147707540,
+  "applySpriteStateAnim": 2147707580,
+  "createStreamedActorKind": 2147707760,
+  "updateWalkingSprite": 2147708340,
+  "createStreamedFixedActor": 2147710288,
+  "createStreamedActorWithStream": 2147714704,
+  "runResultsFlow": 2147731508,
+  "createTextMenu": 2147733664,
+  "allocStreamedSpriteObject": 2147739488,
+  "drawPlayerSelectScreen": 2147748976,
+  "moveObjectTowardTarget": 2147754276,
+  "createBallObjectAlt10": 2147762256,
+  "createFixedBankObject": 2147762720,
+  "drawObjectSpriteSet": 2147773304,
+  "allocStreamedObjectWithChildren": 2147774032,
+  "updateSpriteFlyIn": 2147778688,
+  "createAiObjectAlt": 2147780848,
+  "allocRelaxScreenObject": 2147785872,
+  "allocMedalScreenObject": 2147789552,
+  "allocBouncingSprite": 2147794848,
+  "allocBouncingSpriteAlt": 2147796656,
+  "allocBouncingSpriteAlt2": 2147797568,
+  "allocDriftingSpriteAlt": 2147798912,
+  "updatePacingSprite": 2147813544,
+  "createBattleScreen": 2147825648,
+  "allocDemoScreenAlt": 2147828128,
+  "drawRotatedSprite": 2147874932,
+  "runMemCardManager": 2147891484,
+  "amDmaTranslateSample": 2147894960,
+  "allocItemSlot": 2147904496,
+  "amDmaIoIndex": 2148204972,
+  "amDmaReplyQueue": 2148228864,
+  "amDmaIoMesgs": 2148434272,
+  "spriteVtxBase": 2148472052
  },
  "tools": {
   "gcc-2.7.2-kmc": {
@@ -42361,7 +42827,7 @@
    "name": "decompdecomp's compiler recipes (AGPL-3.0)",
    "parts": [],
    "files": {
-    "decompdecomp_recipes.py": "\"\"\"decompdecomp's own recipes (toolchains.py) for compilers built from their pinned source, word for word.\"\"\"\nfrom __future__ import annotations\n\nimport os\nimport re\nimport shutil\nimport struct\nimport subprocess\nimport sys\nimport tempfile\nimport time\nfrom pathlib import Path\n\n\nclass ToolchainError(RuntimeError):\n    pass\n\n\nclass limits:\n    @staticmethod\n    def capped(argv, *_, **__):\n        return argv\n\n\n_extract = None  # build.py's checked unpacking\n\n\n_GCC_PM_VARARGS = \"\"\"\\\n#ifndef DECOMP_ARM64_VARARGS_H\n#define DECOMP_ARM64_VARARGS_H\n#if !defined (STANDARD_EXEC_PREFIX) && !defined (GCC_INCLUDE_DIR)\nunion tree_node; struct rtx_def;\nextern void error (char *, ...);\nextern void warning (char *, ...);\nextern void pedwarn (char *, ...);\nextern void fatal (char *, ...);\nextern void sorry (char *, ...);\nextern void really_sorry (char *, ...);\nextern void error_with_decl (union tree_node *, char *, ...);\nextern void warning_with_decl (union tree_node *, char *, ...);\nextern void pedwarn_with_decl (union tree_node *, char *, ...);\nextern void error_with_file_and_line (char *, int, char *, ...);\nextern void warning_with_file_and_line (char *, int, char *, ...);\nextern void pedwarn_with_file_and_line (char *, int, char *, ...);\nextern void error_for_asm (struct rtx_def *, char *, ...);\nextern void warning_for_asm (struct rtx_def *, char *, ...);\n#endif\n#endif\n\"\"\"\n\n\n_GCC_PM_DECLARATIONS = {\n    \"config/mips/mips.c\": (\"extern void   error ();\\n\", \"extern void   fatal ();\\n\", \"extern void   warning ();\\n\"),\n    \"cp/errfn.c\": (\"  extern errorfn error;\\n\", \"  extern errorfn warning;\\n\", \"  extern errorfn pedwarn;\\n\",\n                   \"  extern errorfn error_with_file_and_line;\\n\", \"  extern errorfn warning_with_file_and_line;\\n\",\n                   \"  extern errorfn pedwarn_with_file_and_line;\\n\"),\n}\n\n\ndef _build_gcc_papermario(archive: Path, dest: Path, subdir: str | None, log) -> None:\n    \"\"\"Build the checksum-pinned gcc-papermario (GCC 2.8.1) natively for Apple Silicon.\n\n    Its released Mac build is an Intel program: under Rosetta each launch costs 30-40 ms and one `gcc -S` about\n    230 ms, against 13 ms native, and the permuter and drafts start it thousands of times. Two things make the\n    native build produce the Intel build's bytes (docs/COMPILER_MATCHING_LEARNINGS.md has the comparison):\n    no optimisation of GCC itself, as upstream's CI builds it (clang -O2 miscompiles its float constant folding:\n    a 4294967296.0 came out as the wrong words), and the variadic prototypes above.\n    \"\"\"\n    if not shutil.which(\"/usr/bin/clang\") or not shutil.which(\"/usr/bin/make\"):\n        raise ToolchainError(\"Building GCC 2.8.1 (PM matching) needs Xcode Command Line Tools: \"\n                             \"run `xcode-select --install`, then try again.\")\n    with tempfile.TemporaryDirectory(prefix=\"decomp-gcc-pm-\") as tmp:\n        source = Path(tmp) / \"source\"\n        source.mkdir()\n        _extract(archive, source, subdir)\n        _edit_exactly(source, _GCC_PM_DECLARATIONS, _CONST_DOUBLE_EDITS, \"gcc-papermario\")\n        header = source / \"decomp-arm64-varargs.h\"\n        header.write_text(_GCC_PM_VARARGS, encoding=\"latin-1\")\n        # An archive gives every file one time, and make would then regenerate the shipped parsers with whatever\n        # bison the computer has (a modern one makes a different parser, which doesn't build). Sources older,\n        # the shipped generated files newer.\n        now = time.time()\n        for file in source.rglob(\"*\"):\n            if file.is_file():\n                os.utime(file, (now - 60, now - 60))\n        for name in (\"c-parse.c\", \"c-parse.h\", \"cexp.c\", \"cp/parse.c\", \"cp/parse.h\"):\n            if not (source / name).is_file():\n                raise ToolchainError(f\"The pinned gcc-papermario source has no generated {name}.\")\n            os.utime(source / name, (now, now))\n\n        quiet = (\"-std=gnu89 -Wno-return-type -Wno-error -Wno-error=implicit-function-declaration \"\n                 \"-Wno-implicit-function-declaration -Wno-implicit-int -Wno-int-conversion \"\n                 \"-Wno-incompatible-pointer-types -Wno-deprecated-non-prototype\")\n        env = {k: v for k, v in os.environ.items() if k not in (\"CC\", \"CXX\", \"CFLAGS\", \"CPPFLAGS\", \"LDFLAGS\")}\n        env[\"PATH\"] = \"/usr/bin:/bin:/usr/sbin:/sbin\"\n        commands = [\n            [\"./configure\", \"--target=mips-nintendo-nu64\", \"--prefix=/opt/cross\", \"--with-gnu-as\",\n             \"--disable-gprof\", \"--disable-gdb\", \"--disable-werror\",\n             \"--host=i386-apple-darwin\", \"--build=i386-apple-darwin\"],\n            [\"/usr/bin/make\", \"-j\" + str(min(6, os.cpu_count() or 1)), \"cpp\", \"cc1\", \"xgcc\", \"cc1plus\", \"g++\",\n             f\"CFLAGS={quiet} -include {header}\", f\"HOST_CFLAGS={quiet} -DHAVE_CONFIG_H -DNU64\"],\n        ]\n        for argv in commands:\n            log(\"  building native GCC 2.8.1 (PM matching) for Apple Silicon (first install only): \"\n                + Path(argv[0]).name)\n            try:\n                res = subprocess.run(limits.capped(argv), cwd=source, capture_output=True, text=True,\n                                     errors=\"replace\", timeout=900, env=dict(env, CC=\"/usr/bin/clang\", CFLAGS=quiet))\n            except (OSError, subprocess.TimeoutExpired) as error:\n                raise ToolchainError(f\"Couldn't build GCC 2.8.1 (PM matching): {error}. \"\n                                     \"Check Xcode Command Line Tools and try again.\") from error\n            if res.returncode:\n                raise ToolchainError(\"Couldn't build GCC 2.8.1 (PM matching). Check Xcode Command Line Tools \"\n                                     \"and try again.\\n\" + (res.stdout + res.stderr)[-4000:])\n        _check_gcc_papermario(source, Path(tmp))\n        for name, binary in {\"cpp\": \"cpp\", \"cc1\": \"cc1\", \"gcc\": \"xgcc\", \"cc1plus\": \"cc1plus\", \"g++\": \"g++\"}.items():\n            if not (source / binary).is_file():\n                raise ToolchainError(f\"The GCC 2.8.1 (PM matching) build did not produce {name} ({binary}).\")\n            shutil.copy2(source / binary, dest / name)\n            (dest / name).chmod(0o755)\n\n\ndef _check_gcc_papermario(build: Path, tmp: Path) -> None:\n    \"\"\"The two ways a native build went wrong, checked before it is installed: a float constant folded to the\n    wrong words, and a compile error that crashes instead of being reported.\"\"\"\n    _check_native_gcc(build, tmp, \"GCC 2.8.1 (PM matching)\")\n\n\ndef _check_native_gcc(build: Path, tmp: Path, name: str) -> None:\n    \"\"\"(_check_gcc_papermario, for any old GCC built natively for Apple Silicon.)\"\"\"\n    floats, broken = tmp / \"floats.c\", tmp / \"broken.c\"\n    floats.write_text(\"double f(unsigned int x) { return x; }\\ndouble g(double x) { return x * 1e300; }\\n\",\n                      encoding=\"utf-8\")\n    broken.write_text(\"int f(void) { return undeclared; }\\n\", encoding=\"utf-8\")\n    runs = {}\n    for src in (floats, broken):\n        try:\n            runs[src] = subprocess.run([str(build / \"cc1\"), \"-quiet\", \"-O2\", \"-G0\", \"-mips3\", str(src),\n                                        \"-o\", str(src.with_suffix(\".s\"))],\n                                       capture_output=True, text=True, errors=\"replace\", timeout=30)\n        except (OSError, subprocess.TimeoutExpired) as error:\n            raise ToolchainError(f\"The native {name} failed its check: {error}\") from error\n    asm = floats.with_suffix(\".s\").read_text(errors=\"replace\") if floats.with_suffix(\".s\").is_file() else \"\"\n    if runs[floats].returncode or not re.search(r\"li\\.d\\s+\\$f\\d+,4\\.29496729600000000000e9\", asm) or not all(\n            re.search(rf\"\\.word\\s+{word}\\b\", asm) for word in (\"0x7e37e43c\", \"0x8800759c\")):\n        raise ToolchainError(f\"The native {name} folds float constants wrongly; not installing it.\\n\"\n                             + runs[floats].stderr[-2000:] + asm[-2000:])\n    if runs[broken].returncode != 33 or \"undeclared\" not in runs[broken].stderr:\n        raise ToolchainError(f\"The native {name} doesn't report compile errors (exit \"\n                             f\"{runs[broken].returncode}); not installing it.\\n\" + runs[broken].stderr[-2000:])\n\n\n_SN64_CONST_DOUBLE = \"\"\"\n/* decompdecomp: copy a CONST_DOUBLE's value one HOST_WIDE_INT per operand slot, as a 32-bit host lays it out.  */\nstatic void decomp_cd_get (struct rtx_def *x, char *to, int size) __attribute__ ((unused));\nstatic void decomp_cd_put (struct rtx_def *x, char *from, int size) __attribute__ ((unused));\nstatic int decomp_cd_cmp (struct rtx_def *x, char *with, int size) __attribute__ ((unused));\nstatic void decomp_cd_get (struct rtx_def *x, char *to, int size)\n{ int i; for (i = 0; i * (int) sizeof (HOST_WIDE_INT) < size; i++)\n    __builtin_memcpy (to + i * sizeof (HOST_WIDE_INT), (char *) &XWINT (x, 2 + i), sizeof (HOST_WIDE_INT)); }\nstatic void decomp_cd_put (struct rtx_def *x, char *from, int size)\n{ int i; for (i = 0; i * (int) sizeof (HOST_WIDE_INT) < size; i++)\n    __builtin_memcpy ((char *) &XWINT (x, 2 + i), from + i * sizeof (HOST_WIDE_INT), sizeof (HOST_WIDE_INT)); }\nstatic int decomp_cd_cmp (struct rtx_def *x, char *with, int size)\n{ int i; for (i = 0; i * (int) sizeof (HOST_WIDE_INT) < size; i++)\n    if (__builtin_memcmp ((char *) &XWINT (x, 2 + i), with + i * sizeof (HOST_WIDE_INT), sizeof (HOST_WIDE_INT))) return 1;\n  return 0; }\n\"\"\"\n\n\n_SN64_EDITS = (\n    (\"rtl.h\", \"extern int rtx_to_tree_code\\tPROTO((enum rtx_code));\\n\",\n     \"extern int rtx_to_tree_code\\tPROTO((enum rtx_code));\\n\" + _SN64_CONST_DOUBLE),\n    (\"real.h\", \"bcopy ((char *) &CONST_DOUBLE_LOW ((from)), (char *) &u, sizeof u);\",\n     \"decomp_cd_get ((from), (char *) &u, sizeof u);\"),\n    (\"emit-rtl.c\", \"bcopy ((char *) &u, (char *) &CONST_DOUBLE_LOW (tem), sizeof u);\",\n     \"decomp_cd_put (tem, (char *) &u, sizeof u);\"),\n    (\"dwarf2out.c\", \"bcopy ((char *) &CONST_DOUBLE_LOW (rtl), (char *) &u, sizeof u);\",\n     \"decomp_cd_get (rtl, (char *) &u, sizeof u);\"),\n    (\"varasm.c\", \"! bcmp ((char *) &CONST_DOUBLE_LOW (r), (char *) &u, sizeof u)\",\n     \"! decomp_cd_cmp (r, (char *) &u, sizeof u)\"),\n    (\"varasm.c\", \"bcopy ((char *) &u, (char *) &CONST_DOUBLE_LOW (r), sizeof u);\",\n     \"decomp_cd_put (r, (char *) &u, sizeof u);\"),\n    (\"varasm.c\", \"bcopy ((char *) &CONST_DOUBLE_LOW (x),\\n\\t\\t (char *) &value->un.du, sizeof value->un.du);\",\n     \"decomp_cd_get (x, (char *) &value->un.du, sizeof value->un.du);\"),\n    (\"varasm.c\", \"bcopy ((char *) &CONST_DOUBLE_LOW (x), (char *) &u, sizeof u);\\n\\t  assemble_real\",\n     \"decomp_cd_get (x, (char *) &u, sizeof u);\\n\\t  assemble_real\"),\n    (\"config/mips/mips.c\", \"extern void   error ();\\n\", \"\"),\n    (\"config/mips/mips.c\", \"extern void   fatal ();\\n\", \"\"),\n    (\"config/mips/mips.c\", \"extern void   warning ();\\n\", \"\"),\n    (\"profile.c\", '#include \"gcov-io.h\"\\n',\n     '#include \"gcov-io.h\"\\nextern void emit_library_call (struct rtx_def *, int, enum machine_mode, int, ...);\\n'),\n    (\"bc-optab.h\", \"extern struct increment_operator optab_postincrement_expr[];\\n\",\n     \"extern struct increment_operator optab_postincrement_expr[];\\n\"\n     \"extern void bc_emit_instruction (enum bytecode_opcode, ...);\\n\"),\n)\n\n\n_CONST_DOUBLE_EDITS = {\n    \"rtl.h\": tuple((old, new) for file, old, new in _SN64_EDITS if file == \"rtl.h\"),\n    \"varasm.c\": tuple((old, new) for file, old, new in _SN64_EDITS\n                      if file == \"varasm.c\" and \"CONST_DOUBLE_LOW (x)\" in old),\n}\n\n\n_GCC_KMC_DECLARATIONS = {\n    \"config/mips/mips.c\": (\"extern void   error ();\\n\", \"extern void   fatal ();\\n\", \"extern void   warning ();\\n\"),\n    \"cp/call.c\": (\"extern void sorry ();\\n\",),\n    \"cp/sig.c\": (\"extern void error ();\\n\", \"extern void sorry ();\\n\"),\n    \"cp/typeck.c\": (\"extern void error ();\\n\", \"extern void warning ();\\n\"),\n    \"cp/typeck2.c\": (\"extern void pedwarn (), error ();\\n\",),\n    \"cp/errfn.c\": _GCC_PM_DECLARATIONS[\"cp/errfn.c\"],\n}\n\n\n_GCC_KMC_EDITS = {\n    **_CONST_DOUBLE_EDITS,\n    \"cp/errfn.c\": (\n        (\"static void\\ncp_thing (\", \"extern errorfn compiler_error;\\n\\nstatic void\\ncp_thing (\"),\n        (\"      (*errfn) (file, line, fmt, ARGSLIST);\\n\",\n         \"      (*(void (*) (char *, int, char *, ...)) errfn) (file, line, fmt, ARGSLIST);\\n\"),\n        (\"  else\\n    (*errfn) (fmt, ARGSLIST);\\n\",\n         \"  else if (errfn == compiler_error)\\n    (*errfn) (fmt, ARGSLIST);\\n\"\n         \"  else\\n    (*(void (*) (char *, ...)) errfn) (fmt, ARGSLIST);\\n\"),\n    ),\n    \"cp/method.c\": (\n        (\"      error_with_decl (\\\"implementation-reserved name `%s' used\\\");\\n\",\n         \"      (*(void (*) ()) error_with_decl) (\\\"implementation-reserved name `%s' used\\\");\\n\"),\n        (\"    error (\\\"overloading function `%s' cannot be done in C language context\\\");\\n\",\n         \"    error (\\\"overloading function `%s' cannot be done in C language context\\\", (char *) 0);\\n\"),\n    ),\n    # Four diagnostics have a %s and no argument: Intel read whatever its register held (a transparent union\n    # warned \"cannot make `(null)'...\"), arm64 the stack, which crashed. A null pointer prints Intel's \"(null)\".\n    \"c-common.c\": ((\"\\t\\terror (\\\"unrecognized format specifier for `%s'\\\");\\n\",\n                    \"\\t\\terror (\\\"unrecognized format specifier for `%s'\\\", (char *) 0);\\n\"),),\n    \"c-decl.c\": ((\"      warning (\\\"cannot make `%s' a transparent union\\\");\\n\",\n                  \"      warning (\\\"cannot make `%s' a transparent union\\\", (char *) 0);\\n\"),),\n    \"cp/init.c\": ((\"multiple inheritance lattice\\\");\\n\", \"multiple inheritance lattice\\\", (char *) 0);\\n\"),),\n}\n\n\n_NATIVE_HOST = \"Apple Silicon\" if sys.platform == \"darwin\" else \"this Arm computer\"\n\n\n_BUILD_TOOLS_HINT = (\"Check Xcode Command Line Tools and try again.\" if sys.platform == \"darwin\"\n                     else \"Install clang and make (apt install clang make) and try again.\")\n\n\ndef _need_build_tools(what: str, *also: str) -> None:\n    \"\"\"`also`: what a recipe runs besides clang and make (git, patch), which a small Linux install may not have.\"\"\"\n    missing = [t for t in (\"clang\", \"make\", *also) if not shutil.which(f\"/usr/bin/{t}\")]\n    if not missing:\n        return\n    if sys.platform == \"darwin\":\n        raise ToolchainError(f\"Building {what} needs Xcode Command Line Tools: run `xcode-select --install`, \"\n                             \"then try again.\")\n    names = \" and \".join(missing)\n    raise ToolchainError(f\"Building {what} needs {names} in /usr/bin: install with apt install {' '.join(missing)} \"\n                         \"(or your distribution's package manager), then try again.\")\n\n\n_OLD_GNU_QUIET = (\"-DDARWIN -Wno-return-type -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int \"\n                  \"-Wno-int-conversion -Wno-incompatible-pointer-types -Wno-deprecated-non-prototype\")\n\n\ndef _old_gnu_build(source: Path, commands: list[list[str]], quiet: str, what: str, log) -> None:\n    \"\"\"Run an old GNU package's configure and make with Xcode's clang and nothing else from PATH (a modern bison\n    makes parsers that don't build). The CFLAGS reach configure too: its probes fail under a newer clang's\n    errors otherwise (gas then decided `inline` doesn't exist and macOS's ctype.h defined its functions twice).\"\"\"\n    env = {k: v for k, v in os.environ.items() if k not in (\"CC\", \"CXX\", \"CFLAGS\", \"CPPFLAGS\", \"LDFLAGS\")}\n    env.update(PATH=\"/usr/bin:/bin:/usr/sbin:/sbin\", CC=\"/usr/bin/clang\", CFLAGS=quiet)\n    for argv in commands:\n        log(f\"  building native {what} for {_NATIVE_HOST} (first install only): {Path(argv[0]).name} \"\n            + \" \".join(a for a in argv[1:] if not a.startswith(\"-\") and \"=\" not in a))\n        try:\n            res = subprocess.run(limits.capped(argv), cwd=source, capture_output=True, text=True,\n                                 errors=\"replace\", timeout=900, env=env)\n        except (OSError, subprocess.TimeoutExpired) as error:\n            raise ToolchainError(f\"Couldn't build {what}: {error}. {_BUILD_TOOLS_HINT}\") from error\n        if res.returncode:\n            raise ToolchainError(f\"Couldn't build {what}. {_BUILD_TOOLS_HINT}\\n\"\n                                 + (res.stdout + res.stderr)[-4000:])\n\n\ndef _edit_exactly(source: Path, removals: dict, edits: dict, what: str) -> None:\n    for name in dict.fromkeys([*removals, *edits]):\n        file = source / name\n        text = file.read_text(encoding=\"latin-1\") if file.is_file() else \"\"\n        for old, new in [(line, \"\") for line in removals.get(name, ())] + list(edits.get(name, ())):\n            if text.count(old) != 1:\n                raise ToolchainError(f\"The pinned {what} {name} no longer matches its arm64 fix.\")\n            text = text.replace(old, new, 1)\n        file.write_text(text, encoding=\"latin-1\")\n\n\ndef _date_generated(source: Path, generated: tuple[str, ...], what: str) -> None:\n    \"\"\"An archive gives every file one time: sources older, the shipped generated files (parsers) newer, so make\n    uses them rather than regenerating them.\"\"\"\n    now = time.time()\n    for file in source.rglob(\"*\"):\n        if file.is_file():\n            os.utime(file, (now - 60, now - 60))\n    for name in generated:\n        if not (source / name).is_file():\n            raise ToolchainError(f\"The pinned {what} source has no generated {name}.\")\n        os.utime(source / name, (now, now))\n\n\ndef _build_gcc_kmc(archive: Path, dest: Path, subdir: str | None, log) -> None:\n    \"\"\"Build the checksum-pinned decompals GCC 2.7.2 (the source of the KMC compiler's released Mac build) natively\n    for Apple Silicon, as _build_gcc_papermario does GCC 2.8.1: the released Intel build costs a Rosetta start on\n    every compile. Built as upstream's CI built it (unoptimised, -DDARWIN), with the variadic prototypes and the\n    edits above; wherever the Intel build compiles, the output is the same (docs/COMPILER_MATCHING_LEARNINGS.md\n    has the comparison, and the variable-length arrays only the Intel build crashes on).\"\"\"\n    what = \"GCC 2.7.2 (KMC)\"\n    _need_build_tools(what)\n    with tempfile.TemporaryDirectory(prefix=\"decomp-gcc-kmc-\") as tmp:\n        source = Path(tmp) / \"source\"\n        source.mkdir()\n        _extract(archive, source, subdir)\n        _edit_exactly(source, _GCC_KMC_DECLARATIONS, _GCC_KMC_EDITS, what)\n        header = source / \"decomp-arm64-varargs.h\"\n        header.write_text(_GCC_PM_VARARGS, encoding=\"latin-1\")\n        _date_generated(source, (\"c-parse.c\", \"c-parse.h\", \"cexp.c\", \"cp/parse.c\", \"cp/parse.h\", \"bi-parser.c\",\n                                 \"bi-parser.h\"), what)\n        quiet = \"-std=gnu89 \" + _OLD_GNU_QUIET\n        jobs = \"-j\" + str(min(6, os.cpu_count() or 1))\n        _old_gnu_build(source, [\n            [\"./configure\", \"--target=mips-mips-gnu\", \"--prefix=/opt/cross\", \"--with-gnu-as\", \"--disable-gprof\",\n             \"--disable-gdb\", \"--disable-werror\", \"--host=i386-apple-darwin\", \"--build=i386-apple-darwin\"],\n            # The prototypes go into GCC's own files, not the generators (their static fatal()) ...\n            [\"/usr/bin/make\", jobs, \"xgcc\", \"cc1\", \"cc1plus\", \"cpp\", \"cccp\", \"CC=/usr/bin/clang\",\n             f\"CFLAGS={quiet} -include {header}\", f\"HOST_CFLAGS=$(INTERNAL_CFLAGS) $(X_CFLAGS) $(T_CFLAGS) {quiet}\"],\n            # ... nor the g++ driver, which has static error() and fatal() and no macro the header could test.\n            [\"/usr/bin/make\", \"g++\", \"CC=/usr/bin/clang\", f\"CFLAGS={quiet}\"],\n        ], quiet, what, log)\n        _check_native_gcc(source, Path(tmp), what)\n        for name, binary in {\"gcc\": \"xgcc\", \"cc1\": \"cc1\", \"cc1plus\": \"cc1plus\", \"cpp\": \"cpp\", \"cccp\": \"cccp\",\n                             \"g++\": \"g++\"}.items():\n            if not (source / binary).is_file():\n                raise ToolchainError(f\"The {what} build did not produce {name} ({binary}).\")\n            shutil.copy2(source / binary, dest / name)\n            (dest / name).chmod(0o755)\n\n\ndef _build_binutils_kmc(archive: Path, dest: Path, subdir: str | None, log) -> None:\n    \"\"\"Build the checksum-pinned decompals binutils 2.6 (the KMC compiler's assembler and tools) natively for Apple\n    Silicon, the programs upstream's release holds, from the same source and options.\"\"\"\n    what = \"binutils 2.6 (KMC)\"\n    _need_build_tools(what)\n    with tempfile.TemporaryDirectory(prefix=\"decomp-binutils-kmc-\") as tmp:\n        source = Path(tmp) / \"source\"\n        source.mkdir()\n        _extract(archive, source, subdir)\n        _date_generated(source, (\"binutils/arparse.c\", \"binutils/arparse.h\", \"binutils/arlex.c\"), what)\n        quiet = \"-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 \" + _OLD_GNU_QUIET\n        _old_gnu_build(source, [\n            [\"./configure\", \"--target=mips-kmc-elf\", \"--prefix=/opt/cross\", \"--disable-gprof\", \"--disable-gdb\",\n             \"--disable-werror\", \"--host=i386-apple-darwin\", \"--build=i386-apple-darwin\"],\n            *[[\"/usr/bin/make\", \"-C\", folder, \"CC=/usr/bin/clang\", f\"CFLAGS={quiet}\"]\n              for folder in (\"bfd\", \"opcodes\", \"libiberty\", \"gas\", \"binutils\")],\n        ], quiet, what, log)\n        _check_kmc_as(source / \"gas\" / \"as.new\", Path(tmp))\n        for name, binary in {\"as\": \"gas/as.new\", \"ar\": \"binutils/ar\", \"strip\": \"binutils/strip.new\",\n                             \"objcopy\": \"binutils/objcopy\", \"c++filt\": \"binutils/c++filt\"}.items():\n            if not (source / binary).is_file():\n                raise ToolchainError(f\"The {what} build did not produce {name} ({binary}).\")\n            shutil.copy2(source / binary, dest / name)\n            (dest / name).chmod(0o755)\n\n\ndef _check_kmc_as(assembler: Path, tmp: Path) -> None:\n    \"\"\"A native assembler that assembles a MIPS III function to its known words and reports a bad opcode.\"\"\"\n    good, bad = tmp / \"good.s\", tmp / \"bad.s\"\n    good.write_text(\"\\t.set noreorder\\n\\t.text\\nf:\\n\\tdaddu $2,$4,$5\\n\\tjr $31\\n\\tnop\\n\", encoding=\"utf-8\")\n    bad.write_text(\"\\t.text\\n\\tnotanopcode $3\\n\", encoding=\"utf-8\")\n    runs = {}\n    for src in (good, bad):\n        try:\n            runs[src] = subprocess.run([str(assembler), \"-G0\", \"-mips3\", \"-o\", str(src.with_suffix(\".o\")), str(src)],\n                                       capture_output=True, text=True, errors=\"replace\", timeout=30)\n        except (OSError, subprocess.TimeoutExpired) as error:\n            raise ToolchainError(f\"The native binutils 2.6 (KMC) assembler failed its check: {error}\") from error\n    obj = good.with_suffix(\".o\").read_bytes() if good.with_suffix(\".o\").is_file() else b\"\"\n    if runs[good].returncode or not obj.startswith(b\"\\x7fELF\") or bytes.fromhex(\"0085102d03e00008\") not in obj:\n        raise ToolchainError(\"The native binutils 2.6 (KMC) assembler doesn't assemble MIPS correctly; not \"\n                             \"installing it.\\n\" + runs[good].stderr[-2000:])\n    if runs[bad].returncode != 1 or \"notanopcode\" not in runs[bad].stderr:\n        raise ToolchainError(\"The native binutils 2.6 (KMC) assembler doesn't report errors (exit \"\n                             f\"{runs[bad].returncode}); not installing it.\\n\" + runs[bad].stderr[-2000:])\n\n\nBUILDS = {'gcc-2.7.2-kmc': _build_gcc_kmc, 'binutils-2.6-kmc': _build_binutils_kmc, 'gcc-papermario': _build_gcc_papermario}\n"
+    "decompdecomp_recipes.py": "\"\"\"decompdecomp's own recipes (toolchains.py) for compilers built from their pinned source, word for word.\"\"\"\nfrom __future__ import annotations\n\nimport os\nimport re\nimport shutil\nimport struct\nimport subprocess\nimport sys\nimport tempfile\nimport time\nfrom pathlib import Path\n\n\nclass ToolchainError(RuntimeError):\n    pass\n\n\nclass limits:\n    @staticmethod\n    def capped(argv, *_, **__):\n        return argv\n\n\n_extract = None  # build.py's checked unpacking\n\n\n_GCC_PM_VARARGS = \"\"\"\\\n#ifndef DECOMP_ARM64_VARARGS_H\n#define DECOMP_ARM64_VARARGS_H\n#if !defined (STANDARD_EXEC_PREFIX) && !defined (GCC_INCLUDE_DIR)\nunion tree_node; struct rtx_def;\nextern void error (char *, ...);\nextern void warning (char *, ...);\nextern void pedwarn (char *, ...);\nextern void fatal (char *, ...);\nextern void sorry (char *, ...);\nextern void really_sorry (char *, ...);\nextern void error_with_decl (union tree_node *, char *, ...);\nextern void warning_with_decl (union tree_node *, char *, ...);\nextern void pedwarn_with_decl (union tree_node *, char *, ...);\nextern void error_with_file_and_line (char *, int, char *, ...);\nextern void warning_with_file_and_line (char *, int, char *, ...);\nextern void pedwarn_with_file_and_line (char *, int, char *, ...);\nextern void error_for_asm (struct rtx_def *, char *, ...);\nextern void warning_for_asm (struct rtx_def *, char *, ...);\n#endif\n#endif\n\"\"\"\n\n\n_GCC_PM_DECLARATIONS = {\n    \"config/mips/mips.c\": (\"extern void   error ();\\n\", \"extern void   fatal ();\\n\", \"extern void   warning ();\\n\"),\n    \"cp/errfn.c\": (\"  extern errorfn error;\\n\", \"  extern errorfn warning;\\n\", \"  extern errorfn pedwarn;\\n\",\n                   \"  extern errorfn error_with_file_and_line;\\n\", \"  extern errorfn warning_with_file_and_line;\\n\",\n                   \"  extern errorfn pedwarn_with_file_and_line;\\n\"),\n}\n\n\ndef _build_gcc_papermario(archive: Path, dest: Path, subdir: str | None, log) -> None:\n    \"\"\"Build the checksum-pinned gcc-papermario (GCC 2.8.1) natively for Apple Silicon.\n\n    Its released Mac build is an Intel program: under Rosetta each launch costs 30-40 ms and one `gcc -S` about\n    230 ms, against 13 ms native, and the permuter and drafts start it thousands of times. Two things make the\n    native build produce the Intel build's bytes (docs/COMPILER_MATCHING_LEARNINGS.md has the comparison):\n    no optimisation of GCC itself, as upstream's CI builds it (clang -O2 miscompiles its float constant folding:\n    a 4294967296.0 came out as the wrong words), and the variadic prototypes above.\n    \"\"\"\n    if not shutil.which(\"/usr/bin/clang\") or not shutil.which(\"/usr/bin/make\"):\n        raise ToolchainError(\"Building GCC 2.8.1 (PM matching) needs Xcode Command Line Tools: \"\n                             \"run `xcode-select --install`, then try again.\")\n    with tempfile.TemporaryDirectory(prefix=\"decomp-gcc-pm-\") as tmp:\n        source = Path(tmp) / \"source\"\n        source.mkdir()\n        _extract(archive, source, subdir)\n        _edit_exactly(source, _GCC_PM_DECLARATIONS, _CONST_DOUBLE_EDITS, \"gcc-papermario\")\n        header = source / \"decomp-arm64-varargs.h\"\n        header.write_text(_GCC_PM_VARARGS, encoding=\"latin-1\")\n        # An archive gives every file one time, and make would then regenerate the shipped parsers with whatever\n        # bison the computer has (a modern one makes a different parser, which doesn't build). Sources older,\n        # the shipped generated files newer.\n        now = time.time()\n        for file in source.rglob(\"*\"):\n            if file.is_file():\n                os.utime(file, (now - 60, now - 60))\n        for name in (\"c-parse.c\", \"c-parse.h\", \"cexp.c\", \"cp/parse.c\", \"cp/parse.h\"):\n            if not (source / name).is_file():\n                raise ToolchainError(f\"The pinned gcc-papermario source has no generated {name}.\")\n            os.utime(source / name, (now, now))\n\n        quiet = (\"-std=gnu89 -Wno-return-type -Wno-error -Wno-error=implicit-function-declaration \"\n                 \"-Wno-implicit-function-declaration -Wno-implicit-int -Wno-int-conversion \"\n                 \"-Wno-incompatible-pointer-types -Wno-deprecated-non-prototype\")\n        env = {k: v for k, v in os.environ.items() if k not in (\"CC\", \"CXX\", \"CFLAGS\", \"CPPFLAGS\", \"LDFLAGS\")}\n        env[\"PATH\"] = \"/usr/bin:/bin:/usr/sbin:/sbin\"\n        commands = [\n            [\"./configure\", \"--target=mips-nintendo-nu64\", \"--prefix=/opt/cross\", \"--with-gnu-as\",\n             \"--disable-gprof\", \"--disable-gdb\", \"--disable-werror\",\n             \"--host=i386-apple-darwin\", \"--build=i386-apple-darwin\"],\n            [\"/usr/bin/make\", \"-j\" + str(min(6, os.cpu_count() or 1)), \"cpp\", \"cc1\", \"xgcc\", \"cc1plus\", \"g++\",\n             f\"CFLAGS={quiet} -include {header}\", f\"HOST_CFLAGS={quiet} -DHAVE_CONFIG_H -DNU64\"],\n        ]\n        for argv in commands:\n            log(\"  building native GCC 2.8.1 (PM matching) for Apple Silicon (first install only): \"\n                + Path(argv[0]).name)\n            try:\n                res = subprocess.run(limits.capped(argv), cwd=source, capture_output=True, text=True,\n                                     errors=\"replace\", timeout=900, env=dict(env, CC=\"/usr/bin/clang\", CFLAGS=quiet))\n            except (OSError, subprocess.TimeoutExpired) as error:\n                raise ToolchainError(f\"Couldn't build GCC 2.8.1 (PM matching): {error}. \"\n                                     \"Check Xcode Command Line Tools and try again.\") from error\n            if res.returncode:\n                raise ToolchainError(\"Couldn't build GCC 2.8.1 (PM matching). Check Xcode Command Line Tools \"\n                                     \"and try again.\\n\" + (res.stdout + res.stderr)[-4000:])\n        _check_gcc_papermario(source, Path(tmp))\n        for name, binary in {\"cpp\": \"cpp\", \"cc1\": \"cc1\", \"gcc\": \"xgcc\", \"cc1plus\": \"cc1plus\", \"g++\": \"g++\"}.items():\n            if not (source / binary).is_file():\n                raise ToolchainError(f\"The GCC 2.8.1 (PM matching) build did not produce {name} ({binary}).\")\n            shutil.copy2(source / binary, dest / name)\n            (dest / name).chmod(0o755)\n\n\ndef _check_gcc_papermario(build: Path, tmp: Path) -> None:\n    \"\"\"The two ways a native build went wrong, checked before it is installed: a float constant folded to the\n    wrong words, and a compile error that crashes instead of being reported.\"\"\"\n    _check_native_gcc(build, tmp, \"GCC 2.8.1 (PM matching)\")\n\n\ndef _check_native_gcc(build: Path, tmp: Path, name: str) -> None:\n    \"\"\"(_check_gcc_papermario, for any old GCC built natively for Apple Silicon.)\"\"\"\n    floats, broken = tmp / \"floats.c\", tmp / \"broken.c\"\n    floats.write_text(\"double f(unsigned int x) { return x; }\\ndouble g(double x) { return x * 1e300; }\\n\",\n                      encoding=\"utf-8\")\n    broken.write_text(\"int f(void) { return undeclared; }\\n\", encoding=\"utf-8\")\n    runs = {}\n    for src in (floats, broken):\n        try:\n            runs[src] = subprocess.run([str(build / \"cc1\"), \"-quiet\", \"-O2\", \"-G0\", \"-mips3\", str(src),\n                                        \"-o\", str(src.with_suffix(\".s\"))],\n                                       capture_output=True, text=True, errors=\"replace\", timeout=30)\n        except (OSError, subprocess.TimeoutExpired) as error:\n            raise ToolchainError(f\"The native {name} failed its check: {error}\") from error\n    asm = floats.with_suffix(\".s\").read_text(errors=\"replace\") if floats.with_suffix(\".s\").is_file() else \"\"\n    if runs[floats].returncode or not re.search(r\"li\\.d\\s+\\$f\\d+,4\\.29496729600000000000e9\", asm) or not all(\n            re.search(rf\"\\.word\\s+{word}\\b\", asm) for word in (\"0x7e37e43c\", \"0x8800759c\")):\n        raise ToolchainError(f\"The native {name} folds float constants wrongly; not installing it.\\n\"\n                             + runs[floats].stderr[-2000:] + asm[-2000:])\n    if runs[broken].returncode != 33 or \"undeclared\" not in runs[broken].stderr:\n        raise ToolchainError(f\"The native {name} doesn't report compile errors (exit \"\n                             f\"{runs[broken].returncode}); not installing it.\\n\" + runs[broken].stderr[-2000:])\n\n\n_SN64_CONST_DOUBLE = \"\"\"\n/* decompdecomp: copy a CONST_DOUBLE's value one HOST_WIDE_INT per operand slot, as a 32-bit host lays it out.  */\nstatic void decomp_cd_get (struct rtx_def *x, char *to, int size) __attribute__ ((unused));\nstatic void decomp_cd_put (struct rtx_def *x, char *from, int size) __attribute__ ((unused));\nstatic int decomp_cd_cmp (struct rtx_def *x, char *with, int size) __attribute__ ((unused));\nstatic void decomp_cd_get (struct rtx_def *x, char *to, int size)\n{ int i; for (i = 0; i * (int) sizeof (HOST_WIDE_INT) < size; i++)\n    __builtin_memcpy (to + i * sizeof (HOST_WIDE_INT), (char *) &XWINT (x, 2 + i), sizeof (HOST_WIDE_INT)); }\nstatic void decomp_cd_put (struct rtx_def *x, char *from, int size)\n{ int i; for (i = 0; i * (int) sizeof (HOST_WIDE_INT) < size; i++)\n    __builtin_memcpy ((char *) &XWINT (x, 2 + i), from + i * sizeof (HOST_WIDE_INT), sizeof (HOST_WIDE_INT)); }\nstatic int decomp_cd_cmp (struct rtx_def *x, char *with, int size)\n{ int i; for (i = 0; i * (int) sizeof (HOST_WIDE_INT) < size; i++)\n    if (__builtin_memcmp ((char *) &XWINT (x, 2 + i), with + i * sizeof (HOST_WIDE_INT), sizeof (HOST_WIDE_INT))) return 1;\n  return 0; }\n\"\"\"\n\n\n_SN64_EDITS = (\n    (\"rtl.h\", \"extern int rtx_to_tree_code\\tPROTO((enum rtx_code));\\n\",\n     \"extern int rtx_to_tree_code\\tPROTO((enum rtx_code));\\n\" + _SN64_CONST_DOUBLE),\n    (\"real.h\", \"bcopy ((char *) &CONST_DOUBLE_LOW ((from)), (char *) &u, sizeof u);\",\n     \"decomp_cd_get ((from), (char *) &u, sizeof u);\"),\n    (\"emit-rtl.c\", \"bcopy ((char *) &u, (char *) &CONST_DOUBLE_LOW (tem), sizeof u);\",\n     \"decomp_cd_put (tem, (char *) &u, sizeof u);\"),\n    (\"dwarf2out.c\", \"bcopy ((char *) &CONST_DOUBLE_LOW (rtl), (char *) &u, sizeof u);\",\n     \"decomp_cd_get (rtl, (char *) &u, sizeof u);\"),\n    (\"varasm.c\", \"! bcmp ((char *) &CONST_DOUBLE_LOW (r), (char *) &u, sizeof u)\",\n     \"! decomp_cd_cmp (r, (char *) &u, sizeof u)\"),\n    (\"varasm.c\", \"bcopy ((char *) &u, (char *) &CONST_DOUBLE_LOW (r), sizeof u);\",\n     \"decomp_cd_put (r, (char *) &u, sizeof u);\"),\n    (\"varasm.c\", \"bcopy ((char *) &CONST_DOUBLE_LOW (x),\\n\\t\\t (char *) &value->un.du, sizeof value->un.du);\",\n     \"decomp_cd_get (x, (char *) &value->un.du, sizeof value->un.du);\"),\n    (\"varasm.c\", \"bcopy ((char *) &CONST_DOUBLE_LOW (x), (char *) &u, sizeof u);\\n\\t  assemble_real\",\n     \"decomp_cd_get (x, (char *) &u, sizeof u);\\n\\t  assemble_real\"),\n    (\"config/mips/mips.c\", \"extern void   error ();\\n\", \"\"),\n    (\"config/mips/mips.c\", \"extern void   fatal ();\\n\", \"\"),\n    (\"config/mips/mips.c\", \"extern void   warning ();\\n\", \"\"),\n    (\"profile.c\", '#include \"gcov-io.h\"\\n',\n     '#include \"gcov-io.h\"\\nextern void emit_library_call (struct rtx_def *, int, enum machine_mode, int, ...);\\n'),\n    (\"bc-optab.h\", \"extern struct increment_operator optab_postincrement_expr[];\\n\",\n     \"extern struct increment_operator optab_postincrement_expr[];\\n\"\n     \"extern void bc_emit_instruction (enum bytecode_opcode, ...);\\n\"),\n)\n\n\n_CONST_DOUBLE_EDITS = {\n    \"rtl.h\": tuple((old, new) for file, old, new in _SN64_EDITS if file == \"rtl.h\"),\n    \"varasm.c\": tuple((old, new) for file, old, new in _SN64_EDITS\n                      if file == \"varasm.c\" and \"CONST_DOUBLE_LOW (x)\" in old),\n}\n\n\n_GCC_KMC_DECLARATIONS = {\n    \"config/mips/mips.c\": (\"extern void   error ();\\n\", \"extern void   fatal ();\\n\", \"extern void   warning ();\\n\"),\n    \"cp/call.c\": (\"extern void sorry ();\\n\",),\n    \"cp/sig.c\": (\"extern void error ();\\n\", \"extern void sorry ();\\n\"),\n    \"cp/typeck.c\": (\"extern void error ();\\n\", \"extern void warning ();\\n\"),\n    \"cp/typeck2.c\": (\"extern void pedwarn (), error ();\\n\",),\n    \"cp/errfn.c\": _GCC_PM_DECLARATIONS[\"cp/errfn.c\"],\n}\n\n\n_GCC_KMC_EDITS = {\n    **_CONST_DOUBLE_EDITS,\n    \"cp/errfn.c\": (\n        (\"static void\\ncp_thing (\", \"extern errorfn compiler_error;\\n\\nstatic void\\ncp_thing (\"),\n        (\"      (*errfn) (file, line, fmt, ARGSLIST);\\n\",\n         \"      (*(void (*) (char *, int, char *, ...)) errfn) (file, line, fmt, ARGSLIST);\\n\"),\n        (\"  else\\n    (*errfn) (fmt, ARGSLIST);\\n\",\n         \"  else if (errfn == compiler_error)\\n    (*errfn) (fmt, ARGSLIST);\\n\"\n         \"  else\\n    (*(void (*) (char *, ...)) errfn) (fmt, ARGSLIST);\\n\"),\n    ),\n    \"cp/method.c\": (\n        (\"      error_with_decl (\\\"implementation-reserved name `%s' used\\\");\\n\",\n         \"      (*(void (*) ()) error_with_decl) (\\\"implementation-reserved name `%s' used\\\");\\n\"),\n        (\"    error (\\\"overloading function `%s' cannot be done in C language context\\\");\\n\",\n         \"    error (\\\"overloading function `%s' cannot be done in C language context\\\", (char *) 0);\\n\"),\n    ),\n    # Four diagnostics have a %s and no argument: Intel read whatever its register held (a transparent union\n    # warned \"cannot make `(null)'...\"), arm64 the stack, which crashed. A null pointer prints Intel's \"(null)\".\n    \"c-common.c\": ((\"\\t\\terror (\\\"unrecognized format specifier for `%s'\\\");\\n\",\n                    \"\\t\\terror (\\\"unrecognized format specifier for `%s'\\\", (char *) 0);\\n\"),),\n    \"c-decl.c\": ((\"      warning (\\\"cannot make `%s' a transparent union\\\");\\n\",\n                  \"      warning (\\\"cannot make `%s' a transparent union\\\", (char *) 0);\\n\"),),\n    \"cp/init.c\": ((\"multiple inheritance lattice\\\");\\n\", \"multiple inheritance lattice\\\", (char *) 0);\\n\"),),\n}\n\n\n_NATIVE_HOST = \"Apple Silicon\" if sys.platform == \"darwin\" else \"this Arm computer\"\n\n\n_BUILD_TOOLS_HINT = (\"Check Xcode Command Line Tools and try again.\" if sys.platform == \"darwin\"\n                     else \"Install clang and make (apt install clang make) and try again.\")\n\n\ndef _need_build_tools(what: str, *also: str) -> None:\n    \"\"\"`also`: what a recipe runs besides clang and make (git, patch), which a small Linux install may not have.\"\"\"\n    missing = [t for t in (\"clang\", \"make\", *also) if not shutil.which(f\"/usr/bin/{t}\")]\n    if not missing:\n        return\n    if sys.platform == \"darwin\":\n        raise ToolchainError(f\"Building {what} needs Xcode Command Line Tools: run `xcode-select --install`, \"\n                             \"then try again.\")\n    names = \" and \".join(missing)\n    raise ToolchainError(f\"Building {what} needs {names} in /usr/bin: install with apt install {' '.join(missing)} \"\n                         \"(or your distribution's package manager), then try again.\")\n\n\n_OLD_GNU_QUIET = (\"-DDARWIN -Wno-return-type -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int \"\n                  \"-Wno-int-conversion -Wno-incompatible-pointer-types -Wno-deprecated-non-prototype\")\n\n\ndef _old_gnu_build(source: Path, commands: list[list[str]], quiet: str, what: str, log,\n                   extra: dict[str, str] | None = None) -> None:\n    \"\"\"Run an old GNU package's configure and make with Xcode's clang and nothing else from PATH (a modern bison\n    makes parsers that don't build). The CFLAGS reach configure too: its probes fail under a newer clang's\n    errors otherwise (gas then decided `inline` doesn't exist and macOS's ctype.h defined its functions twice).\"\"\"\n    env = {k: v for k, v in os.environ.items() if k not in (\"CC\", \"CXX\", \"CFLAGS\", \"CPPFLAGS\", \"LDFLAGS\")}\n    env.update(PATH=\"/usr/bin:/bin:/usr/sbin:/sbin\", CC=\"/usr/bin/clang\", CFLAGS=quiet)\n    env.update(extra or {})\n    for argv in commands:\n        log(f\"  building native {what} for {_NATIVE_HOST} (first install only): {Path(argv[0]).name} \"\n            + \" \".join(a for a in argv[1:] if not a.startswith(\"-\") and \"=\" not in a))\n        try:\n            res = subprocess.run(limits.capped(argv), cwd=source, capture_output=True, text=True,\n                                 errors=\"replace\", timeout=900, env=env)\n        except (OSError, subprocess.TimeoutExpired) as error:\n            raise ToolchainError(f\"Couldn't build {what}: {error}. {_BUILD_TOOLS_HINT}\") from error\n        if res.returncode:\n            raise ToolchainError(f\"Couldn't build {what}. {_BUILD_TOOLS_HINT}\\n\"\n                                 + (res.stdout + res.stderr)[-4000:])\n\n\ndef _edit_exactly(source: Path, removals: dict, edits: dict, what: str) -> None:\n    for name in dict.fromkeys([*removals, *edits]):\n        file = source / name\n        text = file.read_text(encoding=\"latin-1\") if file.is_file() else \"\"\n        for old, new in [(line, \"\") for line in removals.get(name, ())] + list(edits.get(name, ())):\n            if text.count(old) != 1:\n                raise ToolchainError(f\"The pinned {what} {name} no longer matches its arm64 fix.\")\n            text = text.replace(old, new, 1)\n        file.write_text(text, encoding=\"latin-1\")\n\n\ndef _date_generated(source: Path, generated: tuple[str, ...], what: str) -> None:\n    \"\"\"An archive gives every file one time: sources older, the shipped generated files (parsers) newer, so make\n    uses them rather than regenerating them.\"\"\"\n    now = time.time()\n    for file in source.rglob(\"*\"):\n        if file.is_file():\n            os.utime(file, (now - 60, now - 60))\n    for name in generated:\n        if not (source / name).is_file():\n            raise ToolchainError(f\"The pinned {what} source has no generated {name}.\")\n        os.utime(source / name, (now, now))\n\n\ndef _build_gcc_kmc(archive: Path, dest: Path, subdir: str | None, log) -> None:\n    \"\"\"Build the checksum-pinned decompals GCC 2.7.2 (the source of the KMC compiler's released Mac build) natively\n    for Apple Silicon, as _build_gcc_papermario does GCC 2.8.1: the released Intel build costs a Rosetta start on\n    every compile. Built as upstream's CI built it (unoptimised, -DDARWIN), with the variadic prototypes and the\n    edits above; wherever the Intel build compiles, the output is the same (docs/COMPILER_MATCHING_LEARNINGS.md\n    has the comparison, and the variable-length arrays only the Intel build crashes on).\"\"\"\n    what = \"GCC 2.7.2 (KMC)\"\n    _need_build_tools(what)\n    with tempfile.TemporaryDirectory(prefix=\"decomp-gcc-kmc-\") as tmp:\n        source = Path(tmp) / \"source\"\n        source.mkdir()\n        _extract(archive, source, subdir)\n        _edit_exactly(source, _GCC_KMC_DECLARATIONS, _GCC_KMC_EDITS, what)\n        header = source / \"decomp-arm64-varargs.h\"\n        header.write_text(_GCC_PM_VARARGS, encoding=\"latin-1\")\n        _date_generated(source, (\"c-parse.c\", \"c-parse.h\", \"cexp.c\", \"cp/parse.c\", \"cp/parse.h\", \"bi-parser.c\",\n                                 \"bi-parser.h\"), what)\n        quiet = \"-std=gnu89 \" + _OLD_GNU_QUIET\n        jobs = \"-j\" + str(min(6, os.cpu_count() or 1))\n        _old_gnu_build(source, [\n            [\"./configure\", \"--target=mips-mips-gnu\", \"--prefix=/opt/cross\", \"--with-gnu-as\", \"--disable-gprof\",\n             \"--disable-gdb\", \"--disable-werror\", \"--host=i386-apple-darwin\", \"--build=i386-apple-darwin\"],\n            # The prototypes go into GCC's own files, not the generators (their static fatal()) ...\n            [\"/usr/bin/make\", jobs, \"xgcc\", \"cc1\", \"cc1plus\", \"cpp\", \"cccp\", \"CC=/usr/bin/clang\",\n             f\"CFLAGS={quiet} -include {header}\", f\"HOST_CFLAGS=$(INTERNAL_CFLAGS) $(X_CFLAGS) $(T_CFLAGS) {quiet}\"],\n            # ... nor the g++ driver, which has static error() and fatal() and no macro the header could test.\n            [\"/usr/bin/make\", \"g++\", \"CC=/usr/bin/clang\", f\"CFLAGS={quiet}\"],\n        ], quiet, what, log)\n        _check_native_gcc(source, Path(tmp), what)\n        for name, binary in {\"gcc\": \"xgcc\", \"cc1\": \"cc1\", \"cc1plus\": \"cc1plus\", \"cpp\": \"cpp\", \"cccp\": \"cccp\",\n                             \"g++\": \"g++\"}.items():\n            if not (source / binary).is_file():\n                raise ToolchainError(f\"The {what} build did not produce {name} ({binary}).\")\n            shutil.copy2(source / binary, dest / name)\n            (dest / name).chmod(0o755)\n\n\ndef _build_binutils_kmc(archive: Path, dest: Path, subdir: str | None, log) -> None:\n    \"\"\"Build the checksum-pinned decompals binutils 2.6 (the KMC compiler's assembler and tools) natively for Apple\n    Silicon, the programs upstream's release holds, from the same source and options.\"\"\"\n    what = \"binutils 2.6 (KMC)\"\n    _need_build_tools(what)\n    with tempfile.TemporaryDirectory(prefix=\"decomp-binutils-kmc-\") as tmp:\n        source = Path(tmp) / \"source\"\n        source.mkdir()\n        _extract(archive, source, subdir)\n        _date_generated(source, (\"binutils/arparse.c\", \"binutils/arparse.h\", \"binutils/arlex.c\"), what)\n        quiet = \"-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 \" + _OLD_GNU_QUIET\n        _old_gnu_build(source, [\n            [\"./configure\", \"--target=mips-kmc-elf\", \"--prefix=/opt/cross\", \"--disable-gprof\", \"--disable-gdb\",\n             \"--disable-werror\", \"--host=i386-apple-darwin\", \"--build=i386-apple-darwin\"],\n            *[[\"/usr/bin/make\", \"-C\", folder, \"CC=/usr/bin/clang\", f\"CFLAGS={quiet}\"]\n              for folder in (\"bfd\", \"opcodes\", \"libiberty\", \"gas\", \"binutils\")],\n        ], quiet, what, log)\n        _check_kmc_as(source / \"gas\" / \"as.new\", Path(tmp))\n        for name, binary in {\"as\": \"gas/as.new\", \"ar\": \"binutils/ar\", \"strip\": \"binutils/strip.new\",\n                             \"objcopy\": \"binutils/objcopy\", \"c++filt\": \"binutils/c++filt\"}.items():\n            if not (source / binary).is_file():\n                raise ToolchainError(f\"The {what} build did not produce {name} ({binary}).\")\n            shutil.copy2(source / binary, dest / name)\n            (dest / name).chmod(0o755)\n\n\ndef _check_kmc_as(assembler: Path, tmp: Path) -> None:\n    \"\"\"A native assembler that assembles a MIPS III function to its known words and reports a bad opcode.\"\"\"\n    good, bad = tmp / \"good.s\", tmp / \"bad.s\"\n    good.write_text(\"\\t.set noreorder\\n\\t.text\\nf:\\n\\tdaddu $2,$4,$5\\n\\tjr $31\\n\\tnop\\n\", encoding=\"utf-8\")\n    bad.write_text(\"\\t.text\\n\\tnotanopcode $3\\n\", encoding=\"utf-8\")\n    runs = {}\n    for src in (good, bad):\n        try:\n            runs[src] = subprocess.run([str(assembler), \"-G0\", \"-mips3\", \"-o\", str(src.with_suffix(\".o\")), str(src)],\n                                       capture_output=True, text=True, errors=\"replace\", timeout=30)\n        except (OSError, subprocess.TimeoutExpired) as error:\n            raise ToolchainError(f\"The native binutils 2.6 (KMC) assembler failed its check: {error}\") from error\n    obj = good.with_suffix(\".o\").read_bytes() if good.with_suffix(\".o\").is_file() else b\"\"\n    if runs[good].returncode or not obj.startswith(b\"\\x7fELF\") or bytes.fromhex(\"0085102d03e00008\") not in obj:\n        raise ToolchainError(\"The native binutils 2.6 (KMC) assembler doesn't assemble MIPS correctly; not \"\n                             \"installing it.\\n\" + runs[good].stderr[-2000:])\n    if runs[bad].returncode != 1 or \"notanopcode\" not in runs[bad].stderr:\n        raise ToolchainError(\"The native binutils 2.6 (KMC) assembler doesn't report errors (exit \"\n                             f\"{runs[bad].returncode}); not installing it.\\n\" + runs[bad].stderr[-2000:])\n\n\nBUILDS = {'gcc-2.7.2-kmc': _build_gcc_kmc, 'binutils-2.6-kmc': _build_binutils_kmc, 'gcc-papermario': _build_gcc_papermario}\n"
    }
   }
  }

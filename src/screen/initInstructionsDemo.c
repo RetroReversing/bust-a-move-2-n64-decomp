@@ -43,7 +43,7 @@ void releaseHandleStub(s32);
 Brd *createResultScreen(Arg *, s32);
 Ctl *createActor(O *, s32, s32, Brd *);
 void initGameState(Brd *);
-void func_80015ED0(Ctl *, O *);
+void loadSoloShooterBalls(Ctl *, O *);
 s32 allocSpriteStreamObject(u8 *);
 s32 resolveStreamTable(s32, u8 *);
 Item *createSpriteChild(s32);
@@ -75,7 +75,7 @@ void initInstructionsDemo(O *screen, Arg *args) {
     screen->x2C->x1AE = 0x53;
     screen->x2C->x1BC = 0;
     initGameState(screen->x2C);
-    func_80015ED0(screen->x34, screen);
+    loadSoloShooterBalls(screen->x34, screen);
     screen->x34->x48 = 0;
     screen->x38 = allocSpriteStreamObject(D_800F3B30 - 0x870);
     while (resolveStreamTable(screen->x38, D_800F32C0) != 0) {

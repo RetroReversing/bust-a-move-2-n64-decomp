@@ -11,7 +11,7 @@ typedef struct { s16 unk0, unk2; } Step;
 extern Step sLauncherSteps[];
 extern s32 sLauncherSoundIds[];
 void updatePlayfieldAlt(A *);
-void func_800162D8(B *, s32);
+void updateSoloShooterBallQueue(B *, s32);
 void updateInputSprites(Obj *, s32);
 void updateLauncherInput(B *, s32);
 
@@ -27,7 +27,7 @@ void updateLauncherSequence(Obj *launcher, s32 inputState) {
         launcher->unk34->unk90->vt->unk24(launcher->unk34->unk90, 8);
         launcher->unk34->unk48 = 4;
     }
-    func_800162D8(launcher->unk34, inputState);
+    updateSoloShooterBallQueue(launcher->unk34, inputState);
     if (sLauncherSteps[launcher->unk6E].unk0 >= 0) {
         eventFlags = sLauncherSoundIds[sLauncherSteps[launcher->unk6E].unk0] | 0x10000;
         updateInputSprites(launcher, eventFlags);

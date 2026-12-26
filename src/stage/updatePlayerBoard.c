@@ -91,7 +91,7 @@ extern u16 D_8007D778[];
 extern u16 D_8007D7B4[];
 extern s32 D_8007D848;
 
-void func_80015ED0(Ctl *, Arg *);
+void loadSoloShooterBalls(Ctl *, Arg *);
 void initBoardLayout(Pl *);
 void stepBoardReveal(Pl *);
 void updateDangerState(Pl *);
@@ -229,7 +229,7 @@ static inline s32 lvl(Pl *p) {
                 p->x20->x48 |= 0x20;
             } else {
                 initBoardLayout(p);
-                func_80015ED0(p->x20, game);
+                loadSoloShooterBalls(p->x20, game);
                 p->xEE = 0;
                 p->x2A |= 8;
                 p->x20->x48 |= 0x20;
@@ -261,7 +261,7 @@ static inline s32 lvl(Pl *p) {
         }
         p->x18->vt->f[2](p->x18, 0xB);
         initBoardLayout(p);
-        func_80015ED0(p->x20, game);
+        loadSoloShooterBalls(p->x20, game);
         p->xEE = 0;
         p->x2A |= 8;
         p->x20->x74->x54 = 1;

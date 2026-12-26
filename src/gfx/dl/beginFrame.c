@@ -23,7 +23,7 @@ extern M2C_UNK *drawNodeCursor;
 extern s16 D_800EE274;
 extern s32 lastFrameTime;
 extern s32 frameTimeDelta;
-extern s16 D_800F14F4;
+extern s16 spriteVtxBase;
 extern s32 spriteList;
 extern s16 backdropNeedsSetup;
 extern s32 drawList;
@@ -40,7 +40,7 @@ void beginFrame(void) {
     drawList = 0;
     D_800EE274 = 0;
     D_800EE25C = 0;
-    D_800F14F4 = 0;
+    spriteVtxBase = 0;
     backdropNeedsSetup = 1;
     spriteList = 0;
     startControllerRead();

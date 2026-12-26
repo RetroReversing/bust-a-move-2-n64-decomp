@@ -69,7 +69,7 @@ void setSpriteTint(s32, s32, s32);
 void drawIndexedSprite(s32, s32, s32, s32, Img5D *);
 void drawFramedPanel(s32, s32, s32, s32, Img5D *);
 void drawImageRectStrips(Img5D *, s32, s32);
-void func_8005F874(Img5D *, s32, s32);
+void drawRotatedSprite(Img5D *, s32, s32);
 
 /* Draws one sprite image as N64 display-list commands: sets its palette and tint, then
    emits texture-rectangle strips, cutting the image into pieces that fit the texture memory. */
@@ -169,7 +169,7 @@ void drawImage(Img5D *image) {
     } else {
         lastStripFlag = 0;
         if (image->x20 != 0) {
-            func_8005F874(image, texAddr, clutAddr);
+            drawRotatedSprite(image, texAddr, clutAddr);
             return;
         }
         WORDS(gfxCursor++, 0xFD100000, clutAddr);

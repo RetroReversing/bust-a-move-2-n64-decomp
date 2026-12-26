@@ -55,8 +55,8 @@ extern s32 D_800E8690;
 extern s16 *D_800E85F0[];
 extern s16 D_800B01C0[];
 extern s32 sfxQueueIndex;
-extern s32 D_800B01AC;
-extern OSMesgQueue D_800B5F00;
+extern s32 amDmaIoIndex;
+extern OSMesgQueue amDmaReplyQueue;
 extern AMDMAState amDmaState;
 extern u32 amDmaFrameCount;
 
@@ -86,8 +86,8 @@ void alLink(ALLink *ln, ALLink *to);
     t->data_size = (D_800E867C - D_800E85E0[D_800B01B0]) * sizeof(Acmd);
     D_800E8690 = (D_800B01BC - 1) % 3;
     audioDmaStart(D_800E85F0[D_800E8690], D_800B01C0[D_800E8690] << 2);
-    for (sfxQueueIndex = 0; sfxQueueIndex < D_800B01AC; sfxQueueIndex++) {
-        osRecvMesg(&D_800B5F00, NULL, 0);
+    for (sfxQueueIndex = 0; sfxQueueIndex < amDmaIoIndex; sfxQueueIndex++) {
+        osRecvMesg(&amDmaReplyQueue, NULL, 0);
     }
     osWritebackDCacheAll();
     osSpTaskLoad(D_800E8680);
@@ -111,7 +111,7 @@ void alLink(ALLink *ln, ALLink *to);
         }
         dmaPtr = nextPtr;
     }
-    D_800B01AC = 0;
+    amDmaIoIndex = 0;
     amDmaFrameCount++;
     D_800B01B0 ^= 1;
     D_800B01BC++;

@@ -82,9 +82,9 @@ typedef struct {
     Spr *x138;
     Spr *x13C;
 } O;
-extern char D_80000648[];
-extern char D_8000064C[];
-extern char D_80000668[];
+extern char gPlayer1OverlayLabelText[];
+extern char sPlayer2LabelAlt[];
+extern char gTextContinue[];
 extern s16 D_8007BA98;
 extern s16 ballUpdatesPaused;
 extern s16 D_8007BA9C;
@@ -120,13 +120,13 @@ s32 getConnectedPadBits(s32);
     overlay->x2C->vt->f1C(overlay->x2C, r);
     drawSpriteObject(overlay->x74, GFX(r));
     if (overlay->x28->x28 < 6 && overlay->x2C->x28 < 6) {
-        setObjectText(overlay->x44, D_80000648);
+        setObjectText(overlay->x44, gPlayer1OverlayLabelText);
         overlay->x54->x2C = overlay->x18->xA0;
-        setObjectText(overlay->x48, D_8000064C);
+        setObjectText(overlay->x48, sPlayer2LabelAlt);
         overlay->xEC->x2C = overlay->x18->xA4;
     } else if (overlay->x28->x28 == 8 || overlay->x2C->x28 == 8) {
-        setObjectText(overlay->x44, D_80000668);
-        setObjectText(overlay->x48, D_80000668);
+        setObjectText(overlay->x44, gTextContinue);
+        setObjectText(overlay->x48, gTextContinue);
         overlay->x54->x2C = overlay->x28->x24;
         overlay->xEC->x2C = overlay->x28->x24;
     }
@@ -138,8 +138,8 @@ s32 getConnectedPadBits(s32);
             overlay->x60->x28 = -16;
             overlay->x60->xA = 0x20;
         }
-        setObjectText(overlay->x44, D_80000668);
-        setObjectText(overlay->x48, D_80000668);
+        setObjectText(overlay->x44, gTextContinue);
+        setObjectText(overlay->x48, gTextContinue);
         overlay->x54->x2C = overlay->x28->x24;
         overlay->xEC->x2C = overlay->x28->x24;
         overlay->x60->x2C = overlay->x28->x24;

@@ -3404,7 +3404,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_800032F0;
+extern float	sTrigNaNResult;
 
 
 
@@ -3504,7 +3504,7 @@ int	exponentBits;
 
 
 
-		return ( D_800032F0 );
+		return ( sTrigNaNResult );
 	}
 
 	 

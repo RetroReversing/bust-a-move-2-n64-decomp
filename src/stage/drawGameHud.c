@@ -59,10 +59,10 @@ typedef struct {
     Spr *x8C;
     Spr *x90;
 } O;
-extern u8 D_800005B4[];
-extern u8 D_800005B8[];
-extern u8 D_800005BC[];
-extern u8 D_800005F0[];
+extern u8 gPlayer1LabelText[];
+extern u8 sPlayer2Label[];
+extern u8 gTextGameOver[];
+extern u8 sContinueLabelText[];
 extern s16 D_8007BA98;
 extern s16 ballUpdatesPaused;
 extern s16 D_8007BA9C;
@@ -97,17 +97,17 @@ void drawGameHud(O *game, Ctx *c) {
     game->x38->vt->f1C(game->x38, c);
     if (game->x28->x28 < 2) {
         if (game->x18->x82 == 1) {
-            setObjectText(game->x44, D_800005B4);
+            setObjectText(game->x44, gPlayer1LabelText);
         } else {
-            setObjectText(game->x44, D_800005B8);
+            setObjectText(game->x44, sPlayer2Label);
         }
         game->x18->xA0[game->x28->x20->x7A] = (game->x18->xA0[game->x28->x20->x7A] > 2000000000) ? 2000000000 : game->x18->xA0[game->x28->x20->x7A];
         game->x54->x2C = game->x18->xA0[game->x28->x20->x7A];
     } else if (game->x28->x28 == 2) {
         if (game->x18->x58 != 0) {
-            setObjectText(game->x44, D_800005F0);
+            setObjectText(game->x44, sContinueLabelText);
         } else {
-            setObjectText(game->x44, D_800005BC);
+            setObjectText(game->x44, gTextGameOver);
         }
         game->x54->x2C = game->x28->x24;
     } else if (game->x28->x28 == 3) {
@@ -118,9 +118,9 @@ void drawGameHud(O *game, Ctx *c) {
         }
         game->x60->xA = 0x20;
         if (game->x18->x58 != 0) {
-            setObjectText(game->x44, D_800005F0);
+            setObjectText(game->x44, sContinueLabelText);
         } else {
-            setObjectText(game->x44, D_800005BC);
+            setObjectText(game->x44, gTextGameOver);
         }
         game->x54->x2C = game->x28->x24;
         game->x60->x2C = game->x28->x24;

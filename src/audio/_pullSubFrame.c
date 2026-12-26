@@ -40,8 +40,8 @@ extern s32 osVirtualToPhysical(void *);
 extern void osAssert(void *, void *, s32);
 extern s16 computeRampRate(f64, f64, s32, u16 *);
 extern s16 D_800B05E0[];
-extern u8 D_800036C0[];
-extern u8 D_800036C4[];
+extern u8 sAudioAssertTag[];
+extern u8 sEnvmixerFileName[];
 
 // Writes the RSP envmixer commands for one sub-frame: runs the source filter, then
 // queues the stereo volume ramps (set up on the first frame) and the wet/dry mix.
@@ -56,7 +56,7 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
         return cmd;
     }
     if (!srcFilter) {
-        osAssert(D_800036C0, D_800036C4, 0x16F);
+        osAssert(sAudioAssertTag, sEnvmixerFileName, 0x16F);
     }
     cmd = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))srcFilter->handler)(srcFilter, inp, outCount, sampleOffset, cmd);
 

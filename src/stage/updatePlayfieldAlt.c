@@ -89,7 +89,7 @@ void updateDroppingBallsCopy(Pl *);
 void initGameState(Pl *);
 void updateDangerIndicator(Pl *);
 void checkBoardEmpty(Pl *, Arg *);
-void func_80015ED0(Ctl *, Arg *);
+void loadSoloShooterBalls(Ctl *, Arg *);
 void stopAudioPlayer(s32);
 void playAudioCue(s32, s32, s32);
 
@@ -177,7 +177,7 @@ void playAudioCue(s32, s32, s32);
         if (++player->xEC == 240) {
             player->x20->x90->vt->f[9](player->x20->x90, 0);
             initGameState(player);
-            func_80015ED0(player->x20, timer);
+            loadSoloShooterBalls(player->x20, timer);
             player->xEE = 0;
             player->x2A |= 8;
             player->x20->x48 |= 0x20;
@@ -203,7 +203,7 @@ void playAudioCue(s32, s32, s32);
     if (player->x2A & 2) {
         player->x18->vt->f[2](player->x18, 0xB);
         initGameState(player);
-        func_80015ED0(player->x20, timer);
+        loadSoloShooterBalls(player->x20, timer);
         player->xEE = 0;
         player->x2A |= 8;
         player->x20->x90->vt->f[9](player->x20->x90, 0);

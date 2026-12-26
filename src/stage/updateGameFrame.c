@@ -118,7 +118,7 @@ void setSpriteAnimFrameWithData(ChrA *, s32);
 void tickSpriteAnim(ChrA *, void *);
 void insertHighScore(ObjA *, s32);
 void initGameState(BrdA *);
-void func_80015ED0(ActA *, void *);
+void loadSoloShooterBalls(ActA *, void *);
 void playAudioCue(s32, s32, s32);
 void *createVtableObject(GmA *);
 void runChildObjectMethods(void *);
@@ -179,7 +179,7 @@ void func_80065B80(void *);
             scene->x18->vt->f8(scene->x18, 0xB);
         }
         initGameState(scene->x28);
-        func_80015ED0(scene->x28->x20, ctx);
+        loadSoloShooterBalls(scene->x28->x20, ctx);
         scene->x28->xEE = 0;
         scene->x28->x2A |= 8;
         scene->x28->x20->x90->vt->f24(scene->x28->x20->x90, 0);

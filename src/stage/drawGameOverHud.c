@@ -82,7 +82,7 @@ typedef struct Obj {
     W *x154;
 } Obj;
 
-extern u8 D_800007F8[];
+extern u8 gTextTime[];
 extern u8 textBestContinueGameOver[];
 extern u8 textContinueGameOverCancel[];
 extern s16 D_8007BA98;
@@ -117,7 +117,7 @@ void wrapAnimCounters(W *, s32, s32);
     o->x38->vt->f[7](o->x38);
     o->x28->vt->f[7](o->x28, a);
     if (o->x28->x28 == 0) {
-        setObjectText(o->x44, D_800007F8);
+        setObjectText(o->x44, gTextTime);
         o->x54->x2C = o->xF4;
         o->x4C->x2C = o->x18->x470[0].a / 3600;
         o->x50->x2C = o->x18->x470[0].a / 60;

@@ -2,7 +2,7 @@
 #line 1 "func.c"
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vtx;
 typedef struct { s32 unk0; u16 posX; u16 posY; char pad8[6]; u8 texS; u8 texT; } SpriteSrc;
-extern s16 D_800F14F4;
+extern s16 spriteVtxBase;
 extern s16 frameBufferIndex;
 extern Vtx spriteVtxBuf[];
 extern s16 spriteOffsetX;
@@ -11,7 +11,7 @@ extern s16 D_800F6AEA;
 void setSpriteVertex(s32 vtxIndex, s32 dx, s32 dy, SpriteSrc *src, s32 texX, s32 texY) {
     Vtx *v;
     Vtx *base;
-    vtxIndex += D_800F14F4 + frameBufferIndex * 16;
+    vtxIndex += spriteVtxBase + frameBufferIndex * 16;
     base = spriteVtxBuf;
     v = &base[vtxIndex];
     v->x = spriteOffsetX + (src->posX + dx);

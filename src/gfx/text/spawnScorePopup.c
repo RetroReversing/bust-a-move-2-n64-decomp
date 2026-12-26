@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800337BC(s32, s32, M2C_UNK, s16);      /* extern */
+M2C_UNK spawnNumberLabels(s32, s32, M2C_UNK, s16);      /* extern */
 s32 allocGameMemory(M2C_UNK);                         /* extern */
 
 /* Allocates a 0x50-byte popup object and draws the score digits into the display list. */ s32 spawnScorePopup(s32 displayList, M2C_UNK score, s16 kind) {
     s32 popup;
 
     popup = allocGameMemory(0x50);
-    func_800337BC(popup, displayList, score, kind);
+    spawnNumberLabels(popup, displayList, score, kind);
     return popup;
 }
 

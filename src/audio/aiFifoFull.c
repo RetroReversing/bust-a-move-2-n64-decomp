@@ -82,7 +82,7 @@
 /* identical to func_8006B850 in PAPER MARIO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FB840 in WIN BACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A0A00 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80037550 in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to createStreamedFixedActor in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E3FB0 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 inline static int inline_fn(int arg0)
 {

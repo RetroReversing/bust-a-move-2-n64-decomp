@@ -73,7 +73,7 @@ void copyTileRect(Rect53348 *arg0, u8 *arg1);
 void emptyResetStep(s32 arg0);
 Board53348 *createActor(Obj53348 *arg0, s32 arg1, s32 arg2, Game53348 *arg3);
 void initBoardLayout(Game53348 *arg0);
-void func_80015ED0(Board53348 *arg0, Obj53348 *arg1);
+void loadSoloShooterBalls(Board53348 *arg0, Obj53348 *arg1);
 void *createAiObject(Sub53348 *arg0, u8 *arg1);
 void linkObjects(void *arg0, Board53348 *arg1);
 Font53348 *createTileMap(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -114,7 +114,7 @@ void initDemoScreen(Obj53348 *obj, Arg53348 *scene) {
     obj->u2C->u1AE = 0;
     obj->u2C->u1BC = 1;
     initBoardLayout(obj->u2C);
-    func_80015ED0(obj->u34, obj);
+    loadSoloShooterBalls(obj->u34, obj);
     obj->u34->u40 = 0;
     obj->u34->u48 = 0;
     obj->u38 = createAiObject(obj->u34->u74, D_800ADFC0);

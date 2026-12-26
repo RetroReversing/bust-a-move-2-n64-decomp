@@ -63,10 +63,10 @@ extern u8 D_800F1AA8[];
 void setSpriteAnimFrame(s32, s32, s32);
 void runSceneFrame(Any *, O *);
 Brd *createActor(O *, s32, s32, Game *);
-void func_80015ED0(Brd *, O *);
+void loadSoloShooterBalls(Brd *, O *);
 void destroyObjectTree(Brd *);
 Brd *createMenuIcon(O *, s32, s32, Game *);
-void func_80016BBC(Brd *, O *);
+void loadShooterBalls(Brd *, O *);
 void destroySubObject(Brd *);
 void initBoardLayout(Game *);
 s32 allocCdStreamObject(u8 *);
@@ -199,10 +199,10 @@ void drawLinkedObjects(Any *, O *);
         D_800F14AC[0] = 0;
         initBoardLayout(g);
         if (o->x30 != 0) {
-            func_80015ED0(o->x30, o);
+            loadSoloShooterBalls(o->x30, o);
         }
         if (o->x34 != 0) {
-            func_80016BBC(o->x34, o);
+            loadShooterBalls(o->x34, o);
         }
         o->vt->f8(o, o);
         if (o->x30 != 0) {

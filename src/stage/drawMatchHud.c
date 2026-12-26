@@ -83,9 +83,9 @@ typedef struct {
     Spr *x13C;
     Spr *x140;
 } O;
-extern char D_800006E4[];
-extern char D_800006F4[];
-extern char D_80000714[];
+extern char sPlayer1Label[];
+extern char gPlayer2LabelText[];
+extern char sMatchContinueLabel[];
 extern s16 D_8007BA98;
 extern s16 ballUpdatesPaused;
 extern s16 D_8007BA9C;
@@ -124,18 +124,18 @@ s32 getConnectedPadBits(s32);
     }
     if (o->x28->x28 < 6 && o->x2C->x28 < 6) {
         if (o->x18->x82 == 1) {
-            setObjectText(o->x44, D_800006E4);
+            setObjectText(o->x44, sPlayer1Label);
             o->x54->x2C = o->x18->xA0;
         } else {
-            setObjectText(o->x48, D_800006F4);
+            setObjectText(o->x48, gPlayer2LabelText);
             o->xEC->x2C = o->x18->xA4;
         }
     } else if (o->x28->x28 == 8 || o->x2C->x28 == 8) {
         if (o->x18->x82 == 1) {
-            setObjectText(o->x44, D_80000714);
+            setObjectText(o->x44, sMatchContinueLabel);
             o->x54->x2C = o->x28->x24;
         } else {
-            setObjectText(o->x48, D_80000714);
+            setObjectText(o->x48, sMatchContinueLabel);
             o->xEC->x2C = o->x28->x24;
         }
     }
@@ -147,11 +147,11 @@ s32 getConnectedPadBits(s32);
         }
         o->x60->xA = 0x20;
         if (o->x18->x82 == 1) {
-            setObjectText(o->x44, D_80000714);
+            setObjectText(o->x44, sMatchContinueLabel);
             o->x54->x2C = o->x28->x24;
         } else {
             o->xEC->x2C = o->x28->x24;
-            setObjectText(o->x48, D_80000714);
+            setObjectText(o->x48, sMatchContinueLabel);
         }
         o->x60->x2C = o->x28->x24;
         drawHudNumber(o->x60, GFX(r));

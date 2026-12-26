@@ -3403,7 +3403,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_800032F0;
+extern float	sTrigNaNResult;
 
 
 
@@ -3495,7 +3495,7 @@ static const fu	zero = {0x00000000};
     }
 
     if (angle != angle) {
-        return (D_800032F0);
+        return (sTrigNaNResult);
     }
 
     return (zero.f);

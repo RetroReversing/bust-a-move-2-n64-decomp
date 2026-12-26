@@ -62,7 +62,7 @@ typedef struct {
 typedef struct { u8 data[0x50]; } ALGlobals;
 typedef struct { u8 data[0x40]; } ALSndPlayer;
 
-extern OSMesgQueue D_800B5F00;
+extern OSMesgQueue amDmaReplyQueue;
 extern OSMesg D_800B5F40[];
 extern OSMesgQueue D_800B5F20;
 extern OSMesg D_800B6000[];
@@ -116,7 +116,7 @@ void amDmaNew(void);
     f32 fsize;
     s32 i;
 
-    osCreateMesgQueue(&D_800B5F00, D_800B5F40, 0x30);
+    osCreateMesgQueue(&amDmaReplyQueue, D_800B5F40, 0x30);
     osCreateMesgQueue(&D_800B5F20, D_800B6000, 1);
     alHeapInit(&D_800E8600, D_800B6160, 0x32000);
     D_800E85E0[0] = alHeapDBAlloc(playseqFileName, 0x145, &D_800E8600, 1, 0x4000);
@@ -126,13 +126,13 @@ void amDmaNew(void);
     D_800E868C = D_B06536E0 - D_B0650070;
     D_800E86AC = alHeapDBAlloc(playseqFileName, 0x14B, &D_800E8600, 1, D_800E868C);
     osWritebackDCacheAll();
-    osPiStartDma(&D_800B6010, 0, 0, (u32)D_B0650070, D_800E86AC, D_800E868C, &D_800B5F00);
-    osRecvMesg(&D_800B5F00, NULL, 1);
+    osPiStartDma(&D_800B6010, 0, 0, (u32)D_B0650070, D_800E86AC, D_800E868C, &amDmaReplyQueue);
+    osRecvMesg(&amDmaReplyQueue, NULL, 1);
     D_800E868C = D_B05428F0 - D_B053EB90;
     D_800E86A8 = alHeapDBAlloc(playseqFileName, 0x153, &D_800E8600, 1, D_800E868C);
     osWritebackDCacheAll();
-    osPiStartDma(&D_800B6010, 0, 0, (u32)D_B053EB90, D_800E86A8, D_800E868C, &D_800B5F00);
-    osRecvMesg(&D_800B5F00, NULL, 1);
+    osPiStartDma(&D_800B6010, 0, 0, (u32)D_B053EB90, D_800E86A8, D_800E868C, &amDmaReplyQueue);
+    osRecvMesg(&amDmaReplyQueue, NULL, 1);
     D_800E8674 = alHeapDBAlloc(playseqFileName, 0x15A, &D_800E8600, 1, 0x2AF8);
 
     D_800B60A0.outputRate = osAiSetFrequency(0x5622);

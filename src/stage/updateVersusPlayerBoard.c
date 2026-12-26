@@ -103,7 +103,7 @@ s32 nextRandom(void);
 void stepGameOverSweep(Pl *);
 void updateDroppingBallsAlt(Pl *);
 void resetBoardState(Pl *);
-void func_80015ED0(Ctl *, Arg *);
+void loadSoloShooterBalls(Ctl *, Arg *);
 void stopAudioPlayer(s32);
 void sweepBallGrid(Pl *, Arg *);
 void updateDangerIndicatorAlt(Pl *, Arg *);
@@ -194,7 +194,7 @@ s32 updateFallingBalls(Pl *, Arg *);
     case 7:
         p->x1AE = nextRandom() % 16;
         resetBoardState(p);
-        func_80015ED0(p->x20, game);
+        loadSoloShooterBalls(p->x20, game);
         p->xEE = 0;
         p->x2A |= 8;
         p->x20->x48 |= 0x20;
@@ -268,7 +268,7 @@ s32 updateFallingBalls(Pl *, Arg *);
                 p->x20->x48 |= 0x20;
             } else {
                 resetBoardState(p);
-                func_80015ED0(p->x20, game);
+                loadSoloShooterBalls(p->x20, game);
                 p->xEE = 0;
                 p->x2A |= 8;
                 p->x20->x48 |= 0x20;
