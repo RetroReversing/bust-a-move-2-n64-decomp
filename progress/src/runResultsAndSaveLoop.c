@@ -41,7 +41,7 @@ void releaseHandleStub(s32);
 s32 createRecord(s32);
 s32 allocLabelObject(Game *);
 Ent *createCreditScreen(Game *);
-s32 func_8003C834(Ent *);
+s32 runResultsFlow(Ent *);
 void freeCreditScreen(Ent *, u16);
 s32 allocObjectVtable(Game *);
 void runGameFlow(s32, s16);
@@ -80,7 +80,7 @@ void clearPakFormatPending(void);
     for (;;) {
         frameTimerPaused = 1;
         results = createCreditScreen(g);
-        bonus = func_8003C834(results) + 2;
+        bonus = runResultsFlow(results) + 2;
         score = results->x4E;
         g->x838 = results->x4C;
         g->x82 = results->x4A;

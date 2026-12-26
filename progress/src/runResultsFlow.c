@@ -92,7 +92,7 @@ void destroyMultiPartObject(Mode *);
     (o)->x34->x2A = 0x4C;        \
     D_800EE248[1] = 0x78;
 
-s32 func_8003C834(O *o) {
+s32 runResultsFlow(O *o) {
     s32 h[4];
     s16 rect[4];
     s32 busy[3];

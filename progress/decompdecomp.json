@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798247283.807971,
- "revision": 2290,
+ "saved_at": 1798247521.266328,
+ "revision": 2294,
  "title": "Bust A Move 2",
  "platform": "n64",
  "game": {
@@ -14965,7 +14965,7 @@
    ]
   },
   "423920:2147904496": {
-   "function": "func_80066BF0",
+   "function": "allocItemSlot",
    "vram": 2147904496,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -15043,7 +15043,7 @@
    ]
   },
   "226964:2147707540": {
-   "function": "func_80036A94",
+   "function": "sfxQueueAddIfSmallAlt",
    "vram": 2147707540,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -15093,7 +15093,7 @@
   },
   "250932:2147731508": {
    "vram": 2147731508,
-   "function": "func_8003C834",
+   "function": "runResultsFlow",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -19557,11 +19557,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80036A94": {
+  "sfxQueueAddIfSmallAlt": {
    "vram": 2147707540,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_037384_037694/func_80036A94.c"
+   "readable": true
   },
   "applySpriteStateAnim": {
    "vram": 2147707580,
@@ -20067,7 +20066,7 @@
    "readable": true,
    "build": "src/screen/drawPlayerStatus.c"
   },
-  "func_8003C834": {
+  "runResultsFlow": {
    "vram": 2147731508,
    "matched_by": "manual-b766303c1ad84a07",
    "readable": false
@@ -22982,8 +22981,7 @@
   "emptySceneStep2": {
    "vram": 2147855608,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/scene/emptySceneStep2.c"
+   "readable": true
   },
   "noopColorStub": {
    "vram": 2147855616,
@@ -24305,11 +24303,10 @@
    "readable": true,
    "build": "src/object/drawLinkedObjects.c"
   },
-  "func_80066BF0": {
+  "allocItemSlot": {
    "vram": 2147904496,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_0677E4_0677F0/func_80066BF0.c"
+   "readable": true
   },
   "initItemSlot": {
    "vram": 2147904552,
@@ -26461,7 +26458,7 @@
   "updateMenuInput": "local_source_201863463499",
   "updateSaveMenuFrame": "local_source_201863463500",
   "drawPlayerStatus": "local_source_201863463501",
-  "func_8003C834": "local_source_201863463502",
+  "runResultsFlow": "local_source_201863463502",
   "initSelfLinkedObject": "local_source_201863463503",
   "destroyLinkedObject": "local_source_201863463504",
   "stepScreen": "local_source_201863463505",
@@ -30286,7 +30283,7 @@
    "status": "open"
   },
   {
-   "name": "func_80036A94",
+   "name": "sfxQueueAddIfSmallAlt",
    "vram": 2147707540,
    "size": 40,
    "status": "open"
@@ -30821,7 +30818,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C834",
+   "name": "runResultsFlow",
    "vram": 2147731508,
    "size": 1816,
    "status": "open"
@@ -35245,7 +35242,7 @@
    "status": "open"
   },
   {
-   "name": "func_80066BF0",
+   "name": "allocItemSlot",
    "vram": 2147904496,
    "size": 56,
    "status": "open"
@@ -40701,6 +40698,12 @@
    "kind": "func"
   },
   {
+   "name": "sfxQueueAddIfSmallAlt",
+   "address": 2147707540,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "applySpriteStateAnim",
    "address": 2147707580,
    "size": 168,
@@ -41202,6 +41205,12 @@
    "name": "drawPlayerStatus",
    "address": 2147731300,
    "size": 208,
+   "kind": "func"
+  },
+  {
+   "name": "runResultsFlow",
+   "address": 2147731508,
+   "size": 1816,
    "kind": "func"
   },
   {
@@ -45444,6 +45453,12 @@
    "name": "drawLinkedObjects",
    "address": 2147904380,
    "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "allocItemSlot",
+   "address": 2147904496,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -54049,7 +54064,7 @@
    "sha256": "eb89bae0e71b376ab32cc1fb59428dc3096c8e75d8895d85b50bd163e3fa7158"
   },
   {
-   "name": "func_80036A94",
+   "name": "sfxQueueAddIfSmallAlt",
    "rom_offset": 226964,
    "vram": 2147707540,
    "size": 40,
@@ -54168,7 +54183,7 @@
    "sha256": "7b34104aacc00557cebd31dc951c3a2c98e4cbb6accb17fa686c00e615eaf428"
   },
   {
-   "name": "func_80066BF0",
+   "name": "allocItemSlot",
    "rom_offset": 423920,
    "vram": 2147904496,
    "size": 56,

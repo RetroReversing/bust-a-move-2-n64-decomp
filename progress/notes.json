@@ -7619,7 +7619,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:5372edbcd25666f5f5dba486e5c39f21a92e1fde5b96d460cf558113ae629c92"
  },
  {
-  "function": "func_8003C834",
+  "function": "runResultsFlow",
   "text": "Hand-off of func_8003C834: best 10395 (255 differing rows) in /tmp/dd-bam2-v/3C834_best.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s3, 0x44($sp) | sw $s2, 0x40($sp)\n  r | move $s3, $a0 | move $s2, $a0\n  < | sw $s0, 0x38($sp) | \n  r | lui $s0, %hi(D_800F1A60) | lui $a0, %hi(D_800F1A60)\n  r | addiu $a0, $s0, %lo(D_800F1A60) | addiu $a0, $a0, %lo(D_800F1A60)\n  i | sw $s2, 0x40($sp) | sw $s3, 0x44($sp)\n  > |  | sw $s1, 0x3c($sp)\n  i | sw $s1, 0x3c($sp) | sw $s0, 0x38($sp)\n  < | lui $s1, %hi(D_800EF348) | \n  > |  | lui $a1, %hi(D_800F1A60)\n  r | addiu $a1, $s0, %lo(D_800F1A60) | addiu $a1, $a1, %lo(D_800F1A60)\n  > |  | lui $a0, %hi(D_800EF348)\n  o |  | jal func_80052CE4\n  > |  | lw $a0, %lo(D_800EF348)($a0)\n  > |  | j func_8003C834+0x40\n  o |  | nop\n  o |  | jal func_80065FE0\n  o |  | lw $a0, 0x10($sp)\n  i | lw $a0, %lo(D_800EF348)($s1) | lw $a0, 0x10($sp)\n  i | jal func_80052CE4 | jal func_80065E00\n  o | nop | addiu $fp, $sp, 0x10\n  < | j func_8003C834+0x44 | \n  o | nop | \n  i | lw $a0, 0x10($sp) | lw $a0, 0x34($s2)\n  o | jal func_80065FE0 | \n  o | nop | \n  o | lw $a0, 0x10($sp) | \n  < | jal func_80065E00 | \n  o | nop | \n  o | addiu $a1, $zero, 3 | \n  i | lw $a0, 0x34($s3) | lw $v1, 0x18($s2)\n  r | sw $v0, 0x44($s3) | sw $v0, 0x44($s2)\n  r | sw $v0, 0x40($s3) | sw $v0, 0x40($s2)\n  < | lw $v0, 0x18($s3) | \n  o | lui $a2, %hi(D_8007F210) | \n  r | sh $zero, 0x52($s3) | sh $zero, 0x52($s2)\n  r | sh $zero, 0x50($s3) | sh $zero, 0x50($s2)\n  r | lhu $v0, 0x838($v0) | lhu $v0, 0x838($v1)\n  o |  | addiu $a1, $zero, 3\n  o |  | lui $a2, %hi(D_8007F210)\n  ... 215 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s3 (62 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s1 where the target has $s2 (7 rows):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a3 where the target has $v0 (6 rows):\n  cause: call-result copy: insn 419 takes a copy of the result ($v0) of the call to func_80065E6C (insn 417), C lines 111, 148, 183.\n  $s3 where the target has $s2 (5 rows):\n  why not $s2: pseudo 72 conflicts with it and was allocated first (priority 3.17 > 1.94) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $s2: pseudo 72 conflicts with it and was allocated first (priority 3.17 > 1.33) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s3 where the target has $s4 (5 rows):\n  why not $s4: $s4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s4: $s4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s0 where the target has $s1 (5 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s1: block-local: local-alloc gives qua",
   "by": "manual-a343f48b875746c3",
   "created_at": 1797907062.007291,
@@ -7712,7 +7712,7 @@
   "score_after": 8895
  },
  {
-  "function": "func_8003C834",
+  "function": "runResultsFlow",
   "text": "Best 5 under sn-n64-272-0006 (trial ec8101588fc1ca31ac7d; see the earlier note). One row: after p = func_8004F0F0(o->x18) the target passes v0 to func_80065BC0 (move s0,v0; move a0,v0), ours move a0,s0. Also tried since: reusing first-half variables for the second half (r as j, k as c), a q temp copied to p before/after the call: no change.",
   "by": "manual-a343f48b875746c3",
   "created_at": 1797908352.559299,
@@ -7838,7 +7838,7 @@
   "score_after": 1950
  },
  {
-  "function": "func_8003C834",
+  "function": "runResultsFlow",
   "text": "bam2-ab: still 5. Dumps: p = func_8004F0F0() expands straight into p (no value temp), so a0 = p reads s0. Tried with no change (all 5): func_80065BC0(p = func_8004F0F0(..), o) with and without parens; a block temp q passed then copied to p after the call (q then crosses calls: s0); static inline getp() returning the call (cse makes the inline return temp canonical, p vanishes, temp in s0); the same with p kept alive past the cse block by a dead m = p at the end (p canonical again: a0 = p); (void *)(s32) cast; 0004/0001 profiles (7742/10930). Every spelling ends with one cse class whose head crosses the calls, so a0 copies s0: the target needs an a0 source cse does not equate with p (or the SN regmove pass rewriting a0 = p to a0 = v0, whose conditions I could not read: no source). Note the saved best also carries a do { } while (0) fence around the busy test.",
   "by": "manual-a50d422c34c749c8",
   "created_at": 1797911231.418662,
@@ -7846,7 +7846,7 @@
   "score_after": 10395
  },
  {
-  "function": "func_8003C834",
+  "function": "runResultsFlow",
   "text": "[Released without compiling it once; notes not checked by a compile.] 5 unchanged; see note.",
   "by": "manual-a50d422c34c749c8",
   "created_at": 1797911231.843433,
@@ -8228,7 +8228,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b8e81a788dc755573e56644c7febf6ce89d811b1d3d6778d90c892f8fb6bf07a"
  },
  {
-  "function": "func_8003C834",
+  "function": "runResultsFlow",
   "text": "Profile probe: this saved C scores 5 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 10395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013297.784736,

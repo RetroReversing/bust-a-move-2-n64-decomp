@@ -1583,7 +1583,7 @@
 <g><title>drawSpriteObjectWithChild: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80036A94: {&#x27;matched&#x27;: 1}</title>
+<g><title>sfxQueueAddIfSmallAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>applySpriteStateAnim: {&#x27;matched&#x27;: 1}</title>
@@ -1847,7 +1847,7 @@
 <g><title>drawPlayerStatus: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C834: {&#x27;matched&#x27;: 1}</title>
+<g><title>runResultsFlow: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSelfLinkedObject: {&#x27;matched&#x27;: 1}</title>
@@ -4010,7 +4010,7 @@
 <g><title>drawLinkedObjects: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066BF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocItemSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initItemSlot: {&#x27;matched&#x27;: 1}</title>
