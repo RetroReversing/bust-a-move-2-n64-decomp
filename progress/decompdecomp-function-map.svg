@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" role="img" aria-labelledby="title desc">
-<title id="title">1,538 / 1,561 functions matched (98.5%)</title>
+<title id="title">1,555 / 1,561 functions matched (99.6%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="390" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,538 / 1,561 functions matched (98.5%)</text>
+<text x="20" y="59" font-size="16">1,555 / 1,561 functions matched (99.6%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="788.213" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="796.925" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,538</text>
+<text x="36" y="118" font-size="13">Matched: 1,555</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 23</text>
+<text x="236" y="118" font-size="13">Attempt: 6</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -29,8 +29,8 @@
 <g><title>advanceSpriteAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>drawSpriteRecords: {&#x27;attempt&#x27;: 1}</title>
-<rect x="60.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawSpriteRecords: {&#x27;matched&#x27;: 1}</title>
+<rect x="60.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setSpriteAnimFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -320,8 +320,8 @@
 <g><title>initActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80015ED0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="230.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80015ED0: {&#x27;matched&#x27;: 1}</title>
+<rect x="230.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>destroyObjectTree: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -329,8 +329,8 @@
 <g><title>noopHandler: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800162D8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="260.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800162D8: {&#x27;matched&#x27;: 1}</title>
+<rect x="260.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawSceneLayers: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -344,8 +344,8 @@
 <g><title>initMenuIcon: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80016BBC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="310.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80016BBC: {&#x27;matched&#x27;: 1}</title>
+<rect x="310.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>destroySubObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -353,8 +353,8 @@
 <g><title>emptyCallbackStub2: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80016FCC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="340.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80016FCC: {&#x27;matched&#x27;: 1}</title>
+<rect x="340.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawBoardLayers: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -671,8 +671,8 @@
 <g><title>initBoardDefaults: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001ABEC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="600.000" y="180" width="8.000" height="8" fill="#bf8700"/>
+<g><title>advanceBallFlight: {&#x27;matched&#x27;: 1}</title>
+<rect x="600.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freeObjectSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="180" width="8.000" height="8" fill="#238636"/>
@@ -1571,14 +1571,14 @@
 <g><title>func_80036790: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800367E8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="400.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800367E8: {&#x27;matched&#x27;: 1}</title>
+<rect x="400.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80036950: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80036994: {&#x27;attempt&#x27;: 1}</title>
-<rect x="420.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80036994: {&#x27;matched&#x27;: 1}</title>
+<rect x="420.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80036A40: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="220" width="8.000" height="8" fill="#238636"/>
@@ -1586,8 +1586,8 @@
 <g><title>func_80036A94: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80036ABC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="450.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80036ABC: {&#x27;matched&#x27;: 1}</title>
+<rect x="450.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80036B70: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="220" width="8.000" height="8" fill="#238636"/>
@@ -1601,8 +1601,8 @@
 <g><title>destroyLinkedStreamObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80036DB4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="500.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80036DB4: {&#x27;matched&#x27;: 1}</title>
+<rect x="500.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawObjectSprites: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="220" width="8.000" height="8" fill="#238636"/>
@@ -1847,8 +1847,8 @@
 <g><title>drawPlayerStatus: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C834: {&#x27;attempt&#x27;: 1}</title>
-<rect x="520.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8003C834: {&#x27;matched&#x27;: 1}</title>
+<rect x="520.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSelfLinkedObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1859,8 +1859,8 @@
 <g><title>stepScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003D0A0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="560.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8003D0A0: {&#x27;matched&#x27;: 1}</title>
+<rect x="560.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initTextLines: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1991,8 +1991,8 @@
 <g><title>updateSelectMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040C70: {&#x27;attempt&#x27;: 1}</title>
-<rect x="200.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawPlayerSelectScreen: {&#x27;matched&#x27;: 1}</title>
+<rect x="200.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runSelectScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="240" width="8.000" height="8" fill="#238636"/>
@@ -2324,8 +2324,8 @@
 <g><title>updateIntroAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046B78: {&#x27;attempt&#x27;: 1}</title>
-<rect x="510.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80046B78: {&#x27;matched&#x27;: 1}</title>
+<rect x="510.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runSideMessageScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="250" width="8.000" height="8" fill="#238636"/>
@@ -2372,8 +2372,8 @@
 <g><title>initChildSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048080: {&#x27;attempt&#x27;: 1}</title>
-<rect x="670.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80048080: {&#x27;matched&#x27;: 1}</title>
+<rect x="670.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetSpriteState: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="250" width="8.000" height="8" fill="#238636"/>
@@ -3773,8 +3773,8 @@
 <g><title>drawBlockCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006391C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="540.000" y="310" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8006391C: {&#x27;matched&#x27;: 1}</title>
+<rect x="540.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>unpackFontGlyphs: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="310" width="8.000" height="8" fill="#238636"/>
@@ -3788,8 +3788,8 @@
 <g><title>drawText: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800646B0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="590.000" y="310" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800646B0: {&#x27;matched&#x27;: 1}</title>
+<rect x="590.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>amDmaNew: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="310" width="8.000" height="8" fill="#238636"/>
