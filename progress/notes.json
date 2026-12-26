@@ -6863,7 +6863,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:4e48b34e151f4a00a15b539e4bda6ccb2f88634a9f2157199e6818dcd0cde4f3"
  },
  {
-  "function": "func_80042124",
+  "function": "moveObjectTowardTarget",
   "text": "Not matched. Best saved is 7536 (m2c-based, reported as 7566 historically). Two typed rewrites scored worse (8371, 8506). Asm facts: 0x40 frame, saves s0 and ra; calls func_80003C84() first; hx=lhu 0x28, hy=lhu 0x2A kept in stack u16 slots at 0x30/0x32; in0 = (s16)0x50 - hx at 0x10, in1 = (s16)0x52 - hy at 0x14, zero at 0x18; func_8005CA30(&in, &out(0x20), hy, s16 0x50). Then the fixed-point step for each axis: a = in<<12, negate if in&0x80000; t = out + (out>>1); v chosen by the same branch shape; v=-v if negative; acc (+/-) by sign of in. Final: 0x28 += acc0>>12, 0x2A += acc1>>12, acc0&=0xFFF, acc1&=0xFFF. Early return path: if 0x50==hx && 0x52==hy, zero 0x48 and 0x4C. Mismatch is in the prologue/stack layout and the order of the first loads, not in the arithmetic. Next step: reproduce the 0x40 frame exactly (save s0 at 0x38, ra at 0x3C) with a local union or struct for the call inputs, then compare the first call site.",
   "by": "claude-haiku-128",
   "created_at": 1797892923.569958,
@@ -7412,7 +7412,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a57ffd31396e2c9aa92f698e46e0827bcfda454f5be857c09e5f1e1d47842960"
  },
  {
-  "function": "func_80042124",
+  "function": "moveObjectTowardTarget",
   "text": "Under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (the neighbours' profile) the attached C (revision 229ae2e2fa1243992bf0, compiler_experiments trial 729a50e0b91c219a0b1c) scores 155: every instruction right, only a register swap left: the sign-extended pos.x (target $a1) and raw pos.y (target $a2) are swapped (global.c allocates y first: 4 refs/17 live 0.47 vs x-sext 3 refs/9 live 0.33). Decisive edits so far: Vec3 d,n and Pos p declared in that order (frame 0x10/0x20/0x30); if (unk50 != p.x || unk52 != p.y) {...} else {unk4C = 0; unk48 = 0;} (not an early return); d.x, d.z, d.y store order (or dy computed first); unk48 += (d.x < 0) ? -v : v. Tried without effect (155 or worse): x/y as s16/u16/s32 locals, getPos to addressable locals, p.x vs locals vs arg0->pos for each of x and y (18 combos), declaration orders, set3 inline (455), dx/dy tested for zero (1620), prove_chain all families + --combine 8 (no gain), sn-n64-272-0004 (1885).",
   "by": "manual-e0cf608b71294dae",
   "created_at": 1797898797.865353,
@@ -7532,7 +7532,7 @@
   "score_after": 910
  },
  {
-  "function": "func_80042124",
+  "function": "moveObjectTowardTarget",
   "text": "Second pass (bam2-y): still 155 under sn-n64-272-0006 (trial 729a50e0b91c219a0b1c). Tried, all 155 or worse: inline set() parameter types s16/u16/s32/u32 for x and y with both store orders (32 variants, invariant); compare operand orders (unk50 != p.x vs p.x != unk50, same for y) x all 6 orders of the d.x/d.y/d.z stores (24 variants: 155 best, others 355-675); a Vec3 *pn = &n local set before d.x (155: combine folds it into the call's a1) or at the top (290); pd/pn both locals (155). Reading of the dumps: in our sched1 output the call's a0 = &d set moves to the top of the block but a1 = &n stays next to the call; in the target a1 = &n is set before y's last use (the second sll), so y conflicts with hard a1 and takes a2, and x-sext (which dies at d.x's subu, before that point) then gets a1. Find a source where the a1 argument set (or a pseudo copied into a1, which global.c would also avoid for y via regs_someone_prefers) sits between the d.x subtraction and y's last use.",
   "by": "manual-b2f500907d0049a0",
   "created_at": 1797904108.706175,
@@ -7854,7 +7854,7 @@
   "score_after": 10395
  },
  {
-  "function": "func_80042124",
+  "function": "moveObjectTowardTarget",
   "text": "bam2-ab: still 155. sched1 dump of the best: a0 = &d is placed first in the body block, a1 = &n right before the jal (backward list scheduling: same low priority, later luid placed last), and the lh 0x52 load depends on the d.x and d.z stores (alias), so in the target the RTL must already have a1 = &n before the d.y work and d.z stored after the 0x52 load. Tried without gain: inline norm(&d,&n,dx,dy) doing the stores and the call, set3 inline (455), d.x,d.y,d.z order (820), d.y/d.z in a comma expression in the first argument (820) or d.y in the second (155). Next: a source whose RTL emits the a1 load early (an argument register set outside expand_call, e.g. a second call sharing &n) rather than store orders.",
   "by": "manual-a50d422c34c749c8",
   "created_at": 1797911328.241446,
@@ -7862,7 +7862,7 @@
   "score_after": 2995
  },
  {
-  "function": "func_80042124",
+  "function": "moveObjectTowardTarget",
   "text": "[Released without compiling it once; notes not checked by a compile.] 155 unchanged; see note.",
   "by": "manual-a50d422c34c749c8",
   "created_at": 1797911328.641034,
@@ -8093,7 +8093,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c8f7eab9267e8d5e774c52abea08735a1f50364a85f9b85a89be05cd9e9b6618"
  },
  {
-  "function": "func_80042124",
+  "function": "moveObjectTowardTarget",
   "text": "Profile probe: this saved C scores 155 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 2995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013294.3966799,
@@ -8363,7 +8363,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2ac453826f7dfa2021e7e5f1ce6406825757b1d137af91b61f05ecee7064baa6"
  },
  {
-  "function": "func_80042124",
+  "function": "moveObjectTowardTarget",
   "text": "bam2-c3, not tried on this function: in SN 2.7.2-0006 the first scheduler gives an insn whose destination register is set exactly ONCE in the whole function a launch bonus (priority 7f000001 in passes.py --sched-verbose), hard argument registers included. So the order of one \"a1 = ...\" against other insns depends on how many other calls in the function set a1. func_800508A8 went 215 -> 0 only by passing its unused second parameter on (advanceSpriteAnim(arg0, arg1)): no extra instruction, but a1 is then set twice and loses the bonus. Try dropped trailing arguments / unused parameters passed on, on every call here (matched siblings show which callee gets one).",
   "by": "manual-b766303c1ad84a07",
   "created_at": 1798244108.054861,

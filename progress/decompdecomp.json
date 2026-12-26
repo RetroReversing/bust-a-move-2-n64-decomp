@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798246393.188812,
- "revision": 2266,
+ "saved_at": 1798246969.876052,
+ "revision": 2282,
  "title": "Bust A Move 2",
  "platform": "n64",
  "game": {
@@ -14642,7 +14642,7 @@
    ]
   },
   "107808:2147588384": {
-   "function": "func_80019920",
+   "function": "createBallObjectAlt",
    "vram": 2147588384,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14655,7 +14655,7 @@
    ]
   },
   "224240:2147704816": {
-   "function": "func_80035FF0",
+   "function": "createStreamedAnimActor",
    "vram": 2147704816,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14692,7 +14692,7 @@
    ]
   },
   "99568:2147580144": {
-   "function": "func_800178F0",
+   "function": "allocMenuPanelScreen",
    "vram": 2147580144,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14705,7 +14705,7 @@
    ]
   },
   "106288:2147586864": {
-   "function": "func_80019330",
+   "function": "createBallObjectAlt2",
    "vram": 2147586864,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14718,7 +14718,7 @@
    ]
   },
   "106592:2147587168": {
-   "function": "func_80019460",
+   "function": "createBallObjectAlt3",
    "vram": 2147587168,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14731,7 +14731,7 @@
    ]
   },
   "106896:2147587472": {
-   "function": "func_80019590",
+   "function": "createBallObjectAlt4",
    "vram": 2147587472,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14744,7 +14744,7 @@
    ]
   },
   "110240:2147590816": {
-   "function": "func_8001A2A0",
+   "function": "createBallObjectAlt5",
    "vram": 2147590816,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14757,7 +14757,7 @@
    ]
   },
   "107200:2147587776": {
-   "function": "func_800196C0",
+   "function": "createBallObjectAlt6",
    "vram": 2147587776,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14770,7 +14770,7 @@
    ]
   },
   "110544:2147591120": {
-   "function": "func_8001A3D0",
+   "function": "createBallObjectAlt7",
    "vram": 2147591120,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14783,7 +14783,7 @@
    ]
   },
   "111152:2147591728": {
-   "function": "func_8001A630",
+   "function": "createBallObjectAlt8",
    "vram": 2147591728,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14796,7 +14796,7 @@
    ]
   },
   "111712:2147592288": {
-   "function": "func_8001A860",
+   "function": "createBallObjectAlt9",
    "vram": 2147592288,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14809,7 +14809,7 @@
    ]
   },
   "281680:2147762256": {
-   "function": "func_80044050",
+   "function": "createBallObjectAlt10",
    "vram": 2147762256,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14926,7 +14926,7 @@
    ]
   },
   "314272:2147794848": {
-   "function": "func_8004BFA0",
+   "function": "allocBouncingSprite",
    "vram": 2147794848,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -14939,7 +14939,7 @@
    ]
   },
   "316080:2147796656": {
-   "function": "func_8004C6B0",
+   "function": "allocBouncingSpriteAlt",
    "vram": 2147796656,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -15069,7 +15069,7 @@
   },
   "226880:2147707456": {
    "vram": 2147707456,
-   "function": "func_80036A40",
+   "function": "drawSpriteObjectWithChild",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15117,7 +15117,7 @@
   },
   "253088:2147733664": {
    "vram": 2147733664,
-   "function": "func_8003D0A0",
+   "function": "createTextMenu",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15334,6 +15334,18 @@
   "21484:2147502060": {
    "vram": 2147502060,
    "function": "runResultsAndSaveLoop",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  "273700:2147754276": {
+   "vram": 2147754276,
+   "function": "moveObjectTowardTarget",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15898,6 +15910,7 @@
   "local_source_201863463564": "common_local_source_201863463564.h",
   "local_source_201863463566": "common_local_source_201863463566.h",
   "local_source_201863463567": "common_local_source_201863463567.h",
+  "local_source_201863463568": "common_local_source_201863463568.h",
   "local_source_201863463569": "common_local_source_201863463569.h",
   "local_source_201863463570": "common_local_source_201863463570.h",
   "local_source_201863463571": "common_local_source_201863463571.h",
@@ -17113,11 +17126,10 @@
    "readable": true,
    "build": "src/stage/pumpEventQueue.c"
   },
-  "func_800178F0": {
+  "allocMenuPanelScreen": {
    "vram": 2147580144,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_01846C_0184F0/func_800178F0.c"
+   "readable": true
   },
   "buildMenuPanel": {
    "vram": 2147580216,
@@ -17232,11 +17244,10 @@
    "readable": true,
    "build": "src/gfx/sprite/allocSpriteSlot.cpp"
   },
-  "func_80019330": {
+  "createBallObjectAlt2": {
    "vram": 2147586864,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_019EC4_019F30/func_80019330.c"
+   "readable": true
   },
   "initSpriteSlots": {
    "vram": 2147586948,
@@ -17256,11 +17267,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteAnimByIndex.c"
   },
-  "func_80019460": {
+  "createBallObjectAlt3": {
    "vram": 2147587168,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_01A054_01A060/func_80019460.c"
+   "readable": true
   },
   "initActorSprite": {
    "vram": 2147587252,
@@ -17280,11 +17290,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteAnimFromTable.c"
   },
-  "func_80019590": {
+  "createBallObjectAlt4": {
    "vram": 2147587472,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_01A184_01A190/func_80019590.c"
+   "readable": true
   },
   "initObjectWithSprites": {
    "vram": 2147587556,
@@ -17304,11 +17313,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteAnimByIndexAlt.c"
   },
-  "func_800196C0": {
+  "createBallObjectAlt6": {
    "vram": 2147587776,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_01A2B4_01A2C0/func_800196C0.c"
+   "readable": true
   },
   "initSpriteObjectAndSprite": {
    "vram": 2147587860,
@@ -17362,11 +17370,10 @@
    "best_score": 305,
    "best_by": "autopilot"
   },
-  "func_80019920": {
+  "createBallObjectAlt": {
    "vram": 2147588384,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_01A4E0/func_80019920.c"
+   "readable": true
   },
   "initObjectWithSpritesAlt2": {
    "vram": 2147588468,
@@ -17564,11 +17571,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteAnimFromFifthTable.c"
   },
-  "func_8001A2A0": {
+  "createBallObjectAlt5": {
    "vram": 2147590816,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_01AE94_01AEA0/func_8001A2A0.c"
+   "readable": true
   },
   "initObjectWithSpritesAlt7": {
    "vram": 2147590900,
@@ -17588,11 +17594,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteAnimByIndexF.c"
   },
-  "func_8001A3D0": {
+  "createBallObjectAlt7": {
    "vram": 2147591120,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_01AFC4_01AFD0/func_8001A3D0.c"
+   "readable": true
   },
   "initSpriteObjectAndSpriteKind7": {
    "vram": 2147591204,
@@ -17641,11 +17646,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setSpriteAnimByIndexG.c"
   },
-  "func_8001A630": {
+  "createBallObjectAlt8": {
    "vram": 2147591728,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_01B224_01B230/func_8001A630.c"
+   "readable": true
   },
   "initAnimObject": {
    "vram": 2147591812,
@@ -17671,11 +17675,10 @@
    "readable": true,
    "build": "src/gfx/sprite/setObjectAnimByIndex.c"
   },
-  "func_8001A860": {
+  "createBallObjectAlt9": {
    "vram": 2147592288,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_01B458_01B460/func_8001A860.c"
+   "readable": true
   },
   "initAnimatedObject": {
    "vram": 2147592372,
@@ -19418,11 +19421,10 @@
    "readable": true,
    "build": "src/stage/setActorAnimIndex.c"
   },
-  "func_80035FF0": {
+  "createStreamedAnimActor": {
    "vram": 2147704816,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_036B8C/func_80035FF0.c"
+   "readable": true
   },
   "loadActorStreamedAlt2": {
    "vram": 2147704904,
@@ -19551,11 +19553,10 @@
    "matched_by": "manual-b5add13f6ef24ac6",
    "readable": true
   },
-  "func_80036A40": {
+  "drawSpriteObjectWithChild": {
    "vram": 2147707456,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_037384_037640/func_80036A40.c"
+   "readable": true
   },
   "func_80036A94": {
    "vram": 2147707540,
@@ -20090,10 +20091,10 @@
    "readable": true,
    "build": "src/screen/stepScreen.c"
   },
-  "func_8003D0A0": {
+  "createTextMenu": {
    "vram": 2147733664,
    "matched_by": "manual-b5add13f6ef24ac6",
-   "readable": false
+   "readable": true
   },
   "initTextLines": {
    "vram": 2147733744,
@@ -20477,10 +20478,10 @@
    "readable": true,
    "build": "src/screen/destroyScreenObject.c"
   },
-  "func_80042124": {
+  "moveObjectTowardTarget": {
    "vram": 2147754276,
-   "best_score": 2995,
-   "best_by": "manual-e0cf608b71294dae"
+   "matched_by": "manual-4e912373a6fc4802",
+   "readable": true
   },
   "queueObjectSprites": {
    "vram": 2147754740,
@@ -20656,11 +20657,10 @@
    "readable": true,
    "build": "src/object/updateBallFrameChecked.c"
   },
-  "func_80044050": {
+  "createBallObjectAlt10": {
    "vram": 2147762256,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_044B80_044C50/func_80044050.c"
+   "readable": true
   },
   "initBallPiece": {
    "vram": 2147762340,
@@ -21565,11 +21565,10 @@
    "readable": true,
    "build": "src/gfx/sprite/updateSlidingSprite.c"
   },
-  "func_8004BFA0": {
+  "allocBouncingSprite": {
    "vram": 2147794848,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_04CAA8_04CBA0/func_8004BFA0.c"
+   "readable": true
   },
   "initLaunchedActor": {
    "vram": 2147794920,
@@ -21637,11 +21636,10 @@
    "readable": true,
    "build": "src/gfx/sprite/moveSpriteWithBounce.c"
   },
-  "func_8004C6B0": {
+  "allocBouncingSpriteAlt": {
    "vram": 2147796656,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_04D1E8_04D2B0/func_8004C6B0.c"
+   "readable": true
   },
   "initLaunchedActorAlt": {
    "vram": 2147796728,
@@ -26392,7 +26390,7 @@
   "setSpriteAnimFrameByIndex": "local_source_201863463418",
   "initStreamedSpriteActor": "local_source_201863464597",
   "updateSpriteAnimPair": "local_source_201863464599",
-  "func_80036A40": "local_source_201863464600",
+  "drawSpriteObjectWithChild": "local_source_201863464600",
   "applySpriteStateAnim": "local_source_201863464602",
   "loadActorStreamedAndStart": "local_source_201863463419",
   "setSpriteFacing": "local_source_201863463420",
@@ -26475,7 +26473,7 @@
   "initSelfLinkedObject": "local_source_201863463503",
   "destroyLinkedObject": "local_source_201863463504",
   "stepScreen": "local_source_201863463505",
-  "func_8003D0A0": "local_source_201863464606",
+  "createTextMenu": "local_source_201863464606",
   "initTextLines": "local_source_201863463506",
   "loadTransitionScene": "local_source_201863463507",
   "destroyObjectSprites": "local_source_201863463508",
@@ -26535,6 +26533,7 @@
   "updateBouncingObject": "local_source_201863463564",
   "initStreamedSprites": "local_source_201863463566",
   "destroyScreenObject": "local_source_201863463567",
+  "moveObjectTowardTarget": "local_source_201863463568",
   "queueObjectSprites": "local_source_201863463569",
   "setSelectSpriteFrame": "local_source_201863463570",
   "createDefaultSprite": "local_source_201863463571",
@@ -27758,7 +27757,7 @@
    "status": "open"
   },
   {
-   "name": "func_800178F0",
+   "name": "allocMenuPanelScreen",
    "vram": 2147580144,
    "size": 72,
    "status": "open"
@@ -27879,7 +27878,7 @@
    "status": "open"
   },
   {
-   "name": "func_80019330",
+   "name": "createBallObjectAlt2",
    "vram": 2147586864,
    "size": 84,
    "status": "open"
@@ -27903,7 +27902,7 @@
    "status": "open"
   },
   {
-   "name": "func_80019460",
+   "name": "createBallObjectAlt3",
    "vram": 2147587168,
    "size": 84,
    "status": "open"
@@ -27927,7 +27926,7 @@
    "status": "open"
   },
   {
-   "name": "func_80019590",
+   "name": "createBallObjectAlt4",
    "vram": 2147587472,
    "size": 84,
    "status": "open"
@@ -27951,7 +27950,7 @@
    "status": "open"
   },
   {
-   "name": "func_800196C0",
+   "name": "createBallObjectAlt6",
    "vram": 2147587776,
    "size": 84,
    "status": "open"
@@ -28013,7 +28012,7 @@
    "gone": true
   },
   {
-   "name": "func_80019920",
+   "name": "createBallObjectAlt",
    "vram": 2147588384,
    "size": 84,
    "status": "open"
@@ -28254,7 +28253,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001A2A0",
+   "name": "createBallObjectAlt5",
    "vram": 2147590816,
    "size": 84,
    "status": "open"
@@ -28278,7 +28277,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001A3D0",
+   "name": "createBallObjectAlt7",
    "vram": 2147591120,
    "size": 84,
    "status": "open"
@@ -28333,7 +28332,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001A630",
+   "name": "createBallObjectAlt8",
    "vram": 2147591728,
    "size": 84,
    "status": "open"
@@ -28363,7 +28362,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001A860",
+   "name": "createBallObjectAlt9",
    "vram": 2147592288,
    "size": 84,
    "status": "open"
@@ -30150,7 +30149,7 @@
    "gone": true
   },
   {
-   "name": "func_80035FF0",
+   "name": "createStreamedAnimActor",
    "vram": 2147704816,
    "size": 88,
    "status": "open"
@@ -30289,7 +30288,7 @@
    "status": "open"
   },
   {
-   "name": "func_80036A40",
+   "name": "drawSpriteObjectWithChild",
    "vram": 2147707456,
    "size": 84,
    "status": "open"
@@ -30854,7 +30853,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003D0A0",
+   "name": "createTextMenu",
    "vram": 2147733664,
    "size": 80,
    "status": "open"
@@ -31245,7 +31244,7 @@
    "status": "open"
   },
   {
-   "name": "func_80042124",
+   "name": "moveObjectTowardTarget",
    "vram": 2147754276,
    "size": 464,
    "status": "open"
@@ -31431,7 +31430,7 @@
    "status": "open"
   },
   {
-   "name": "func_80044050",
+   "name": "createBallObjectAlt10",
    "vram": 2147762256,
    "size": 84,
    "status": "open"
@@ -32378,7 +32377,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004BFA0",
+   "name": "allocBouncingSprite",
    "vram": 2147794848,
    "size": 72,
    "status": "open"
@@ -32464,7 +32463,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004C6B0",
+   "name": "allocBouncingSpriteAlt",
    "vram": 2147796656,
    "size": 72,
    "status": "open"
@@ -38298,6 +38297,12 @@
    "kind": "func"
   },
   {
+   "name": "allocMenuPanelScreen",
+   "address": 2147580144,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "buildMenuPanel",
    "address": 2147580216,
    "size": 940,
@@ -38406,6 +38411,12 @@
    "kind": "func"
   },
   {
+   "name": "createBallObjectAlt2",
+   "address": 2147586864,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "initSpriteSlots",
    "address": 2147586948,
    "size": 124,
@@ -38421,6 +38432,12 @@
    "name": "setSpriteAnimByIndex",
    "address": 2147587104,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "createBallObjectAlt3",
+   "address": 2147587168,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -38442,6 +38459,12 @@
    "kind": "func"
   },
   {
+   "name": "createBallObjectAlt4",
+   "address": 2147587472,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "initObjectWithSprites",
    "address": 2147587556,
    "size": 124,
@@ -38457,6 +38480,12 @@
    "name": "setSpriteAnimByIndexAlt",
    "address": 2147587712,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "createBallObjectAlt6",
+   "address": 2147587776,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -38499,6 +38528,12 @@
    "name": "setSpriteAnimByIndexB",
    "address": 2147588320,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "createBallObjectAlt",
+   "address": 2147588384,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -38688,6 +38723,12 @@
    "kind": "func"
   },
   {
+   "name": "createBallObjectAlt5",
+   "address": 2147590816,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "initObjectWithSpritesAlt7",
    "address": 2147590900,
    "size": 124,
@@ -38703,6 +38744,12 @@
    "name": "setSpriteAnimByIndexF",
    "address": 2147591056,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "createBallObjectAlt7",
+   "address": 2147591120,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -38748,6 +38795,12 @@
    "kind": "func"
   },
   {
+   "name": "createBallObjectAlt8",
+   "address": 2147591728,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "initAnimObject",
    "address": 2147591812,
    "size": 92,
@@ -38769,6 +38822,12 @@
    "name": "setObjectAnimByIndex",
    "address": 2147592228,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "createBallObjectAlt9",
+   "address": 2147592288,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -40512,6 +40571,12 @@
    "kind": "func"
   },
   {
+   "name": "createStreamedAnimActor",
+   "address": 2147704816,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "loadActorStreamedAlt2",
    "address": 2147704904,
    "size": 328,
@@ -40629,6 +40694,12 @@
    "name": "updateSpriteAnimPair",
    "address": 2147707284,
    "size": 172,
+   "kind": "func"
+  },
+  {
+   "name": "drawSpriteObjectWithChild",
+   "address": 2147707456,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -41154,6 +41225,12 @@
    "kind": "func"
   },
   {
+   "name": "createTextMenu",
+   "address": 2147733664,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "initTextLines",
    "address": 2147733744,
    "size": 184,
@@ -41526,6 +41603,12 @@
    "kind": "func"
   },
   {
+   "name": "moveObjectTowardTarget",
+   "address": 2147754276,
+   "size": 464,
+   "kind": "func"
+  },
+  {
    "name": "queueObjectSprites",
    "address": 2147754740,
    "size": 120,
@@ -41697,6 +41780,12 @@
    "name": "updateBallFrameChecked",
    "address": 2147762132,
    "size": 116,
+   "kind": "func"
+  },
+  {
+   "name": "createBallObjectAlt10",
+   "address": 2147762256,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -42570,6 +42659,12 @@
    "kind": "func"
   },
   {
+   "name": "allocBouncingSprite",
+   "address": 2147794848,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "initLaunchedActor",
    "address": 2147794920,
    "size": 144,
@@ -42633,6 +42728,12 @@
    "name": "moveSpriteWithBounce",
    "address": 2147796456,
    "size": 196,
+   "kind": "func"
+  },
+  {
+   "name": "allocBouncingSpriteAlt",
+   "address": 2147796656,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -53796,63 +53897,63 @@
  ],
  "recovered": [
   {
-   "name": "func_800178F0",
+   "name": "allocMenuPanelScreen",
    "rom_offset": 99568,
    "vram": 2147580144,
    "size": 72,
    "sha256": "7dd726404da027c37894c3ef28f829e1e0ac5bb2be4e0034c0187f27a274fbc7"
   },
   {
-   "name": "func_80019330",
+   "name": "createBallObjectAlt2",
    "rom_offset": 106288,
    "vram": 2147586864,
    "size": 84,
    "sha256": "c26e0314840e7b08ddc35c716c7e56897bd2c34b0eadf240becb7fc1f7fd9a79"
   },
   {
-   "name": "func_80019460",
+   "name": "createBallObjectAlt3",
    "rom_offset": 106592,
    "vram": 2147587168,
    "size": 84,
    "sha256": "f54c880f3ad95f123d0e334112c2e9c382d3e7a0b8183b8610eaa7c68460cddc"
   },
   {
-   "name": "func_80019590",
+   "name": "createBallObjectAlt4",
    "rom_offset": 106896,
    "vram": 2147587472,
    "size": 84,
    "sha256": "2011b7462b720d238e5b9fd3d1ef9074bceaea46bbd2460637528677d2182cbf"
   },
   {
-   "name": "func_800196C0",
+   "name": "createBallObjectAlt6",
    "rom_offset": 107200,
    "vram": 2147587776,
    "size": 84,
    "sha256": "cb83c525ab1b0784e4ea616fd81ec23e13f4018083cc35791963739e5a736a21"
   },
   {
-   "name": "func_8001A2A0",
+   "name": "createBallObjectAlt5",
    "rom_offset": 110240,
    "vram": 2147590816,
    "size": 84,
    "sha256": "7096288536d1583d6adf0d6632196d65d63d9d47ade37da951cb5769f59d065c"
   },
   {
-   "name": "func_8001A3D0",
+   "name": "createBallObjectAlt7",
    "rom_offset": 110544,
    "vram": 2147591120,
    "size": 84,
    "sha256": "bfdfe2d2cfcbd4571ccd5163e9488c2d5da4c4d9d887b6688d1ba8f7eb5658f3"
   },
   {
-   "name": "func_8001A630",
+   "name": "createBallObjectAlt8",
    "rom_offset": 111152,
    "vram": 2147591728,
    "size": 84,
    "sha256": "c39377410468a2fac03c20365df13a45385efc09130c1d6f8b554f2b0fe4ada2"
   },
   {
-   "name": "func_8001A860",
+   "name": "createBallObjectAlt9",
    "rom_offset": 111712,
    "vram": 2147592288,
    "size": 84,
@@ -53901,7 +54002,7 @@
    "sha256": "bf18677737bf220dab8f3cda80e635f555967510bec2d352032c3d39cf5fe175"
   },
   {
-   "name": "func_80036A40",
+   "name": "drawSpriteObjectWithChild",
    "rom_offset": 226880,
    "vram": 2147707456,
    "size": 84,
@@ -53943,7 +54044,7 @@
    "sha256": "cbbf0333bf4f7ab88a65199a121d454011685b9413fe68f63ab1b1dc21331d82"
   },
   {
-   "name": "func_8003D0A0",
+   "name": "createTextMenu",
    "rom_offset": 253088,
    "vram": 2147733664,
    "size": 80,
@@ -53957,7 +54058,7 @@
    "sha256": "04ebbded520931599dbe8f899139c0178a36dd86986bbd879f6f9aec10b533c4"
   },
   {
-   "name": "func_80044050",
+   "name": "createBallObjectAlt10",
    "rom_offset": 281680,
    "vram": 2147762256,
    "size": 84,
@@ -53999,14 +54100,14 @@
    "sha256": "aed5be7f675b89d384125d759a24776384521de55bb6d570e49830d2aa0e5eec"
   },
   {
-   "name": "func_8004BFA0",
+   "name": "allocBouncingSprite",
    "rom_offset": 314272,
    "vram": 2147794848,
    "size": 72,
    "sha256": "6953d63944e98d5f3e6098b01c59c06516ca6c2e1ec96bd0d315b828ed7bcd2b"
   },
   {
-   "name": "func_8004C6B0",
+   "name": "allocBouncingSpriteAlt",
    "rom_offset": 316080,
    "vram": 2147796656,
    "size": 72,
