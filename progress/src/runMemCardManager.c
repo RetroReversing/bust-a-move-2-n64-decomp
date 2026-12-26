@@ -19,7 +19,6 @@ typedef struct {
 
 extern u16 D_800AF1C0;
 extern u32 spriteSheetBase[];
-extern u32 spriteSheetBase[];
 extern s32 D_800B00F0;
 extern s32 slotStatus[16];
 extern OSPfsState memCardFiles[16];
@@ -55,28 +54,30 @@ void drawGlyph(s32 c, u16 fg, u16 bg);
 void formatBlocks(u16 n, u8 *out);
 void drawMemCardRow(s32 kind, s32 idx, u16 fg, u16 fg2, u16 bg);
 
-/* Memory card manager screen: shows the card's free blocks and save files, lets the player delete files, and returns a result code for the caller. */ s32 runMemCardManager(OSMesgQueue *siMq, OSMesgQueue *viMq) {
+/* Memory card manager screen: shows the card's free blocks and save files, lets the player
+ * delete files, and returns a result code for the caller. */
+s32 runMemCardManager(OSMesgQueue *siMq, OSMesgQueue *viMq) {
     OSContPad pads[4];
     OSPfs pfs;
     OSMesg msg;
     s32 maxFiles;
     s32 filesUsed;
     s32 freeBytes;
-    s32 ok;
-    s32 ret;
-    s32 err;
+    s32 cardOk;
+    s32 mode;
+    s32 pakStatus;
     s32 i;
     u32 n;
-    u16 btn;
-    u16 last;
-    u16 rep;
-    u16 hold;
-    s32 sel;
-    s32 blink;
-    s32 prevSel;
+    u16 pressed;
+    u16 lastButtons;
+    u16 repeats;
+    u16 holdFrames;
+    s32 selSlot;
+    s32 blinkFrame;
+    s32 prevSelSlot;
     s32 prevMode;
-    s32 c;
-    u16 v;
+    s32 rowColor;
+    u16 blinkColor;
     OSPfsState *st;
 
     osContStartReadData(siMq);
@@ -91,8 +92,8 @@ void drawMemCardRow(s32 kind, s32 idx, u16 fg, u16 fg2, u16 bg);
     D_800B00F0 = -1;
     for (i = 0; i < 2; i++) {
         if (pads[i].button & 0x1000) {
-            ret = osPfsInitPak(siMq, &pfs, i);
-            if (ret == 0 || ret == 10) {
+            mode = osPfsInitPak(siMq, &pfs, i);
+            if (mode == 0 || mode == 10) {
                 D_800B00F0 = i;
                 break;
             }
@@ -101,14 +102,14 @@ void drawMemCardRow(s32 kind, s32 idx, u16 fg, u16 fg2, u16 bg);
     if (D_800B00F0 == -1) {
         return 0;
     }
-    last = pads[D_800B00F0].button;
+    lastButtons = pads[D_800B00F0].button;
     unpackFontGlyphs((void *)0x80200000);
     for (i = 0; i < 0x96000 / sizeof(u32); i++) {
         ((u32 *)0x80300000)[i] = 0;
     }
     osViSwapBuffer((void *)0x80300000);
     osViBlack(0);
-    if (ret == 10) {
+    if (mode == 10) {
         fbDrawPtr = (u16 *)0x8032BD40;
         drawText(D_80003054, 0x14, 0xF801, 0x52BF);
         fbDrawPtr = (u16 *)0x80351500;
@@ -130,12 +131,12 @@ void drawMemCardRow(s32 kind, s32 idx, u16 fg, u16 fg2, u16 bg);
             if (pads[D_800B00F0].button == 0x30) {
                 osPfsRepairId(&pfs);
             }
-            if (!(last & 0x1000) && (pads[D_800B00F0].button & 0x1000)) {
+            if (!(lastButtons & 0x1000) && (pads[D_800B00F0].button & 0x1000)) {
                 return 2;
             }
-            err = osPfsInitPak(siMq, &pfs, D_800B00F0);
-            last = pads[D_800B00F0].button;
-        } while (err != 0);
+            pakStatus = osPfsInitPak(siMq, &pfs, D_800B00F0);
+            lastButtons = pads[D_800B00F0].button;
+        } while (pakStatus != 0);
     }
     if (osPfsNumFiles(&pfs, &maxFiles, &filesUsed) != 0) {
         return 0;
@@ -149,14 +150,14 @@ void drawMemCardRow(s32 kind, s32 idx, u16 fg, u16 fg2, u16 bg);
     {
     u8 digits[8];
 
-    ok = 1;
+    cardOk = 1;
     freeBytes >>= 8;
 redraw:
     for (i = 0; i < 0x96000 / sizeof(u32); i++) {
         ((u32 *)0x80300000)[i] = 0;
     }
-    if (ok != 0) {
-        if (ok == 1) {
+    if (cardOk != 0) {
+        if (cardOk == 1) {
             fbDrawPtr = (u16 *)0x8030B4C0;
             drawText(D_800030F4, 0x13, 0x52BF, 1);
             fbDrawPtr = (u16 *)0x8030B790;
@@ -189,22 +190,22 @@ redraw:
         drawText(D_80003134, 0x10, 0x52BF, 0x52BF);
         filesUsed = 0;
     }
-    hold = 0;
+    holdFrames = 0;
     osWritebackDCacheAll();
     osRecvMesg(viMq, &msg, 1);
-    rep = hold;
-    sel = 16;
-    btn = 0x400;
-    blink = 0;
-    ret = blink;
+    repeats = holdFrames;
+    selSlot = 16;
+    pressed = 0x400;
+    blinkFrame = 0;
+    mode = blinkFrame;
     for (;;) {
-        prevSel = sel;
-        prevMode = ret;
-        switch (ret) {
+        prevSelSlot = selSlot;
+        prevMode = mode;
+        switch (mode) {
             case 0:
-                if (btn & 0x8000) {
-                    if (sel == 16) {
-                        if (ok == 0) {
+                if (pressed & 0x8000) {
+                    if (selSlot == 16) {
+                        if (cardOk == 0) {
                             return 1;
                         }
                         return 3;
@@ -212,46 +213,46 @@ redraw:
                     for (i = 0; i < 17; i++) {
                         drawMemCardRow(0, i, 0x843, 1, 1);
                     }
-                    ret = 2;
-                } else if ((btn | rep) & 0x800) {
-                    sel--;
-                    while (slotStatus[sel] != 0 && sel >= 0) {
-                        sel--;
+                    mode = 2;
+                } else if ((pressed | repeats) & 0x800) {
+                    selSlot--;
+                    while (slotStatus[selSlot] != 0 && selSlot >= 0) {
+                        selSlot--;
                     }
-                    if (sel == -1) {
-                        sel = 16;
+                    if (selSlot == -1) {
+                        selSlot = 16;
                     }
-                } else if ((btn | rep) & 0x400) {
+                } else if ((pressed | repeats) & 0x400) {
                 next:
-                    if (sel == 16) {
-                        sel = -1;
+                    if (selSlot == 16) {
+                        selSlot = -1;
                     }
-                    sel++;
-                    while (slotStatus[sel] != 0 && sel < 16) {
-                        sel++;
+                    selSlot++;
+                    while (slotStatus[selSlot] != 0 && selSlot < 16) {
+                        selSlot++;
                     }
-                } else if (btn & 0x4000) {
-                    sel = 16;
+                } else if (pressed & 0x4000) {
+                    selSlot = 16;
                 }
                 break;
             case 1:
-                if (btn & 0x400) {
-                    ret = 2;
+                if (pressed & 0x400) {
+                    mode = 2;
                 }
-                if (btn & 0x4000) {
-                    ret = 0;
+                if (pressed & 0x4000) {
+                    mode = 0;
                 }
-                if (btn & 0x8000) {
-                    if (osPfsDeleteFile(&pfs, memCardFiles[sel].company_code, memCardFiles[sel].game_code,
-                                        (u8 *)memCardFiles[sel].game_name, (u8 *)memCardFiles[sel].ext_name) != 0) {
-                        ok = 0;
+                if (pressed & 0x8000) {
+                    if (osPfsDeleteFile(&pfs, memCardFiles[selSlot].company_code, memCardFiles[selSlot].game_code,
+                                        (u8 *)memCardFiles[selSlot].game_name, (u8 *)memCardFiles[selSlot].ext_name) != 0) {
+                        cardOk = 0;
                         goto redraw;
                     }
-                    drawMemCardRow(1, sel, 1, 1, 1);
-                    drawMemCardRow(2, sel, 1, 1, 1);
-                    ret = 0;
-                    slotStatus[sel] = -1;
-                    freeBytes += (u8)((memCardFiles[sel].file_size + 0xFF) >> 8);
+                    drawMemCardRow(1, selSlot, 1, 1, 1);
+                    drawMemCardRow(2, selSlot, 1, 1, 1);
+                    mode = 0;
+                    slotStatus[selSlot] = -1;
+                    freeBytes += (u8)((memCardFiles[selSlot].file_size + 0xFF) >> 8);
                     formatBlocks(freeBytes, digits);
                     fbDrawPtr = (u16 *)0x8037FB2C;
                     {
@@ -268,54 +269,54 @@ redraw:
                 }
                 break;
             case 2:
-                if (btn & 0x800) {
-                    ret = 1;
+                if (pressed & 0x800) {
+                    mode = 1;
                 }
-                if (btn & 0xC000) {
-                    ret = 0;
+                if (pressed & 0xC000) {
+                    mode = 0;
                 }
                 break;
         }
         if (filesUsed == 0) {
-            sel = 16;
+            selSlot = 16;
         }
-        if (ret != prevMode) {
-            c = 0xFFFF;
-            if (ret == 0) {
+        if (mode != prevMode) {
+            rowColor = 0xFFFF;
+            if (mode == 0) {
                 for (i = 0; i < 17; i++) {
                     drawMemCardRow(0, i, 0xFFFF, 1, 1);
                 }
-                c = 1;
+                rowColor = 1;
             }
-            drawMemCardRow(1, prevSel, 0xFFFF, c, 1);
-            drawMemCardRow(2, prevSel, 0xFFFF, c, 1);
-            blink = 0;
-        } else if (sel != prevSel) {
-            drawMemCardRow(0, prevSel, 0xFFFF, 1, 1);
-            blink = 0;
+            drawMemCardRow(1, prevSelSlot, 0xFFFF, rowColor, 1);
+            drawMemCardRow(2, prevSelSlot, 0xFFFF, rowColor, 1);
+            blinkFrame = 0;
+        } else if (selSlot != prevSelSlot) {
+            drawMemCardRow(0, prevSelSlot, 0xFFFF, 1, 1);
+            blinkFrame = 0;
         }
-        v = D_800B0110[blink / 3];
-        drawMemCardRow(ret, sel, v, v, v);
-        blink++;
-        if (blink == 30) {
-            blink = 0;
+        blinkColor = D_800B0110[blinkFrame / 3];
+        drawMemCardRow(mode, selSlot, blinkColor, blinkColor, blinkColor);
+        blinkFrame++;
+        if (blinkFrame == 30) {
+            blinkFrame = 0;
         }
         osContStartReadData(siMq);
         osWritebackDCacheAll();
         osRecvMesg(viMq, &msg, 1);
         osRecvMesg(siMq, &msg, 1);
-        btn = pads[D_800B00F0].button;
+        pressed = pads[D_800B00F0].button;
         osContGetReadData(pads);
-        rep = pads[D_800B00F0].button & btn;
-        if (rep != 0) {
-            hold++;
-            if ((hold >> 5) == 0 || (hold & 7) != 0) {
-                rep = 0;
+        repeats = pads[D_800B00F0].button & pressed;
+        if (repeats != 0) {
+            holdFrames++;
+            if ((holdFrames >> 5) == 0 || (holdFrames & 7) != 0) {
+                repeats = 0;
             }
         } else {
-            hold = 0;
+            holdFrames = 0;
         }
-        btn = pads[D_800B00F0].button & (pads[D_800B00F0].button ^ btn);
+        pressed = pads[D_800B00F0].button & (pads[D_800B00F0].button ^ pressed);
     }
     }
 }

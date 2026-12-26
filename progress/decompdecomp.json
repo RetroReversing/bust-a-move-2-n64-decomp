@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798247719.913624,
- "revision": 2297,
+ "saved_at": 1798247806.000174,
+ "revision": 2298,
  "title": "Bust A Move 2",
  "platform": "n64",
  "game": {
@@ -15089,7 +15089,8 @@
     "-mgp32",
     "-mfp32",
     "-O2"
-   ]
+   ],
+   "timeout": 20
   },
   "250932:2147731508": {
    "vram": 2147731508,

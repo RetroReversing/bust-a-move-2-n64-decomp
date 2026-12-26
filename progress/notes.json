@@ -7367,24 +7367,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a57ffd31396e2c9aa92f698e46e0827bcfda454f5be857c09e5f1e1d47842960"
  },
  {
-  "function": "runMemCardManager",
-  "text": "Hand-off of func_8006391C: best 25223 (368 differing rows) in /tmp/dd-bam2-q/w/391Cz1.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0xe0 | addiu $sp, $sp, -0xe8\n  r | sw $ra, 0xdc($sp) | sw $s7, 0xdc($sp)\n  | | sw $fp, 0xd8($sp) | move $s7, $a0\n  i | sw $s7, 0xd4($sp) | sw $ra, 0xe4($sp)\n  i | sw $s6, 0xd0($sp) | sw $fp, 0xe0($sp)\n  i | sw $s5, 0xcc($sp) | sw $s6, 0xd8($sp)\n  i | sw $s4, 0xc8($sp) | sw $s5, 0xd4($sp)\n  i | sw $s3, 0xc4($sp) | sw $s4, 0xd0($sp)\n  i | sw $s2, 0xc0($sp) | sw $s3, 0xcc($sp)\n  i | sw $s1, 0xbc($sp) | sw $s2, 0xc8($sp)\n  i | sw $s0, 0xb8($sp) | sw $s1, 0xc4($sp)\n  i | sw $a0, 0xe0($sp) | sw $s0, 0xc0($sp)\n  s | sw $a1, 0xe4($sp) | sw $a1, 0xb4($sp)\n  > |  | move $a0, $s7\n  < | lw $a0, 0xe0($sp) | \n  | | beqz $v0, 0x9f8 | bnez $v0, 0x7c\n  o |  | nop\n  > |  | j func_80064350+0x44\n  | | lw $a0, 0xe0($sp) | lui $at, %hi(D_800B00F0)\n  > |  | j func_8006391C+0xf8\n  > |  | sw $s0, %lo(D_800B00F0)($at)\n  < | addiu $s2, $zero, 0xa | \n  r | move $a1, $s0 | move $a0, $s7\n  | | lw $a0, 0xe0($sp) | move $a0, $s7\n  > |  | move $a1, $s0\n  o |  | addiu $v0, $zero, -1\n  r | lui $v1, %hi(D_800B00F0) | lui $at, %hi(D_800B00F0)\n  o | addiu $v0, $zero, -1 | sw $v0, %lo(D_800B00F0)($at)\n  < | move $s0, $zero | \n  r | move $s3, $v1 | move $s0, $zero\n  < | sw $v0, %lo(D_800B00F0)($v1) | \n  > |  | move $a0, $s7\n  < | lw $a0, 0xe0($sp) | \n  r | move $s4, $v0 | move $s3, $v0\n  | | beql $s4, $zero, 0xec | sltiu $v1, $s3, 1\n  | | sw $s0, %lo(D_800B00F0)($s3) | xori $v0, $s3, 0xa\n  | | bnel $s4, $s2, 0xe0 | sltiu $v0, $v0, 1\n  | | addiu $s0, $s0, 1 | or $v1, $v1, $v0\n  | | j func_8006391C+0xec | bnez $v1, 0x70\n  o | sw $s0, %lo(D_800B00F0)($s3) | nop\n  ... 328 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s3 (17 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s1 where the target has $s2 (16 rows):\n  why not $s2: its own copy preference for $s1 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s2: block-local: local-alloc gives quantities registers in priority order and $s2 was taken or tied up in that block (also in $s2: pseudo 87 (1.15), pseudo 155 (0.04)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s3 where the target has $s4 (13 rows):\n  why not $s4: $s4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $v0 (13 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 95 (0.50), pseudo 97 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 95 (0.50), pseudo 97 (1.00)). Move it: change its refs/length against those, or make",
-  "by": "manual-36c2dacddf974f1d",
-  "created_at": 1797897824.941593,
-  "score_before": 45403,
-  "score_after": 25223,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2ac453826f7dfa2021e7e5f1ce6406825757b1d137af91b61f05ecee7064baa6"
- },
- {
-  "function": "runMemCardManager",
-  "text": "Best: trial 65b2ca5dfaf8f70633f2 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 scores 810 (local source in the hand-off note). Only the two framebuffer-clear loops differ: the target text pairs the loop pointer increment addiu v1,v1,4 with lui %hi(D_80300000) as %lo(D_80300004); no compiler emits that relocation, so it looks like a target symbolisation artefact, not a C problem.",
-  "by": "manual-36c2dacddf974f1d",
-  "created_at": 1797897866.828935,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2ac453826f7dfa2021e7e5f1ce6406825757b1d137af91b61f05ecee7064baa6"
- },
- {
   "function": "layoutBallGrid",
   "text": "Unmatched; best 7820 (candidate revision 2ae7758f0f7494375547). Progress: (1) local array `u8 sp[24]` (frame 0x48 now matches); (2) the prologue is a 24-byte struct copy from D_80000AA8 into sp, written as `typedef struct { u8 b[24]; } Buf24; extern u8 D_80000AA8[]; *(Buf24 *)sp = *(Buf24 *)D_80000AA8;` which reproduces the six lwl/lwr + swl/swr pairs (10785 to 8510); (3) branch orientation of the `0x9C == 1` test (try_local_repairs variant 2, 8510 to 7820). Remaining: register allocation. Target keeps arg0 in s1 (`sw $s1,0x2c($sp)`, `move $s1,$a0`) while ours keeps it in s0, and the copy uses v0/v1/a0 where ours uses a2/v0/v1. Target loads the source via `lui $v0` then `addiu $a2,$v0,%lo(D_80000AA8)`, ours uses `lui $a2`. Next step: try a second local that holds arg0 (e.g. `void *base = arg0;` declared before the struct copy) so that arg0 is copied to a callee-saved register first, and check whether the sw/move order of s1 vs s0 flips. Do not use the packed-struct path for the 4-byte stores, it produced srl/sb code in the sibling function.",
   "by": "claude-haiku-128",
@@ -8354,15 +8336,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a4a56332be2f3ac5ad6540279f75e34de1856274f10fff1bdd827cc8e9771656"
  },
  {
-  "function": "runMemCardManager",
-  "text": "Profile probe: this saved C scores 810 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (10 of its 12 nearest matched neighbours were built with it), 25223 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798131478.9152691,
-  "score_before": 25223,
-  "score_after": 810,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2ac453826f7dfa2021e7e5f1ce6406825757b1d137af91b61f05ecee7064baa6"
- },
- {
   "function": "moveObjectTowardTarget",
   "text": "bam2-c3, not tried on this function: in SN 2.7.2-0006 the first scheduler gives an insn whose destination register is set exactly ONCE in the whole function a launch bonus (priority 7f000001 in passes.py --sched-verbose), hard argument registers included. So the order of one \"a1 = ...\" against other insns depends on how many other calls in the function set a1. func_800508A8 went 215 -> 0 only by passing its unused second parameter on (advanceSpriteAnim(arg0, arg1)): no extra instruction, but a1 is then set twice and loses the bonus. Try dropped trailing arguments / unused parameters passed on, on every call here (matched siblings show which callee gets one).",
   "by": "manual-b766303c1ad84a07",
@@ -8402,5 +8375,32 @@
   "created_at": 1798245056.988449,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "runMemCardManager",
+  "text": "Hand-off of func_8006391C: best 25223 (368 differing rows) in /tmp/dd-bam2-q/w/391Cz1.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0xe0 | addiu $sp, $sp, -0xe8\n  r | sw $ra, 0xdc($sp) | sw $s7, 0xdc($sp)\n  | | sw $fp, 0xd8($sp) | move $s7, $a0\n  i | sw $s7, 0xd4($sp) | sw $ra, 0xe4($sp)\n  i | sw $s6, 0xd0($sp) | sw $fp, 0xe0($sp)\n  i | sw $s5, 0xcc($sp) | sw $s6, 0xd8($sp)\n  i | sw $s4, 0xc8($sp) | sw $s5, 0xd4($sp)\n  i | sw $s3, 0xc4($sp) | sw $s4, 0xd0($sp)\n  i | sw $s2, 0xc0($sp) | sw $s3, 0xcc($sp)\n  i | sw $s1, 0xbc($sp) | sw $s2, 0xc8($sp)\n  i | sw $s0, 0xb8($sp) | sw $s1, 0xc4($sp)\n  i | sw $a0, 0xe0($sp) | sw $s0, 0xc0($sp)\n  s | sw $a1, 0xe4($sp) | sw $a1, 0xb4($sp)\n  > |  | move $a0, $s7\n  < | lw $a0, 0xe0($sp) | \n  | | beqz $v0, 0x9f8 | bnez $v0, 0x7c\n  o |  | nop\n  > |  | j func_80064350+0x44\n  | | lw $a0, 0xe0($sp) | lui $at, %hi(D_800B00F0)\n  > |  | j func_8006391C+0xf8\n  > |  | sw $s0, %lo(D_800B00F0)($at)\n  < | addiu $s2, $zero, 0xa | \n  r | move $a1, $s0 | move $a0, $s7\n  | | lw $a0, 0xe0($sp) | move $a0, $s7\n  > |  | move $a1, $s0\n  o |  | addiu $v0, $zero, -1\n  r | lui $v1, %hi(D_800B00F0) | lui $at, %hi(D_800B00F0)\n  o | addiu $v0, $zero, -1 | sw $v0, %lo(D_800B00F0)($at)\n  < | move $s0, $zero | \n  r | move $s3, $v1 | move $s0, $zero\n  < | sw $v0, %lo(D_800B00F0)($v1) | \n  > |  | move $a0, $s7\n  < | lw $a0, 0xe0($sp) | \n  r | move $s4, $v0 | move $s3, $v0\n  | | beql $s4, $zero, 0xec | sltiu $v1, $s3, 1\n  | | sw $s0, %lo(D_800B00F0)($s3) | xori $v0, $s3, 0xa\n  | | bnel $s4, $s2, 0xe0 | sltiu $v0, $v0, 1\n  | | addiu $s0, $s0, 1 | or $v1, $v1, $v0\n  | | j func_8006391C+0xec | bnez $v1, 0x70\n  o | sw $s0, %lo(D_800B00F0)($s3) | nop\n  ... 328 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s3 (17 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s1 where the target has $s2 (16 rows):\n  why not $s2: its own copy preference for $s1 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s2: block-local: local-alloc gives quantities registers in priority order and $s2 was taken or tied up in that block (also in $s2: pseudo 87 (1.15), pseudo 155 (0.04)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s3 where the target has $s4 (13 rows):\n  why not $s4: $s4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $v0 (13 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 95 (0.50), pseudo 97 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 95 (0.50), pseudo 97 (1.00)). Move it: change its refs/length against those, or make",
+  "by": "manual-36c2dacddf974f1d",
+  "created_at": 1797897824.941593,
+  "score_before": 45403,
+  "score_after": 25223,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2ac453826f7dfa2021e7e5f1ce6406825757b1d137af91b61f05ecee7064baa6"
+ },
+ {
+  "function": "runMemCardManager",
+  "text": "Best: trial 65b2ca5dfaf8f70633f2 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 scores 810 (local source in the hand-off note). Only the two framebuffer-clear loops differ: the target text pairs the loop pointer increment addiu v1,v1,4 with lui %hi(D_80300000) as %lo(D_80300004); no compiler emits that relocation, so it looks like a target symbolisation artefact, not a C problem.",
+  "by": "manual-36c2dacddf974f1d",
+  "created_at": 1797897866.828935,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2ac453826f7dfa2021e7e5f1ce6406825757b1d137af91b61f05ecee7064baa6"
+ },
+ {
+  "function": "runMemCardManager",
+  "text": "Profile probe: this saved C scores 810 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (10 of its 12 nearest matched neighbours were built with it), 25223 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798131478.9152691,
+  "score_before": 25223,
+  "score_after": 810,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2ac453826f7dfa2021e7e5f1ce6406825757b1d137af91b61f05ecee7064baa6"
  }
 ]
