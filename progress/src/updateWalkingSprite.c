@@ -66,13 +66,13 @@ static inline void walk(O *o) {
     o->x4E += o->x50;
 }
 
-void func_80036DB4(O *o, void *arg1) {
+/* Per-frame update for a sprite object (skipped while ball updates are paused): animates it, walks it back and forth and turns it around after 0x28 units, and in state 0x63 follows its parent object and then drops out of it. */ void updateWalkingSprite(O *o, void *ctx) {
     s32 flags;
 
     if (ballUpdatesPaused != 0) {
         return;
     }
-    advanceSpriteAnim(o, arg1);
+    advanceSpriteAnim(o, ctx);
     flags = o->flags;
     switch (o->x4C) {
     case 1:
@@ -129,7 +129,7 @@ void func_80036DB4(O *o, void *arg1) {
         setSpriteAnimFrame(o, 5, 0);
         break;
     case 0x63:
-        advanceSpriteAnim(o->x44, arg1);
+        advanceSpriteAnim(o->x44, ctx);
         if (flags & 1) {
             mv50(o, 0);
         }

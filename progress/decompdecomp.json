@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798243930.676537,
- "revision": 2238,
+ "saved_at": 1798245736.589569,
+ "revision": 2252,
  "title": "Bust A Move 2",
  "platform": "n64",
  "game": {
@@ -15105,7 +15105,7 @@
   },
   "414384:2147894960": {
    "vram": 2147894960,
-   "function": "func_800646B0",
+   "function": "amDmaTranslateSample",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15129,7 +15129,7 @@
   },
   "93912:2147574488": {
    "vram": 2147574488,
-   "function": "func_800162D8",
+   "function": "updateSoloShooterBallQueue",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15153,7 +15153,7 @@
   },
   "97228:2147577804": {
    "vram": 2147577804,
-   "function": "func_80016FCC",
+   "function": "updateShooterBallQueue",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15177,7 +15177,7 @@
   },
   "226280:2147706856": {
    "vram": 2147706856,
-   "function": "func_800367E8",
+   "function": "initStreamedSpriteActor",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15189,7 +15189,7 @@
   },
   "92880:2147573456": {
    "vram": 2147573456,
-   "function": "func_80015ED0",
+   "function": "loadSoloShooterBalls",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15213,7 +15213,7 @@
   },
   "96188:2147576764": {
    "vram": 2147576764,
-   "function": "func_80016BBC",
+   "function": "loadShooterBalls",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15237,7 +15237,7 @@
   },
   "227764:2147708340": {
    "vram": 2147708340,
-   "function": "func_80036DB4",
+   "function": "updateWalkingSprite",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15273,7 +15273,43 @@
   },
   "298112:2147778688": {
    "vram": 2147778688,
-   "function": "func_80048080",
+   "function": "updateSpriteFlyIn",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  "213948:2147694524": {
+   "vram": 2147694524,
+   "function": "spawnNumberLabels",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  "332968:2147813544": {
+   "vram": 2147813544,
+   "function": "updatePacingSprite",
+   "toolchain": "sn-n64-272-0006",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  "63720:2147544296": {
+   "vram": 2147544296,
+   "function": "initBonusResultScreen",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -15343,6 +15379,7 @@
   "local_source_201863462971": "common_local_source_201863462971.h",
   "local_source_201863462972": "common_local_source_201863462972.h",
   "local_source_201863462973": "common_local_source_201863462973.h",
+  "local_source_201863462974": "common_local_source_201863462974.h",
   "local_source_201863462976": "common_local_source_201863462976.h",
   "local_source_201863462977": "common_local_source_201863462977.h",
   "local_source_201863462978": "common_local_source_201863462978.h",
@@ -15630,6 +15667,7 @@
   "local_source_201863463337": "common_local_source_201863463337.h",
   "local_source_201863463338": "common_local_source_201863463338.h",
   "local_source_201863463339": "common_local_source_201863463339.h",
+  "local_source_201863463340": "common_local_source_201863463340.h",
   "local_source_201863463341": "common_local_source_201863463341.h",
   "local_source_201863463342": "common_local_source_201863463342.h",
   "local_source_201863463344": "common_local_source_201863463344.h",
@@ -16044,6 +16082,7 @@
   "local_source_201863463812": "common_local_source_201863463812.h",
   "local_source_201863463813": "common_local_source_201863463813.h",
   "local_source_201863463814": "common_local_source_201863463814.h",
+  "local_source_201863463815": "common_local_source_201863463815.h",
   "local_source_201863463816": "common_local_source_201863463816.h",
   "local_source_201863463817": "common_local_source_201863463817.h",
   "local_source_201863463819": "common_local_source_201863463819.h",
@@ -16537,8 +16576,7 @@
   "runStageSession": {
    "vram": 2147509320,
    "matched_by": "manual-c729d82921854cf1",
-   "readable": true,
-   "build": "src/stage/runStageSession.c"
+   "readable": true
   },
   "drawGameHud": {
    "vram": 2147512196,
@@ -16585,8 +16623,7 @@
   "runSelectAndPlayRounds": {
    "vram": 2147519088,
    "matched_by": "manual-a343f48b875746c3",
-   "readable": true,
-   "build": "src/stage/runSelectAndPlayRounds.c"
+   "readable": true
   },
   "drawPlayOverlay": {
    "vram": 2147521112,
@@ -16597,8 +16634,7 @@
   "updateVersusGameFrame": {
    "vram": 2147522848,
    "matched_by": "manual-88b28844e2cd422e",
-   "readable": true,
-   "build": "src/stage/updateVersusGameFrame.c"
+   "readable": true
   },
   "updatePauseOwnerInput": {
    "vram": 2147526248,
@@ -16663,8 +16699,7 @@
   "runTwoPlayerSession": {
    "vram": 2147532628,
    "matched_by": "manual-c729d82921854cf1",
-   "readable": true,
-   "build": "src/stage/runTwoPlayerSession.c"
+   "readable": true
   },
   "drawMatchHud": {
    "vram": 2147535576,
@@ -16675,8 +16710,7 @@
   "updateVersusBattle": {
    "vram": 2147537536,
    "matched_by": "manual-88b28844e2cd422e",
-   "readable": true,
-   "build": "src/stage/updateVersusBattle.c"
+   "readable": true
   },
   "handlePadInput": {
    "vram": 2147541296,
@@ -16716,8 +16750,8 @@
   },
   "initBonusResultScreen": {
    "vram": 2147544296,
-   "best_score": 21934,
-   "best_by": "autopilot"
+   "matched_by": "manual-2672ee2ae40b429c",
+   "readable": false
   },
   "resetIconState": {
    "vram": 2147546776,
@@ -16734,8 +16768,7 @@
   "runGameSession": {
    "vram": 2147547544,
    "matched_by": "manual-a343f48b875746c3",
-   "readable": true,
-   "build": "src/stage/runGameSession.c"
+   "readable": true
   },
   "drawGameOverHud": {
    "vram": 2147549140,
@@ -16746,8 +16779,7 @@
   "updateGameFrame": {
    "vram": 2147551896,
    "matched_by": "manual-22e6e4dd3a1a4588",
-   "readable": true,
-   "build": "src/stage/updateGameFrame.c"
+   "readable": true
   },
   "insertHighScore": {
    "vram": 2147553112,
@@ -16812,8 +16844,7 @@
   "runPlayRounds": {
    "vram": 2147559816,
    "matched_by": "manual-a343f48b875746c3",
-   "readable": true,
-   "build": "src/stage/runPlayRounds.c"
+   "readable": true
   },
   "drawPlayHud": {
    "vram": 2147561620,
@@ -16824,8 +16855,7 @@
   "updateTwoPlayerFrame": {
    "vram": 2147564240,
    "matched_by": "manual-c729d82921854cf1",
-   "readable": true,
-   "build": "src/stage/updateTwoPlayerFrame.c"
+   "readable": true
   },
   "insertHighScoreEntry": {
    "vram": 2147567316,
@@ -16953,10 +16983,10 @@
    "readable": true,
    "build": "src/stage/initActor.c"
   },
-  "func_80015ED0": {
+  "loadSoloShooterBalls": {
    "vram": 2147573456,
    "matched_by": "manual-3adbc3b96e8d48a7",
-   "readable": false
+   "readable": true
   },
   "destroyObjectTree": {
    "vram": 2147574336,
@@ -16970,10 +17000,10 @@
    "readable": true,
    "build": "src/stage/noopHandler.c"
   },
-  "func_800162D8": {
+  "updateSoloShooterBallQueue": {
    "vram": 2147574488,
    "matched_by": "manual-3adbc3b96e8d48a7",
-   "readable": false
+   "readable": true
   },
   "drawSceneLayers": {
    "vram": 2147575188,
@@ -16999,10 +17029,10 @@
    "readable": true,
    "build": "src/stage/initMenuIcon.c"
   },
-  "func_80016BBC": {
+  "loadShooterBalls": {
    "vram": 2147576764,
    "matched_by": "manual-3adbc3b96e8d48a7",
-   "readable": false
+   "readable": true
   },
   "destroySubObject": {
    "vram": 2147577652,
@@ -17016,10 +17046,10 @@
    "readable": true,
    "build": "src/stage/emptyCallbackStub2.c"
   },
-  "func_80016FCC": {
+  "updateShooterBallQueue": {
    "vram": 2147577804,
    "matched_by": "manual-3adbc3b96e8d48a7",
-   "readable": false
+   "readable": true
   },
   "drawBoardLayers": {
    "vram": 2147578512,
@@ -17874,8 +17904,7 @@
   "updatePlayerBoard": {
    "vram": 2147604944,
    "matched_by": "manual-c729d82921854cf1",
-   "readable": true,
-   "build": "src/stage/updatePlayerBoard.c"
+   "readable": true
   },
   "stepBoardReveal": {
    "vram": 2147608068,
@@ -18018,8 +18047,7 @@
   "updateVersusPlayerBoard": {
    "vram": 2147619496,
    "matched_by": "manual-88b28844e2cd422e",
-   "readable": true,
-   "build": "src/stage/updateVersusPlayerBoard.c"
+   "readable": true
   },
   "spawnSlotSprite": {
    "vram": 2147623612,
@@ -18192,8 +18220,7 @@
   "updateVersusPlayfield": {
    "vram": 2147637744,
    "matched_by": "manual-88b28844e2cd422e",
-   "readable": true,
-   "build": "src/stage/updateVersusPlayfield.c"
+   "readable": true
   },
   "spawnBallInSlot": {
    "vram": 2147641572,
@@ -18366,8 +18393,7 @@
   "updatePlayfieldAlt": {
    "vram": 2147656404,
    "matched_by": "manual-c729d82921854cf1",
-   "readable": true,
-   "build": "src/stage/updatePlayfieldAlt.c"
+   "readable": true
   },
   "stepBoardClearSweep": {
    "vram": 2147659036,
@@ -18510,8 +18536,7 @@
   "updatePlayfield": {
    "vram": 2147670900,
    "matched_by": "manual-c729d82921854cf1",
-   "readable": true,
-   "build": "src/stage/updatePlayfield.c"
+   "readable": true
   },
   "stepBoardSweep": {
    "vram": 2147673472,
@@ -18996,13 +19021,12 @@
   "spawnScorePopup": {
    "vram": 2147694416,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/gfx/text/spawnScorePopup.c"
+   "readable": true
   },
-  "func_800337BC": {
+  "spawnNumberLabels": {
    "vram": 2147694524,
-   "best_score": 9488,
-   "best_by": "manual-1bfb55f5d3dd4dc0"
+   "matched_by": "manual-d45715c2c01241df",
+   "readable": true
   },
   "createCharLabelObject": {
    "vram": 2147695568,
@@ -19485,13 +19509,12 @@
   "func_80036790": {
    "vram": 2147706768,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80007E20_037384_037390/func_80036790.c"
+   "readable": false
   },
-  "func_800367E8": {
+  "initStreamedSpriteActor": {
    "vram": 2147706856,
    "matched_by": "manual-b5add13f6ef24ac6",
-   "readable": false
+   "readable": true
   },
   "func_80036950": {
    "vram": 2147707216,
@@ -19545,10 +19568,10 @@
    "readable": true,
    "build": "src/gfx/sprite/destroyLinkedStreamObject.c"
   },
-  "func_80036DB4": {
+  "updateWalkingSprite": {
    "vram": 2147708340,
    "matched_by": "manual-b5add13f6ef24ac6",
-   "readable": false
+   "readable": true
   },
   "drawObjectSprites": {
    "vram": 2147709032,
@@ -21008,8 +21031,7 @@
   "runSpriteSequence": {
    "vram": 2147774348,
    "matched_by": "manual-a3beb9e819e64892",
-   "readable": true,
-   "build": "src/gfx/sprite/runSpriteSequence.c"
+   "readable": true
   },
   "drawSpriteGroup": {
    "vram": 2147774692,
@@ -21071,10 +21093,10 @@
    "readable": true,
    "build": "src/gfx/sprite/initChildSprite.c"
   },
-  "func_80048080": {
+  "updateSpriteFlyIn": {
    "vram": 2147778688,
    "matched_by": "manual-5ef3ed0f81894543",
-   "readable": false
+   "readable": true
   },
   "resetSpriteState": {
    "vram": 2147779344,
@@ -21956,10 +21978,10 @@
    "readable": true,
    "build": "src/gfx/sprite/initSpriteActorFields.c"
   },
-  "func_800508A8": {
+  "updatePacingSprite": {
    "vram": 2147813544,
-   "best_score": 1465,
-   "best_by": "manual-32cac6848acd425d"
+   "matched_by": "manual-b766303c1ad84a07",
+   "readable": true
   },
   "allocLabelObject": {
    "vram": 2147813920,
@@ -22222,8 +22244,7 @@
   "initDemoScreen": {
    "vram": 2147824456,
    "matched_by": "manual-9144b4c40b084d8e",
-   "readable": true,
-   "build": "src/screen/initDemoScreen.c"
+   "readable": true
   },
   "destroyObjectResources": {
    "vram": 2147824964,
@@ -22234,8 +22255,7 @@
   "updateAiPlayer": {
    "vram": 2147825088,
    "matched_by": "manual-b586295ba1b642cd",
-   "readable": true,
-   "build": "src/ai/updateAiPlayer.c"
+   "readable": true
   },
   "drawScreenFrame": {
    "vram": 2147825284,
@@ -22258,8 +22278,7 @@
   "initBattleScreen": {
    "vram": 2147825760,
    "matched_by": "manual-22e6e4dd3a1a4588",
-   "readable": true,
-   "build": "src/screen/initBattleScreen.c"
+   "readable": true
   },
   "freeObjectResources": {
    "vram": 2147826796,
@@ -22270,8 +22289,7 @@
   "updateVersusFrame": {
    "vram": 2147827016,
    "matched_by": "manual-32cac6848acd425d",
-   "readable": true,
-   "build": "src/screen/updateVersusFrame.c"
+   "readable": true
   },
   "drawBoardContent": {
    "vram": 2147827652,
@@ -22299,8 +22317,7 @@
   "initInstructionsDemo": {
    "vram": 2147828200,
    "matched_by": "manual-e3d748693aa84c28",
-   "readable": true,
-   "build": "src/screen/initInstructionsDemo.c"
+   "readable": true
   },
   "freeObjectChildren": {
    "vram": 2147828916,
@@ -22311,14 +22328,12 @@
   "updateLauncherSequence": {
    "vram": 2147829100,
    "matched_by": "manual-32cac6848acd425d",
-   "readable": true,
-   "build": "src/screen/updateLauncherSequence.c"
+   "readable": true
   },
   "updateInputSprites": {
    "vram": 2147829476,
    "matched_by": "manual-a3beb9e819e64892",
-   "readable": true,
-   "build": "src/screen/updateInputSprites.c"
+   "readable": true
   },
   "drawTitleMenu": {
    "vram": 2147829848,
@@ -23841,10 +23856,10 @@
    "best_score": 500,
    "best_by": "autopilot"
   },
-  "func_800646B0": {
+  "amDmaTranslateSample": {
    "vram": 2147894960,
    "matched_by": "manual-b5add13f6ef24ac6",
-   "readable": false
+   "readable": true
   },
   "amDmaNew": {
    "vram": 2147895336,
@@ -23897,8 +23912,7 @@
   "initAudioSystem": {
    "vram": 2147896572,
    "matched_by": "manual-36c2dacddf974f1d",
-   "readable": true,
-   "build": "src/audio/initAudioSystem.c"
+   "readable": true
   },
   "updateAudioFrame": {
    "vram": 2147897712,
@@ -23909,8 +23923,7 @@
   "runAudioFrame": {
    "vram": 2147898324,
    "matched_by": "manual-36c2dacddf974f1d",
-   "readable": true,
-   "build": "src/audio/runAudioFrame.c"
+   "readable": true
   },
   "queueSfxFromTable": {
    "vram": 2147898956,
@@ -25989,6 +26002,7 @@
   "updateWheelSwing": "local_source_201863462971",
   "layoutWheelItems": "local_source_201863462972",
   "createBonusResultScreen": "local_source_201863462973",
+  "initBonusResultScreen": "local_source_201863462974",
   "destroyGameObjects": "local_source_201863462976",
   "runGameSession": "local_source_201863462977",
   "drawGameOverHud": "local_source_201863462978",
@@ -26022,16 +26036,16 @@
   "destroyObjectParts": "local_source_201863463011",
   "createActor": "local_source_201863463012",
   "initActor": "local_source_201863463013",
-  "func_80015ED0": "local_source_201863463014",
+  "loadSoloShooterBalls": "local_source_201863463014",
   "destroyObjectTree": "local_source_201863463015",
-  "func_800162D8": "local_source_201863463017",
+  "updateSoloShooterBallQueue": "local_source_201863463017",
   "drawSceneLayers": "local_source_201863463018",
   "updateLauncherInput": "local_source_201863463019",
   "createMenuIcon": "local_source_201863463020",
   "initMenuIcon": "local_source_201863463021",
-  "func_80016BBC": "local_source_201863463022",
+  "loadShooterBalls": "local_source_201863463022",
   "destroySubObject": "local_source_201863463023",
-  "func_80016FCC": "local_source_201863463025",
+  "updateShooterBallQueue": "local_source_201863463025",
   "drawBoardLayers": "local_source_201863463026",
   "updatePlayerAim": "local_source_201863463027",
   "initMenuPanel": "local_source_201863463028",
@@ -26287,6 +26301,7 @@
   "detachAndDestroyObject": "local_source_201863463337",
   "updateDropTimer": "local_source_201863463338",
   "spawnScorePopup": "local_source_201863463339",
+  "spawnNumberLabels": "local_source_201863463340",
   "createCharLabelObject": "local_source_201863463341",
   "initCharLabelObject": "local_source_201863463342",
   "updateTextSlide": "local_source_201863463344",
@@ -26357,14 +26372,14 @@
   "runSpriteAnimIfNotSuspended": "local_source_201863463416",
   "sfxQueueAddIfSmallC": "local_source_201863463417",
   "setSpriteAnimFrameByIndex": "local_source_201863463418",
-  "func_800367E8": "local_source_201863464597",
+  "initStreamedSpriteActor": "local_source_201863464597",
   "func_80036994": "local_source_201863464599",
   "func_80036A40": "local_source_201863464600",
   "func_80036ABC": "local_source_201863464602",
   "loadActorStreamedAndStart": "local_source_201863463419",
   "setSpriteFacing": "local_source_201863463420",
   "destroyLinkedStreamObject": "local_source_201863463421",
-  "func_80036DB4": "local_source_201863463422",
+  "updateWalkingSprite": "local_source_201863463422",
   "drawObjectSprites": "local_source_201863463423",
   "sfxQueueAddIfSmallD": "local_source_201863463424",
   "setObjState": "local_source_201863463425",
@@ -26599,7 +26614,7 @@
   "runMessageScreen": "local_source_201863463669",
   "createChildObject": "local_source_201863463670",
   "initChildSprite": "local_source_201863463671",
-  "func_80048080": "local_source_201863463672",
+  "updateSpriteFlyIn": "local_source_201863463672",
   "createDefaultSpriteObjectWithParams": "local_source_201863463675",
   "initDefaultSpriteObject": "local_source_201863463676",
   "updateSpriteMotion": "local_source_201863463677",
@@ -26720,6 +26735,7 @@
   "runOptionsScreen": "local_source_201863463812",
   "createSpriteActor": "local_source_201863463813",
   "initSpriteActorFields": "local_source_201863463814",
+  "updatePacingSprite": "local_source_201863463815",
   "allocLabelObject": "local_source_201863463816",
   "initLabelObject": "local_source_201863463817",
   "tickSpriteAnimTimer": "local_source_201863463819",
@@ -26912,7 +26928,7 @@
   "formatBlocks": "local_source_201863464134",
   "drawGlyph": "local_source_201863464135",
   "drawText": "local_source_201863464136",
-  "func_800646B0": "local_source_201863464584",
+  "amDmaTranslateSample": "local_source_201863464584",
   "amDmaNew": "local_source_201863464138",
   "amFreeStaleDmaBuffers": "local_source_201863464139",
   "updateSfxVoices": "local_source_201863464140",
@@ -27615,7 +27631,7 @@
    "status": "open"
   },
   {
-   "name": "func_80015ED0",
+   "name": "loadSoloShooterBalls",
    "vram": 2147573456,
    "size": 880,
    "status": "open"
@@ -27633,7 +27649,7 @@
    "status": "open"
   },
   {
-   "name": "func_800162D8",
+   "name": "updateSoloShooterBallQueue",
    "vram": 2147574488,
    "size": 700,
    "status": "open"
@@ -27663,7 +27679,7 @@
    "status": "open"
   },
   {
-   "name": "func_80016BBC",
+   "name": "loadShooterBalls",
    "vram": 2147576764,
    "size": 888,
    "status": "open"
@@ -27681,7 +27697,7 @@
    "status": "open"
   },
   {
-   "name": "func_80016FCC",
+   "name": "updateShooterBallQueue",
    "vram": 2147577804,
    "size": 708,
    "status": "open"
@@ -29722,7 +29738,7 @@
    "status": "open"
   },
   {
-   "name": "func_800337BC",
+   "name": "spawnNumberLabels",
    "vram": 2147694524,
    "size": 1044,
    "status": "open"
@@ -30236,7 +30252,7 @@
    "status": "open"
   },
   {
-   "name": "func_800367E8",
+   "name": "initStreamedSpriteActor",
    "vram": 2147706856,
    "size": 360,
    "status": "open"
@@ -30296,7 +30312,7 @@
    "status": "open"
   },
   {
-   "name": "func_80036DB4",
+   "name": "updateWalkingSprite",
    "vram": 2147708340,
    "size": 692,
    "status": "open"
@@ -31873,7 +31889,7 @@
    "status": "open"
   },
   {
-   "name": "func_80048080",
+   "name": "updateSpriteFlyIn",
    "vram": 2147778688,
    "size": 656,
    "status": "open"
@@ -32816,7 +32832,7 @@
    "status": "open"
   },
   {
-   "name": "func_800508A8",
+   "name": "updatePacingSprite",
    "vram": 2147813544,
    "size": 364,
    "status": "open"
@@ -34775,7 +34791,7 @@
    "gone": true
   },
   {
-   "name": "func_800646B0",
+   "name": "amDmaTranslateSample",
    "vram": 2147894960,
    "size": 376,
    "status": "open"
@@ -38149,6 +38165,12 @@
    "kind": "func"
   },
   {
+   "name": "loadSoloShooterBalls",
+   "address": 2147573456,
+   "size": 880,
+   "kind": "func"
+  },
+  {
    "name": "destroyObjectTree",
    "address": 2147574336,
    "size": 144,
@@ -38158,6 +38180,12 @@
    "name": "noopHandler",
    "address": 2147574480,
    "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "updateSoloShooterBallQueue",
+   "address": 2147574488,
+   "size": 700,
    "kind": "func"
   },
   {
@@ -38185,6 +38213,12 @@
    "kind": "func"
   },
   {
+   "name": "loadShooterBalls",
+   "address": 2147576764,
+   "size": 888,
+   "kind": "func"
+  },
+  {
    "name": "destroySubObject",
    "address": 2147577652,
    "size": 144,
@@ -38194,6 +38228,12 @@
    "name": "emptyCallbackStub2",
    "address": 2147577796,
    "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "updateShooterBallQueue",
+   "address": 2147577804,
+   "size": 708,
    "kind": "func"
   },
   {
@@ -40075,6 +40115,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnNumberLabels",
+   "address": 2147694524,
+   "size": 1044,
+   "kind": "func"
+  },
+  {
    "name": "createCharLabelObject",
    "address": 2147695568,
    "size": 92,
@@ -40531,6 +40577,12 @@
    "kind": "func"
   },
   {
+   "name": "initStreamedSpriteActor",
+   "address": 2147706856,
+   "size": 360,
+   "kind": "func"
+  },
+  {
    "name": "loadActorStreamedAndStart",
    "address": 2147707848,
    "size": 312,
@@ -40546,6 +40598,12 @@
    "name": "destroyLinkedStreamObject",
    "address": 2147708272,
    "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "updateWalkingSprite",
+   "address": 2147708340,
+   "size": 692,
    "kind": "func"
   },
   {
@@ -41995,6 +42053,12 @@
    "kind": "func"
   },
   {
+   "name": "updateSpriteFlyIn",
+   "address": 2147778688,
+   "size": 656,
+   "kind": "func"
+  },
+  {
    "name": "resetSpriteState",
    "address": 2147779344,
    "size": 48,
@@ -42820,6 +42884,12 @@
    "name": "initSpriteActorFields",
    "address": 2147813480,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "updatePacingSprite",
+   "address": 2147813544,
+   "size": 364,
    "kind": "func"
   },
   {
@@ -44692,6 +44762,12 @@
    "name": "drawText",
    "address": 2147894680,
    "size": 268,
+   "kind": "func"
+  },
+  {
+   "name": "amDmaTranslateSample",
+   "address": 2147894960,
+   "size": 376,
    "kind": "func"
   },
   {
@@ -47857,6 +47933,12 @@
    "kind": "data"
   },
   {
+   "name": "amDmaIoIndex",
+   "address": 2148204972,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "menuScaleValue",
    "address": 2148204980,
    "size": 4,
@@ -48265,8 +48347,20 @@
    "kind": "data"
   },
   {
+   "name": "amDmaReplyQueue",
+   "address": 2148228864,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sfxPlayer",
    "address": 2148229360,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "amDmaIoMesgs",
+   "address": 2148434272,
    "size": 0,
    "kind": "data"
   },
@@ -49054,6 +49148,56 @@
    "source": "match"
   },
   {
+   "address": 2147485520,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485536,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485564,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485596,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485608,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485628,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485668,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485672,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485676,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485680,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 2147485688,
    "type": "u8[]",
    "source": "match"
@@ -49065,6 +49209,36 @@
   },
   {
    "address": 2147485704,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485716,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485728,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485736,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485748,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485764,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485776,
    "type": "u8[]",
    "source": "match"
   },
@@ -50299,6 +50473,11 @@
    "source": "match"
   },
   {
+   "address": 2148204972,
+   "type": "u32",
+   "source": "match"
+  },
+  {
    "address": 2148204980,
    "type": "s32",
    "source": "match"
@@ -50604,8 +50783,18 @@
    "source": "match"
   },
   {
+   "address": 2148228864,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 2148229360,
    "type": "ALSndPlayer",
+   "source": "match"
+  },
+  {
+   "address": 2148434272,
+   "type": "OSIoMesg[]",
    "source": "match"
   },
   {
@@ -53594,7 +53783,7 @@
    "sha256": "8225fc3c01f332262a351de5295aa6aaf0ac5662e91f896e83fa461985ef49b6"
   },
   {
-   "name": "func_800367E8",
+   "name": "initStreamedSpriteActor",
    "rom_offset": 226280,
    "vram": 2147706856,
    "size": 360,

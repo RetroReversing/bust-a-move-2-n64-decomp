@@ -6765,7 +6765,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:f419382dbd41bad71499e34cfddc2cbbf927d67e0214229db798c5963fffcaa4"
  },
  {
-  "function": "func_800508A8",
+  "function": "updatePacingSprite",
   "text": "Best C scores 2530 (72%) under the function's own profile. Key finding: the target's frame is 0x20 with sp10/sp12 in memory (sh to 0x10(sp), lhu reloads), so the two position halfwords must be an addressable local array: `u16 pos[2];` (this alone took 3836 -> 3110). Negation of the 0x40 field must be written `(u16)(~FLD(arg0,u16,0x40) + 1)` (nor+addiu in target). Remaining diffs: (1) the first-branch var_v0 lands in $a1 (andi $a1) but the target uses $v0 for var_v0 and $a0 for temp; (2) the target writes `-0x230 - temp` as addiu $v0,$zero,-0x230 + subu, ours narrows to ori 0xfdd0 because the store is halfword; s16 pos[2] made no change; (3) the target reloads 0x42 as lh $v1 before the call and ours reuses a register. Tried and worse: 4th call argument temp_ret/50 (3871), frame via separate sp10/sp12 scalars (3836 via arg-only). Next step: try the first branch with var_v0 declared as s32 and the constant as a local s32 (`s32 t = -0x230 - temp_v0; pos[0] = t;`) so the subtraction is computed in a register that is not narrowed.",
   "by": "claude-haiku-129",
   "created_at": 1797889956.540846,
@@ -7012,7 +7012,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a3bf9ecae792ef42aa62e936b679bd240d37aace13e1d6b7ba7d32e8a24ef5cd"
  },
  {
-  "function": "func_80048080",
+  "function": "updateSpriteFlyIn",
   "text": "Compiling candidate 1a4439e0804cd9d89547 scores 10470 (saved best under own profile was 13395). Fixes applied: func_80003C84 takes one argument (prototype and both call sites were passing (arg0, 1); target sets only a0). Remaining mismatch: target frame is -0x28 with saves at 0x18 (s0), 0x1C (s1), 0x20 (ra) and spills of v1/a1 at 0x10/0x14 (likely the 5th/6th argument slots of func_8005C9D0 in case 1 and 2). The candidate uses -0x38 and saves s2 as well (it loads 4(s0) into s2, target into s1). No automatic repairs applied. Closer attempt 5306 exists under sn-n64-272-0006; not checked.\nNext step: pick the temp that holds arg0+4 (temp_s1) so it lives in s1 and not s2, and check that func_8005C9D0 has 5 arguments in its prototype (declare it as s32 func_8005C9D0(s32, s16, u16, u16, s32)) so the stack spills match and the frame drops to -0x28.",
   "by": "claude-haiku-128",
   "created_at": 1797894709.527086,
@@ -7105,7 +7105,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:fcb4f327087b522b001915037bd9ed490633632e0b99ffb89657aca9dbf4d961"
  },
  {
-  "function": "func_80036DB4",
+  "function": "updateWalkingSprite",
   "text": "Tried two plain-C rewrites, both scored 13845 (worse than saved best 6588). Control flow: state at 0x4C. State 4 path (no flags check) does motion, then flip, then func_8000430C(arg0,5,NULL). States 1/8 go through state_1 (st34==4 && unk30<0x22 -> motion with flags&1 check; st34==2 && unk30<0x20 -> return; otherwise reset st34=0 and call func_800370E0). State 3 uses flags&1 then motion without call. State 0x63 calls func_80003C84(unk44, arg1), adds unk50 to unk28 if flags&1, and when st34==0 calls func_8000430C(arg0,9,&D_8007EAD8) and copies unk44's 0x28/0x2A. Target has 173 insns; mine 144. Main diffs: arg1 in $s1 and flags in $s2 (mine swapped), frame saves 3 regs with $ra at 0x24, dead lhu of 0x2A in each motion block (adding it as an unused local had no effect since gcc drops it). The m2c draft at 6588 is still the best. Next step: try a version that keeps arg1 live across the top call so it lands in $s1, and check whether the 0x63 path's copy uses a struct temp (target stores to sp+0x10/0x12).",
   "by": "claude-haiku-128",
   "created_at": 1797895293.320701,
@@ -7132,7 +7132,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c304e9a4130157d43b7e317aa06667046dc2c5f711bd5d4cc29e41c2905f5e74"
  },
  {
-  "function": "func_800162D8",
+  "function": "updateSoloShooterBallQueue",
   "text": "Best = 4395 (74.8%, revision b2d4b0b001f197fdbf8f). Plain-C rewrite of the m2c draft: state checks via F() macro, vtable calls at offsets 0x14 (on unk80 and unk90, passing arg1) and 0x8 on *arg1, the modulo-8 index into the u16 array at +0x52 (signed % 8, then t*4 for the D_8007E118 table), and the 4-arg call through D_8007CB28 + off + s1*56 with a3 = &D_8007CB28. Tried: caching the table pointer in a local (no change, 4395). Widening ret/v to s32 made it worse (4545), so reverted. Remaining diffs: frame is 0x38 vs target 0x20 (the extra 0x18 of spill space is not explained yet), and D_8007E118 is addressed per access via %lo($at) instead of one cached $a0. Next step: run try_local_repairs(compare=true) on the 4395 revision with families spill_normalization and stack_padding, targeting the frame size first; the register and CSE differences should follow.",
   "by": "claude-haiku-128",
   "created_at": 1797895390.979491,
@@ -7159,7 +7159,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:82e9f656b58b3d6f6ca5964048f30fbdc38b0ef10ec2762b84345dbb9130b906"
  },
  {
-  "function": "func_80016FCC",
+  "function": "updateShooterBallQueue",
   "text": "Best = 4525 (74.4%, revision a0449dba392b59b0e8bd). Same shape as func_800162D8 (best 4395 there): plain C with F() field macro, vtable calls at 0x14 and *arg1 +8, modulo-8 index into u16 array at +0x52 then t*4 into D_8007E118, 4-arg call through table at D_8007CC30 + off + s1*56 with a3 = &D_8007CC30. Data symbols: D_8007CC20 (u16 table at 0x28 read), D_8007CC28 (0x28 +0x20 read), D_8007CC30 (call table). Remaining diffs: frame 0x30 vs target 0x20; D_8007E118 addressed per access (%lo($at)) where the target keeps one lui/addiu in $a0 across the block. try_local_repairs(spill_normalization, stack_padding) found no untried repairs on this revision. Next step: check whether the 0x10 extra frame comes from the 4-arg call's outgoing area or from the `o`/`tmp` locals by removing one at a time, then try getting the table address into one local before the block.",
   "by": "claude-haiku-128",
   "created_at": 1797895462.454817,
@@ -7289,7 +7289,7 @@
   "score_after": 12395
  },
  {
-  "function": "func_80015ED0",
+  "function": "loadSoloShooterBalls",
   "text": "Hand-off of func_80015ED0: best 5355 (89 differing rows) in t_s16.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x20 | addiu $sp, $sp, -0x28\n  s | sw $s0, 0x10($sp) | sw $s0, 0x18($sp)\n  s | sw $s2, 0x18($sp) | sw $s2, 0x20($sp)\n  s | sw $ra, 0x1c($sp) | sw $ra, 0x24($sp)\n  s | sw $s1, 0x14($sp) | sw $s1, 0x1c($sp)\n  o |  | jal func_80031EE0\n  o | jal func_80031EE0 | \n  < | nop | \n  | | bnez $v1, 0x130 [bytes 14600022] | bnez $v1, 0x130 [bytes 14600023]\n  o | lui $a3, %hi(D_8007CB28) | move $a2, $s1\n  > |  | lw $a0, 0x44($s0)\n  o |  | lhu $v1, 0x52($v0)\n  o |  | lw $a1, 0x70($s0)\n  o |  | move $a2, $s1\n  o | move $a2, $s1 | \n  o | lhu $v1, 0x52($v0) | \n  o | lw $a1, 0x70($s0) | addu $v0, $v0, $a3\n  i | lw $a0, 0x44($s0) | lw $a0, 0x14($a0)\n  < | lw $a0, 0x14($a0) | \n  i | j func_80015ED0+0x160 | j func_80015ED0+0x15c\n  < | addu $v1, $v1, $a3 | \n  < | addiu $a3, $a3, %lo(D_8007CB28) | \n  < | addiu $v1, $v1, -1 | \n  o | sll $v1, $v1, 2 | \n  o | move $a2, $s1 | \n  i | lw $v0, 0x44($s0) | lw $v0, ($v1)\n  i | lw $a1, 0x70($s0) | lw $v0, 0x44($s0)\n  o |  | lw $a1, 0x70($s0)\n  o |  | sll $v1, $v1, 2\n  > |  | lui $v0, %hi(D_8007CB24)\n  r | addu $v1, $v1, $a3 | addu $v0, $v0, $v1\n  i | lw $v0, ($v1) | lw $v0, %lo(D_8007CB24)($v0)\n  i | bnez $v1, 0x220 | bnez $v1, 0x21c\n  o | lui $a3, %hi(D_8007CB28) | move $a2, $s1\n  > |  | lw $a0, 0x44($s0)\n  o |  | lhu $v1, 0x52($v0)\n  o |  | lw $a1, 0x70($s0)\n  o |  | move $a2, $s1\n  o | move $a2, $s1 | \n  o | lhu $v1, 0x52($v0) | \n  ... 49 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a3 (2 rows):\n  why not $a3: its own copy preference for $v1 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $a3: its own copy preference for $v1 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block (also in $a3: pseudo 125 (0.20), pseudo 189 (0.20)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 101 (0.43), pseudo 108 (1.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 101 (0.43), pseudo 108 (1.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 113 takes a value computed from the result ($v0) of the call to func_80031EE0 (insn 107), C lines 72, 82.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 101 (0.43), pseudo 108 (1.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 78 (0.50), pseudo 79 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 113 takes a value computed from the result ($v0) of the call to func_80031EE0 (insn 107), C lines 72, 82.\n  $v0 whe",
   "by": "manual-22e6e4dd3a1a4588",
   "created_at": 1797897363.067861,
@@ -7297,7 +7297,7 @@
   "score_after": 10595
  },
  {
-  "function": "func_80016BBC",
+  "function": "loadShooterBalls",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (try_compiler, not recorded as an attempt): score 8338 (62.4%) using the candidate C with M2C_UNK casts for the function-pointer fields. Remaining diff: (1) target keeps arg1 in $s2 and the first branch is beqz on the 0x9C value into $s1 (slti written to $s1 directly), ours uses bnel and a different slot; (2) the index math for the 0x78 timer: target does sra $v0,$a0,3 then sll 3 and subu from v1, ours shifts with sll 16/sra 0x13 and so emits extra ops. Write the timer computation as ((t + 7 if t<0) >> 3) * 8 with int arithmetic (no u16 widening) and let the compiler pick the shifts. Next step (untested): rewrite the rem computation (t - ((a >> 3) * 8)) as a separate s32 local and compile.",
   "by": "claude-haiku-128",
   "created_at": 1797897363.870823,
@@ -7305,7 +7305,7 @@
   "score_after": 10265
  },
  {
-  "function": "func_80015ED0",
+  "function": "loadSoloShooterBalls",
   "text": "Hand-off of func_80015ED0: best 5355 (89 differing rows) in t_s16.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x20 | addiu $sp, $sp, -0x28\n  s | sw $s0, 0x10($sp) | sw $s0, 0x18($sp)\n  s | sw $s2, 0x18($sp) | sw $s2, 0x20($sp)\n  s | sw $ra, 0x1c($sp) | sw $ra, 0x24($sp)\n  s | sw $s1, 0x14($sp) | sw $s1, 0x1c($sp)\n  o |  | jal func_80031EE0\n  o | jal func_80031EE0 | \n  < | nop | \n  | | bnez $v1, 0x130 [bytes 14600022] | bnez $v1, 0x130 [bytes 14600023]\n  o | lui $a3, %hi(D_8007CB28) | move $a2, $s1\n  > |  | lw $a0, 0x44($s0)\n  o |  | lhu $v1, 0x52($v0)\n  o |  | lw $a1, 0x70($s0)\n  o |  | move $a2, $s1\n  o | move $a2, $s1 | \n  o | lhu $v1, 0x52($v0) | \n  o | lw $a1, 0x70($s0) | addu $v0, $v0, $a3\n  i | lw $a0, 0x44($s0) | lw $a0, 0x14($a0)\n  < | lw $a0, 0x14($a0) | \n  i | j func_80015ED0+0x160 | j func_80015ED0+0x15c\n  < | addu $v1, $v1, $a3 | \n  < | addiu $a3, $a3, %lo(D_8007CB28) | \n  < | addiu $v1, $v1, -1 | \n  o | sll $v1, $v1, 2 | \n  o | move $a2, $s1 | \n  i | lw $v0, 0x44($s0) | lw $v0, ($v1)\n  i | lw $a1, 0x70($s0) | lw $v0, 0x44($s0)\n  o |  | lw $a1, 0x70($s0)\n  o |  | sll $v1, $v1, 2\n  > |  | lui $v0, %hi(D_8007CB24)\n  r | addu $v1, $v1, $a3 | addu $v0, $v0, $v1\n  i | lw $v0, ($v1) | lw $v0, %lo(D_8007CB24)($v0)\n  i | bnez $v1, 0x220 | bnez $v1, 0x21c\n  o | lui $a3, %hi(D_8007CB28) | move $a2, $s1\n  > |  | lw $a0, 0x44($s0)\n  o |  | lhu $v1, 0x52($v0)\n  o |  | lw $a1, 0x70($s0)\n  o |  | move $a2, $s1\n  o | move $a2, $s1 | \n  o | lhu $v1, 0x52($v0) | \n  ... 49 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 101 (0.43), pseudo 108 (1.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 101 (0.43), pseudo 108 (1.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 113 takes a value computed from the result ($v0) of the call to func_80031EE0 (insn 107), C lines 72, 82.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 101 (0.43), pseudo 108 (1.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $a3 (2 rows):\n  why not $a3: its own copy preference for $v1 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $a3: its own copy preference for $v1 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block (also in $a3: pseudo 125 (0.20), pseudo 189 (0.20)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 78 (0.50), pseudo 79 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 113 takes a value computed from the result ($v0) of the call to func_80031EE0 (insn 107), C lines 72, 82.\n  $v0 whe",
   "by": "manual-22e6e4dd3a1a4588",
   "created_at": 1797897378.034422,
@@ -7314,7 +7314,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a6fabe48317bf1942642468925bcd62c5d014ed060db059a16b328c3cbd05417"
  },
  {
-  "function": "func_80015ED0",
+  "function": "loadSoloShooterBalls",
   "text": "handed off at 5355: see the note (5 approaches tried)",
   "by": "manual-22e6e4dd3a1a4588",
   "created_at": 1797897378.054171,
@@ -7439,7 +7439,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:906ef4b856a21250050c58caf0bbb6a7a6626b03a0aa0cd69b1b878651a2fc87"
  },
  {
-  "function": "func_800162D8",
+  "function": "updateSoloShooterBallQueue",
   "text": "bam2-s: best local 1130 (sn-n64-272-0006 -O2): pick k (s16) then o->x88 = mk(o,k,idx) via a static inline mk(O*,s32 k,s32 n){return D_8007CB28[k][n](o->x44->x14,o->x70);} called in both branches (c==0 path with a fresh n, else c-1). Target computes idx*4 per branch (sll16/sra14 vs sll2) and shares the call; remaining: move a3,s1 extra and lui/addiu D_8007CB28 placement. Direct calls 2030-2710; s16 n param 1930; swapping params 1430. func_80016FCC is its twin (tables D_8007CC20/28/30).",
   "by": "manual-e3d748693aa84c28",
   "created_at": 1797898919.861028,
@@ -7447,7 +7447,7 @@
   "score_after": 4395
  },
  {
-  "function": "func_80048080",
+  "function": "updateSpriteFlyIn",
   "text": "bam2-s: best local 1625 (sn-n64-272-0006 -O2). Needs chain copies move v1,a1; move v0,v1 for o->x18->x20 = o->x2E = o->x2C = o->x5A = s (clamped x5A+0x40 to 0x1000); also case-0 x58 store ordering. prove_chain got 1625 with assignment_at_use + identical_arm_guard_chain; types, inline setters and chain variants made no difference.",
   "by": "manual-e3d748693aa84c28",
   "created_at": 1797898920.241387,
@@ -7472,7 +7472,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:0c81feb331fff1aabb76f24dfd31921825d5cffa6444ed74d1cfa1e5973e921e"
  },
  {
-  "function": "func_80036DB4",
+  "function": "updateWalkingSprite",
   "text": "bam2-s: best clean local 1400 (sn-n64-272-0006 -O2): inline move(o,dx,dy){x28+=dx;x2A+=dy;} called move(o,o->x50,0); tail as { O *s = o->x44; Vec2 v; v.x = s->x28; v.y = s->x2A; o->x4C = -1; o->x28 = v.x; o->x2A = v.y; } (getpos/setpos inlines make extra stack copies); case 1/8 test as switch(o->x34){case 2: if(x30<0x20) goto skip; break; case 4: if(x30<0x22) goto skip; break;} x34=0; func_800370E0; skip:. Remaining: target loads x28 before x50 in the move (ours x50 first), the stack Vec2 stores (target stores both halves to sp+0x10 then to o), and the case-2 path that reloads x34 and joins the case-4 test. prove_chain reached 1261 only with heavy scaffolding.",
   "by": "manual-e3d748693aa84c28",
   "created_at": 1797899240.641136,
@@ -7540,7 +7540,7 @@
   "score_after": 2995
  },
  {
-  "function": "func_800508A8",
+  "function": "updatePacingSprite",
   "text": "Second pass (bam2-y): still 215 under sn-n64-272-0006 (1305 under 0001, 525 under 0004). Only residue: target `lh v1,0x42(s0); ... addiu a1,v1,1; sll/addu/sll (k*6)`, ours loads k into a1 and steps it in place after the *6. Dumps (.combine): args are evaluated forward (k+1 into a pseudo, then &D[k]), but combine folds the k+1 pseudo into the `a1 = ...` load at the call, after the *6 chain, so k dies there and local-alloc ties it to a1. Tried, all 215: k as s32/s16 local, m = k + 1 local, Loop *l = &D[k] local, 1 + k, D + k, &D[0] + k, (u8 *)D + k*6, (s32)D + k*6, k*sizeof + base; (s16)(k + 1) 770; prove_chain --families all (600 of 769 children judged, none better). Need a source where a1's k + 1 lands before the *6 chain after combine (or k does not die at it).",
   "by": "manual-b2f500907d0049a0",
   "created_at": 1797904558.136155,
@@ -7548,7 +7548,7 @@
   "score_after": 1465
  },
  {
-  "function": "func_80015ED0",
+  "function": "loadSoloShooterBalls",
   "text": "bam2-z: best 780 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (trial fc52ffb36c0ecb47be0c, revision ecdda191d51b9202833d). Decisive steps from 1550: (1) the table address must sum index parts first, ((n*4 + k*56) + D): write it as (*(&D_8007CB28[0][n] + k * 14))(...) (or *(D[0] + n + k*14)); D[k][n] and (*(D+k))[n] give (k56+D)+n4 (fold associate order). (2) The -1 survives only as a separate statement on an int: n = (s16)func_80031EE0(...); if (n == 0) {... c = o->x52[i] - 1 (s16 c); D...[c]} else { n--; D...[n] } -- this also gives the sign-extended result $v1 like the target. Any c - 1 inside the index is distributed (pointer_int_sum / EXPAND_SUM MULT) into D-4 = D_8007CB24. Left (780): only scheduling order: target emits lui/addiu D first then n-- and the k copy (move a2,s1); ours puts n-- first (stolen into the bnez delay slot) and move a2,s1 before the lui in both branches. Tried: declaration permutations (invariant), k as s32/u16/u8/s8 (worse or same), Spawn prototype third param s16/u16/(), inline (n = c - 1) inside index, 1D table D[k*14+c] (mult not distributed, worse), struct row wrapper (worse).",
   "by": "manual-1bfb55f5d3dd4dc0",
   "created_at": 1797904845.25397,
@@ -7610,7 +7610,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:8f3d9f82619d393d9de668906c0d016fe19755009e77570c4df669e6632252d1"
  },
  {
-  "function": "func_800337BC",
+  "function": "spawnNumberLabels",
   "text": "bam2-z: 3709 -> 2829 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (revision 7d62d7a39bb74965cceb): odd branch second digit written D_8007E020[o->x4C] + (k - len / 2) * 8 - 4 (no parentheses around the -4). Even branch (first loop) now matches except slot offsets. Left: the target keeps len in $s1 (callee-saved) because in the odd branch it recomputes (s16)len / 2 AFTER the first centre-digit call (spilled to sp+0x30, the extra frame word: 0x68 vs 0x60), used only by the second digit (k - X); the first digit uses a copy of h made before the call (0x2C) and x4A uses h (0x28). In ours the second digit reuses the 0x2C copy, len dies early (in $a2), frame 0x60. Also: the odd branch first digit target does t=(X-j)*8; addiu 4; D - t, ours ((X-j)*2+1)*4 gives ori 4; ((X-j)*8+4) and (s16)(...) casts get reassociated by fold into (D-4)-t (worse). Tried: grid over h / len/2 / an extra m = len/2 variable in each spot of both branches (all worse), s16/s32 offset temps (worse).",
   "by": "manual-1bfb55f5d3dd4dc0",
   "created_at": 1797905875.466521,
@@ -7637,7 +7637,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:29fe8067dc39e7ed66ad1ea4b904dd697a293e20fd07b0ee8311344ca72509a6"
  },
  {
-  "function": "func_800162D8",
+  "function": "updateSoloShooterBallQueue",
   "text": "Second pass (bam2-y): 1130 -> 510 under sn-n64-272-0006 (revision 055b2b230c8ad91af5e7, trial 0bc019017be54e3ee230), typed rewrite (Item/VObj/O structs, extern MkFn D_8007CB28[][14]). Decisive: the table call takes FOUR arguments, the fourth being the table itself: `static inline Item *mk(O *o, s32 k, s32 n) { return (*(MkFn *)((u8 *)D_8007CB28 + n * 4 + k * 56))(o->x44->x14, o->x70, k, D_8007CB28); }` with `s16 k` (k = 0; if (v != 0) k = v < 3;), `s16 n`, called in both arms (`mk(o, k, n)` after the n < 0 fix-up, `mk(o, k, v - 1)` in the else arm); the two call tails cross-jump into one. 3-arg call 980, 2-arg 1130, D_8007CB28[k][n] spelling 520. Left (510): the `move a2, s1` (k copied into the third argument) sits in each arm before the index arithmetic instead of at the join; in the target it is merged into the shared tail and the k*56 multiply reads a2 (the inline's k parameter is its own pseudo, allocated to a2). Param order/type swaps (s16 k param, k last, o last) all 510; per-arm pointer p = &D_8007CB28[0][n] then p[k*14] 2440. func_80016FCC is the twin: port this once it matches.",
   "by": "manual-b2f500907d0049a0",
   "created_at": 1797907460.357465,
@@ -7654,7 +7654,7 @@
   "score_after": 39967
  },
  {
-  "function": "func_80015ED0",
+  "function": "loadSoloShooterBalls",
   "text": "bam2-aa: still 780 under sn-n64-272-0006 (trial fc52ffb36c0ecb47be0c C). Cause found in the dumps (passes.py --save, .sched/.sched2): both schedulers break priority ties by LUID, and sched2's LUIDs are sched1's output order. The target needs, in RTL/sched1 order, D_8007CB28's lui/lo BEFORE the n-1 insn and BEFORE the k->int conversion copy (pseudo that becomes `move $a2,$s1`), and that copy AFTER n*4; ours emits n-- (separate statement) and the k conversion (s16 k in k*14, expanded immediately) before D, which memory_address forces only after expansion. Same in the n==0 arm: target lui/lo then move a2, ours move a2 first. With k as s32 the D-first order appears (n==0 arm then has lui/lo before lhu) but k*56 then reads $s1 not $a2 and the prologue becomes bnel (1725). Tried (all >=780): index spellings k*14+&D[0][n], D[0]+n+k*14, &D[0][0]+n+k*14 (780, invariant), &D[0][k*14+n] (2910), D[k][n-1] (1765), &D[0][(n-1)] (960), int/u8* address sums with (n-1)*4 (1075, folded to D_8007CB24), ((n-1)<<2) (1500); a function-pointer local f = *(...) before the call (1920); p = D_8007CB28[0] local in each arm (1380/2380); --n inside the index (780); j = n - 1 / separate j,m locals (800/780); separate n,m for the two calls (780); 1-D table (780); Spawn third param s16 (780); k s32 (1725). Under 0004: 2870, 0001: 5105, kmc: 5425. prove_chain --families all from the 780 C: no child improves (400 judged). Next idea: find a spelling where the k conversion for the index is emitted after the table address (e.g. k s32 plus a narrow copy used by both index and argument), or where n-1 is a single-set value computed after D.",
   "by": "manual-57ff363cb0fe4631",
   "created_at": 1797907832.81648,
@@ -7671,7 +7671,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:ed8f73db4d48fc646f6ae64e255c7d4713a774888805fdaa69034d0ed07660fd"
  },
  {
-  "function": "func_80015ED0",
+  "function": "loadSoloShooterBalls",
   "text": "[Released without compiling it once; notes not checked by a compile.] bam2-aa: 780 unchanged under sn-n64-272-0006; scheduling-tie analysis and every spelling tried are in the note.",
   "by": "manual-57ff363cb0fe4631",
   "created_at": 1797907852.590622,
@@ -7679,7 +7679,7 @@
   "score_after": 5355
  },
  {
-  "function": "func_80036DB4",
+  "function": "updateWalkingSprite",
   "text": "Second pass (bam2-y): 1400 -> 130 under sn-n64-272-0006 (revision 2e0cbfd92476cff00307, trial 9c98549830b34442af68), clean C, no scaffolding. Decisive edits: (1) the motion is `static inline void mv50(O *o, s16 dy) { o->x28 += o->x50; o->x2A += dy; }` called as mv50(o, 0) (reads x28 before x50, and the dy=0 store survives cse so reload_cse removes it later and leaves the target's dead lhu 0x2A), wrapped in `walk(O *o) { mv50(o, 0); o->x4E += o->x50; }` for states 3/4 (gives the x50 copy move a1,a0); (2) the bounce test `if ((x4E < 0 ? -x4E : x4E) > 0x28) x50 = ~x50 + 1; else return;`; (3) the 1/8 path as `switch (o->x34) { case 2: if (o->x30 >= 0x20) goto reset; /* fall through */ case 4: if (o->x34 != 4) return; if (o->x30 < 0x22) goto skip; default: reset: o->x34 = 0; func_800370E0(o, o->x4C); } skip: if (o->x34 != 4) return;` (this gives the reloaded x34 and shared case-4 test; bam2-s's break/goto switch 1090); (4) the 0x63 tail with locals declared first: `S44 *s; s16 x, y; Vec2 v; s = o->x44; x = s->x28; y = s->x2A; o->x4C = -1; v.x = x; v.y = y; o->x28 = x; o->x2A = y;` (130). Left (130): the target copies s (`move v1,v0`) and reads s->x2A through the copy, so y lands in v1 and x in a0. Tried getx/gety inlines, a second pointer t = s, getv() returning Vec2 by value, setv(o, Vec2), struct copy v = o->x44->pos (1140-2730 or unchanged 130). prove_chain reaches 105 only with a do { v.y = y; } while (0) fence (scaffolding, not submitted).",
   "by": "manual-b2f500907d0049a0",
   "created_at": 1797907894.202792,
@@ -7688,7 +7688,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b9f316ee901b963052158cbc7fc773deec00eeedc6c458c6349ce49f4db5b8c3"
  },
  {
-  "function": "func_80048080",
+  "function": "updateSpriteFlyIn",
   "text": "Second pass (bam2-y): no improvement saved (bam2-s's 1625 source was never stored; the saved best scores 5306 under sn-n64-272-0006). A typed rewrite (O with Fix unions at 0x40/0x44, G18 at 0x18, switch on x58) reached only 10065, so nothing was submitted. Findings for the next attempt: (1) func_8005C9D0 takes four register arguments (t << 8, new x40, new x44, new x28); the frame is 0x28, so sp+0x10/0x14 are NOT a fifth argument slot but two s32 values (old x28 and old x2A as s32) stored to the stack right after they are loaded, in both case 1 and case 2; case 1 reads sp+0x14 back after the call for `< -0x9F`, case 2 never reads them. They look like spilled pseudos or an address-taken s32 pair, not a struct the deltas read back: the target computes both deltas ((x50 - x) << 16 >> 6 and (-0xB0 - y) << 16 >> 5) from registers before storing x40, while a V32 p local makes our build reread p.y from the stack after the x40 store. (2) The clamp result is stored through a copy chain (move v1,a1; move v0,v1) to x5A, x2C, x2E and x18->x20, then x18->x22 = x5A reread. (3) case 2 has a dead `lhu v0,0x28(s0)` just before its call (same reload_cse no-op-store pattern as func_8004BEA8/func_80036DB4: an `x += 0`-style store via an inline parameter that cse keeps and reload_cse deletes).",
   "by": "manual-b2f500907d0049a0",
   "created_at": 1797908046.01532,
@@ -7721,7 +7721,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:8f1f249036660c9212c2163cf490827430fca2b4eda138e7b3fb6de2b27e4e45"
  },
  {
-  "function": "func_800162D8",
+  "function": "updateSoloShooterBallQueue",
   "text": "Second pass (bam2-y): best 510 under sn-n64-272-0006 (revision 055b2b230c8ad91af5e7, trial 0bc019017be54e3ee230): a 4-argument table call with the table as the 4th argument, s16 k and n, the mk inline called in both arms. Left: where 'move a2, s1' is placed. Twin func_80016FCC not ported (it waits for this one).",
   "by": "manual-b2f500907d0049a0",
   "created_at": 1797908451.569048,
@@ -7730,7 +7730,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:13acdc51467bc1dab1c8144dcb7a2cf08d053f4cfb6dfa14d00e226e08f07955"
  },
  {
-  "function": "func_800337BC",
+  "function": "spawnNumberLabels",
   "text": "[Released without compiling it once; notes not checked by a compile.] bam2-aa: 2829 unchanged; loop/cse2 finding in the note.",
   "by": "manual-57ff363cb0fe4631",
   "created_at": 1797908454.39852,
@@ -7738,7 +7738,7 @@
   "score_after": 9488
  },
  {
-  "function": "func_800337BC",
+  "function": "spawnNumberLabels",
   "text": "bam2-aa: still 2829 under sn-n64-272-0006 (trial 00066aabba8fdff278b3 C). Loop dump (passes.py --save, .loop): in the odd loop loop.c hoists BOTH len/2 invariants (insns 468-476, cond savings) to the preheader after the f8 call, and cse2 then rewrites them as copies of h (our 0x28/0x2C/0x30 slots are all copies of $v1=h). The target keeps one copy of h (0x2C, made before the centre call: addu t0,v1,zero) for the first digit, h itself (0x28) for x4A and the centre x4C, and a real recompute of len/2 from len ($s1) after the f8 call (0x30) for the second digit only: so in the target cse2 could NOT see that len/2 == h at the preheader. Tried this session (all worse): an extra s16 m = len / 2 (or m = h) before the centre call with first digit D - ((m - j) * 8 + 4) or ((m - j) * 2 + 1) * 4, x4A h - j or len / 2 - j, second digit (k - len / 2) * 8 - 4: 3360-3956; digit loop as buf[len++] (3104), len s32 (8299), n /= 10 before len++ (2829), len = len + 1 (2829). Next idea: find what breaks cse2 len==h knowledge before the preheader in the target (h is computed from the digit loop's len+1 temp in $a1, the recompute from $s1).",
   "by": "manual-57ff363cb0fe4631",
   "created_at": 1797908461.59972,
@@ -7746,7 +7746,7 @@
   "score_after": 9488
  },
  {
-  "function": "func_800162D8",
+  "function": "updateSoloShooterBallQueue",
   "text": "Second pass (bam2-y): best 510 under sn-n64-272-0006 (revision 055b2b230c8ad91af5e7, trial 0bc019017be54e3ee230): a 4-argument table call with the table as the 4th argument, s16 k and n, the mk inline called in both arms. Left: where move a2, s1 is placed. Twin func_80016FCC not ported (it waits for this one).",
   "by": "manual-b2f500907d0049a0",
   "created_at": 1797908638.803992,
@@ -7755,7 +7755,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:13acdc51467bc1dab1c8144dcb7a2cf08d053f4cfb6dfa14d00e226e08f07955"
  },
  {
-  "function": "func_80036DB4",
+  "function": "updateWalkingSprite",
   "text": "Second pass (bam2-y): best 130 under sn-n64-272-0006 (revision 2e0cbfd92476cff00307, trial 9c98549830b34442af68): mv50/walk inlines, abs test with ~x50 + 1, a switch with fallthrough and goto reset/skip. Only difference left: in case 0x63 the target copies o->x44 into a second register (move v1,v0) and reads x28 through v0, x2A through v1. Tried: getpos/getxy/gx/gy inlines, a second pointer local, read order swaps, Vec2 out-params (130-1130). prove_chain reaches 105 only with a do/while(0) fence (scaffolding, not submitted).",
   "by": "manual-b2f500907d0049a0",
   "created_at": 1797908653.459528,
@@ -7764,7 +7764,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b9f316ee901b963052158cbc7fc773deec00eeedc6c458c6349ce49f4db5b8c3"
  },
  {
-  "function": "func_80048080",
+  "function": "updateSpriteFlyIn",
   "text": "[Released without compiling it once; notes not checked by a compile.] Second pass (bam2-y): no improvement saved (bam2-ss 1625 source was never stored; the saved best scores 5306 under sn-n64-272-0006). A typed rewrite (O with Fix unions at 0x40/0x44, G18 at 0x18, switch on x58) reached only 10065, so nothing was submitted. Findings for the next attempt: (1) func_8005C9D0 takes four register arguments (t << 8, new x40, new x44, new x28); the frame is 0x28, so sp+0x10/0x14 are NOT a fifth argument slot but two s32 values (old x28 and old x2A as s32) stored to the stack right after they are loaded, in both case 1 and case 2; case 1 reads sp+0x14 back after the call for `< -0x9F`, case 2 never reads them. They look like spilled pseudos or an address-taken s32 pair, not a struct the deltas read back: the target computes both deltas ((x50 - x) << 16 >> 6 and (-0xB0 - y) << 16 >> 5) from registers before storing x40, while a V32 p local makes our build reread p.y from the stack after the x40 store. (2) The clamp result is stored through a copy chain (move v1,a1; move v0,v1) to x5A, x2C, x2E and x18->x20, then x18->x22 = x5A reread. (3) case 2 has a dead `lhu v0,0x28(s0)` just before its call (same reload_cse no-op-store pattern as func_8004BEA8/func_80036DB4: an `x += 0`-style store via an inline parameter that cse keeps and reload_cse deletes).",
   "by": "manual-b2f500907d0049a0",
   "created_at": 1797908755.24112,
@@ -7822,7 +7822,7 @@
   "score_after": 910
  },
  {
-  "function": "func_80036DB4",
+  "function": "updateWalkingSprite",
   "text": "bam2-ab: not worked further (130 stays). The 0x63 residue (lw v0; move v1,v0; lhu a0,0x28(v0); lhu v1,0x2a(v1); halves stored to a 4-byte stack record at 0x10 and to o) is the same idiom as func_80046B78 (115, same rows): solve one and port it. Reading there: one load, then reload inheritance (find_equiv_reg) for a second pointer pseudo with a REG_EQUIV to the field and no hard register.",
   "by": "manual-a50d422c34c749c8",
   "created_at": 1797911026.67662,
@@ -7830,7 +7830,7 @@
   "score_after": 1950
  },
  {
-  "function": "func_80036DB4",
+  "function": "updateWalkingSprite",
   "text": "[Released without compiling it once; notes not checked by a compile.] 130 unchanged; same idiom as func_80046B78.",
   "by": "manual-a50d422c34c749c8",
   "created_at": 1797911027.032359,
@@ -7870,7 +7870,7 @@
   "score_after": 2995
  },
  {
-  "function": "func_800508A8",
+  "function": "updatePacingSprite",
   "text": "bam2-ab: still 215 (the brief closer attempt under sn-n64-272-0006). Combine dump: a1 = k + 1 is combined into the argument load at the call (after the *6 chain), k dies there and is tied to a1; the target keeps k + 1 computed before the chain into a1 with k in v1, i.e. an uncombined k + 1. Only a second use of the sum stops combine: n = k + 1; f(arg0, n, &D[n - 1]) gives the target register flow (addiu a1 early, chain after) but folds the -1 into %hi/%lo(D_800812AA) (320). Tried 215 or worse: + 1U, - -1, (s32) casts, (u16) index (500), sizeof byte sum, k/n block locals, ++k with &D[k - 1] (320), &D[k + 1] - 1, inline wrappers play(o,n,l), play(o,k), play(o). Next: a second use of k + 1 that does not touch the address (or one combine cannot see before it runs).",
   "by": "manual-a50d422c34c749c8",
   "created_at": 1797911472.088672,
@@ -7878,7 +7878,7 @@
   "score_after": 1465
  },
  {
-  "function": "func_800508A8",
+  "function": "updatePacingSprite",
   "text": "[Released without compiling it once; notes not checked by a compile.] 215 unchanged; see note.",
   "by": "manual-a50d422c34c749c8",
   "created_at": 1797911472.448295,
@@ -7902,7 +7902,7 @@
   "score_after": 22139
  },
  {
-  "function": "func_800162D8",
+  "function": "updateSoloShooterBallQueue",
   "text": "[Released without compiling it once; notes not checked by a compile.] 510 unchanged; see note. Twin func_80016FCC not ported.",
   "by": "manual-a50d422c34c749c8",
   "created_at": 1797911828.598128,
@@ -7910,7 +7910,7 @@
   "score_after": 4395
  },
  {
-  "function": "func_800162D8",
+  "function": "updateSoloShooterBallQueue",
   "text": "bam2-ab: still 510. Pass dumps: jump2 cross-jumps the two mk tails before sched2, so the tail only includes move a2,s1 if a2 = k already follows the n*4 work in both arms after sched1. Our sched1 (backward list) puts the k copy and the 0x44/0x70/0x14 argument loads above the n sll16/sra14 and the D_8007CB28 lui/addiu, so the tail starts two insns later (at lw 0x44). Tried, all 510 or worse: const formals (s16/s32 k, const o, const n: 510; k as s32 local 625), param orders (n,k / k first), kk local copy in mk, argument locals a/b in mk, k*14*4, (n + k*14)*4 (1255), table as a 4th inline parameter (570), &D[k] / D[k] / D[k][n] index forms (520-525), u8 k (650), macro mk forms (1900-2165), per-call offset/pointer arguments (1105-2365). Next: something that lowers the k chain's sched1 priority or raises the n chain's.",
   "by": "manual-a50d422c34c749c8",
   "created_at": 1797911837.905748,
@@ -8075,7 +8075,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:202b02e35eea396f18de1d6f06ab40b2d219a10a7a352df1a153538ae917bd35"
  },
  {
-  "function": "func_800508A8",
+  "function": "updatePacingSprite",
   "text": "Profile probe: this saved C scores 215 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 1465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013294.175909,
@@ -8102,7 +8102,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:30a1430dae24e5328dad8ccf18895b8cc9afc883163e0ba4a10d9eb9ecad676b"
  },
  {
-  "function": "func_80036DB4",
+  "function": "updateWalkingSprite",
   "text": "Profile probe: this saved C scores 122 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 1950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013295.093515,
@@ -8120,7 +8120,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:88292da6415644b66c3ca2559eb0a35310aaddb1124fea0fb17d92fe1d24cb45"
  },
  {
-  "function": "func_80048080",
+  "function": "updateSpriteFlyIn",
   "text": "Profile probe: this saved C scores 5266 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 10470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013296.180008,
@@ -8129,7 +8129,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:55748407196270ac4efd8c6536456607172f325fbd201674644c71825833f0d4"
  },
  {
-  "function": "func_80016FCC",
+  "function": "updateShooterBallQueue",
   "text": "Profile probe: this saved C scores 2000 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013296.4268532,
@@ -8156,7 +8156,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:0d0230ba83465f454e4c751c7f5e0849c9797ac64d0eb1fd09c0f8664382987b"
  },
  {
-  "function": "func_800162D8",
+  "function": "updateSoloShooterBallQueue",
   "text": "Profile probe: this saved C scores 510 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 4395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013296.509526,
@@ -8165,7 +8165,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:13acdc51467bc1dab1c8144dcb7a2cf08d053f4cfb6dfa14d00e226e08f07955"
  },
  {
-  "function": "func_800337BC",
+  "function": "spawnNumberLabels",
   "text": "Profile probe: this saved C scores 2829 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 9488 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013296.613617,
@@ -8174,7 +8174,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:5372edbcd25666f5f5dba486e5c39f21a92e1fde5b96d460cf558113ae629c92"
  },
  {
-  "function": "func_80015ED0",
+  "function": "loadSoloShooterBalls",
   "text": "Profile probe: this saved C scores 780 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 5355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013296.635071,
@@ -8183,7 +8183,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a6fabe48317bf1942642468925bcd62c5d014ed060db059a16b328c3cbd05417"
  },
  {
-  "function": "func_80016BBC",
+  "function": "loadShooterBalls",
   "text": "Profile probe: this saved C scores 7553 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 10265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013296.6533482,
@@ -8201,7 +8201,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:0ad092a5b016d39fa6f6afd37a2e3d11dc6802decf97d9772f1f69e1e9ec70f1"
  },
  {
-  "function": "func_800646B0",
+  "function": "amDmaTranslateSample",
   "text": "Profile probe: this saved C scores 4225 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (11 of its 12 nearest matched neighbours were built with it), 7230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013296.931505,
@@ -8255,7 +8255,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:c8f7eab9267e8d5e774c52abea08735a1f50364a85f9b85a89be05cd9e9b6618"
  },
  {
-  "function": "func_800367E8",
+  "function": "initStreamedSpriteActor",
   "text": "Profile probe: this saved C scores 5130 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 5810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798131474.99281,
@@ -8264,7 +8264,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:bda84164a105ca3cc51fa83d161c1852ad5e650e4b74e1832e8c24e44c13d9b8"
  },
  {
-  "function": "func_80048080",
+  "function": "updateSpriteFlyIn",
   "text": "Profile probe: the attempt kept under another profile scores 5266 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 10470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798131475.26963,
@@ -8282,7 +8282,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:88292da6415644b66c3ca2559eb0a35310aaddb1124fea0fb17d92fe1d24cb45"
  },
  {
-  "function": "func_80016FCC",
+  "function": "updateShooterBallQueue",
   "text": "Profile probe: the attempt kept under another profile scores 2000 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798131475.570457,
@@ -8291,7 +8291,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2a12e06782e7f8f17729e3ccb4a592ea67262f572c2db188fd7c4bbe170be12d"
  },
  {
-  "function": "func_80036DB4",
+  "function": "updateWalkingSprite",
   "text": "Profile probe: the attempt kept under another profile scores 122 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 1950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798131475.572056,
@@ -8300,7 +8300,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:b9f316ee901b963052158cbc7fc773deec00eeedc6c458c6349ce49f4db5b8c3"
  },
  {
-  "function": "func_800162D8",
+  "function": "updateSoloShooterBallQueue",
   "text": "Profile probe: the attempt kept under another profile scores 510 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 4395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798131475.578732,
@@ -8309,7 +8309,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:13acdc51467bc1dab1c8144dcb7a2cf08d053f4cfb6dfa14d00e226e08f07955"
  },
  {
-  "function": "func_80016BBC",
+  "function": "loadShooterBalls",
   "text": "Profile probe: the attempt kept under another profile scores 7553 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 10265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798131476.3663921,
@@ -8318,7 +8318,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:1df6f57df20da012b68135584c0e6ccae4dcbed9ba27d4a41a3bf19a4c4e2c81"
  },
  {
-  "function": "func_80015ED0",
+  "function": "loadSoloShooterBalls",
   "text": "Profile probe: the attempt kept under another profile scores 780 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), the saved C scores 5355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798131476.371666,
@@ -8327,7 +8327,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:a6fabe48317bf1942642468925bcd62c5d014ed060db059a16b328c3cbd05417"
  },
  {
-  "function": "func_800646B0",
+  "function": "amDmaTranslateSample",
   "text": "Profile probe: the attempt kept under another profile scores 4225 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 7230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798131476.660661,
@@ -8361,5 +8361,46 @@
   "score_before": 25223,
   "score_after": 810,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:2ac453826f7dfa2021e7e5f1ce6406825757b1d137af91b61f05ecee7064baa6"
+ },
+ {
+  "function": "func_80042124",
+  "text": "bam2-c3, not tried on this function: in SN 2.7.2-0006 the first scheduler gives an insn whose destination register is set exactly ONCE in the whole function a launch bonus (priority 7f000001 in passes.py --sched-verbose), hard argument registers included. So the order of one \"a1 = ...\" against other insns depends on how many other calls in the function set a1. func_800508A8 went 215 -> 0 only by passing its unused second parameter on (advanceSpriteAnim(arg0, arg1)): no extra instruction, but a1 is then set twice and loses the bonus. Try dropped trailing arguments / unused parameters passed on, on every call here (matched siblings show which callee gets one).",
+  "by": "manual-b766303c1ad84a07",
+  "created_at": 1798244108.054861,
+  "score_before": 2995,
+  "score_after": 2995
+ },
+ {
+  "function": "initBonusResultScreen",
+  "text": "bam2-c3, not tried on this function: in SN 2.7.2-0006 the first scheduler gives an insn whose destination register is set exactly ONCE in the whole function a launch bonus (priority 7f000001 in passes.py --sched-verbose), hard argument registers included. So the order of one \"a1 = ...\" against other insns depends on how many other calls in the function set a1. func_800508A8 went 215 -> 0 only by passing its unused second parameter on (advanceSpriteAnim(arg0, arg1)): no extra instruction, but a1 is then set twice and loses the bonus. Try dropped trailing arguments / unused parameters passed on, on every call here (matched siblings show which callee gets one).",
+  "by": "manual-b766303c1ad84a07",
+  "created_at": 1798244108.34969,
+  "score_before": 21934,
+  "score_after": 21934
+ },
+ {
+  "function": "func_8005F874",
+  "text": "bam2-c6 (read from the target and matched neighbours; NOT compiled, never claimed): the two functions just before this one are matched and look inlined here, so write them as inline helpers from their matched C: rotatePoint2D(s32 *xPtr, s32 *yPtr, s32 sin, s32 cos), called for the 4 corners (its own y, x locals replace the saved best's x/x_own/y), and setSpriteVertex(vtxIndex, dx, dy, src, texX, texY), called 4 times with corners 0,3,2,1 (frameBufferIndex is a plain s16 there, not an array). rotatePoint2D is also in bust-a-move-99 as func_8008F900: check what follows it there for a sibling of this function. The saved best's do { } while (0) wrappers, lc0_ and x_own are search scaffolding: start without them, under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2. Display list in order: SetRenderMode 5041C8, TextureFilter 2000, PipeSync, Texture on 80008000, gDPLoadTLUT_pal16(0, tlut), gDPLoadTextureTile_4b (CI, width 0x800, uls/ult = xE/xF, lrs/lrt = +x8-1/+xA-1), Vertex 4, Triangles 0-1-2 and 0-2-3, filter 0, PipeSync, Texture off, SetRenderMode 504240.",
+  "by": "manual-d45715c2c01241df",
+  "created_at": 1798244941.265413,
+  "score_before": 44300,
+  "score_after": 44300
+ },
+ {
+  "function": "func_800047EC",
+  "text": "bam2-c3: 30 -> 10 (trial 7eceef013fd4e3270109, sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2) by writing the zero stores as ONE chain: frameTimerPaused = D_800F6F7C = D_800F61A0.a = D_800F61A0.b = D_800F14AC = D_800EE2C0 = D_800F6F8A = 0; (360 orders/partitions run, four give 10). Only rows left: savedStageBlock's address is lui v0; addiu v1,v0 in the target, lui v1; addiu v1,v1 in ours: loop.c hoists it out of the for(;;), it is spilled and reload rebuilds it. From the loop dumps: INDEX form moves it (life 15: 46*15=690 >= 278), needs two more insn_count doublings (movables an inner loop already moved) before it. POINTER-WALK form keeps it (target rows right) but then saveWriteDone's %hi (43*2*2=172 >= 135) and -1 of the retry loop are hoisted: 1060; needs one more doubling before saveWriteDone = 0, or about 50 more insns at loop time. Tried, 10 or worse: base as member of a record, from D_800EE134 or D_800EE2C0, literal address (962+), &S[i] pointer, base pointer local (690), separate counter (450), casts, n = 28 local, unsigned compare (210), do/while, while, do{}while(0) fences, inline set/clear helpers, struct-constant copy (right hoists, extra instructions), clear loop before the chain, all of it as C++. Details: docs/learnings/experiment/sn272-zero-chain-and-clear-loop-base-hoist.md.",
+  "by": "manual-b766303c1ad84a07",
+  "created_at": 1798244986.683822,
+  "score_before": 6733,
+  "score_after": 6733,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:27b31960a982f760aa150960e988ef24776a0bf6f8ef0cb8418b0cd8c87617ea:88292da6415644b66c3ca2559eb0a35310aaddb1124fea0fb17d92fe1d24cb45"
+ },
+ {
+  "function": "loadShooterBalls",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Readable rewrite is drafted (types Pl15/Ball15/Gm15/Nx15/Spr15/VT15, locals k/c/i/n kept, comment written). make_readable kept running past 8 minutes on repeat calls and returned no verdict, so the function is still unpolished. Next step: retry make_readable with the same source once the judge is free, or use polish_function with renames for p/list/k/c. The D_8007CC20/CC28/CC30/E118 globals still need names once their use is confirmed.",
+  "by": "claude-haiku-148",
+  "created_at": 1798245056.988449,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

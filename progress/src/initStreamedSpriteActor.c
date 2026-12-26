@@ -18,7 +18,7 @@ extern s32 D_800EF348;
 extern u8 D_800F2BD0[];
 extern u8 D_800F3578[];
 
-void func_800367E8(Actor *actor, s32 typeIndex, s32 keepSpriteFlags) {
+/* Sets up a sprite actor of the given type: initialises the sprite, allocates its scale object and child sprite, then waits for its stream data to load and applies it. */ void initStreamedSpriteActor(Actor *actor, s32 typeIndex, s32 keepSpriteFlags) {
     s32 streamHandle;
 
     initSpriteObject(actor, 0, 0, 0, D_800F3578);
